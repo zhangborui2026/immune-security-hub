@@ -1,0 +1,301 @@
+﻿{
+    "generated_at":  "2026-10-31T00:19:53+08:00",
+    "source":  "C:\\Ops\\server\\攻击日报 (daily JSON reports)",
+    "date_range":  {
+                       "start":  "2026-10-07",
+                       "end":  "2026-10-29"
+                   },
+    "days_count":  18,
+    "missing_dates":  [
+                          "2026-10-18",
+                          "2026-10-19",
+                          "2026-10-20",
+                          "2026-10-21",
+                          "2026-10-22"
+                      ],
+    "summary":  {
+                    "total_events":  413364,
+                    "daily_avg_events":  22965,
+                    "daily_avg_unique_ips":  203,
+                    "peak":  {
+                                 "date":  "2026-10-24",
+                                 "events":  61245
+                             },
+                    "lowest":  {
+                                   "date":  "2026-10-07",
+                                   "events":  315
+                               }
+                },
+    "per_day":  [
+                    {
+                        "date":  "2026-10-07",
+                        "total_events":  315,
+                        "unique_ips":  16
+                    },
+                    {
+                        "date":  "2026-10-08",
+                        "total_events":  8267,
+                        "unique_ips":  37
+                    },
+                    {
+                        "date":  "2026-10-09",
+                        "total_events":  26049,
+                        "unique_ips":  45
+                    },
+                    {
+                        "date":  "2026-10-10",
+                        "total_events":  17310,
+                        "unique_ips":  37
+                    },
+                    {
+                        "date":  "2026-10-11",
+                        "total_events":  25930,
+                        "unique_ips":  52
+                    },
+                    {
+                        "date":  "2026-10-12",
+                        "total_events":  18740,
+                        "unique_ips":  31
+                    },
+                    {
+                        "date":  "2026-10-13",
+                        "total_events":  9403,
+                        "unique_ips":  37
+                    },
+                    {
+                        "date":  "2026-10-14",
+                        "total_events":  31081,
+                        "unique_ips":  37
+                    },
+                    {
+                        "date":  "2026-10-15",
+                        "total_events":  1700,
+                        "unique_ips":  39
+                    },
+                    {
+                        "date":  "2026-10-16",
+                        "total_events":  5269,
+                        "unique_ips":  38
+                    },
+                    {
+                        "date":  "2026-10-17",
+                        "total_events":  9586,
+                        "unique_ips":  45
+                    },
+                    {
+                        "date":  "2026-10-23",
+                        "total_events":  15976,
+                        "unique_ips":  449
+                    },
+                    {
+                        "date":  "2026-10-24",
+                        "total_events":  61245,
+                        "unique_ips":  479
+                    },
+                    {
+                        "date":  "2026-10-25",
+                        "total_events":  43872,
+                        "unique_ips":  521
+                    },
+                    {
+                        "date":  "2026-10-26",
+                        "total_events":  54203,
+                        "unique_ips":  407
+                    },
+                    {
+                        "date":  "2026-10-27",
+                        "total_events":  32509,
+                        "unique_ips":  459
+                    },
+                    {
+                        "date":  "2026-10-28",
+                        "total_events":  35959,
+                        "unique_ips":  477
+                    },
+                    {
+                        "date":  "2026-10-29",
+                        "total_events":  15950,
+                        "unique_ips":  452
+                    }
+                ],
+    "by_port":  {
+                    "2222":  {
+                                 "service":  "ssh",
+                                 "count":  411834
+                             },
+                    "3306":  {
+                                 "service":  "mysql",
+                                 "count":  1315
+                             },
+                    "8081":  {
+                                 "service":  "http",
+                                 "count":  215
+                             }
+                },
+    "by_logtype":  {
+                       "4000":  {
+                                    "label":  "SSH 新连接",
+                                    "count":  147605
+                                },
+                       "4002":  {
+                                    "label":  "SSH 登录尝试",
+                                    "count":  131971
+                                },
+                       "4001":  {
+                                    "label":  "SSH 版本探测",
+                                    "count":  132258
+                                },
+                       "8001":  {
+                                    "label":  "MySQL 登录尝试",
+                                    "count":  1315
+                                },
+                       "3000":  {
+                                    "label":  "HTTP GET 请求",
+                                    "count":  215
+                                }
+                   },
+    "top_usernames":  [
+                          {
+                              "username":  "root",
+                              "count":  39704
+                          },
+                          {
+                              "username":  "user",
+                              "count":  3217
+                          },
+                          {
+                              "username":  "ubuntu",
+                              "count":  2484
+                          },
+                          {
+                              "username":  "admin",
+                              "count":  2161
+                          },
+                          {
+                              "username":  "test",
+                              "count":  812
+                          },
+                          {
+                              "username":  "oracle",
+                              "count":  787
+                          },
+                          {
+                              "username":  "postgres",
+                              "count":  523
+                          },
+                          {
+                              "username":  "web",
+                              "count":  504
+                          },
+                          {
+                              "username":  "dell",
+                              "count":  458
+                          },
+                          {
+                              "username":  "git",
+                              "count":  393
+                          },
+                          {
+                              "username":  "user01",
+                              "count":  297
+                          },
+                          {
+                              "username":  "testuser",
+                              "count":  284
+                          },
+                          {
+                              "username":  "tester",
+                              "count":  283
+                          },
+                          {
+                              "username":  "teste",
+                              "count":  282
+                          },
+                          {
+                              "username":  "webmaster",
+                              "count":  260
+                          }
+                      ],
+    "top_ips":  [
+                    {
+                        "ip":  "163.5.210.194",
+                        "count":  107703
+                    },
+                    {
+                        "ip":  "5.231.242.185",
+                        "count":  36085
+                    },
+                    {
+                        "ip":  "5.231.242.53",
+                        "count":  32532
+                    },
+                    {
+                        "ip":  "192.253.248.217",
+                        "count":  30597
+                    },
+                    {
+                        "ip":  "213.209.159.202",
+                        "count":  26818
+                    },
+                    {
+                        "ip":  "192.253.248.216",
+                        "count":  24993
+                    },
+                    {
+                        "ip":  "172.239.20.29",
+                        "count":  23609
+                    },
+                    {
+                        "ip":  "195.178.110.218",
+                        "count":  15953
+                    },
+                    {
+                        "ip":  "172.105.83.62",
+                        "count":  12570
+                    },
+                    {
+                        "ip":  "94.154.32.93",
+                        "count":  12563
+                    },
+                    {
+                        "ip":  "139.162.171.13",
+                        "count":  12382
+                    },
+                    {
+                        "ip":  "139.162.161.162",
+                        "count":  12298
+                    },
+                    {
+                        "ip":  "5.231.242.181",
+                        "count":  11785
+                    },
+                    {
+                        "ip":  "151.241.154.5",
+                        "count":  10093
+                    },
+                    {
+                        "ip":  "45.148.10.156",
+                        "count":  9578
+                    },
+                    {
+                        "ip":  "45.148.10.155",
+                        "count":  4799
+                    },
+                    {
+                        "ip":  "164.30.17.82",
+                        "count":  2941
+                    },
+                    {
+                        "ip":  "45.148.10.161",
+                        "count":  2401
+                    },
+                    {
+                        "ip":  "103.46.186.148",
+                        "count":  1437
+                    },
+                    {
+                        "ip":  "102.220.163.98",
+                        "count":  1096
+                    }
+                ]
+}

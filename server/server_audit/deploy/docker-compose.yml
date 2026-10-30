@@ -1,0 +1,38 @@
+# OpenEduLab Docker Compose（生产/内网单机部署）
+#
+# 用法（在仓库根目录执行，路径相对本文件所在目录 deploy/ 解析）：
+#   1. cp .env.example .env 并填入 DEEPSEEK_API_KEY（可留空，仅关闭 AI）
+#   2. mkdir -p data/saves && sudo chown -R 10001:10001 data/saves
+#   3. docker compose -f deploy/docker-compose.yml up -d --build
+#
+# 说明：
+# - 容器内固定监听 0.0.0.0:8000；宿主只映射到 127.0.0.1:8000，
+#   由前面的 Nginx（deploy/nginx.conf）反向代理对外提供 443 服务。
+# - 存档目录 bind mount 到宿主 data/saves/，删容器不丢数据；
+#   容器内运行用户 UID/GID 固定为 10001（见 deploy/Dockerfile），故需先 chown。
+# - 如需直接对外暴露 HTTP（不推荐，仅调试），把 ports 改为 "8000:8000"。
+
+services:
+  openedulab:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: openedulab:0.5.0
+    container_name: openedulab
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      # 覆盖 .env 中可能存在的 OEL_HOST=127.0.0.1 / OEL_PORT=8505，容器内统一 8000
+      OEL_HOST: "0.0.0.0"
+      OEL_PORT: "8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ../data/saves:/app/data/saves
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/experiments', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3

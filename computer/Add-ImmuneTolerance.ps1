@@ -21,9 +21,23 @@ param(
     [string]$Category = 'systemBaseline',
     [switch]$Undo,
     [switch]$Preview,
-    [string]$Git = 'G:\05_Development\Git\cmd\git.exe'
+    [string]$Git = ''
 )
 $ErrorActionPreference = 'Continue'
+
+# ==================== Git 自动探测 ====================
+# 顺序：PATH(git.exe) -> 硬编码 G 盘便携版 -> 友好报错
+if (-not $Git) {
+    $found = Get-Command git.exe -ErrorAction SilentlyContinue
+    if ($found) {
+        $Git = $found.Source
+    } elseif (Test-Path -LiteralPath 'G:\05_Development\Git\cmd\git.exe') {
+        $Git = 'G:\05_Development\Git\cmd\git.exe'
+    } else {
+        throw '找不到 git.exe：请安装 Git 并加入 PATH，或修改本脚本开头的 $Git 默认路径（当前: G:\05_Development\Git\cmd\git.exe）。'
+    }
+}
+Write-Host ("Git: " + $Git)
 $Root = 'C:\Ops\computer'
 $Json = Join-Path $Root 'immune-tolerance.json'
 

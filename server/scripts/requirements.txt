@@ -1,0 +1,3 @@
+# Python 3.8+
+aliyun-python-sdk-ecs
+requests
