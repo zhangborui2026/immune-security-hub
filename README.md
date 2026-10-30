@@ -10,7 +10,7 @@
 [![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
 [![Architecture](https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2)](#)
 [![Immune Memory](https://img.shields.io/badge/Immune%20Memory-Git-F05032?logo=git&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-MIT-2ea44f)](#)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -80,4 +80,4 @@ C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名> -Undo
 
 ## 📄 License
 
-MIT — 仅供个人学习与自用，请勿用于未授权攻击。
+本项目采用 **Apache License 2.0** 开源许可证，详见 [LICENSE](./LICENSE)。
