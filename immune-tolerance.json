@@ -36,8 +36,7 @@
                                                                    "ctfmon",
                                                                    "sihost",
                                                                    "fontdrvhost",
-                                                                   "System",
-                                                                   "notepad"
+                                                                   "System"
                                                                ],
                                               "hardPaths":  [
                                                                 "C:\\Windows\\explorer.exe",
