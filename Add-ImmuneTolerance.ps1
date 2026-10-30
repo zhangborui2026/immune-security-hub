@@ -1,31 +1,82 @@
 ﻿<#
 .SYNOPSIS
-    一步把进程加入免疫耐受清单（immune-tolerance.json）并提交 Git。
+    免疫耐受生命周期管理工具：添加 / 预览 / 回滚 / 热生效。
+.DESCRIPTION
+    修改 immune-tolerance.json -> Git 提交 -> 重启 Guardian/PopupBlocker，使白名单瞬间热加载。
+.PARAMETER ProcessName
+    进程名（不带 .exe）。
+.PARAMETER Category
+    分类，默认 systemBaseline；可选 edrSelf / dshHost / networkComponents / devTools / inputMethodBrowser。
+.PARAMETER Undo
+    从白名单移除该进程（回滚），并重新提交、重启守护。
+.PARAMETER Preview
+    仅预览变更（不写盘、不提交、不重启）。
 .EXAMPLE
-    .\Add-ImmuneTolerance.ps1 notepad
-    .\Add-ImmuneTolerance.ps1 windbg -Category devTools
+    .\Add-ImmuneTolerance.ps1 windbg
+    .\Add-ImmuneTolerance.ps1 windbg -Preview
+    .\Add-ImmuneTolerance.ps1 windbg -Undo
 #>
 param(
     [Parameter(Mandatory = $true, Position = 0)][string]$ProcessName,
     [string]$Category = 'systemBaseline',
+    [switch]$Undo,
+    [switch]$Preview,
     [string]$Git = 'G:\05_Development\Git\cmd\git.exe'
 )
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'
 $Root = 'C:\Ops\computer'
 $Json = Join-Path $Root 'immune-tolerance.json'
+
+function Restart-Daemons {
+    $targets = @(
+        @{ Task = 'Guardian';     Pattern = '-File.*Guardian\.ps1' },
+        @{ Task = 'PopupBlocker'; Pattern = '-File.*PopupBlocker\.ps1' }
+    )
+    foreach ($t in $targets) {
+        $procs = @(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+            Where-Object { $_.CommandLine -and $_.CommandLine -match $t.Pattern })
+        foreach ($p in $procs) { & taskkill.exe /F /PID $p.ProcessId 2>&1 | Out-Null }
+        if ($procs.Count -gt 0) { Start-Sleep -Milliseconds 900 }
+        & schtasks.exe /Run /TN $t.Task 2>&1 | Out-Null
+        Write-Host ("  [reload] {0} 已重启（旧进程 {1} 个）" -f $t.Task, $procs.Count)
+    }
+}
 
 $obj = Get-Content -LiteralPath $Json -Raw -Encoding UTF8 | ConvertFrom-Json
 $cat = $obj.categories.$Category
 if (-not $cat) { throw ("分类不存在: $Category（可选: " + ($obj.categories.PSObject.Properties.Name -join ', ') + "）") }
 $list = @($cat.processNames)
-if ($list -contains $ProcessName) { Write-Host ("i 已存在: $ProcessName"); return }
-$cat.processNames = @($list + $ProcessName)
+
+if ($Undo) {
+    if (-not ($list -contains $ProcessName)) { Write-Host ("i 不存在: {0}" -f $ProcessName); exit 0 }
+    $newList = @($list | Where-Object { $_ -ne $ProcessName })
+    $action = '移除'
+} else {
+    if ($list -contains $ProcessName) { Write-Host ("i 已存在: {0}" -f $ProcessName); exit 0 }
+    $newList = @($list + $ProcessName)
+    $action = '新增'
+}
+
+if ($Preview) {
+    Write-Host ("=== 预览（{0} {1}）===" -f $action, $ProcessName)
+    Write-Host ("分类: {0}" -f $Category)
+    Write-Host ("变更前: {0}" -f ($list -join ', '))
+    Write-Host ("变更后: {0}" -f ($newList -join ', '))
+    Write-Host '（未写盘、未提交、未重启）'
+    exit 0
+}
+
+$cat.processNames = $newList
 $obj | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Json -Encoding UTF8
-Write-Host ("OK 已加入 [$Category]: $ProcessName")
+Write-Host ("OK 已{0} [{1}]: {2}" -f $action, $Category, $ProcessName)
 
 Push-Location $Root
 try {
-    & $Git add -A
-    & $Git commit -m "chore: 免疫耐受新增 $ProcessName"
+    & $Git add -A 2>&1 | Out-Null
+    $msg = if ($Undo) { "revert: 免疫耐受移除 $ProcessName" } else { "chore: 免疫耐受新增 $ProcessName" }
+    & $Git commit -m $msg 2>&1 | Out-Null
+    Write-Host ("OK 已提交: {0}" -f ((& $Git log --oneline -1 2>&1) | Out-String).Trim())
 } finally { Pop-Location }
-Write-Host 'OK 已提交 Git'
+
+Write-Host '=== 热生效：重启守护 ==='
+Restart-Daemons
