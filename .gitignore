@@ -50,3 +50,6 @@ web/console.log
 __pycache__/
 web/data/
 web/_preview*.png
+
+# 图片渲染临时文件
+docs/images/_*
