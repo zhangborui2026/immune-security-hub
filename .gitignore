@@ -32,3 +32,6 @@ desktop.ini
 
 # 第三方工具（NSSM 等本地二进制/源码，不入库）
 tools/
+
+# 作品介绍（本地交付物，不入库）
+Aegis-Immune-作品介绍.*

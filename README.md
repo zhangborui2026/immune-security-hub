@@ -95,18 +95,21 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 ---
 
-## ⚔️ 游击战响应（不对称对抗）
+## ⚔️ 游击战响应（终极战术）
 
 > **敌进我退，敌驻我扰，敌疲我打，敌退我追。**
+>
+> 「战争的伟力之最深厚的根源，存在于民众之中。」
+> 「战争的目的不是别的，就是'保存自己，消灭敌人'。」——《论持久战》
 
-| 阶段 | 动作 | 命令 |
+面对 APT / 内核级勒索等强大对手，绝不打阵地战：
+
+| 阶段 | 战术动作 | 命令 |
 | :--- | :--- | :--- |
-| 敌进我退 | 快照现场（进程/网络/近期文件），不硬刚 | `Guerrilla-Response.ps1 -Phase Retreat` |
-| 敌驻我扰 | 扫描持久化（任务/Run/启动），揪出可疑项 | `Guerrilla-Response.ps1 -Phase Harass` |
-| 敌疲我打 | 击杀目标进程 / 阻断外联 IP | `Guerrilla-Response.ps1 -Phase Strike -Target evil.exe` |
-| 敌退我追 | 打包取证（进程/日志） | `Guerrilla-Response.ps1 -Phase Pursue` |
-
----
+| **敌进我退** | `NtSuspendProcess` 挂起（不硬杀，避免蓝屏/拒绝访问）+ `netsh` 阻断全部出站 → 让木马变瞎 | `-Phase Retreat -Target evil.exe` |
+| **敌驻我扰** | 在 `%TEMP%`/AppData 撒 40+ 个同名 0 字节/乱码 `.dll`/`.exe`，破坏其自动更新与持久化 | `-Phase Harass -Target evil.exe` |
+| **敌疲我打** | 挂起断网后：独占锁 + SHA256 + 移入 `C:\Ops\quarantine\`，原路径留不可执行占位符 | `-Phase Strike -Target evil.exe` |
+| **敌退我追** | 内存 Dump（MiniDumpWriteDump）+ 哈希入 `threat-intel.json` + 证据包 WinSCP 上传云端蜜罐 | `-Phase Pursue -Target evil.exe -Upload` |
 
 ## 📚 文档
 
