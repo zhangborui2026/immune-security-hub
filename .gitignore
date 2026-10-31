@@ -48,3 +48,5 @@ Aegis-Immune-演示视频.mp4
 web/_*
 web/console.log
 __pycache__/
+web/data/
+web/_preview*.png

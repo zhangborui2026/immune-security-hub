@@ -1,78 +1,122 @@
-# Aegis-Immune · 控制与调度中心（Web 控制台）
+# Aegis-Immune · 控制与调度中心（Web 控制台 v2）
 
-> 纯 Python 标准库实现，**零第三方依赖**，只监听 `127.0.0.1`，可完全离线运行。
-> 用途：日常状态总览 + 任务/服务控制 + 白名单管理 + 现场演示。
+> **纯 Python 标准库实现**，零第三方依赖（换台机器不用 pip）。
+> **可携带**：代码可放 G 盘，自动探测本机防御系统；**实用优先**，不是演示壳子。
 
-## 启动
+## 一、启动
 
-双击 **`启动控制台.bat`**，或命令行：
-
-```bat
-cd /d C:\Ops\web
-G:\05_Development\Miniconda3\python.exe console.py --port 8808
-```
-
-浏览器会自动打开 <http://127.0.0.1:8808/>。关闭窗口即停止。
-
-可选参数：
+**方式 A：本机（防御系统在 C:\Ops）**
 
 ```bat
-python console.py --port 8808 --no-open   :: 不自动开浏览器
-python console.py --port 9000             :: 换端口
+双击 C:\Ops\web\启动控制台.bat
 ```
 
-## 页面能做什么
+**方式 B：从 G 盘携带运行（现场演示 / 换机器）**
 
-| 区域 | 能力 |
+```bat
+双击 G:\05_Development\deliverables\aegis-console\启动控制台.bat
+```
+
+或命令行：
+
+```bat
+python console.py --port 8808
+python console.py --port 8808 --ops-root D:\Ops        :: 防御系统在别处
+python console.py --port 8808 --no-open                :: 不自动开浏览器
+python console.py --host 0.0.0.0 --token abc123        :: 允许局域网访问（须带 token）
+```
+
+浏览器自动打开 <http://127.0.0.1:8808/>；关闭窗口即停止。控制台**按需启动**，不常驻、不注册计划任务。
+
+## 二、可移植性（重点）
+
+| 能力 | 说明 |
 | :--- | :--- |
-| 概览卡片 | 免疫耐受条目数、守护进程在线数、计划任务数、WatchdogSvc 状态、FIM 状态 |
-| 守护进程与服务 | Guardian / PopupBlocker / Monitor / WatchdogSvc 在线状态与 PID，可一键重启 |
-| 计划任务 | 8 项任务的 State / 上次 / 下次 / LastResult，可运行或停止 |
-| 免疫耐受 | 分类、条目统计；输入进程名即可**加白（自动 git commit + 热生效）/ 预览 / 回滚** |
-| 演示动作 | 完整性校验（FIM）、深度清理预览、认知欺骗诱饵、现场快照 |
-| 日志 | 读取 Guardian / Watchdog / FIM / Guerrilla / DeepCleaner 日志尾部 |
-| 执行输出 | 展示每条动作的真实命令行输出 |
+| 代码与运行分离 | 代码可放 G 盘；`--ops-root` 指定防御系统位置，默认 `C:\Ops` |
+| 未连接不报错 | 目标机没装 Aegis-Immune 时，页面正常打开并**顶部红条提示"未连接"**，控制动作被拒绝，只读面板仍可用 |
+| 资源自带 | 控制台目录内 `assets/` 备份了 logo 与 favicon，防御系统不在时仍能正常显示 |
+| 数据落盘 | 报告等写入 `<ops-root>\web\data`；未连接时回退到控制台目录 `data/` |
 
-## 架构
+> 现场流程：只带 G 盘 → 插到任何 Windows → 双击启动 → 页面能开；插回自己的机器则自动连上 C:\Ops 完整可用。
+
+## 三、功能（实用向）
+
+### 1. 实时资源
+CPU、内存、C 盘占用与进度条，3 秒采样一次；底部折线显示**近 40 次历史趋势**（铜色 CPU / 墨色内存）。
+
+### 2. 进程管理
+按内存排序前 60 个进程，支持**按名称搜索**（搜索走全量进程，不只前 60）；显示 PID、内存、完整路径；可一键结束进程。
+`system / lsass / csrss / winlogon / services / svchost` 等 11 个系统关键进程**服务端直接拒绝**。
+
+### 3. 事件流
+自动聚合 5 份日志中的关键行（Guardian 强杀、Watchdog 自愈、FIM 篡改、Guerrilla 动作、Cleaner 执行），按时间倒序展示最近 14 条。现场出问题时**一眼定位**。
+
+### 4. 计划任务
+8 项任务（Guardian / PopupBlocker / Monitor / Cleaner / RotateCanaries / MonthlyDeepClean / HoneypotSync / HoneypotAudit）的 State、上次/下次运行、LastResult；逐项运行或停止。
+
+### 5. 服务与守护进程
+WatchdogSvc 服务启停重启；Guardian / PopupBlocker / Monitor 显示在线状态与 PID，可一键重启（杀旧进程 + 重新拉起 + 回读结果）。
+
+### 6. 免疫耐受（白名单）
+分类与条目统计；输入进程名即可**加白（写 JSON + git commit + 热生效）**、**预览**、**回滚**。
+
+### 7. 日志
+6 份日志可选，支持**关键字过滤**，取尾部 300 行。
+
+### 8. 状态报告导出
+一键生成 Markdown 巡检报告到 `data/reports/status_时间戳.md`，含资源、白名单统计、进程/任务/服务状态、最近事件——可作为运维留痕或提交材料。
+
+### 9. 演示动作
+完整性校验（FIM）、清理预览、认知欺骗诱饵、现场快照。
+
+## 四、API
+
+| 方法 | 路径 | 说明 |
+| :--- | :--- | :--- |
+| GET | `/` | 控制台页面 |
+| GET | `/api/status` | 全量状态（指标 + 任务 + 服务 + 进程 + 事件 + 白名单） |
+| GET | `/api/metrics` | 轻量指标（3s 轮询用） |
+| GET | `/api/processes?q=` | 进程列表/搜索 |
+| GET | `/api/tolerance` | 免疫耐受 JSON 原文 |
+| GET | `/api/logs?name=&lines=&kw=` | 日志尾部与过滤 |
+| POST | `/api/action` | `{action, ...}`，见下 |
+
+动作白名单：`task_run` `task_end` `daemon_restart` `svc_start` `svc_stop` `svc_restart` `immune` `fim` `deepclean_preview` `guerrilla` `proc_kill` `report`。
+
+## 五、安全边界
+
+- 默认仅绑定 `127.0.0.1`；
+- 开放到局域网必须显式 `--host 0.0.0.0 --token <随机串>`，所有请求校验 token；
+- 所有动作走**服务端白名单**，不接受任意命令拼接；
+- 结束进程受系统关键进程保护；
+- 无任何外网依赖（不引用 CDN），断网可完整运行。
+
+## 六、文件结构
 
 ```
-浏览器 (127.0.0.1:8808)
-   │  fetch /api/status, /api/action ...
-   ▼
-console.py  ── 标准库 ThreadingHTTPServer，动作白名单校验
-   │  subprocess
-   ▼
-Get-Status.ps1（采集状态 JSON）
-Add-ImmuneTolerance.ps1 / Verify-ImmuneTolerance.ps1 / Deep-Cleaner.ps1 / Guerrilla-Response.ps1
-schtasks / taskkill / Get-Service
+web/  (C:\Ops\web)                      G:\05_Development\deliverables\aegis-console\
+├─ console.py        服务端 + 页面       ← 同步副本，可携带
+├─ Get-Status.ps1     状态采集（UTF-8 BOM，含中文匹配）
+├─ 启动控制台.bat     一键启动
+├─ README.md          本文件
+├─ assets/            logo + favicon（离线回退）
+├─ data/              状态缓存与报告（自动生成，不入库）
+└─ console.log        运行日志（不入库）
 ```
 
-## 安全边界
+## 七、日常运维用法
 
-- 仅绑定 `127.0.0.1`，不对外网开放；
-- 所有动作走**服务端白名单**（任务名、服务名、脚本、游击战阶段），不接受任意命令；
-- 无外网依赖（不引用任何 CDN），断网可正常演示。
+| 场景 | 操作 |
+| :--- | :--- |
+| 每日巡检 | 打开页面看 8 张卡片 → 点「导出状态报告」留档 |
+| 某进程被误杀 | 进程列表搜到它 → 复制路径 → 白名单处「预览」→「加白」→ 守护进程自动重启 |
+| 守护进程挂了 | 事件流看到告警 → 守护进程行点「重启」 |
+| 怀疑白名单被改 | 点「完整性校验」→ 看 FIM 输出与事件流 |
+| 现场答辩演示 | 只带 G 盘，双击启动，走"指标 → 加白 → FIM → 诱饵 → 日志"五步 |
 
-## 文件
+## 八、已知限制
 
-```
-C:\Ops\web\
-├─ console.py          # 控制台服务端（HTTP + API + 页面）
-├─ Get-Status.ps1      # 状态采集（JSON）
-├─ 启动控制台.bat      # 一键启动
-├─ README.md           # 本文件
-└─ console.log         # 运行日志（自动生成，不入库）
-```
-
-## 现场演示建议（2 分钟）
-
-1. 打开控制台 → 指着 5 张卡片讲"免疫耐受 86 条 / 守护进程在线 / 8 项任务 / 服务自愈 / FIM"；
-2. 在「免疫耐受」输入 `windbg` → 点**预览** → 再点**加白**，展示自动提交 Git 与重启守护；
-3. 点「完整性校验（FIM）」，展示"以 Git HEAD 为基准"的自愈；
-4. 点「认知欺骗诱饵」，展示 48 个诱饵文件的生成；
-5. 切到「日志」看 Guardian 实时记录，收尾。
-
-## 说明
-
-- 控制台是**按需启动**的，不常驻、不注册计划任务；
-- 所有 PowerShell 调用都走 `-NoProfile -ExecutionPolicy Bypass`，与系统策略解耦。
+- 依赖本机 PowerShell 5.1（Windows 自带），不支持纯 Linux 主机；
+- 进程路径对部分系统进程可能为空（权限原因），显示 `-`；
+- 趋势图数据仅保存在浏览器内存，刷新页面后重新累积；
+- 报告导出为 Markdown，未做 PDF 渲染（如需可后续接 LibreOffice）。
