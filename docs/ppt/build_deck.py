@@ -189,7 +189,7 @@ rows = [
     ('① 免疫耐受作为一等公民', '白名单收敛为唯一 JSON 清单 + 生命周期工具，加白一条命令、可预览、可回滚', '解决误杀'),
     ('② Git 即免疫记忆', '以 Git HEAD 为"已知良好态"，白名单被篡改即告警并从版本库自动还原', '解决"改坏回不去"'),
     ('③ 游击战响应', '挂起而非硬杀、断网、认知欺骗诱饵、独占锁隔离、内存取证——不打阵地战', '应对勒索与 APT'),
-    ('④ 服务级自愈', 'Watchdog 以 Windows 服务运行，且反向守护 Guardian，杀一个另一个顶上', '解决"安全软件自己被关"'),
+    ('④ 服务级自愈', 'Watchdog 以 Windows 服务运行，且反向守护 Guardian，杀一个另一个顶上', '解决"软件被关"'),
     ('⑤ 双沙箱物理隔离', '本地与云端互不依赖，仅单向回传日志，单点失败不扩散', '降低系统性风险'),
 ]
 y = Inches(1.9)
@@ -204,8 +204,8 @@ notes(s, '这一页是决赛重点：五条创新，每条后面都跟一个"解
 # ---------------- S6 免疫网络图 ----------------
 s = prs.slides.add_slide(BLANK); bg(s)
 title(s, '架构灵感：照抄生物免疫的三层调节', '不是比喻修辞，而是真实的结构同构')
-pic(s, 'immune-network.png', Inches(2.32), Inches(1.50), w=Inches(8.7))
-text(s, Inches(0.84), Inches(6.62), Inches(11.6), Inches(0.45),
+pic(s, 'immune-network.png', Inches(2.17), Inches(1.40), w=Inches(9.0))
+text(s, Inches(0.84), Inches(6.58), Inches(11.6), Inches(0.45),
      '神经系统 = WatchdogSvc ｜ 内分泌系统 = 免疫耐受 JSON + Git ｜ 免疫系统 = Guardian / 诱饵 / FIM ｜ 信息分子 = PowerShell API 与事件日志',
      12, color=MUTED, align=PP_ALIGN.CENTER)
 notes(s, '这一页是视觉锤。可以引用："我退回了高中生物课本——生物系统经过亿万年选择，是最高效、最稳定的防御机制。"')
@@ -319,6 +319,41 @@ line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
      ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.8)
 notes(s, '结尾回到免疫学比喻，一句话收束，然后留时间答问。')
+
+# ---------------- 切换动画（OOXML p:transition，PowerPoint / WPS 均支持） ----------------
+from lxml import etree
+from pptx.oxml.ns import qn
+
+P_NS = 'http://schemas.openxmlformats.org/presentationml/2006/main'
+
+
+def add_transition(slide, kind='fade', speed='med', direction=None):
+    sld = slide._element
+    for old in sld.findall(qn('p:transition')):
+        sld.remove(old)
+    tr = etree.SubElement(sld, qn('p:transition'))
+    tr.set('spd', speed)
+    if kind == 'fade':
+        etree.SubElement(tr, qn('p:fade'))
+    elif kind == 'push':
+        el = etree.SubElement(tr, qn('p:push'))
+        if direction:
+            el.set('dir', direction)
+    elif kind == 'wipe':
+        el = etree.SubElement(tr, qn('p:wipe'))
+        if direction:
+            el.set('dir', direction)
+
+
+for idx, sl in enumerate(prs.slides, 1):
+    if idx == 1:
+        add_transition(sl, 'fade', 'slow')
+    elif idx in (4, 6, 8):
+        add_transition(sl, 'push', 'med', 'u')
+    elif idx == 11:
+        add_transition(sl, 'fade', 'slow')
+    else:
+        add_transition(sl, 'fade', 'med')
 
 prs.save(OUT)
 

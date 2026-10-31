@@ -53,3 +53,5 @@ web/_preview*.png
 
 # 图片渲染临时文件
 docs/images/_*
+
+docs/ppt/render/
