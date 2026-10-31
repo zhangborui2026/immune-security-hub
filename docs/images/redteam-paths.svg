@@ -41,10 +41,10 @@
   <text x="164" y="562" font-size="26" font-weight="700" fill="#1F2933">③ 欺骗 FIM</text>
   <text x="164" y="596" font-size="17" fill="#6B7785">篡改免疫记忆</text>
   <text x="640" y="566" font-size="18" fill="#3A4652">锁 .git 权限 / 改只读属性 / Kill 调度线程 /</text>
-  <text x="640" y="594" font-size="18" fill="#3A4652">只在注册表 Run 键留隐藏启动项</text>
+  <text x="640" y="594" font-size="18" fill="#3A4652">只在注册表 Run/Winlogon 留隐藏启动项</text>
   <text x="1330" y="580" font-size="17" font-family="Consolas,monospace" fill="#3A4652">T1222 / T1547.001</text>
-  <rect x="1610" y="556" width="140" height="38" rx="19" fill="#FBEFE6" stroke="#C17A45" stroke-width="1.5"/>
-  <text x="1680" y="582" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">部分加固</text>
+  <rect x="1610" y="556" width="140" height="38" rx="19" fill="#E4F1EE" stroke="#2F7068" stroke-width="1.5"/>
+  <text x="1680" y="582" text-anchor="middle" font-size="17" font-weight="700" fill="#1F5A54">已加固</text>
 
   <!-- 行 4 -->
   <rect x="140" y="660" width="1640" height="128" rx="12" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="1.5"/>
@@ -69,8 +69,8 @@
   <!-- 底部结论条 -->
   <rect x="140" y="952" width="1640" height="92" rx="12" fill="#1F2933"/>
   <text x="176" y="992" font-size="21" font-weight="700" fill="#C17A45">结论</text>
-  <text x="260" y="992" font-size="20" fill="#F3EDE4">已落地 4 项加固（Sysmon 完整性 / 反侦察金丝雀 / 路径与速率降噪 / AI 人工确认）</text>
-  <text x="260" y="1024" font-size="19" fill="#9AA7B4">明确未做 4 项：内核隔离 HVCI、内存执行检测(ETW)、注册表自启规则、供应链完整性 —— 已入路线图，不假装不存在</text>
+  <text x="260" y="992" font-size="20" fill="#F3EDE4">已落地 5 项加固（Sysmon 完整性 / 反侦察金丝雀 / 路径与速率降噪 / 注册表自启 R16 / AI 人工确认）</text>
+  <text x="260" y="1024" font-size="19" fill="#9AA7B4">明确未做 3 项：内核隔离 HVCI、内存执行检测(ETW)、供应链完整性 —— 已入路线图，不假装不存在</text>
   <text x="1740" y="992" text-anchor="end" font-size="18" fill="#C17A45" font-weight="700">AEGIS-IMMUNE</text>
   <text x="1740" y="1018" text-anchor="end" font-size="14" fill="#6B7785">Self Red-Team</text>
 </svg>
