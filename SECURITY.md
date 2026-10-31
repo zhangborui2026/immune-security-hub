@@ -104,3 +104,17 @@ R5（敏感目录落盘）是误报重灾区：开发机的编译、解压、下
 | 其中写入 Startup / Tasks / Roaming | 2 条 → **仍逐条告警** |
 
 结论：**噪声被抑制，关键检测面未削弱**。速率限制另行验证——同目录连续落盘 15 次，输出 10 条 + 1 条"已进入静默模式"低危汇总，`统计：… 速率抑制 10 条`。
+## 红队推演与检测源完整性（Self Red-Team）
+
+本项目主动以定向 APT 视角对自身建模，推演 5 条攻击路径并逐条给出加固与残余风险，详见
+[`docs/Threat-Model-APT-红队推演.md`](docs/Threat-Model-APT-红队推演.md)。
+
+已落地的两项关键加固：
+
+| 加固 | 脚本 | 说明 |
+| :--- | :--- | :--- |
+| 检测源完整性 | `computer/Verify-SysmonIntegrity.ps1` | 比对 Sysmon **配置哈希 / 二进制哈希 / 服务与驱动状态 / 事件通道是否被禁用 / 注册表服务参数**；首次 `-Init` 建基线，之后任何漂移即告警（`C:\Logs\SysmonIntegrity.jsonl`）。计划任务 `AegisSysmonIntegrity` 每 30 分钟执行 |
+| 金丝雀反侦察 | `computer/Rotate-Canaries.ps1` | 每小时轮换时随机化 **文件名 / 大小(1–10MB) / 文件头 Magic / 修改时间**，避免被勒索软件的"反蜜罐"逻辑按统计特征跳过 |
+
+**已知限制**：Sysmon 的"内存中配置被篡改"无法通过上述哈希发现（哈希只能证明磁盘文件未变）；
+对抗内存注入需 HVCI / WDAC，本机 `VirtualizationBasedSecurityStatus=0`，**内核隔离尚未启用**，已登记为路线图项。
