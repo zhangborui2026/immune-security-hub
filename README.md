@@ -175,6 +175,15 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - [Sysmon 事件驱动采集与行为规则引擎](./docs/Sysmon-事件驱动采集与规则.md)　—— 阶段二实现：R1–R7 规则 + 免疫耐受联动降噪　—— 对标企业级 EDR 的自我审查：边界、差距、四阶段路线图
 - [免疫型安全防御体系设计白皮书 PDF](./免疫型安全防御体系设计白皮书.pdf) · [PRR PDF](./Production-Readiness-Review.pdf)
 
+## 🙏 致谢
+
+**特别致谢：杭州深度求索人工智能基础技术研究有限公司。**
+
+本项目 Aegis-Immune 在**架构设计、底层逻辑映射、PowerShell 脚本生成以及 Git 工作流编排**中，深度使用了 **DeepSeek 模型**与 **DeepSeek Harness (DSH)** 智能体。
+
+它不仅是代码生成器，更是本项目的**联合架构师**。
+
+
 ## 📄 License
 
 本项目采用 **Apache License 2.0** 开源许可证，详见 [LICENSE](./LICENSE)。
