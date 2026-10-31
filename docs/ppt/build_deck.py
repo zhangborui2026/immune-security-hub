@@ -230,7 +230,48 @@ for t, d in facts:
     y += Inches(1.12)
 notes(s, '决赛最看重"产业价值落地"。这一页就是证据链：真任务、真服务、真事件、真提交。')
 
-# ---------------- S8 产业价值 ----------------
+# ---------------- S8 生产就绪度自评 ----------------
+s = prs.slides.add_slide(BLANK); bg(s)
+title(s, '生产就绪度自评：TRL 4–5（技术验证阶段）', '不是产品，是一个边界清晰、路径可验收的原型')
+card(s, Inches(0.84), Inches(1.72), Inches(5.75), Inches(3.55), fill=RGBColor(0xFB, 0xEF, 0xE6), border=RGBColor(0xEB, 0xCB, 0xAE))
+text(s, Inches(1.08), Inches(1.92), Inches(5.3), Inches(0.4), '三条结构性上限（不可通过优化消除）', 14, bold=True, color=COPPER)
+limits = [
+    ('无内核态代码', '无 minifilter / 内核回调 / ELAM → 只能事后处置，无法事前阻断'),
+    ('轮询采集（秒级）', '恶意进程在窗口内完成加载与加密；无法感知 Rootkit、BYOVD'),
+    ('无云端管控与遥测', '单机黑名单，无群体智能；无租户与集中管理能力'),
+]
+y = Inches(2.42)
+for t, d in limits:
+    shp = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1.08), y + Inches(0.08), Inches(0.05), Inches(0.55))
+    shp.fill.solid(); shp.fill.fore_color.rgb = COPPER; shp.line.fill.background(); shp.shadow.inherit = False
+    text(s, Inches(1.26), y, Inches(5.1), Inches(0.3), t, 13, bold=True, color=RGBColor(0x8A, 0x4B, 0x22))
+    text(s, Inches(1.26), y + Inches(0.3), Inches(5.1), Inches(0.5), d, 11, color=RGBColor(0x3A, 0x46, 0x52))
+    y += Inches(0.92)
+
+card(s, Inches(6.95), Inches(1.72), Inches(5.55), Inches(3.55))
+text(s, Inches(7.18), Inches(1.92), Inches(5.1), Inches(0.4), '四阶段演进路线（每阶段可验收）', 14, bold=True, color=COPPER)
+stages = [
+    ('① 当前', '用户态轻量 PoC', '已达成 · 真机 7×24 运行'),
+    ('② 3–6 月', 'Sysmon + YARA 内存扫描', 'ATT&CK ≥ 15 项 / 误报 < 5%'),
+    ('③ 6–12 月', 'C++ minifilter 驱动 + PPL', '事前阻断 / 72h 无蓝屏 / CPU < 2%'),
+    ('④ 12–24 月', 'C2 + Kafka/ELK + 多租户', '≥ 1000 终端 / 延迟 < 30s'),
+]
+y = Inches(2.42)
+for st, name, dod in stages:
+    text(s, Inches(7.18), y, Inches(1.15), Inches(0.3), st, 12, bold=True, color=TEAL)
+    text(s, Inches(8.35), y, Inches(3.9), Inches(0.3), name, 12, bold=True, color=INK)
+    text(s, Inches(8.35), y + Inches(0.28), Inches(3.95), Inches(0.35), dod, 10.5, color=MUTED)
+    y += Inches(0.75)
+
+card(s, Inches(0.84), Inches(5.5), Inches(11.66), Inches(1.35), fill=INK, border=INK)
+text(s, Inches(1.1), Inches(5.68), Inches(11.1), Inches(1.05),
+     [('"它不是企业级 EDR——没有内核驱动、没有云端管控、没有遥测管道。', {'size': 14, 'color': BONE}),
+      ('这三项是它走向生产环境的必经之路，我已经给出分阶段验收标准。"', {'size': 14, 'color': BONE}),
+      ('详见《生产环境可用性评估报告 PRR》（对标 CrowdStrike 的 13 项能力差距分析）', {'size': 11, 'color': RGBColor(0xC1, 0x7A, 0x45)})],
+     line_spacing=1.35)
+notes(s, '这一页是防守页：评委还没来得及质疑，我先量化承认边界。重点讲"我知道差什么、差多少、怎么补"，而不是解释为什么现在不完整。TRL 4–5 是诚实的自我评级。')
+
+# ---------------- S9 产业价值 ----------------
 s = prs.slides.add_slide(BLANK); bg(s)
 title(s, '产业价值：谁会用、为什么用', '零授权费 + 复用现有硬件 + 一条命令部署')
 users = [
@@ -348,9 +389,9 @@ def add_transition(slide, kind='fade', speed='med', direction=None):
 for idx, sl in enumerate(prs.slides, 1):
     if idx == 1:
         add_transition(sl, 'fade', 'slow')
-    elif idx in (4, 6, 8):
+    elif idx in (4, 6, 9):
         add_transition(sl, 'push', 'med', 'u')
-    elif idx == 11:
+    elif idx == 12:
         add_transition(sl, 'fade', 'slow')
     else:
         add_transition(sl, 'fade', 'med')
