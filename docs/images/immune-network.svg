@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="14" markerHeight="14" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#C17A45"/>
+    </marker>
+    <marker id="ahs" markerWidth="14" markerHeight="14" refX="1" refY="5" orient="auto">
+      <path d="M10,0 L0,5 L10,10 z" fill="#C17A45"/>
+    </marker>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#F3EDE4"/>
+
+  <!-- 标题 -->
+  <text x="960" y="92" text-anchor="middle" font-size="46" font-weight="700" fill="#1F2933">神经 — 内分泌 — 免疫 调节网络</text>
+  <text x="960" y="136" text-anchor="middle" font-size="22" fill="#6B7785">生物体的全局协同与底层调度逻辑　　　→　　 Aegis-Immune 的工程化映射</text>
+
+  <!-- 连线（双向箭头） -->
+  <line x1="827" y1="433" x2="693" y2="547" stroke="#C17A45" stroke-width="2.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+  <line x1="1093" y1="433" x2="1227" y2="547" stroke="#C17A45" stroke-width="2.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+  <line x1="735" y1="660" x2="1185" y2="660" stroke="#C17A45" stroke-width="2.6" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+
+  <!-- 神经系统 -->
+  <circle cx="960" cy="320" r="165" fill="#F8E6D2" stroke="#C17A45" stroke-width="3"/>
+  <text x="960" y="300" text-anchor="middle" font-size="34" font-weight="700" fill="#8A4B22">神经系统</text>
+  <text x="960" y="340" text-anchor="middle" font-size="19" fill="#5C3A22">毫秒级感知 · 快速反应</text>
+  <text x="960" y="372" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2933">WatchdogSvc 服务</text>
+  <text x="960" y="400" text-anchor="middle" font-size="17" fill="#3A4652">心跳巡检 · 进程自愈</text>
+
+  <!-- 免疫系统 -->
+  <circle cx="560" cy="660" r="165" fill="#E4F1EE" stroke="#2F7068" stroke-width="3"/>
+  <text x="560" y="640" text-anchor="middle" font-size="34" font-weight="700" fill="#1F5A54">免疫系统</text>
+  <text x="560" y="680" text-anchor="middle" font-size="19" fill="#1F5A54">特异性识别 · 一线清除</text>
+  <text x="560" y="712" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2933">Guardian · 诱饵 · FIM</text>
+  <text x="560" y="740" text-anchor="middle" font-size="17" fill="#3A4652">强杀拦截 · 认知欺骗</text>
+
+  <!-- 内分泌系统 -->
+  <circle cx="1360" cy="660" r="165" fill="#EFE7DB" stroke="#7A6B57" stroke-width="3"/>
+  <text x="1360" y="640" text-anchor="middle" font-size="34" font-weight="700" fill="#5B4A37">内分泌系统</text>
+  <text x="1360" y="680" text-anchor="middle" font-size="19" fill="#5B4A37">长效策略 · 全局下发</text>
+  <text x="1360" y="712" text-anchor="middle" font-size="19" font-weight="700" fill="#1F2933">免疫耐受 JSON · Git</text>
+  <text x="1360" y="740" text-anchor="middle" font-size="17" fill="#3A4652">白名单热生效 · 免疫记忆</text>
+
+  <!-- 连线标注：神经 ↔ 免疫 -->
+  <text x="700" y="452" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">神经递质 ↔ 白细胞介素</text>
+  <text x="700" y="478" text-anchor="middle" font-size="16" fill="#6B7785">事件上报 · 告警回执</text>
+
+  <!-- 连线标注：神经 ↔ 内分泌 -->
+  <text x="1225" y="452" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">TRH ↔ 激素反馈</text>
+  <text x="1225" y="478" text-anchor="middle" font-size="16" fill="#6B7785">策略下发 · 心跳回执</text>
+
+  <!-- 连线标注：免疫 ↔ 内分泌 -->
+  <text x="960" y="624" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">糖皮质激素 ↔ 干扰素</text>
+  <text x="960" y="650" text-anchor="middle" font-size="16" fill="#6B7785">白名单热生效 · 篡改告警</text>
+
+  <!-- 底部：信息分子与工程对应 -->
+  <rect x="180" y="886" width="1560" height="112" rx="14" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="2"/>
+  <text x="230" y="926" font-size="20" font-weight="700" fill="#1F2933">信息分子 = 连接不同系统的“桥梁”</text>
+  <text x="230" y="958" font-size="18" fill="#3A4652">神经递质 · 激素 · 细胞因子　　　→　　工程对应：PowerShell API · 事件日志 · Git 提交 · 心跳回执</text>
+  <text x="230" y="984" font-size="17" fill="#6B7785">三个系统相互调节、彼此约束，才形成“可自我调节、自我恢复”的稳态——这正是 Aegis-Immune 追求的结构。</text>
+
+  <!-- 右上角小标 -->
+  <text x="1760" y="92" text-anchor="end" font-size="18" fill="#C17A45" font-weight="700">AEGIS-IMMUNE</text>
+  <text x="1760" y="118" text-anchor="end" font-size="15" fill="#6B7785">生物免疫 → 工程免疫</text>
+</svg>
