@@ -1,7 +1,13 @@
-# 变更日志（Changelog）
+﻿# 变更日志（Changelog）
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.3.1] - 2026-11-01
+
+### 新增
+- **生产环境可用性评估报告**（`Production-Readiness-Review.md` / PDF）：以企业级 EDR 能力模型为基准的自我审查，含现状定位（TRL 4–5）、技术创新度评估、13 项能力差距分析、MITRE ATT&CK 与等保/PCI DSS 合规映射、四阶段演进路线图（含 DoD 与风险登记）。
+- 白皮书新增「第九章 生产可用性评估」。
+- `docs/build_pdf.py`：Markdown → 品牌样式 PDF 的可复用构建脚本。
 ## [v1.3.0] - 2026-10-31
 
 ### 新增
