@@ -60,3 +60,6 @@ docs/_*.html
 
 # 历史发布物（本地归档，不入库）
 _releases/
+
+# 视频交付物（本地，不入库）
+Aegis-Immune-演示视频*.mp4
