@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <marker id="a1" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L9,4 L0,8 z" fill="#C17A45"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#F3EDE4"/>
+
+  <text x="140" y="96" font-size="46" font-weight="700" fill="#1F2933">红队推演：5 条 APT 攻击路径</text>
+  <text x="140" y="140" font-size="22" fill="#6B7785">以定向攻击者视角攻击自己 —— 每条路径都给出「破绽 → 加固 → 残余风险」</text>
+  <line x1="140" y1="164" x2="880" y2="164" stroke="#C17A45" stroke-width="3"/>
+
+  <!-- 表头 -->
+  <text x="160" y="222" font-size="18" font-weight="700" fill="#6B7785">攻击路径</text>
+  <text x="640" y="222" font-size="18" font-weight="700" fill="#6B7785">手法（攻击者视角）</text>
+  <text x="1330" y="222" font-size="18" font-weight="700" fill="#6B7785">ATT&amp;CK</text>
+  <text x="1620" y="222" font-size="18" font-weight="700" fill="#6B7785">状态</text>
+
+  <!-- 行 1 -->
+  <rect x="140" y="240" width="1640" height="128" rx="12" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="1.5"/>
+  <text x="164" y="282" font-size="26" font-weight="700" fill="#1F2933">① 致盲 Sysmon</text>
+  <text x="164" y="316" font-size="17" fill="#6B7785">瘫痪神经系统</text>
+  <text x="640" y="286" font-size="18" fill="#3A4652">内存马注入 Sysmon64 / svchost，改内存中的</text>
+  <text x="640" y="314" font-size="18" fill="#3A4652">事件过滤配置，日志"看不见"攻击行为</text>
+  <text x="1330" y="300" font-size="17" font-family="Consolas,monospace" fill="#3A4652">T1562.002 / T1055</text>
+  <rect x="1610" y="276" width="140" height="38" rx="19" fill="#E4F1EE" stroke="#2F7068" stroke-width="1.5"/>
+  <text x="1680" y="302" text-anchor="middle" font-size="17" font-weight="700" fill="#1F5A54">已加固</text>
+
+  <!-- 行 2 -->
+  <rect x="140" y="380" width="1640" height="128" rx="12" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="1.5"/>
+  <text x="164" y="422" font-size="26" font-weight="700" fill="#1F2933">② 绕过 R1–R15</text>
+  <text x="164" y="456" font-size="17" fill="#6B7785">降维打击</text>
+  <text x="640" y="426" font-size="18" fill="#3A4652">LOLBin 变形 / 供应链投毒 / Add-Type 内存执行</text>
+  <text x="640" y="454" font-size="18" fill="#3A4652">命令行里根本不出现可疑关键字</text>
+  <text x="1330" y="440" font-size="17" font-family="Consolas,monospace" fill="#3A4652">T1218 / T1195.002</text>
+  <rect x="1610" y="416" width="140" height="38" rx="19" fill="#FBEFE6" stroke="#C17A45" stroke-width="1.5"/>
+  <text x="1680" y="442" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">部分加固</text>
+
+  <!-- 行 3 -->
+  <rect x="140" y="520" width="1640" height="128" rx="12" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="1.5"/>
+  <text x="164" y="562" font-size="26" font-weight="700" fill="#1F2933">③ 欺骗 FIM</text>
+  <text x="164" y="596" font-size="17" fill="#6B7785">篡改免疫记忆</text>
+  <text x="640" y="566" font-size="18" fill="#3A4652">锁 .git 权限 / 改只读属性 / Kill 调度线程 /</text>
+  <text x="640" y="594" font-size="18" fill="#3A4652">只在注册表 Run 键留隐藏启动项</text>
+  <text x="1330" y="580" font-size="17" font-family="Consolas,monospace" fill="#3A4652">T1222 / T1547.001</text>
+  <rect x="1610" y="556" width="140" height="38" rx="19" fill="#FBEFE6" stroke="#C17A45" stroke-width="1.5"/>
+  <text x="1680" y="582" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">部分加固</text>
+
+  <!-- 行 4 -->
+  <rect x="140" y="660" width="1640" height="128" rx="12" fill="#FFFDF9" stroke="#D8CBB8" stroke-width="1.5"/>
+  <text x="164" y="702" font-size="26" font-weight="700" fill="#1F2933">④ 躲避金丝雀</text>
+  <text x="164" y="736" font-size="17" fill="#6B7785">反蜜罐分析</text>
+  <text x="640" y="706" font-size="18" fill="#3A4652">按"大小集中 + 时间一致 + 文件头伪造"聚类，</text>
+  <text x="640" y="734" font-size="18" fill="#3A4652">识别出诱饵并整批跳过</text>
+  <text x="1330" y="720" font-size="17" font-family="Consolas,monospace" fill="#3A4652">T1083 / T1497</text>
+  <rect x="1610" y="696" width="140" height="38" rx="19" fill="#E4F1EE" stroke="#2F7068" stroke-width="1.5"/>
+  <text x="1680" y="722" text-anchor="middle" font-size="17" font-weight="700" fill="#1F5A54">已加固</text>
+
+  <!-- 行 5 -->
+  <rect x="140" y="800" width="1640" height="128" rx="12" fill="#FBEFE6" stroke="#C17A45" stroke-width="2"/>
+  <text x="164" y="842" font-size="26" font-weight="700" fill="#8A4B22">⑤ 反向利用信任链</text>
+  <text x="164" y="876" font-size="17" fill="#8A4B22">最高风险</text>
+  <text x="640" y="846" font-size="18" fill="#5C3A22">论坛/博客投放隐藏提示词的"教程"，</text>
+  <text x="640" y="874" font-size="18" fill="#5C3A22">诱导 AI 执行一条破坏性命令，从内部瓦解</text>
+  <text x="1330" y="860" font-size="17" font-family="Consolas,monospace" fill="#5C3A22">T1204 / T1059</text>
+  <rect x="1610" y="836" width="140" height="38" rx="19" fill="#FFFDF9" stroke="#8A4B22" stroke-width="1.5"/>
+  <text x="1680" y="862" text-anchor="middle" font-size="17" font-weight="700" fill="#8A4B22">人工确认</text>
+
+  <!-- 底部结论条 -->
+  <rect x="140" y="952" width="1640" height="92" rx="12" fill="#1F2933"/>
+  <text x="176" y="992" font-size="21" font-weight="700" fill="#C17A45">结论</text>
+  <text x="260" y="992" font-size="20" fill="#F3EDE4">已落地 4 项加固（Sysmon 完整性 / 反侦察金丝雀 / 路径与速率降噪 / AI 人工确认）</text>
+  <text x="260" y="1024" font-size="19" fill="#9AA7B4">明确未做 4 项：内核隔离 HVCI、内存执行检测(ETW)、注册表自启规则、供应链完整性 —— 已入路线图，不假装不存在</text>
+  <text x="1740" y="992" text-anchor="end" font-size="18" fill="#C17A45" font-weight="700">AEGIS-IMMUNE</text>
+  <text x="1740" y="1018" text-anchor="end" font-size="14" fill="#6B7785">Self Red-Team</text>
+</svg>
