@@ -134,7 +134,7 @@ $script:Rules = @(
         name = '编码或混淆的命令行'
         test = {
             param($e)
-            $c = [string]$e.CommandLine
+            $c = [string]$e.CmdScan
             if (-not $c) { return $false }
             return [bool]($c -match '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|-w\s+hidden|-windowstyle\s+hidden|::Load\()')
         }
@@ -145,7 +145,7 @@ $script:Rules = @(
         name = '下载执行或外联工具'
         test = {
             param($e)
-            $c = [string]$e.CommandLine
+            $c = [string]$e.CmdScan
             if (-not $c) { return $false }
             return [bool]($c -match '(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache|bitsadmin|Invoke-WebRequest.*-out|curl\s+http|wget\s+http)')
         }
@@ -156,7 +156,7 @@ $script:Rules = @(
         name = '持久化注册行为'
         test = {
             param($e)
-            $c = [string]$e.CommandLine
+            $c = [string]$e.CmdScan
             if (-not $c) { return $false }
             return [bool]($c -match '(?i)(schtasks.*/create|Register-ScheduledTask|New-Service|sc\s+create|reg\s+add.*\\Run)')
         }
@@ -169,6 +169,8 @@ $script:Rules = @(
             param($e)
             $t = [string]$e.TargetFilename
             if (-not $t) { return $false }
+            # 排除 PowerShell 运行时的策略测试脚本（__PSScriptPolicyTest_*.ps1），属正常运行噪声
+            if ($t -match '(?i)__PSScriptPolicyTest_') { return $false }
             $ext = [System.IO.Path]::GetExtension($t).ToLower()
             if ($ext -notin @('.exe', '.dll', '.ps1', '.bat', '.vbs', '.js', '.hta', '.scr')) { return $false }
             return [bool]($t -match '(?i)(\\Startup\\|\\Tasks\\|\\Temp\\|\\Downloads\\|\\AppData\\Roaming\\)')
@@ -209,6 +211,12 @@ function Invoke-RuleEngine {
         $script:Stats.suppressed++
         return @()
     }
+    # 兼容合成事件（自测用）：缺少 CmdScan 时，用 CommandLine 前 400 字符补齐
+    if (-not ($Event.PSObject.Properties.Name -contains 'CmdScan') -or -not $Event.CmdScan) {
+        $raw = [string]$Event.CommandLine
+        $scan = if ($raw.Length -gt 400) { $raw.Substring(0, 400) } else { $raw }
+        $Event | Add-Member -NotePropertyName CmdScan -NotePropertyValue $scan -Force
+    }
     foreach ($r in $script:Rules) {
         $matched = $false
         try { $matched = [bool](& $r.test $Event) } catch { $matched = $false }
@@ -241,11 +249,19 @@ function ConvertFrom-SysmonEvent {
     $x = [xml]$Record.ToXml()
     $h = @{}
     foreach ($d in $x.Event.EventData.Data) { $h[[string]$d.Name] = [string]$d.'#text' }
+
+    # 命令行分级：CmdScan 只取前 400 字符用于规则判定（避免"脚本正文里出现关键字"的误报）；
+    # 存储时截断到 600 字符，避免告警日志膨胀。
+    $cmd = [string]$h['CommandLine']
+    $cmdScan = if ($cmd.Length -gt 400) { $cmd.Substring(0, 400) } else { $cmd }
+    $cmdStore = if ($cmd.Length -gt 600) { $cmd.Substring(0, 600) + '...[truncated]' } else { $cmd }
+
     return [pscustomobject]@{
         TimeCreated     = $Record.TimeCreated
         EventId         = $Record.Id
         Image           = $h['Image']
-        CommandLine     = $h['CommandLine']
+        CommandLine     = $cmdStore
+        CmdScan         = $cmdScan
         ParentImage     = $h['ParentImage']
         ParentCommandLine = $h['ParentCommandLine']
         User            = $h['User']
@@ -267,6 +283,8 @@ function Write-Alert {
     param($Alert)
     $dir = Split-Path -Parent $OutFile
     if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    # PS 5.1 会把 DateTime 序列化成 /Date(...)/，这里统一转 ISO 8601，便于控制台与其他工具解析
+    if ($Alert.ts -is [datetime]) { $Alert.ts = $Alert.ts.ToString('yyyy-MM-ddTHH:mm:ss') }
     $json = $Alert | ConvertTo-Json -Compress -Depth 5
     Add-Content -LiteralPath $OutFile -Value $json -Encoding UTF8
     if (-not $Quiet) {
