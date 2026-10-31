@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -124,6 +124,32 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 行为准则 |
 | [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
 | [Issue 模板](.gitee/ISSUE_TEMPLATE.zh-CN.md) · [PR 模板](.gitee/PULL_REQUEST_TEMPLATE.zh-CN.md) | 提交缺陷/建议、发起合并请求 |
+
+---
+
+## 🖥️ 控制与调度中心（Web 控制台）
+
+![Aegis-Immune 控制台](docs/images/console.png)
+
+纯 Python 标准库实现（**零第三方依赖**），本地 `127.0.0.1:8808`，可完全离线运行。
+
+| 模块 | 能力 |
+| :--- | :--- |
+| 实时资源 | CPU / 内存 / C 盘占用 + 近 40 次趋势曲线 |
+| 进程管理 | 全量搜索、PID / 内存 / 完整路径、一键结束（系统关键进程受保护） |
+| 事件流 | 聚合强杀、自愈、篡改、游击、清理等关键日志 |
+| 计划任务 | 8 项任务状态、上次/下次运行、逐项启停 |
+| 服务与守护进程 | WatchdogSvc 启停重启；Guardian / PopupBlocker / Monitor 在线状态与重启 |
+| 免疫耐受 | 加白（写 JSON + git commit + 热生效）/ 预览 / 回滚 |
+| 日志与报告 | 6 份日志关键字过滤；一键导出 Markdown 巡检报告 |
+
+**可携带**：代码可放移动硬盘，自动探测防御系统根目录（`--ops-root`）；目标机未部署时降级为只读视图，不报错。
+
+```bat
+双击 web\启动控制台.bat
+```
+
+详见 [web/README.md](web/README.md)。
 
 ---
 
