@@ -4,7 +4,7 @@
 
 <div align="center">
 
-# 🛡️ Aegis-Immune
+# Aegis-Immune
 
 ### 双沙箱免疫安全中枢 · Immune Security Hub (ISH)
 
