@@ -128,7 +128,9 @@ function Test-ShouldKill {
 
 # ---------- 主循环 ----------
 Write-GuardianLog '守护启动。'
+$loopCount = 0
 while ($true) {
+    $loopCount++
     $namesToKill = @()
     $pidsToKill  = @()
     $killRecords = @()
@@ -168,5 +170,13 @@ while ($true) {
         Write-GuardianLog ("已强杀 名称={0} PID={1} 路径={2} 原因={3}" -f $r.Name, $r.PID, $r.Path, $r.Reason)
     }
 
+    # 被守护的守护者：检查 Watchdog 任务，缺失则重建
+    if ($loopCount -gt 0 -and ($loopCount % 10) -eq 0) {
+        $q = ((& schtasks.exe /Query /TN Watchdog 2>&1) | Out-String)
+        if ($q -match 'ERROR|cannot find|找不到') {
+            & schtasks.exe /Create /TN "Watchdog" /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Ops\computer\Watchdog.ps1" /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST /F 2>&1 | Out-Null
+            Write-GuardianLog '[自愈] Watchdog 任务缺失，已重建'
+        }
+    }
     Start-Sleep -Seconds $ScanIntervalSeconds
 }
