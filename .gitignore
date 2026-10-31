@@ -38,3 +38,8 @@ Aegis-Immune-作品介绍.*
 
 # logo 预览临时文件
 assets/_*
+
+# 演示视频与脚本（本地交付物，不入库）
+docs/video/
+docs/Aegis-Immune-演示视频脚本.md
+Aegis-Immune-演示视频.mp4
