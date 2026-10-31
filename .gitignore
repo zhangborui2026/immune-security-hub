@@ -43,3 +43,8 @@ assets/_*
 docs/video/
 docs/Aegis-Immune-演示视频脚本.md
 Aegis-Immune-演示视频.mp4
+
+# 控制台运行产物
+web/_*
+web/console.log
+__pycache__/
