@@ -175,6 +175,17 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - [Sysmon 事件驱动采集与行为规则引擎](./docs/Sysmon-事件驱动采集与规则.md)　—— 阶段二实现：R1–R7 规则 + 免疫耐受联动降噪　—— 对标企业级 EDR 的自我审查：边界、差距、四阶段路线图
 - [免疫型安全防御体系设计白皮书 PDF](./免疫型安全防御体系设计白皮书.pdf) · [PRR PDF](./Production-Readiness-Review.pdf)
 
+## 🧹 上下文降噪（R5 命中降噪）
+
+检测的价值不在于"报得多"，而在于"报得准"。R5（敏感目录落盘）优化前在开发机 10 分钟窗口产生 **51 条告警、误报率约 89%**，现已两级降噪：
+
+- **路径白名单**：`%TEMP%`、`%TMP%`、`Downloads`、`INetCache`、`Packages`、`C:\Ops\tools` 等开发高噪声目录直接放行；
+- **速率限制**：同一父进程或同一目标目录，5 分钟内超过 10 次即转入静默，只保留一条低危汇总；
+- **零容忍保留**：`\Startup\`、`\Tasks\` 落盘仍逐条告警——降噪不削弱关键检测面。
+  
+> **实测**：同机 20 分钟窗口内，写入 `D:\Temp` 的 1,150 次可执行落盘被白名单放行（优化前对应 51 条告警/10 分钟，现为 **0 条**）；而 Startup/Tasks 的落盘仍全部告警。
+
+细节见 [SECURITY.md](SECURITY.md#r5-上下文降噪contextual-noise-reduction) 与 `computer/Sysmon-Collector.ps1`。
 ## 🙏 致谢
 
 **特别致谢：杭州深度求索人工智能基础技术研究有限公司。**

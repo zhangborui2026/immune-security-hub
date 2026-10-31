@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Aegis-Immune Web Control Center v2
@@ -546,7 +546,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </div>
 <pre id="log">（选择日志后读取）</pre>
 
-<footer>Aegis-Immune v1.3.2 · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
+<footer>Aegis-Immune v1.3.1 · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
 </div>
 <script>
 const $ = s => document.querySelector(s);

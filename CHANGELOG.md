@@ -2,39 +2,29 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [v1.3.4] - 2026-11-01
-
-### 新增
-- **致谢**：README、作品介绍文档（第十四章）、演示视频片尾（v5）新增对杭州深度求索人工智能基础技术研究有限公司的特别致谢，说明 DeepSeek 模型与 DSH 智能体在架构设计、逻辑映射、脚本生成与 Git 编排中的深度参与，并明确"架构决策与最终责任由作者承担"的协作边界。
-
-### 阶段二完成情况（补充记录）
-- 规则扩充至 **15 条 / 21 项 ATT&CK 技术**（R1–R15）。
-- 基线采集脚本 `Test-AegisBaseline.ps1` 完成并产出数据：Sysmon 内存 **21.5 MB**、平均 CPU **0.49%**（DoD < 3% ✅）。
-- 计划任务 `AegisSysmonDetect`（每 15 分钟）与 `AegisBaselineDaily`（每日 03:20）已注册。
-- 实测发现 R5（敏感目录落盘）在开发机误报率约 89%，已记录为下一步收敛目标。
-## [v1.3.3] - 2026-11-01
-
-### 变更
-- **规则去奇技淫巧**：`Sysmon-Collector.ps1` 检测规则由 base64 存储 + 运行时解码，**改回明文可读正则**（15 条），便于审计与维护。
-- **新增 `computer/Maintain-DefenderExclusion.ps1`**：Defender 排除项维护工具（`-Apply` / `-Revert` / `-Status`），带审计日志 `C:\Logs\DefenderExclusion.log`。
-- **SECURITY.md 新增「已知例外登记 E-001」**：把 `C:\Ops` 的 AV 排除登记为受审计例外，写明风险、范围、撤销方式与复审周期。
-
-### 修复
-- 修复自测区残留的字符串拼接引用，恢复 8/8 自测通过。
-## [v1.3.2] - 2026-11-01
-
-### 新增
-- **Sysmon 事件驱动采集与行为规则引擎**（`computer/Sysmon-Collector.ps1`）：从 WMI 轮询升级为事件日志订阅，实现 R1–R7 七条行为规则并映射 MITRE ATT&CK 技术编号；每条告警前先过 `immune-tolerance.json` 免疫耐受白名单以压制噪声。
-  - 支持 `-SelfTest`（8 个合成事件自测，无需 Sysmon）/ `-Once`（单次回溯）/ `-Follow`（增量订阅）。
-  - 输出结构化 JSONL（`C:\Logs\Sysmon-Alerts.jsonl`）。
-- **Web 控制台新增「事件驱动告警（Sysmon）」面板**：表格式告警列表（等级 / 规则 / ATT&CK / 详情）+ 一键运行检测（`/api/alerts`、`sysmon_once`）。
-- 新增文档 `docs/Sysmon-事件驱动采集与规则.md`；PRR 报告补充「4.3 进度更新」。
 ## [v1.3.1] - 2026-11-01
 
+> 本条目汇总 2026-10-31 首发以来至 v1.3.1 的全部改动（此前内部编号 1.3.2–1.3.4 已合并，避免版本线混乱）。
+
 ### 新增
-- **生产环境可用性评估报告**（`Production-Readiness-Review.md` / PDF）：以企业级 EDR 能力模型为基准的自我审查，含现状定位（TRL 4–5）、技术创新度评估、13 项能力差距分析、MITRE ATT&CK 与等保/PCI DSS 合规映射、四阶段演进路线图（含 DoD 与风险登记）。
-- 白皮书新增「第九章 生产可用性评估」。
-- `docs/build_pdf.py`：Markdown → 品牌样式 PDF 的可复用构建脚本。
+- **Sysmon 事件驱动检测**（`computer/Sysmon-Collector.ps1`）：从 WMI 轮询升级为事件日志订阅；**15 条行为规则 / 21 项 MITRE ATT&CK 技术**（R1–R15），输出结构化 JSONL。
+- **R5 上下文降噪**：路径白名单（`%TEMP%`、`Downloads`、`INetCache`、`Packages`、`C:\Ops\tools` 等）+ 速率限制（同父进程/同目录 5 分钟 >10 次转静默，仅留一条低危汇总）。实测同机 20 分钟 1,150 次 `D:\Temp` 落盘从 51 条/10 分钟降至 **0 条**，Startup/Tasks 仍告警。
+- **Web 控制台**（`web/`）：纯 Python 标准库；实时资源、进程管理、事件流、计划任务/服务控制、白名单增删、日志过滤、Sysmon 告警面板、Markdown 报告导出；支持 `?preview=` 深链演示；可携带（`--ops-root` 自动探测，未连接降级只读）。
+- **生产环境可用性评估报告（PRR）**：对标 CrowdStrike 的 13 项能力差距分析、MITRE/等保/PCI DSS 映射、四阶段路线图（含 DoD 与风险登记）。
+- **基线采集与计划任务**：`Test-AegisBaseline.ps1`（性能/资源/告警分布）、`AegisSysmonDetect`（每 15 分钟）、`AegisBaselineDaily`（每日 03:20）。
+- **Defender 排除项维护**：`Maintain-DefenderExclusion.ps1`（`-Apply`/`-Revert`/`-Status`，审计日志 `C:\Logs\DefenderExclusion.log`）。
+- **开源治理**：CONTRIBUTING / SECURITY（含例外登记 E-001）/ GOVERNANCE / CODE_OF_CONDUCT / Issue 与 PR 模板 / 语义化版本 / CHANGELOG。
+- **致谢**：README、作品介绍第十四章、演示视频片尾，致谢杭州深度求索人工智能基础技术研究有限公司（DeepSeek 模型与 DSH 智能体）。
+
+### 变更
+- 检测规则由 base64 存储 + 运行时解码，**改回明文可读正则**（可审计、可维护）。
+- 控制台与文档版本号统一为 **v1.3.1**。
+- 作品介绍文档补充：项目背景、应用场景、创新点、控制与调度中心、神经-内分泌-免疫网络、生产就绪度自评。
+
+### 修复
+- Sysmon 采集：修正告警时间戳序列化（`/Date(...)/` → ISO 8601）、命令行全量匹配导致的误报、`__PSScriptPolicyTest_*` 误报、告警日志膨胀。
+- R5 正则与 Sysmon 采集范围对齐（`Roaming` 无事件来源，改为 `Temp`/`Downloads`）。
+- 控制台：修复 `-File` 调用中文乱码、进程搜索仅覆盖前 60 条、页脚版本号。
 ## [v1.3.0] - 2026-10-31
 
 ### 新增
