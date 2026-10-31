@@ -1,22 +1,21 @@
 ﻿<p align="center">
-  <img src="assets/aegis-logo-h.svg" width="360" alt="Aegis-Immune logo">
+  <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
-<div align="center">
+<h1 align="center">Aegis-Immune</h1>
 
-# Aegis-Immune
+<h3 align="center">双沙箱免疫安全中枢 · Immune Security Hub (ISH)</h3>
 
-### 双沙箱免疫安全中枢 · Immune Security Hub (ISH)
+<p align="center"><strong>分层 · 特异 · 自愈 · 有记忆 · 可审计</strong></p>
 
-**分层 · 特异 · 自愈 · 有记忆 · 可审计**
+<p align="center">
+  <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
+  <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Immune%20Memory-Git-F05032?logo=git&logoColor=white" alt="Immune Memory Git"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
+</p>
 
-[![PowerShell 5.1](https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white)](https://microsoft.com/powershell)
-[![Windows](https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-[![Architecture](https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2)](#)
-[![Immune Memory](https://img.shields.io/badge/Immune%20Memory-Git-F05032?logo=git&logoColor=white)](#)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-
-</div>
 
 ---
 
