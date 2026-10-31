@@ -114,6 +114,19 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | **敌疲我打** | 挂起断网后：独占锁 + SHA256 + 移入 `C:\Ops\quarantine\`，原路径留不可执行占位符 | `-Phase Strike -Target evil.exe` |
 | **敌退我追** | 内存 Dump（MiniDumpWriteDump）+ 哈希入 `threat-intel.json` + 证据包 WinSCP 上传云端蜜罐 | `-Phase Pursue -Target evil.exe -Upload` |
 
+## 🤝 贡献与治理
+
+| 文档 | 说明 |
+| :--- | :--- |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南（分支、提交规范、加白流程） |
+| [SECURITY.md](SECURITY.md) | 安全策略（漏洞私下报告，72 小时内响应） |
+| [GOVERNANCE.md](GOVERNANCE.md) | 治理结构与路线图 |
+| [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | 行为准则 |
+| [CHANGELOG.md](CHANGELOG.md) | 版本变更记录 |
+| [Issue 模板](.gitee/ISSUE_TEMPLATE.zh-CN.md) · [PR 模板](.gitee/PULL_REQUEST_TEMPLATE.zh-CN.md) | 提交缺陷/建议、发起合并请求 |
+
+---
+
 ## 📚 文档
 
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
