@@ -170,12 +170,22 @@ while ($true) {
         Write-GuardianLog ("已强杀 名称={0} PID={1} 路径={2} 原因={3}" -f $r.Name, $r.PID, $r.Path, $r.Reason)
     }
 
-    # 被守护的守护者：检查 Watchdog 任务，缺失则重建
+    # 被守护的守护者：检查 Watchdog 服务（NSSM），缺失/停止则拉起
     if ($loopCount -gt 0 -and ($loopCount % 10) -eq 0) {
-        $q = ((& schtasks.exe /Query /TN Watchdog 2>&1) | Out-String)
-        if ($q -match 'ERROR|cannot find|找不到') {
-            & schtasks.exe /Create /TN "Watchdog" /TR "powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Ops\computer\Watchdog.ps1" /SC MINUTE /MO 5 /RU SYSTEM /RL HIGHEST /F 2>&1 | Out-Null
-            Write-GuardianLog '[自愈] Watchdog 任务缺失，已重建'
+        $svc = Get-Service -Name 'WatchdogSvc' -ErrorAction SilentlyContinue
+        if (-not $svc) {
+            $nssm = 'C:\Ops\tools\nssm.exe'
+            if (Test-Path -LiteralPath $nssm) {
+                & $nssm install WatchdogSvc 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe' '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Ops\computer\WatchdogService.ps1' 2>&1 | Out-Null
+                & $nssm set WatchdogSvc AppExit Default Restart 2>&1 | Out-Null
+                & $nssm set WatchdogSvc AppRestartDelay 60000 2>&1 | Out-Null
+                & $nssm set WatchdogSvc Start SERVICE_AUTO_START 2>&1 | Out-Null
+                Start-Service -Name 'WatchdogSvc' -ErrorAction SilentlyContinue
+                Write-GuardianLog '[自愈] Watchdog 服务缺失，已重建'
+            }
+        } elseif ($svc.Status -ne 'Running') {
+            Start-Service -Name 'WatchdogSvc' -ErrorAction SilentlyContinue
+            Write-GuardianLog ('[自愈] Watchdog 服务未运行（' + $svc.Status + '），已尝试启动')
         }
     }
     Start-Sleep -Seconds $ScanIntervalSeconds

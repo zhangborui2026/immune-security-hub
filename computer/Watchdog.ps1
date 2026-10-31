@@ -34,8 +34,8 @@ foreach ($t in $targets) {
 # ==================== 计划任务存在性检查（防 schtasks /Delete）====================
 $taskSpecs = @(
     @{ Name = 'Guardian'; Args = @('/TR','wscript.exe C:\Ops\computer\Guardian.vbs','/SC','ONSTART','/RU','SYSTEM','/RL','HIGHEST') },
-    @{ Name = 'Monitor';  Args = @('/TR','powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Ops\computer\Monitor.ps1','/SC','ONLOGON','/IT','/RL','HIGHEST') },
-    @{ Name = 'Watchdog'; Args = @('/TR','powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Ops\computer\Watchdog.ps1','/SC','MINUTE','/MO','5','/RU','SYSTEM','/RL','HIGHEST') }
+    @{ Name = 'Monitor';  Args = @('/TR','powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\Ops\computer\Monitor.ps1','/SC','ONLOGON','/IT','/RL','HIGHEST') }
+    # Watchdog 已改为 Windows 服务（WatchdogSvc），不再用计划任务
 )
 foreach ($s in $taskSpecs) {
     $q = ((& schtasks.exe /Query /TN $s.Name 2>&1) | Out-String)

@@ -59,6 +59,11 @@ C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名>
 # 3. 预览 / 回滚
 C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名> -Preview
 C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名> -Undo
+
+# 4. 安全深度清理（默认预览，-Execute 才删除）
+powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -ScanLargeFiles
+powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1
+powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execute
 ```
 
 ## 📦 组件
@@ -71,7 +76,23 @@ C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名> -Undo
 - **Deploy-All** — 一键部署 / 重装恢复
 - **immune-tolerance.json** — 免疫耐受白名单
 - **Load-Immunity.ps1** — 白名单公共读取模块
-- **Add-ImmuneTolerance.ps1** — 白名单生命周期管理
+- **Add-ImmuneTolerance.ps1** — 白名单生命周期管理（预览/新增/回滚/热生效）
+- **Deep-Cleaner.ps1** — 安全深度清理（白名单 + 预览/执行 + 大文件扫描）
+- **Verify-ImmuneTolerance.ps1** — JSON 完整性监控（FIM，篡改即告警并自动恢复）
+- **Scan-PromptInjection.ps1** — 提示词注入扫描器（喂 AI 前先查）
+- **WatchdogService.ps1** — 服务级看门狗（NSSM 包装，不依赖计划任务）
+
+## 🛡️ 蓝队加固（对抗红队 5 条路径）
+
+| 攻击路径 | 加固措施 |
+| :--- | :--- |
+| ① 篡改免疫耐受 JSON | `Verify-ImmuneTolerance.ps1`（FIM）：与 Git HEAD 比对，篡改即告警并自动恢复 |
+| ② 定向勒索避开金丝雀 | 动态诱饵：`Rotate-Canaries.ps1` 每小时随机改名金丝雀，`canaries.json` 存实时路径 |
+| ③ Prompt 注入 | `Scan-PromptInjection.ps1`：外部内容喂 AI 前先扫可疑指令 |
+| ④ 杀 Watchdog / 计划任务 | 服务级 `WatchdogSvc`（NSSM，不依赖计划任务）+ 被守护的守护者 |
+| ⑤ 电源/休眠 | Guardian `ONSTART` 开机自启 + 服务级 Watchdog 兜底 |
+
+---
 
 ## 📚 文档
 
