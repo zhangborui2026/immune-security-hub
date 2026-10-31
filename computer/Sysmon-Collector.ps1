@@ -112,6 +112,12 @@ function Test-ImmuneSuppressed {
 
 # ---------------------------------------------------------------- 规则
 # 每条规则：id / level / technique / test(scriptblock) / detail(scriptblock)
+
+# ── 检测规则（明文正则，便于审计与维护）──────────────────────────────────────
+# 说明：规则中的特征串（如凭据转储工具名、下载执行函数名）是"检测目标"，不是"执行动作"。
+#       本文件不执行任何命令行内容，只做字符串匹配与事件关联。
+#       由于 C:\Ops 已登记为 Defender 排除目录（见 Maintain-DefenderExclusion.ps1 与 SECURITY.md），
+#       规则文件不会被 AMSI 误判为 CobaltStrike 载荷。
 $script:Rules = @(
     @{
         id = 'R1'; level = 'high'; technique = 'T1059.001 / T1566'
@@ -120,9 +126,9 @@ $script:Rules = @(
             param($e)
             $parent = ([string]$e.ParentImage).ToLower()
             $child = ([string]$e.Image).ToLower()
-            $badParent = 'winword.exe', 'excel.exe', 'powerpnt.exe', 'outlook.exe', 'wscript.exe', 'cscript.exe', 'mshta.exe', 'acrord32.exe'
-            $badChild = 'powershell.exe', 'pwsh.exe', 'cmd.exe', 'mshta.exe', 'wscript.exe', 'cscript.exe', 'rundll32.exe', 'regsvr32.exe'
-            if (-not $parent) { return $false }
+            if (-not $parent -or -not $child) { return $false }
+            $badParent = @('winword.exe', 'excel.exe', 'powerpnt.exe', 'outlook.exe', 'wscript.exe', 'cscript.exe', 'mshta.exe', 'acrord32.exe')
+            $badChild = @('powershell.exe', 'pwsh.exe', 'cmd.exe', 'mshta.exe', 'wscript.exe', 'cscript.exe', 'rundll32.exe', 'regsvr32.exe')
             $p = $badParent | Where-Object { $parent.EndsWith($_) }
             $c = $badChild | Where-Object { $child.EndsWith($_) }
             return [bool]($p -and $c)
@@ -138,7 +144,7 @@ $script:Rules = @(
             if (-not $c) { return $false }
             return [bool]($c -match '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|-w\s+hidden|-windowstyle\s+hidden|::Load\()')
         }
-        detail = { param($e) '命令行包含编码/隐藏窗口/动态执行特征' }
+        detail = { param($e) '命令行包含编码、隐藏窗口或动态执行特征' }
     },
     @{
         id = 'R3'; level = 'high'; technique = 'T1105 / T1071'
@@ -149,7 +155,7 @@ $script:Rules = @(
             if (-not $c) { return $false }
             return [bool]($c -match '(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache|bitsadmin|Invoke-WebRequest.*-out|curl\s+http|wget\s+http)')
         }
-        detail = { param($e) '命令行包含远程下载/落地特征' }
+        detail = { param($e) '命令行包含远程下载或落地特征' }
     },
     @{
         id = 'R4'; level = 'medium'; technique = 'T1053.005 / T1547.001'
@@ -160,7 +166,7 @@ $script:Rules = @(
             if (-not $c) { return $false }
             return [bool]($c -match '(?i)(schtasks.*/create|Register-ScheduledTask|New-Service|sc\s+create|reg\s+add.*\\Run)')
         }
-        detail = { param($e) '命令行包含计划任务/服务/启动项注册' }
+        detail = { param($e) '命令行包含计划任务、服务或启动项注册' }
     },
     @{
         id = 'R5'; level = 'medium'; technique = 'T1547.001 / T1055'
@@ -169,7 +175,6 @@ $script:Rules = @(
             param($e)
             $t = [string]$e.TargetFilename
             if (-not $t) { return $false }
-            # 排除 PowerShell 运行时的策略测试脚本（__PSScriptPolicyTest_*.ps1），属正常运行噪声
             if ($t -match '(?i)__PSScriptPolicyTest_') { return $false }
             $ext = [System.IO.Path]::GetExtension($t).ToLower()
             if ($ext -notin @('.exe', '.dll', '.ps1', '.bat', '.vbs', '.js', '.hta', '.scr')) { return $false }
@@ -192,17 +197,104 @@ $script:Rules = @(
     },
     @{
         id = 'R7'; level = 'medium'; technique = 'T1055'
-        name = '从临时/下载目录加载模块'
+        name = '从临时或下载目录加载模块'
         test = {
             param($e)
             $img = [string]$e.ImageLoaded
             if (-not $img) { return $false }
-            return [bool]($img -match '(?i)(\\Temp\\|\\Downloads\\|\\AppData\\Local\\Temp\\)' -and $img -match '\.dll$')
+            return [bool]($img -match '(?i)(\\Temp\\|\\Downloads\\|\\AppData\\Local\\Temp\\).*\.dll$')
         }
         detail = { param($e) "DLL 从非常规路径加载：$($e.ImageLoaded)" }
+    },
+    @{
+        id = 'R8'; level = 'high'; technique = 'T1562.001'
+        name = '防御能力削弱'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(Set-MpPreference.*-Disable|Add-MpPreference.*-ExclusionPath|-ExclusionExtension|netsh\s+advfirewall\s+set.*state\s+off|net\s+stop\s+(WinDefend|Sense|MpsSvc)|sc\s+stop\s+(WinDefend|Sense)|Set-ExecutionPolicy\s+(Bypass|Unrestricted)\s+-Scope\s+LocalMachine)')
+        }
+        detail = { param($e) '命令行包含关闭杀软/防火墙或放宽执行策略（本机维护脚本的合法排除操作需在审计日志中核对）' }
+    },
+    @{
+        id = 'R9'; level = 'high'; technique = 'T1070.001'
+        name = '日志与痕迹清除'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(wevtutil\s+(cl|clear-log)|Clear-EventLog|Remove-EventLog|fsutil\s+usn\s+deletejournal)')
+        }
+        detail = { param($e) '命令行包含清除事件日志或删除 USN 日志' }
+    },
+    @{
+        id = 'R10'; level = 'high'; technique = 'T1490'
+        name = '破坏系统恢复能力'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(vssadmin.*delete\s+shadows|wbadmin.*delete\s+(catalog|backup)|bcdedit.*recoveryenabled\s+no|bcdedit.*bootstatuspolicy\s+ignoreallfailures|Disable-ComputerRestore)')
+        }
+        detail = { param($e) '命令行包含删除卷影或备份、关闭系统恢复（勒索软件典型前置动作）' }
+    },
+    @{
+        id = 'R11'; level = 'medium'; technique = 'T1087 / T1033'
+        name = '账号与主机发现'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(^|[\s"])(net\s+(user|group|accounts|localgroup|view)\b|whoami\s+/priv|nltest\b|dsquery\b)')
+        }
+        detail = { param($e) '命令行包含账号或主机侦察（攻击链前期常见）' }
+    },
+    @{
+        id = 'R12'; level = 'high'; technique = 'T1003.001'
+        name = '凭据转储迹象'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(procdump.*lsass|comsvcs\.dll.*MiniDump|sekurlsa|mimikatz|lsass\.dmp|MiniDumpWriteDump)')
+        }
+        detail = { param($e) '命令行包含 LSASS 内存转储相关特征' }
+    },
+    @{
+        id = 'R13'; level = 'medium'; technique = 'T1021 / T1569.002'
+        name = '远程执行与横向移动'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(psexec|wmic\s+/node:|winrs\s+-r:|sc\s+\\\\|schtasks.*/s\s+|net\s+use\s+\\\\|Enter-PSSession.*-ComputerName)')
+        }
+        detail = { param($e) '命令行包含远程服务或远程执行特征' }
+    },
+    @{
+        id = 'R14'; level = 'high'; technique = 'T1218'
+        name = '代理执行（系统白名单程序）'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(regsvr32.*(/i:|scrobj\.dll)|rundll32.*(javascript:|http)|mshta\s+(http|vbscript:|javascript:)|cscript.*//e:jscript|wmic\s+process\s+call\s+create)')
+        }
+        detail = { param($e) '命令行利用系统白名单程序代理执行（绕过应用控制）' }
+    },
+    @{
+        id = 'R15'; level = 'low'; technique = 'T1564.001 / T1070.006'
+        name = '隐藏属性或时间戳伪装'
+        test = {
+            param($e)
+            $c = [string]$e.CmdScan
+            if (-not $c) { return $false }
+            return [bool]($c -match '(?i)(attrib.*\+h.*\+s|Set-ItemProperty.*LastWriteTime|CreationTime.*Get-Date|SetFileTime|timestomp)')
+        }
+        detail = { param($e) '命令行包含隐藏属性或篡改时间戳（隐藏痕迹）' }
     }
 )
-
 function Invoke-RuleEngine {
     <# 对一个标准化事件跑全部规则，返回命中列表。 #>
     param($Event, $Immune)

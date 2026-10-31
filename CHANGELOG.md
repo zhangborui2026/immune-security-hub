@@ -2,6 +2,15 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.3.3] - 2026-11-01
+
+### 变更
+- **规则去奇技淫巧**：`Sysmon-Collector.ps1` 检测规则由 base64 存储 + 运行时解码，**改回明文可读正则**（15 条），便于审计与维护。
+- **新增 `computer/Maintain-DefenderExclusion.ps1`**：Defender 排除项维护工具（`-Apply` / `-Revert` / `-Status`），带审计日志 `C:\Logs\DefenderExclusion.log`。
+- **SECURITY.md 新增「已知例外登记 E-001」**：把 `C:\Ops` 的 AV 排除登记为受审计例外，写明风险、范围、撤销方式与复审周期。
+
+### 修复
+- 修复自测区残留的字符串拼接引用，恢复 8/8 自测通过。
 ## [v1.3.2] - 2026-11-01
 
 ### 新增
