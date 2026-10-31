@@ -20,10 +20,19 @@ param(
     [switch]$Preview,
     [switch]$Execute,
     [switch]$ScanLargeFiles,
-    [int]$LargeFileMB = 500
+    [int]$LargeFileMB = 500,
+    [string]$UserProfile = $env:USERPROFILE
 )
 $ErrorActionPreference = 'Continue'
 $LogFile = 'C:\Logs\DeepCleaner.log'
+# 若以 SYSTEM 运行，$env:USERPROFILE 是 systemprofile，自动改用真实用户目录
+if ($UserProfile -match 'systemprofile|system32\\config\\systemprofile') {
+    $real = Get-ChildItem 'C:\Users' -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^(Public|Default|All Users|Default User)$' } | Select-Object -First 1
+    if ($real) { $UserProfile = $real.FullName }
+}
+$userLocal = Join-Path $UserProfile 'AppData\Local'
+$userRoaming = Join-Path $UserProfile 'AppData\Roaming'
+$userTemp = Join-Path $userLocal 'Temp'
 
 function Write-CleanLog([string]$m) {
     try {
@@ -60,13 +69,13 @@ if ($ScanLargeFiles) {
 
 # ==================== 清理目标 ====================
 $targets = @(
-    @{ Name = '用户临时目录';     Path = $env:TEMP },
+    @{ Name = '用户临时目录';     Path = $userTemp },
     @{ Name = 'Windows 临时目录'; Path = 'C:\Windows\Temp' },
     @{ Name = 'Windows 更新缓存'; Path = 'C:\Windows\SoftwareDistribution\Download' },
-    @{ Name = 'Chrome 缓存';      Path = (Join-Path $env:LOCALAPPDATA 'Google\Chrome\User Data\Default\Cache') },
-    @{ Name = 'Edge 缓存';        Path = (Join-Path $env:LOCALAPPDATA 'Microsoft\Edge\User Data\Default\Cache') },
-    @{ Name = 'npm 缓存';         Path = (Join-Path $env:APPDATA 'npm-cache') },
-    @{ Name = 'pip 缓存';         Path = (Join-Path $env:LOCALAPPDATA 'pip\Cache') }
+    @{ Name = 'Chrome 缓存';      Path = (Join-Path $userLocal 'Google\Chrome\User Data\Default\Cache') },
+    @{ Name = 'Edge 缓存';        Path = (Join-Path $userLocal 'Microsoft\Edge\User Data\Default\Cache') },
+    @{ Name = 'npm 缓存';         Path = (Join-Path $userRoaming 'npm-cache') },
+    @{ Name = 'pip 缓存';         Path = (Join-Path $userLocal 'pip\Cache') }
 )
 # conda 缓存（自动检测）
 $conda = Get-Command conda.exe -ErrorAction SilentlyContinue

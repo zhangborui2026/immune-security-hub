@@ -810,6 +810,28 @@ function Test-ForbiddenTarget {
 }
 '@
 Write-File (Join-Path $OpsDir 'Load-Immunity.ps1') $LoadImmunity $bom
+# ---------- 确保 NSSM 服务包装器就绪（服务级 Watchdog 依赖）----------
+$toolsDir = 'C:\Ops\tools'
+$nssmExe = Join-Path $toolsDir 'nssm.exe'
+if (-not (Test-Path -LiteralPath $nssmExe)) {
+    New-Item -ItemType Directory -Path $toolsDir -Force | Out-Null
+    $nssmUrl = 'https://nssm.cc/release/nssm-2.24.zip'
+    $zip = Join-Path $toolsDir 'nssm.zip'
+    Write-Host '  [依赖] 正在下载 NSSM（服务级 Watchdog 需要）...'
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        Invoke-WebRequest -Uri $nssmUrl -OutFile $zip -UseBasicParsing -TimeoutSec 90 -ErrorAction Stop
+        Expand-Archive -Path $zip -DestinationPath $toolsDir -Force
+        $exe = Get-ChildItem $toolsDir -Recurse -Filter 'nssm.exe' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'win64' } | Select-Object -First 1
+        if ($exe) { Copy-Item $exe.FullName $nssmExe -Force; Write-Host '  [依赖] NSSM 就绪' }
+        else { Write-Host '  [警告] NSSM 解压后未找到 win64 版本' -ForegroundColor Yellow }
+        Remove-Item $zip -Force -ErrorAction SilentlyContinue
+    } catch {
+        Write-Host ('  [警告] NSSM 下载失败（服务级 Watchdog 不可用）: ' + $_.Exception.Message) -ForegroundColor Yellow
+    }
+} else {
+    Write-Host '  [依赖] NSSM 已存在'
+}
 
 # ==================== 3. 注册 7 个计划任务 ====================
 Write-Host '[3/5] 注册 7 个计划任务...' -ForegroundColor Cyan

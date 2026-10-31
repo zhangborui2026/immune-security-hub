@@ -81,6 +81,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - **Verify-ImmuneTolerance.ps1** — JSON 完整性监控（FIM，篡改即告警并自动恢复）
 - **Scan-PromptInjection.ps1** — 提示词注入扫描器（喂 AI 前先查）
 - **WatchdogService.ps1** — 服务级看门狗（NSSM 包装，不依赖计划任务）
+- **Guerrilla-Response.ps1** — 游击战响应引擎（敌进我退/敌驻我扰/敌疲我打/敌退我追）
 
 ## 🛡️ 蓝队加固（对抗红队 5 条路径）
 
@@ -91,6 +92,19 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | ③ Prompt 注入 | `Scan-PromptInjection.ps1`：外部内容喂 AI 前先扫可疑指令 |
 | ④ 杀 Watchdog / 计划任务 | 服务级 `WatchdogSvc`（NSSM，不依赖计划任务）+ 被守护的守护者 |
 | ⑤ 电源/休眠 | Guardian `ONSTART` 开机自启 + 服务级 Watchdog 兜底 |
+
+---
+
+## ⚔️ 游击战响应（不对称对抗）
+
+> **敌进我退，敌驻我扰，敌疲我打，敌退我追。**
+
+| 阶段 | 动作 | 命令 |
+| :--- | :--- | :--- |
+| 敌进我退 | 快照现场（进程/网络/近期文件），不硬刚 | `Guerrilla-Response.ps1 -Phase Retreat` |
+| 敌驻我扰 | 扫描持久化（任务/Run/启动），揪出可疑项 | `Guerrilla-Response.ps1 -Phase Harass` |
+| 敌疲我打 | 击杀目标进程 / 阻断外联 IP | `Guerrilla-Response.ps1 -Phase Strike -Target evil.exe` |
+| 敌退我追 | 打包取证（进程/日志） | `Guerrilla-Response.ps1 -Phase Pursue` |
 
 ---
 
