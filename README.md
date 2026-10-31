@@ -171,7 +171,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
 - [免疫型安全防御体系设计白皮书](./免疫型安全防御体系设计白皮书.md)
-- [生产环境可用性评估报告（PRR）](./Production-Readiness-Review.md)　—— 对标企业级 EDR 的自我审查：边界、差距、四阶段路线图
+- [生产环境可用性评估报告（PRR）](./Production-Readiness-Review.md)
+- [Sysmon 事件驱动采集与行为规则引擎](./docs/Sysmon-事件驱动采集与规则.md)　—— 阶段二实现：R1–R7 规则 + 免疫耐受联动降噪　—— 对标企业级 EDR 的自我审查：边界、差距、四阶段路线图
 - [免疫型安全防御体系设计白皮书 PDF](./免疫型安全防御体系设计白皮书.pdf) · [PRR PDF](./Production-Readiness-Review.pdf)
 
 ## 📄 License

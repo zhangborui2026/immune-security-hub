@@ -1,4 +1,4 @@
-# Aegis-Immune 生产环境可用性评估报告（Production Readiness Review）
+﻿# Aegis-Immune 生产环境可用性评估报告（Production Readiness Review）
 
 | 项目 | 内容 |
 | :--- | :--- |
@@ -198,6 +198,12 @@ Aegis-Immune 全部能力建立在 **Windows 用户态（User Mode）+ 操作系
 
 ---
 
+### 4.3 进度更新
+
+| 日期 | 阶段 | 进展 | 证据 |
+| :--- | :--- | :--- | :--- |
+| 2026-11-01 | 阶段二（第一步） | 完成 **Sysmon 事件驱动采集 + 行为规则引擎（R1–R7）**，并与免疫耐受白名单联动降噪；规则自测 **8/8 通过**；Web 控制台已接入告警面板与一键检测 | `computer/Sysmon-Collector.ps1`、`docs/Sysmon-事件驱动采集与规则.md` |
+| 待办 | 阶段二（剩余） | 真实 Sysmon 环境验证；ATT&CK 覆盖扩至 ≥ 15 项；误报率与性能基线；Pester 测试 ≥ 70% | — |
 ## 5. 结论与建议表述
 
 ### 5.1 结论

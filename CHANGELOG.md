@@ -2,6 +2,14 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.3.2] - 2026-11-01
+
+### 新增
+- **Sysmon 事件驱动采集与行为规则引擎**（`computer/Sysmon-Collector.ps1`）：从 WMI 轮询升级为事件日志订阅，实现 R1–R7 七条行为规则并映射 MITRE ATT&CK 技术编号；每条告警前先过 `immune-tolerance.json` 免疫耐受白名单以压制噪声。
+  - 支持 `-SelfTest`（8 个合成事件自测，无需 Sysmon）/ `-Once`（单次回溯）/ `-Follow`（增量订阅）。
+  - 输出结构化 JSONL（`C:\Logs\Sysmon-Alerts.jsonl`）。
+- **Web 控制台新增「事件驱动告警（Sysmon）」面板**：表格式告警列表（等级 / 规则 / ATT&CK / 详情）+ 一键运行检测（`/api/alerts`、`sysmon_once`）。
+- 新增文档 `docs/Sysmon-事件驱动采集与规则.md`；PRR 报告补充「4.3 进度更新」。
 ## [v1.3.1] - 2026-11-01
 
 ### 新增

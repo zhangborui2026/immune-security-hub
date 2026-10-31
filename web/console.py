@@ -143,6 +143,32 @@ def read_log(name, lines=200, keyword=''):
         return '读取失败: %s' % e
 
 
+ALERT_LOG = os.path.join(LOG_DIR, 'Sysmon-Alerts.jsonl')
+
+
+def read_alerts(limit=50):
+    """读取 Sysmon 规则引擎输出的 JSONL 告警（倒序）。"""
+    if not os.path.isfile(ALERT_LOG):
+        return {'items': [], 'hint': '告警日志不存在：尚未运行检测，或本机未安装 Sysmon'}
+    items = []
+    try:
+        with open(ALERT_LOG, 'r', encoding='utf-8', errors='replace') as f:
+            lines = f.readlines()[-limit * 2:]
+        for ln in lines:
+            ln = ln.strip()
+            if not ln:
+                continue
+            try:
+                items.append(json.loads(ln))
+            except Exception:
+                continue
+    except Exception as e:
+        return {'items': [], 'hint': '读取失败: %s' % e}
+    items = items[-limit:]
+    items.reverse()
+    return {'items': items, 'hint': ''}
+
+
 def read_tolerance():
     p = computer('immune-tolerance.json')
     if not os.path.isfile(p):
@@ -286,6 +312,20 @@ def act_proc_kill(payload):
     return 200, out
 
 
+def act_sysmon_once(payload):
+    """阶段二：事件驱动检测（Sysmon 规则引擎单次运行）。"""
+    script = computer('Sysmon-Collector.ps1')
+    if not os.path.isfile(script):
+        return 400, '未连接：Sysmon-Collector.ps1 缺失'
+    minutes = int(payload.get('minutes') or 30)
+    args = ['-File', script, '-Once', '-Minutes', str(minutes), '-Quiet']
+    code, out = run_ps(args, timeout=300)
+    log('sysmon_once minutes=%s -> %s' % (minutes, code))
+    if not out:
+        out = '检测完成（无输出）。告警若产生，将写入 %s' % ALERT_LOG
+    return 200, out
+
+
 def act_report():
     st = get_status()
     if st.get('error'):
@@ -348,6 +388,8 @@ def dispatch(action, payload):
             return act_guerrilla(payload)
         if action == 'proc_kill':
             return act_proc_kill(payload)
+        if action == 'sysmon_once':
+            return act_sysmon_once(payload)
         if action == 'report':
             return act_report()
         return 400, '未知动作: %s' % action
@@ -485,6 +527,14 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 <h2>执行输出</h2>
 <pre id="out">（等待操作…）</pre>
 
+<h2>事件驱动告警（Sysmon）</h2>
+<div class="row" style="margin-bottom:8px">
+  <button onclick="sysmonOnce()">运行检测（近 30 分钟）</button>
+  <button onclick="loadAlerts()">刷新</button>
+  <span class="note" id="alert-note">-</span>
+</div>
+<table><thead><tr><th style="width:130px">时间</th><th style="width:70px">等级</th><th style="width:200px">规则</th><th style="width:130px">ATT&amp;CK</th><th>详情</th></tr></thead><tbody id="t-alerts"></tbody></table>
+
 <h2>日志</h2>
 <div class="row" style="margin-bottom:8px">
   <select id="log-name">
@@ -568,6 +618,7 @@ async function refresh(){
       '<tr><td>绝对禁区</td><td class="mono">'+(im.forbidden||0)+'</td></tr>';
 
     quick();
+    loadAlerts();
   }catch(e){ $('#banner').style.display='block'; $('#banner').textContent='请求失败：'+e; }
 }
 
@@ -598,6 +649,20 @@ function immune(undo,preview){
 function act(k){ if(!confirm('确认执行 '+k+' ？')) return; post(k,{}); }
 function guerrilla(p){ post('guerrilla',{phase:p,target:$('#g-target').value.trim()}); }
 function killProc(pid,name){ if(!confirm('确认结束进程 '+name+'（PID '+pid+'）？')) return; post('proc_kill',{pid:pid,name:name}); }
+async function loadAlerts(){
+  try{
+    const r = await fetch('/api/alerts?limit=50'); const d = await r.json();
+    const items = d.items || [];
+    $('#alert-note').textContent = items.length ? (items.length + ' 条告警（最近）') : (d.hint || '暂无告警');
+    $('#t-alerts').innerHTML = items.length ? items.map(a=>{
+      const t = String(a.ts||'').replace('T',' ').substring(0,19);
+      const danger = a.level === 'high';
+      return '<tr><td class="mono">'+esc(t)+'</td><td>'+pill(danger, a.level||'-', danger)+'</td><td>'+esc((a.rule||'')+' '+(a.ruleName||''))+'</td><td class="mono">'+esc(a.technique||'')+'</td><td>'+esc(a.detail||'')+'</td></tr>';
+    }).join('') : '<tr><td colspan="5" class="note">'+esc(d.hint||'暂无告警')+'</td></tr>';
+  }catch(e){ $('#alert-note').textContent = '读取失败: '+e; }
+}
+function sysmonOnce(){ post('sysmon_once', {minutes:30}); setTimeout(loadAlerts, 4000); }
+
 async function loadLog(){
   const n=$('#log-name').value, kw=$('#log-kw').value.trim();
   const r = await fetch('/api/logs?name='+encodeURIComponent(n)+'&lines=300&kw='+encodeURIComponent(kw));
@@ -685,6 +750,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/api/processes':
             q = (qs.get('q') or [''])[0]
             return self._send(200, json.dumps({'items': list_processes(q)}, ensure_ascii=False))
+        if path == '/api/alerts':
+            limit = int((qs.get('limit') or ['50'])[0])
+            return self._send(200, json.dumps(read_alerts(limit), ensure_ascii=False))
         if path == '/api/tolerance':
             try:
                 return self._send(200, json.dumps(read_tolerance(), ensure_ascii=False))
