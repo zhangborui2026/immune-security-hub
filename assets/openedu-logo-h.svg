@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" width="600" height="150">
+  <g transform="translate(8,8) scale(0.55)">
+    <path d="M120 32 A88 88 0 1 1 58 188" fill="none" stroke="#1F2933" stroke-width="20" stroke-linecap="round"/>
+    <circle cx="146" cy="120" r="30" fill="none" stroke="#2F7068" stroke-width="15"/>
+  </g>
+  <text x="160" y="80" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="40" font-weight="800" fill="#1F2933">OpenEduLab</text>
+  <text x="162" y="112" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="16" font-weight="300" fill="#2F7068" letter-spacing="3">开源虚拟仿真实验室</text>
+</svg>

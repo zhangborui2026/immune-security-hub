@@ -1,4 +1,8 @@
-﻿<div align="center">
+﻿<p align="center">
+  <img src="assets/aegis-logo-h.svg" width="360" alt="Aegis-Immune logo">
+</p>
+
+<div align="center">
 
 # 🛡️ Aegis-Immune
 

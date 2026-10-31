@@ -35,3 +35,6 @@ tools/
 
 # 作品介绍（本地交付物，不入库）
 Aegis-Immune-作品介绍.*
+
+# logo 预览临时文件
+assets/_*

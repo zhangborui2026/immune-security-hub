@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 150" width="540" height="150">
+  <g transform="translate(8,8) scale(0.55)">
+    <path d="M110 16 L110 224 C58 208 24 170 24 118 V48 Z" fill="#1F2933"/>
+    <path d="M130 16 L216 48 V118 C216 170 182 208 130 224 Z" fill="#C17A45"/>
+    <circle cx="120" cy="52" r="7" fill="#F3EDE4"/>
+  </g>
+  <text x="160" y="72" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="42" font-weight="800" fill="#1F2933" letter-spacing="3">AEGIS</text>
+  <text x="160" y="112" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="24" font-weight="300" fill="#C17A45" letter-spacing="9">IMMUNE</text>
+</svg>
