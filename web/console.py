@@ -67,16 +67,26 @@ def computer(*parts):
     return os.path.join(OPS, 'computer', *parts)
 
 
+def _decode(raw, prefer):
+    """PS 5.1：-Command 已强制 UTF-8；-File 走控制台代码页（中文系统为 GBK）。"""
+    for enc in (prefer, 'utf-8', 'gbk'):
+        try:
+            return raw.decode(enc)
+        except (UnicodeDecodeError, LookupError):
+            continue
+    return raw.decode('utf-8', 'replace')
+
+
 def run_ps(args, timeout=240):
     # -Command 调用需先强制 UTF-8 输出，否则中文进程名/日志会乱码
     if args and args[0] == '-Command' and len(args) > 1:
         args = ['-Command', "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;" + str(args[1])] + list(args[2:])
+    prefer = 'gbk' if (args and args[0] == '-File') else 'utf-8'
     cmd = [PS, '-NoProfile', '-ExecutionPolicy', 'Bypass'] + args
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8',
-                           errors='replace', timeout=timeout,
+        p = subprocess.run(cmd, capture_output=True, timeout=timeout,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
-        return p.returncode, ((p.stdout or '') + (p.stderr or '')).strip()
+        return p.returncode, _decode((p.stdout or b'') + (p.stderr or b''), prefer).strip()
     except subprocess.TimeoutExpired:
         return 124, 'TIMEOUT after %ss' % timeout
     except Exception as e:
@@ -594,6 +604,14 @@ async function loadLog(){
   $('#log').textContent = (await r.text()) || '（空）';
 }
 refresh(); loadProcs(); setInterval(quick, 3000); setInterval(refresh, 15000);
+// 深链接：?preview=进程名 自动填入并执行"预览"，便于演示与截图
+(function(){
+  const name = new URLSearchParams(location.search).get('preview');
+  if(name){
+    const el = document.getElementById('im-name');
+    if(el){ el.value = name; setTimeout(()=>immune(false, true), 900); }
+  }
+})();
 </script></body></html>
 """
 
