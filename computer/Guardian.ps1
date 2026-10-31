@@ -15,7 +15,9 @@ $Blacklist = @(
     'ThunderPush',
     '360tray',
     '360se',
-    '360chrome'
+    '360chrome',
+    'DesktopRestSa'   # 护眼精灵的 360 推广/安装组件
+
 )
 
 $ScanIntervalSeconds = 30
