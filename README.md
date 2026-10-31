@@ -196,13 +196,27 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | :--- | :--- | :--- |
 | ① 致盲 Sysmon | 采集器不验证 Sysmon 自身是否被篡改 | ✅ `Verify-SysmonIntegrity.ps1`（每 30 分钟） |
 | ② 绕过 R1–R15 | 规则依赖命令行文本，内存执行不可见 | 🟡 15 条规则 / 21 项技术；行为链与内存扫描仍缺 |
-| ③ 欺骗 FIM | 定时执行有真空期；注册表持久化无规则 | 🟡 R8 覆盖部分；R16 待补 |
+| ③ 欺骗 FIM | 定时执行有真空期 | ✅ R16 覆盖注册表自启；R8 覆盖防御削弱；FIM 真空期待缩短间隔 |
 | ④ 躲避金丝雀 | 只改名字会被"大小/时间/文件头"聚类识破 | ✅ 随机大小 / 文件头 / 时间 / 高熵内容 |
 | ⑤ 反向利用信任链 | 提示词注入诱导 AI 执行破坏命令 | ✅ AI 破坏性操作人工二次确认 |
 
 **明确未做**：内核隔离 HVCI（实测未启用）、内存执行检测（ETW/AMSI）、注册表自启规则、供应链完整性 —— 全部进入路线图，不假装不存在。
 
 详见 [红队推演文档](docs/Threat-Model-APT-红队推演.md) 与 [AI 协作安全边界](docs/AI-协作安全边界.md)。
+## 🧪 测试
+
+```powershell
+# 内置自测（12 个合成事件，无需 Sysmon）
+computer\Sysmon-Collector.ps1 -SelfTest
+
+# Pester 套件（23 个用例：R1–R16 正反样例 / 白名单压制 / R5 上下文白名单 / 速率限制）
+tests\Run-Tests.ps1 -Detailed
+```
+
+| 套件 | 用例数 | 状态 |
+| :--- | ---: | :--- |
+| `-SelfTest` | 12 | ✅ 全通过 |
+| Pester | 23 | ✅ 全通过 |
 ## 🙏 致谢
 
 **特别致谢：杭州深度求索人工智能基础技术研究有限公司。**

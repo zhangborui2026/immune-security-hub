@@ -267,7 +267,7 @@ card(s, Inches(0.84), Inches(5.5), Inches(11.66), Inches(1.35), fill=INK, border
 text(s, Inches(1.1), Inches(5.68), Inches(11.1), Inches(1.05),
      [('"它不是企业级 EDR——没有内核驱动、没有云端管控、没有遥测管道。', {'size': 14, 'color': BONE}),
       ('这三项是它走向生产环境的必经之路，我已经给出分阶段验收标准。"', {'size': 14, 'color': BONE}),
-      ('详见《生产环境可用性评估报告 PRR》（对标 CrowdStrike 的 13 项能力差距分析）', {'size': 11, 'color': RGBColor(0xC1, 0x7A, 0x45)})],
+      ('详见《生产环境可用性评估报告 PRR》（13 项能力差距）· 12 项自测 + 23 项 Pester 测试全部通过', {'size': 11, 'color': RGBColor(0xC1, 0x7A, 0x45)})],
      line_spacing=1.35)
 notes(s, '这一页是防守页：评委还没来得及质疑，我先量化承认边界。重点讲"我知道差什么、差多少、怎么补"，而不是解释为什么现在不完整。TRL 4–5 是诚实的自我评级。')
 

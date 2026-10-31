@@ -44,6 +44,7 @@ param(
     [int]$MaxEvents = 2000,
     [string]$OutFile = 'C:\Logs\Sysmon-Alerts.jsonl',
     [switch]$SelfTest,
+    [switch]$LoadOnly,
     [switch]$Quiet
 )
 
@@ -131,10 +132,24 @@ $script:R5ExcludePaths = @(
 
 # ── 速率限制（防止同一行为刷屏）─────────────────────────────────────────────
 # 同一维度（目标文件 / 父进程）在窗口内命中超过阈值后自动静默，只保留一条汇总记录。
+# 路径模式白名单：不依赖具体用户名/盘符，覆盖所有用户的临时与下载目录
+$script:R5ExcludePatterns = @(
+    '(?i)\\AppData\\Local\\Temp\\',
+    '(?i)\\AppData\\Local\\Microsoft\\Windows\\INetCache\\',
+    '(?i)\\AppData\\Local\\Packages\\',
+    '(?i)\\Windows\\Temp\\',
+    '(?i)\\Downloads\\',
+    '(?i)^[A-Z]:\\Temp\\'
+)
 $script:RateWindowMinutes = 5
 $script:RateThreshold = 10
 $script:RateState = @{}
 $script:RateMuted = @{}
+function Get-R16Pattern {
+    # 注册表自启动位置（T1547.001）：Run/RunOnce、Winlogon 的 Shell/Userinit/Notify、
+    # Explorer\Run 策略项、IFEO Debugger 劫持
+    return '(?i)(\\CurrentVersion\\Run(Once)?\\|\\Winlogon\\(Shell|Userinit|Notify)($|\\)|\\(Explorer\\Run|Policies\\Explorer\\Run)\\|\\(Image File Execution Options\\)\\[^\\]+\\Debugger)'
+}
 # ── 检测规则（明文正则，便于审计与维护）──────────────────────────────────────
 # 说明：规则中的特征串（如凭据转储工具名、下载执行函数名）是"检测目标"，不是"执行动作"。
 #       本文件不执行任何命令行内容，只做字符串匹配与事件关联。
@@ -203,6 +218,10 @@ $script:Rules = @(
             # 上下文白名单：开发者临时/下载目录不视为敏感落盘（见文件顶部 $script:R5ExcludePaths）
             foreach ($ex in $script:R5ExcludePaths) {
                 if ($t.StartsWith($ex, [System.StringComparison]::OrdinalIgnoreCase)) { return $false }
+            }
+            # 路径模式白名单：不依赖具体用户名/盘符
+            foreach ($pat in $script:R5ExcludePatterns) {
+                if ($t -match $pat) { return $false }
             }
             # Startup / Tasks / Roaming 属执行链关键位置，保持零容忍
             return [bool]($t -match '(?i)(\\Startup\\|\\Tasks\\|\\Temp\\|\\Downloads\\)')
@@ -320,6 +339,17 @@ $script:Rules = @(
             return [bool]($c -match '(?i)(attrib.*\+h.*\+s|Set-ItemProperty.*LastWriteTime|CreationTime.*Get-Date|SetFileTime|timestomp)')
         }
         detail = { param($e) '命令行包含隐藏属性或篡改时间戳（隐藏痕迹）' }
+    }
+    @{
+        id = 'R16'; level = 'high'; technique = 'T1547.001'
+        name = '注册表自启动写入'
+        test = {
+            param($e)
+            $t = [string]$e.TargetObject
+            if (-not $t) { return $false }
+            return [bool]($t -match (Get-R16Pattern))
+        }
+        detail = { param($e) "注册表自启动项被写入：$($e.TargetObject)" }
     }
 )
 function Invoke-RuleEngine {
@@ -579,7 +609,10 @@ function Invoke-SelfTest {
         @{ name = '开发机 Temp 落盘（应被上下文白名单放行）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetFilename = 'D:\Temp\build\a.exe' } },
         @{ name = '非常规端口外联（应命中 R6）'; expect = 'R6'; ev = [pscustomobject]@{ TimeCreated = Get-Date; Image = 'C:\Users\u\a.exe'; DestinationIp = '1.2.3.4'; DestinationPort = '4444' } },
         @{ name = '白名单压制（不应命中）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; Image = 'C:\Program Files\Microsoft VS Code\Code.exe'; CommandLine = 'Code.exe --disable-gpu' } },
-        @{ name = '正常办公行为（不应命中）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; Image = 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE'; ParentImage = 'C:\Windows\explorer.exe'; CommandLine = 'WINWORD.EXE /n' } }
+        @{ name = '正常办公行为（不应命中）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; Image = 'C:\Program Files\Microsoft Office\root\Office16\WINWORD.EXE'; ParentImage = 'C:\Windows\explorer.exe'; CommandLine = 'WINWORD.EXE /n' } },
+        @{ name = '注册表 Run 键写入（应命中 R16）'; expect = 'R16'; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetObject = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\Updater' } },
+        @{ name = 'Winlogon Shell 篡改（应命中 R16）'; expect = 'R16'; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetObject = 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell' } },
+        @{ name = '普通注册表写入（不应命中）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetObject = 'HKLM\SOFTWARE\Contoso\Settings\Theme' } }
     )
 
     $pass = 0; $fail = 0
@@ -595,6 +628,8 @@ function Invoke-SelfTest {
 }
 
 # ---------------------------------------------------------------- 入口
+if ($LoadOnly) { return }
+
 if ($SelfTest) {
     $ok = Invoke-SelfTest
     exit $(if ($ok) { 0 } else { 1 })

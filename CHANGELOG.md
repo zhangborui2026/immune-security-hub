@@ -2,6 +2,22 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.3.6] - 2026-11-01
+
+### 新增
+- **R16 注册表自启动写入规则**（T1547.001）：覆盖 `Run/RunOnce`、`Winlogon` 的 `Shell/Userinit/Notify`、`Explorer\Run` 策略项与 IFEO `Debugger` 劫持。补齐红队推演 攻击路径③ 指出的"注册表持久化无检测"缺口。
+- **Pester 自动化测试套件**（`tests/`）：23 个用例覆盖 R1–R16 正反样例、免疫耐受压制、R5 上下文白名单、速率限制；`tests/Run-Tests.ps1` 自动适配 Pester 3/4/5。
+- `Sysmon-Collector.ps1` 增加 `-LoadOnly` 开关：仅加载函数供测试引用，不执行主流程。
+
+### 修复
+- **R5 白名单改为路径模式匹配**：原先用绝对路径（当前用户），换用户/换机即失效；新增 `$script:R5ExcludePatterns` 覆盖任意用户的 `\AppData\Local\Temp\`、`\Windows\Temp\`、`\Downloads\`、`[A-Z]:\Temp\` 等。
+
+### 测试结果
+| 套件 | 结果 |
+| :--- | :--- |
+| 内置自测 `-SelfTest` | **12 / 12 通过** |
+| Pester 套件 | **23 / 23 通过** |
+| 真机复测（10 分钟窗口） | 采集 2,000 事件 / **0 条告警**（降噪持续生效） |
 ## [v1.3.5] - 2026-11-01
 
 ### 新增
