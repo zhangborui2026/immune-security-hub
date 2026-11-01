@@ -2,10 +2,14 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.2",
-    "commit":  "901b401cd4257b977a464be47e4e21bda870213a",
-    "generated_at":  "2026-11-01T11:17:41+08:00",
+    "commit":  "890deea9dc9c7461e39c0c4f4e067ae057d00512",
+    "generated_at":  "2026-11-01T11:19:42+08:00",
     "algorithm":  "SHA256",
     "file_count":  120,
+    "excluded":  [
+                     "sbom.json 自身",
+                     "docs/ci/* 本地 CI 报告（生成物）"
+                 ],
     "dependencies":  [
                          {
                              "name":  "PowerShell",
@@ -364,11 +368,6 @@
                       "sha256":  "337E9E661B3CA853F36DB0246E41822EA646719C8A3BD4D6FA46113029E2E47A"
                   },
                   {
-                      "path":  "docs/ci/ci-report-latest.md",
-                      "size":  1077,
-                      "sha256":  "D3BAA50696EA9BFB462338862AA9C7098E65411496397482B7057124B5D1AD07"
-                  },
-                  {
                       "path":  "docs/images/console-crop.png",
                       "size":  112682,
                       "sha256":  "AB538291693B60623185C6E3E1498DC78F32B7F21859BCF1DDDEC490F8083DD8"
@@ -582,6 +581,11 @@
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
                       "size":  10568,
                       "sha256":  "81FCE9D2D1282E1D573B074A0B939F5918612E6EFC5F3080D095784ECB11B3FB"
+                  },
+                  {
+                      "path":  "tests/Unit.Tests.ps1",
+                      "size":  8534,
+                      "sha256":  "71EBB020D67CD92A9F75CAAB82EF7FD24B84260E60400DA6F1F679FF571EA717"
                   },
                   {
                       "path":  "web/Get-Status.ps1",

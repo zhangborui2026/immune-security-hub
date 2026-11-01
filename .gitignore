@@ -31,7 +31,9 @@ Thumbs.db
 desktop.ini
 
 # 第三方工具（NSSM 等本地二进制/源码，不入库）
-tools/
+# 第三方工具二进制（NSSM/Sysmon 等）不入库，但保留自研脚本
+tools/*
+!tools/*.ps1
 
 # 作品介绍（本地交付物，不入库）
 Aegis-Immune-作品介绍.*
