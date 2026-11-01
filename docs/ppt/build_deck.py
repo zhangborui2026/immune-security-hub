@@ -402,7 +402,7 @@ line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(4.75), Inche
 line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(); line.shadow.inherit = False
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
      ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.7)
-text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.5), '特别致谢：群内同学「陈卓」—— 一句“单元测试呢”，补齐了工程化的最后一块拼图。', 11, color=COPPER)
+text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.5), '特别致谢：群内同学「陈卓」的一句「单元测试呢」，补齐了工程化的最后一块拼图；也感谢「张云衢」提供的工程化检查清单。', 10, color=COPPER)
 notes(s, '结尾回到免疫学比喻，一句话收束，然后留时间答问。')
 
 # ---------------- 切换动画（OOXML p:transition，PowerPoint / WPS 均支持） ----------------
