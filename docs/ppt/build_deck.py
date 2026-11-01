@@ -277,6 +277,43 @@ title(s, '红队推演：我可以被打穿的地方', '以定向 APT 视角攻�
 pic(s, 'redteam-paths.png', Inches(1.97), Inches(1.40), w=Inches(9.4))
 notes(s, '这一页是"杀手页"：评委问"你的系统有什么漏洞"时直接翻到这里。要点：脚本小子会绕道，定向 APT 会攻击检测链的上游；我推演了 5 条路径，4 条已加固，4 项没做的我明确写进路线图，不假装不存在。')
 
+# ---------------- S10 工程化：测试抓 Bug ----------------
+s = prs.slides.add_slide(BLANK); bg(s)
+title(s, '工程化：测试抓出一个「永远匹配不上」的规则', '有人问“单元测试呢” —— 补 33 个用例，红了 1 条，牵出 1 个真实盲区')
+
+card(s, Inches(0.9), Inches(1.78), Inches(6.0), Inches(1.72), fill=CARD, border=COPPER)
+text(s, Inches(1.15), Inches(1.92), Inches(5.5), Inches(0.4), '① Bug 本身', 18, bold=True, color=COPPER)
+text(s, Inches(1.15), Inches(2.3), Inches(5.5), Inches(1.1),
+     'R16 的 IFEO 劫持正则多了一个转义括号：\\(Image File Execution Options\\)\n'
+     '应为  \\Image File Execution Options\\\n'
+     '→ IFEO\\<程序>\\Debugger 劫持检测，一直是瞎的', 12, color=INK, line_spacing=1.4)
+
+card(s, Inches(0.9), Inches(3.62), Inches(6.0), Inches(1.62), fill=RGBColor(0xE9, 0xF3, 0xF0), border=TEAL)
+text(s, Inches(1.15), Inches(3.76), Inches(5.5), Inches(0.4), '② 怎么补：源码提取法', 18, bold=True, color=TEAL)
+text(s, Inches(1.15), Inches(4.14), Inches(5.5), Inches(1.0),
+     '从源码文本截取函数定义，在测试作用域 dot-source\n'
+     '不执行生产脚本 / 不加测试接缝 / 生产代码 0 改动\n'
+     '代码一个字节没变 → 行为等价是「构造性保证」', 12, color=INK, line_spacing=1.4)
+
+card(s, Inches(7.12), Inches(1.78), Inches(5.3), Inches(1.72), fill=CARD, border=LINE)
+text(s, Inches(7.36), Inches(1.92), Inches(4.9), Inches(0.4), '③ 一个主动放弃', 18, bold=True, color=INK)
+text(s, Inches(7.36), Inches(2.3), Inches(4.9), Inches(1.1),
+     'Wallpaper-Guard 每 2 分钟运行、依赖系统状态\n'
+     '为它补测试：覆盖率 +2 个点\n'
+     '风险：动一台已交卷的机器\n'
+     '→ 不做，写进「诚实清单」', 12, color=INK, line_spacing=1.4)
+
+x = 7.12
+for n, l in [('62', '测试全绿\n53 → 62'), ('0', '生产代码\n改动文件'), ('1', '真实规则 Bug\n被抓出'), ('2%', '主动放弃的\n覆盖率')]:
+    card(s, Inches(x), Inches(3.62), Inches(1.22), Inches(1.62), fill=INK, border=INK)
+    text(s, Inches(x), Inches(3.8), Inches(1.22), Inches(0.5), n, 28, bold=True, color=COPPER, align=PP_ALIGN.CENTER)
+    text(s, Inches(x + 0.04), Inches(4.38), Inches(1.14), Inches(0.8), l, 10, color=BONE, align=PP_ALIGN.CENTER, line_spacing=1.15)
+    x += 1.37
+
+text(s, Inches(0.9), Inches(5.5), Inches(11.6), Inches(0.5),
+     '测试的价值不在于数字，而在于它会红 —— 红的那一条，往往是你最不愿承认的盲区。', 13, color=MUTED)
+notes(s, '这一页讲“翻车现场”。评委最愿意听的不是“我的系统多完美”，而是“我踩了什么坑、怎么用工程手段填上”。① 单测抓出 R16 IFEO 正则永不匹配（真实检测盲区，覆盖 T1547.001 的 IFEO 劫持）；② 补测用“源码提取法”：从源码文本截取函数定义、在测试作用域跑，生产代码零改动，因此行为等价是构造性保证；③ 主动放弃 Wallpaper-Guard 的覆盖率——它每 2 分钟运行、依赖系统状态，为 +2% 去动已交卷的常驻脚本不值得。')
+
 # ---------------- S10 产业价值 ----------------
 s = prs.slides.add_slide(BLANK); bg(s)
 title(s, '产业价值：谁会用、为什么用', '零授权费 + 复用现有硬件 + 一条命令部署')
@@ -305,7 +342,7 @@ title(s, '开源治理：可持续，而不是一次性作品', 'Apache-2.0 · �
 items = [
     ('许可证', 'Apache-2.0，含 LICENSE / NOTICE，商业使用与二次开发均无障碍'),
     ('治理', 'CONTRIBUTING / GOVERNANCE / SECURITY / CODE_OF_CONDUCT + Issue 与 PR 模板'),
-    ('版本', '语义化版本，当前 v1.3.6；CHANGELOG 逐版本记录变更'),
+    ('版本', '语义化版本，当前 v1.4.3；CHANGELOG 逐版本记录变更'),
     ('文档', '设计白皮书 + 13 章作品介绍（含架构、场景、创新点）+ 演示视频 + 控制台使用手册'),
     ('工程', '纯 PowerShell + 标准库 Python，零第三方运行时依赖，可离线部署与审计'),
 ]
@@ -321,7 +358,7 @@ notes(s, '开源治理是评分项：主动讲清楚许可、治理结构、版�
 s = prs.slides.add_slide(BLANK); bg(s)
 title(s, '演进路线：从"我自己用"到"大家一起用"', '三步走，每步都可验证')
 stages = [
-    ('已发布 v1.3.6', ['16 条规则 / 22 项 ATT&CK 技术', 'Web 控制台与事件驱动检测', '红队推演 + 23 项 Pester 测试']),
+    ('已发布 v1.4.3', ['19 条规则 / 23 项 ATT&CK 技术', 'Web 控制台与事件驱动检测', '红队推演 + 23 项 Pester 测试']),
     ('3–6 个月', ['策略库与体检报告标准化', '一键体检 + 月度健康周报', '控制台增加多机纳管原型']),
     ('6–12 个月', ['跨平台适配（Linux 服务器侧）', '团队版：多终端统一策略下发', '威胁情报在社区内共享']),
 ]
@@ -341,9 +378,9 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
-    ('演示视频', '3 分 31 秒：部署 → 加白 → 自愈 → 事件驱动 → 降噪 → 红队推演 → 可验证性'),
+    ('演示视频', '4 分 27 秒：部署 → 加白 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车'),
     ('控制台', '本地 127.0.0.1:8808（双击 web\\启动控制台.bat，可离线演示）'),
-    ('发行版', 'v1.3.6，含作品介绍 PDF（15 章）与完整源码包'),
+    ('发行版', 'v1.4.3，含作品介绍 PDF（15 章）与完整源码包'),
 ]
 y = Inches(2.35)
 for t, d in demo:
@@ -364,7 +401,8 @@ text(s, Inches(0.92), Inches(1.5), Inches(11.4), Inches(2.4),
 line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(4.75), Inches(2.4), Inches(0.06))
 line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(); line.shadow.inherit = False
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
-     ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.8)
+     ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.7)
+text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.5), '特别致谢：群内同学「陈卓」—— 一句“单元测试呢”，补齐了工程化的最后一块拼图。', 11, color=COPPER)
 notes(s, '结尾回到免疫学比喻，一句话收束，然后留时间答问。')
 
 # ---------------- 切换动画（OOXML p:transition，PowerPoint / WPS 均支持） ----------------
