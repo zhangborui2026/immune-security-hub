@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Windows / PowerShell 5.1
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 环境信息
+        shell: pwsh
+        run: |
+          $PSVersionTable | Out-String | Write-Host
+          Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, OSArchitecture | Format-List
+
+      - name: 语法检查（全部 PowerShell 脚本）
+        shell: pwsh
+        run: |
+          $bad = 0
+          Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $bad++
+              Write-Host ("::error file={0}::语法错误: {1}" -f $_.FullName, ($errors[0].Message))
+            }
+          }
+          Write-Host "检查完成，错误文件数: $bad"
+          if ($bad -gt 0) { exit 1 }
+
+      - name: PSScriptAnalyzer（可选）
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser -AllowClobber
+          $r = Invoke-ScriptAnalyzer -Path . -Recurse -Settings ./PSScriptAnalyzerSettings.psd1
+          $r | Format-Table -AutoSize | Out-String | Write-Host
+          if ($r) { Write-Host ("::warning::PSScriptAnalyzer 发现 {0} 个问题" -f $r.Count) }
+
+      - name: 内置自测（16 项合成事件）
+        shell: pwsh
+        run: |
+          ./computer/Sysmon-Collector.ps1 -SelfTest
+
+      - name: Pester 回归测试（29 项）
+        shell: pwsh
+        run: |
+          ./tests/Run-Tests.ps1 -Detailed
+
+      - name: SBOM 完整性校验
+        shell: pwsh
+        run: |
+          ./tools/New-Sbom.ps1 -Mode Verify -OutFile ./sbom.json -RepoRoot .
+
+      - name: 版本一致性检查
+        shell: pwsh
+        run: |
+          ./tools/Check-Version.ps1

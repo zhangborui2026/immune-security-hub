@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.3.7-3-ga5a1da4",
-    "commit":  "a5a1da4835abbc1ebf1d739f27da8147aab69de4",
-    "generated_at":  "2026-11-01T10:57:48+08:00",
+    "version":  "v1.4.0-1-g111f7b2",
+    "commit":  "111f7b21e85b0da4e95302d47c07f4087d1667d1",
+    "generated_at":  "2026-11-01T11:06:10+08:00",
     "algorithm":  "SHA256",
-    "file_count":  103,
+    "file_count":  119,
     "dependencies":  [
                          {
                              "name":  "PowerShell",
@@ -29,6 +29,16 @@
     "note":  "零第三方 .NET/Python 运行时依赖；控制台使用 Python 标准库；检测器为 PowerShell 5.1 + .NET",
     "files":  [
                   {
+                      "path":  ".editorconfig",
+                      "size":  563,
+                      "sha256":  "7241F00CFF2F915FB63EA8BC28F4D0038C8173380D9D2438A1DEB2D8918A68A9"
+                  },
+                  {
+                      "path":  ".gitattributes",
+                      "size":  903,
+                      "sha256":  "591C50B1B7D3FE9D035E6EE747BAEAE60E4B3DB5B163CD272E92CAD9E020E4E1"
+                  },
+                  {
                       "path":  ".gitee/ISSUE_TEMPLATE.zh-CN.md",
                       "size":  621,
                       "sha256":  "DF2F80FFF718FFC15CE06598D58740AA5ED6B71DF0B2DA0A7366D160A0B5F62C"
@@ -39,9 +49,19 @@
                       "sha256":  "5B703C493EDBF6C31AF8B60A94BE2D093DCC63D1C2BFE9D9098DC434DFAB7A38"
                   },
                   {
+                      "path":  ".github/workflows/ci.yml",
+                      "size":  2111,
+                      "sha256":  "6B06DD9BFC35014CDE6DE09997B98EE13C668CFA262E5D1ED46BBB794494746E"
+                  },
+                  {
                       "path":  ".gitignore",
                       "size":  1040,
                       "sha256":  "86DAF5CF1A52F72919FF099C180095633A1C8C4651C3A50F978809D36CB0230F"
+                  },
+                  {
+                      "path":  ".workflow/ci.yml",
+                      "size":  1967,
+                      "sha256":  "E20C111422767ABA376010A3F263844813A7B4BC3C5E618961EE66A7C6CC0D87"
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
@@ -50,8 +70,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  8531,
-                      "sha256":  "29ABD29DC81514F57F48D3098D7AB0AD43BA93C6D54FD1B72BF52FFCD5AA2F60"
+                      "size":  10223,
+                      "sha256":  "DDA3A1BD9C94D6A3DCA9103558D0260786274819692661D23766C2B6BAFF4284"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -79,9 +99,14 @@
                       "sha256":  "86D32E792808F87EC2BF4B515D0CC767F4DC0FF24D8F43DADB6F7FCBE9FE9588"
                   },
                   {
+                      "path":  "PSScriptAnalyzerSettings.psd1",
+                      "size":  948,
+                      "sha256":  "70F39A7067B1DE8490D73A7EE84D3353B9DD377D9401BAE64BD73BB03B946356"
+                  },
+                  {
                       "path":  "Production-Readiness-Review.md",
-                      "size":  20808,
-                      "sha256":  "A7D8AD8A67F6911A62CFA2FF62824FBF2C6410CDC05EBCEE9FEDBAE8268CBE1B"
+                      "size":  21665,
+                      "sha256":  "E3E73CD700EA104FA88CCB2DEB12F763A598787322A8644E14B4224347FBDB35"
                   },
                   {
                       "path":  "Production-Readiness-Review.pdf",
@@ -90,8 +115,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  14116,
-                      "sha256":  "AB3CC669B49389E9C2881CA405903FFC02F048BA18EAF3AB799F9C727A694745"
+                      "size":  18491,
+                      "sha256":  "ABDC492C743DB5EF4F821F3242C7E9C03970EEFF174A3CE063F2B5A3BBCFC53E"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -294,9 +319,39 @@
                       "sha256":  "D09E3D501D5779A9A5962FBA1A2C81EC9EA10B69EBE2C79751D24CA0DB30C3A8"
                   },
                   {
+                      "path":  "docs/ARCHITECTURE.md",
+                      "size":  6222,
+                      "sha256":  "DE67E3421281F08B06AE8E89A868E1FD6EF10D56493EEB3AAA9A549A5B7BF3D5"
+                  },
+                  {
+                      "path":  "docs/RELEASE-NOTES-v1.4.0.md",
+                      "size":  2631,
+                      "sha256":  "7C177C0879A58B60F3E9F9B1B36E939FE99390FE6E2EEFE94490067B5277B4DD"
+                  },
+                  {
+                      "path":  "docs/RELEASE-PROCESS.md",
+                      "size":  3999,
+                      "sha256":  "366C187019594A9217C0BA4B08B6CDA0247F32C3A1BA334CA83722C7286B342D"
+                  },
+                  {
+                      "path":  "docs/ROADMAP.md",
+                      "size":  2565,
+                      "sha256":  "9EBC4EA623C9CA21EAEF30F85D302B31F988AA33038A88354E4690BF79B14F0E"
+                  },
+                  {
+                      "path":  "docs/Stage3-Kernel-Roadmap.md",
+                      "size":  6411,
+                      "sha256":  "E532DFCB066D383AA57D74D041F34537080B14A798887BBF383391FDCC381722"
+                  },
+                  {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
                       "size":  10365,
                       "sha256":  "3D9B0390F14C063FD5B9830458120E110D3E542630FD1A4471F363CC1176BDBA"
+                  },
+                  {
+                      "path":  "docs/TESTING.md",
+                      "size":  3610,
+                      "sha256":  "042A839C628003F0B3227CA376F3D8E51FB194B92604F09B0611334928A9E448"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -367,6 +422,31 @@
                       "path":  "docs/ppt/build_deck.py",
                       "size":  24710,
                       "sha256":  "F418D88514B5902AC7C774FD892E29255C14662CB86F8A764507E43CE3B971A3"
+                  },
+                  {
+                      "path":  "driver/README.md",
+                      "size":  5796,
+                      "sha256":  "C0F56D52F6A248E4C6F3CC7BC708138209EFC46E1BDAD4D96FB5E1FD62F6B4D5"
+                  },
+                  {
+                      "path":  "driver/build.ps1",
+                      "size":  5881,
+                      "sha256":  "7CA6FBFFFE5A54233429E4AFB7864E5F2DEF175FD56C136FF70C7CAEF8544818"
+                  },
+                  {
+                      "path":  "driver/src/AegisComm.h",
+                      "size":  2110,
+                      "sha256":  "40C94356DD6E903ED0F80F0A1C804C91FEF00F25BE6F877F3B04D986335A5C2C"
+                  },
+                  {
+                      "path":  "driver/src/AegisFilter.c",
+                      "size":  11485,
+                      "sha256":  "873C4A0E1AFE896E07D74559E816443D589AD61449EA351B642392850AF15E01"
+                  },
+                  {
+                      "path":  "driver/src/AegisFilter.inf",
+                      "size":  1669,
+                      "sha256":  "4E37437C5D0859AC4DEE1A0E30650F0234E069BFF672A134DA1D6F2EE3298AEA"
                   },
                   {
                       "path":  "server/.gitignore",

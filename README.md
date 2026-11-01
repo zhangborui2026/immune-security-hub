@@ -12,7 +12,11 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
   <a href="#"><img src="https://img.shields.io/badge/Immune%20Memory-Git-F05032?logo=git&logoColor=white" alt="Immune Memory Git"></a>
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -21,11 +25,15 @@
 
 ## 🧬 一句话
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 > **把人体免疫系统，装进你的电脑。**
 >
 > 分层防御、特异性识别、免疫自稳、免疫记忆——且**绝不"免疫失调"**。
 
 ## 🎯 赛道定位与评测维度对照
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 **定位**：本项目不是"一组个人脚本"，而是**安全基础设施层**——把"免疫耐受"抽象为统一配置标准（`immune-tolerance.json` + `Load-Immunity.ps1`），把"调度与自愈"抽象为常驻服务（`WatchdogSvc`），并提供统一控制面（Web 控制台）。任何终端防护方案都可以复用这套**标准 + 中枢**，而不必重写白名单逻辑。
 
@@ -41,6 +49,8 @@
 
 ## 🏗️ 架构
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 ```
 ┌──────────────────────────┐        ┌──────────────────────────┐
 │  computer 沙箱（本地 PC）  │        │  server 沙箱（阿里云 ECS） │
@@ -55,6 +65,8 @@
 
 ## ⚡ 核心特性
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 | 🧬 免疫概念 | 🛡️ 工程实现 |
 | :--- | :--- |
 | 三道防线 | 边界拦截 → 通用查杀 → 精准防御 |
@@ -66,24 +78,36 @@
 
 ## 🚀 快速开始
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 ```powershell
 # 1. 一键部署（9 个文件 + 7 个计划任务）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deploy-All.ps1
 
 # 2. 加白名单（自动提交 + 热生效）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名>
 
 # 3. 预览 / 回滚
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名> -Preview
 C:\Ops\computer\Add-ImmuneTolerance.ps1 <进程名> -Undo
 
 # 4. 安全深度清理（默认预览，-Execute 才删除）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -ScanLargeFiles
 powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1
 powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execute
 ```
 
 ## 📦 组件
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 - **Guardian** — 流氓进程查杀
 - **PopupBlocker** — 弹窗拦截
@@ -102,6 +126,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 ## 🛡️ 蓝队加固（对抗红队 5 条路径）
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 | 攻击路径 | 加固措施 |
 | :--- | :--- |
 | ① 篡改免疫耐受 JSON | `Verify-ImmuneTolerance.ps1`（FIM）：与 Git HEAD 比对，篡改即告警并自动恢复 |
@@ -113,6 +139,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 ---
 
 ## ⚔️ 游击战响应（终极战术）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 > **敌进我退，敌驻我扰，敌疲我打，敌退我追。**
 >
@@ -130,6 +158,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 ## 🤝 贡献与治理
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 | 文档 | 说明 |
 | :--- | :--- |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 贡献指南（分支、提交规范、加白流程） |
@@ -142,6 +172,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 ---
 
 ## 🖥️ 控制与调度中心（Web 控制台）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 ![Aegis-Immune 控制台](docs/images/console.png)
 
@@ -169,6 +201,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 ## 📚 文档
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
 - [免疫型安全防御体系设计白皮书](./免疫型安全防御体系设计白皮书.md)
 - [生产环境可用性评估报告（PRR）](./Production-Readiness-Review.md)
@@ -179,6 +213,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 ## 🧹 上下文降噪（R5 命中降噪）
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 检测的价值不在于"报得多"，而在于"报得准"。R5（敏感目录落盘）优化前在开发机 10 分钟窗口产生 **51 条告警、误报率约 89%**，现已两级降噪：
 
 - **路径白名单**：`%TEMP%`、`%TMP%`、`Downloads`、`INetCache`、`Packages`、`C:\Ops\tools` 等开发高噪声目录直接放行；
@@ -188,7 +224,11 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 > **实测**：同机 20 分钟窗口内，写入 `D:\Temp` 的 1,150 次可执行落盘被白名单放行（优化前对应 51 条告警/10 分钟，现为 **0 条**）；而 Startup/Tasks 的落盘仍全部告警。
 
 细节见 [SECURITY.md](SECURITY.md#r5-上下文降噪contextual-noise-reduction) 与 `computer/Sysmon-Collector.ps1`。
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 ## 🎯 红队推演：我可以被打穿的地方
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 安全体系的可信度不在于"写了多少规则"，而在于**是否知道自己会在哪里漏**。本项目以定向 APT 视角自我建模，推演 5 条攻击路径：
 
@@ -205,11 +245,17 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 详见 [红队推演文档](docs/Threat-Model-APT-红队推演.md) 与 [AI 协作安全边界](docs/AI-协作安全边界.md)。
 ## 🧪 测试
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 ```powershell
 # 内置自测（12 个合成事件，无需 Sysmon）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 computer\Sysmon-Collector.ps1 -SelfTest
 
 # Pester 套件（23 个用例：R1–R19 正反样例 / 白名单压制 / R5 上下文白名单 / 速率限制）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 tests\Run-Tests.ps1 -Detailed
 ```
 
@@ -218,6 +264,8 @@ tests\Run-Tests.ps1 -Detailed
 | `-SelfTest` | 16 | ✅ 全通过 |
 | Pester | 29 | ✅ 全通过 |
 ## 🚧 第三方组件软禁（Confine）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 对"卸载后仍留驻"的第三方安全/清理类组件（自启动、常驻服务、改写壁纸、联网推送），提供**保留功能、切断能力**的软禁方案：
 
@@ -230,6 +278,8 @@ tests\Run-Tests.ps1 -Detailed
 
 所有操作先备份到 `C:\Ops\quarantine\360-remnants\<时间戳>\`，附完整回滚命令；变更记录写入 `C:\Logs\360-confine_*.log`。
 ## 🧩 内核级路线（阶段三）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 用户态体系只能"事后发现"，对手的第一选择是让检测器看不见（直接系统调用、进程镂空、关闭 ETW）。
 阶段三分两步走，**只把验证过的写成"已完成"**：
@@ -245,13 +295,35 @@ tests\Run-Tests.ps1 -Detailed
 
 ## 📦 供应链完整性（SBOM）
 
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
+
 ```powershell
 tools\New-Sbom.ps1 -Mode New      # 生成 sbom.json（103 文件 SHA-256 + 依赖清单）
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 ```
 
 实测结果：**103/103 一致，0 篡改、0 缺失**。零第三方运行时依赖（PowerShell 5.1 + .NET；控制台用 Python 标准库）。
+## 🏗️ 工程化与开源治理
+
+| 维度 | 交付物 |
+| :--- | :--- |
+| **许可与合规** | `LICENSE`（Apache-2.0）· `NOTICE` · 依赖清单见 `sbom.json` |
+| **治理文件** | `CONTRIBUTING.md` · `GOVERNANCE.md` · `CODE_OF_CONDUCT.md` · `SECURITY.md`（含例外登记 E-001） |
+| **版本管理** | 语义化版本 · `CHANGELOG.md` 逐版本记录 · annotated tag · `tools/Check-Version.ps1` 强制一致性 |
+| **测试体系** | 16 项内置自测 + 29 项 Pester · `docs/TESTING.md`（含规则↔用例映射与未覆盖清单） |
+| **CI 流水线** | `.github/workflows/ci.yml`（GitHub Actions）· `.workflow/ci.yml`（Gitee Go） |
+| **静态检查** | `PSScriptAnalyzerSettings.psd1` · 全脚本语法门禁 |
+| **供应链完整性** | `sbom.json`（103 文件 SHA-256）· `tools/New-Sbom.ps1 -Mode Verify` |
+| **架构与流程** | `docs/ARCHITECTURE.md` · `docs/RELEASE-PROCESS.md`（10 步发布清单）· `docs/ROADMAP.md` |
+| **规范** | `.editorconfig`（PS1 强制 BOM）· `.gitattributes`（换行/二进制策略） |
+| **模板** | `.gitee/ISSUE_TEMPLATE.zh-CN.md` · `.gitee/PULL_REQUEST_TEMPLATE.zh-CN.md` |
 ## 🙏 致谢
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 **特别致谢：杭州深度求索人工智能基础技术研究有限公司。**
 
@@ -261,5 +333,7 @@ tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
 
 
 ## 📄 License
+
+> 当前 v1.4.0 · Apache-2.0 · Windows 10/11 + 阿里云 ECS
 
 本项目采用 **Apache License 2.0** 开源许可证，详见 [LICENSE](./LICENSE)。

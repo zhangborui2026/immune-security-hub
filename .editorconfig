@@ -1,0 +1,35 @@
+# Aegis-Immune 编辑器统一配置
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# PowerShell 5.1 对含中文的脚本要求 UTF-8 BOM，否则出现 "Unexpected token"
+[*.ps1]
+charset = utf-8-bom
+indent_size = 4
+
+[*.{psm1,psd1}]
+charset = utf-8-bom
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.{yml,yaml,json}]
+indent_size = 2
+
+[*.{c,h}]
+indent_style = space
+indent_size = 4
+
+[*.bat]
+end_of_line = crlf
+charset = utf-8-bom
+
+[*.{c,h,inf}]
+end_of_line = crlf

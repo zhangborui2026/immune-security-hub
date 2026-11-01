@@ -1,0 +1,43 @@
+# 统一换行与二进制标记，避免跨平台协作时整文件 diff
+* text=auto
+
+# 源码：Windows 风格
+*.ps1    text eol=crlf
+*.psm1   text eol=crlf
+*.psd1   text eol=crlf
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+*.c      text eol=crlf
+*.h      text eol=crlf
+*.inf    text eol=crlf
+*.xml    text eol=crlf
+*.reg    text eol=crlf
+
+# 文档与配置：LF
+*.md     text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.json   text eol=lf
+LICENSE  text eol=lf
+NOTICE   text eol=lf
+.gitignore      text eol=lf
+.gitattributes  text eol=lf
+.editorconfig   text eol=lf
+
+# 二进制：不做换行转换、不参与文本 diff
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.mp4  binary
+*.mp3  binary
+*.zip  binary
+*.pptx binary
+*.docx binary
+*.sys  binary
+
+# 生成物（不入库）
+*.Release.zip  export-ignore
+_releases/**   export-ignore
+quarantine/**  export-ignore

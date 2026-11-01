@@ -1,0 +1,62 @@
+# 文件路径: .workflow/ci.yml
+# Gitee Go 流水线（与 .github/workflows/ci.yml 等价的国产平台实现）
+# 说明：Gitee Go 需在仓库「流水线」页面启用后才会读取本文件。
+version: 1.0
+name: aegis-ci
+displayName: Aegis-Immune CI
+
+triggers:
+  push:
+    branches:
+      include:
+        - main
+  pull_request:
+    branches:
+      include:
+        - main
+
+variables:
+  GLOBAL:
+    PYTHON: python
+
+stages:
+  - stage:
+      name: static-check
+      displayName: 静态检查
+      steps:
+        - step: ps-syntax
+          displayName: PowerShell 语法检查
+          script: |
+            $bad = 0
+            Get-ChildItem -Recurse -Filter *.ps1 | ForEach-Object {
+              $errors = $null
+              [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+              if ($errors.Count -gt 0) { $bad++; Write-Host "[FAIL] $($_.Name): $($errors[0].Message)" }
+            }
+            if ($bad -gt 0) { exit 1 } else { Write-Host "[OK] 全部脚本语法通过" }
+
+  - stage:
+      name: test
+      displayName: 测试
+      steps:
+        - step: selftest
+          displayName: 内置自测（16 项）
+          script: |
+            powershell -NoProfile -ExecutionPolicy Bypass -File computer/Sysmon-Collector.ps1 -SelfTest
+        - step: pester
+          displayName: Pester 回归（29 项）
+          script: |
+            powershell -NoProfile -ExecutionPolicy Bypass -File tests/Run-Tests.ps1 -Detailed
+
+  - stage:
+      name: integrity
+      displayName: 完整性校验
+      steps:
+        - step: sbom
+          displayName: SBOM 校验
+          script: |
+            powershell -NoProfile -ExecutionPolicy Bypass -File tools/New-Sbom.ps1 -Mode Verify -OutFile ./sbom.json -RepoRoot .
+        - step: version
+          displayName: 版本一致性
+          script: |
+            powershell -NoProfile -ExecutionPolicy Bypass -File tools/Check-Version.ps1
