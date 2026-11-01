@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "c573b8ee059ef21da31c540a4b886e897295267a",
-    "generated_at":  "2026-11-01T14:42:19+08:00",
+    "commit":  "c08a3b635223316d8e3f3ac93c0f31a611f75335",
+    "generated_at":  "2026-11-01T14:49:16+08:00",
     "algorithm":  "SHA256",
     "file_count":  153,
     "excluded":  [
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
-                      "size":  37209,
-                      "sha256":  "843169E9E0492F8A7A32A318230BA3956895059759A069F1B554F867F5746D00"
+                      "size":  37782,
+                      "sha256":  "44C32BE295CF8B8D2C0BFA1D9B130A41BB2B60E89B6D54FEEF85CBDD9840D7BC"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.md",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  927087,
-                      "sha256":  "4F8038B4ED4002658C584502EDC4D1311EC0CD1F28671A392F0A541229E52B98"
+                      "size":  927242,
+                      "sha256":  "F43AC5763AC73AC8C3AFD873ED0D522D8600D429DB5B44AE875E67DAE51BF9BA"
                   },
                   {
                       "path":  "CHANGELOG.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  23996,
-                      "sha256":  "0E0B16D586981B0528015503950FAB59AA8C6A6F8A628982DB6B936A0D2A7920"
+                      "size":  25150,
+                      "sha256":  "8B50776BBCD84519DFB6BA12D1630504A0EE98C7B557D837B529ED518DDA8CA1"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -464,8 +464,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  33287,
-                      "sha256":  "AF90EDC5B47DC54BDF70F5DE0944681D1CA81D579D083B0D346E30EFDF5FDD39"
+                      "size":  33525,
+                      "sha256":  "E6A2F6B37B0241361DC4D7A3AEBCAF3BF549E3C0F19311FD5B5C24BBDB79405E"
                   },
                   {
                       "path":  "docs/video-src/build-notes.md",

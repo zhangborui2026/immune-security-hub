@@ -235,6 +235,7 @@ strong { color: #1F2933; }
 <p><strong>真正领先的：</strong>① 免疫耐受一等公民（统一 JSON 清单 + 生命周期工具）；② Git 即免疫记忆（可追溯、可回滚）；③ 实弹取证而非架构图（真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → <code>reg query</code> 验证清除）；④ 可核验台账（62 项测试 / CI 5-5 / SBOM 130 文件 / AI-CAP 回执哈希链）。</p>
 <p><strong>明确不领先的：</strong>内核深度——无 EDR 驱动，minifilter 仅到工程骨架（未编译）；学术规范——无预印本、无第三方时间戳、无大样本统计；生产就绪——TRL 4–5，三条结构性上限已写入 PRR。</p>
 <div class="intro" style="margin-top:10px"><strong>"意识"证据</strong>：红队推演 5 条攻击路径 · PRR 三条结构性上限 · 62 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。<br><strong>结论：赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。</strong></div>
+<p><strong>源与成品分离（可重建原则）。</strong>本项目曾遇到一次真实事故：另一个项目的两个补丁脚本被误删、且从未入库，无法恢复。由此确立规则——<strong>源入库，成品不入库</strong>：视频 16 个场景 HTML、旁白稿与构建手册（<code>docs/video-src/</code>）、作品介绍源（HTML/MD）全部入库；而渲染图、TTS 音频、片段与成片留在本地，随时可按 <code>build-notes.md</code> 一键重建。判断标准只有一句：<strong>"删了能不能再生？"</strong></p>
 <h2><span class="num">十二</span>红队推演：我可以被打穿的地方</h2>
 <p>安全体系的可信度，不取决于"写了多少规则"，而取决于<strong>是否知道自己会在哪里漏</strong>。本节以<strong>定向 APT 攻击者</strong>的视角对 Aegis-Immune 自我建模，逐条推演攻击路径、给出加固与残余风险。完整版见仓库 <code>docs/Threat-Model-APT-红队推演.md</code>。</p>
 <img src="docs/images/redteam-paths.png" style="width:100%;border:1px solid #D8CBB8;border-radius:8px;margin:12px 0 6px">

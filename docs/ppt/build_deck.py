@@ -368,8 +368,8 @@ title(s, '开源治理：可持续，而不是一次性作品', 'Apache-2.0 · �
 items = [
     ('许可证', 'Apache-2.0，含 LICENSE / NOTICE，商业使用与二次开发均无障碍'),
     ('治理', 'CONTRIBUTING / GOVERNANCE / SECURITY / CODE_OF_CONDUCT + Issue 与 PR 模板'),
-    ('版本', '语义化版本，当前 v1.4.3；CHANGELOG 逐版本记录变更'),
-    ('文档', '设计设计蓝图 + 13 章作品介绍（含架构、场景、创新点）+ 演示视频 + 控制台使用手册'),
+    ('版本', '语义化版本，当前 v1.4.4；CHANGELOG 逐版本记录变更'),
+    ('文档', '设计蓝图 + 作品介绍 PDF（18 页）+ 演示视频 + 控制台使用手册'),
     ('工程', '纯 PowerShell + 标准库 Python，零第三方运行时依赖，可离线部署与审计'),
 ]
 y = Inches(1.9)
@@ -379,6 +379,7 @@ for t, d in items:
     text(s, Inches(2.7), y + Inches(0.22), Inches(9.5), Inches(0.45), d, 12.5, color=RGBColor(0x3A, 0x46, 0x52))
     y += Inches(0.98)
 notes(s, '开源治理是评分项：主动讲清楚许可、治理结构、版本与文档，而不是等评委问。')
+text(s, Inches(0.95), Inches(6.75), Inches(11.4), Inches(0.35), '源与成品分离：视频场景 HTML / 旁白稿 / 构建手册与作品介绍源全部入库，成品不入库——判断标准「删了能不能再生」', 10, color=MUTED)
 
 # ---------------- S10 演进 ----------------
 s = prs.slides.add_slide(BLANK); bg(s)
@@ -404,7 +405,7 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
-    ('演示视频', '6 分 38 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 自我校准 → 实名鸣谢'),
+    ('演示视频', '7 分 00 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 自我校准 → 实名鸣谢（含源与成品分离）'),
     ('控制台', '本地 127.0.0.1:8808（双击 web\\启动控制台.bat，可离线演示）'),
     ('发行版', 'v1.4.3，含作品介绍 PDF（15 章）与完整源码包'),
 ]

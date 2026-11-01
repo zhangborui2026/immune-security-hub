@@ -36,7 +36,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deploy-All.ps1   # 部�
 C:\Ops\web\启动控制台.bat                                                  # 打开 Web 控制台
 ```
 
-想看效果不必装：**作品介绍 PDF**（15 章）· **答辩 PPT**（16 页）· **演示视频 v14**（5 分 09 秒）· **v1.4.4 发布包**。
+想看效果不必装：**作品介绍 PDF**（15 章）· **答辩 PPT**（16 页）· **演示视频 v15**（5 分 09 秒）· **v1.4.4 发布包**。
 
 
 ## 🔍 可核验证据（每一格都可点开验证）
@@ -346,6 +346,24 @@ tests\Run-Tests.ps1 -Detailed
 | **壁纸守卫** | `computer/Wallpaper-Guard.ps1` + 计划任务 `AegisWallpaperGuard`（每 2 分钟） | 壁纸被改回第三方推广路径即自动恢复并记日志 |
 
 所有操作先备份到 `C:\Ops\quarantine\360-remnants\<时间戳>\`，附完整回滚命令；变更记录写入 `C:\Logs\360-confine_*.log`。
+
+## 🗂️ 源与成品分离（可重建原则）
+
+**教训来自一次真实事故**：另一个项目的两个补丁脚本（`_patch_protocol.py` / `_patch_en_protocol.py`）被误删且从未入库——**物理删除、无法恢复**。
+
+本项目据此确立一条规则：**源入库，成品不入库**。
+
+| 类别 | 是否入库 | 位置 |
+| :--- | :--- | :--- |
+| 视频场景源（16 个 HTML） | ✅ | `docs/video-src/s*.html` |
+| 视频旁白稿 + 构建手册 | ✅ | `docs/video-src/narration.md` / `build-notes.md` |
+| 作品介绍源（HTML/MD） | ✅ | 仓库根目录 |
+| 视频成片 / 片段 / 渲染图 / TTS 音频 | ❌ | 本地 `docs/video/`（可再生） |
+| PDF / PPTX 成品 | ❌ | 随发布包分发（可重建） |
+
+> 判断标准只有一句：**"删了能不能再生？"** 不能再生的（文案、编排、构建参数）必须入库；
+> 能再生的（渲染图、音频、合成视频）留在本地即可。
+
 ## 🧩 内核级路线（阶段三）
 
 
@@ -382,7 +400,8 @@ tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
 | **测试体系** | 16 项内置自测 + **62 项 Pester**（规则 + 单元） · `docs/TESTING.md`（含规则↔用例映射与未覆盖清单） |
 | **CI 流水线** | `.github/workflows/ci.yml`（GitHub Actions）· `.workflow/ci.yml`（Gitee Go）· **本地 CI 执行器** `tools/Run-Local-CI.ps1`，报告见 [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **静态检查** | `PSScriptAnalyzerSettings.psd1` · 全脚本语法门禁 |
-| **供应链完整性** | `sbom.json`（103 文件 SHA-256）· `tools/New-Sbom.ps1 -Mode Verify` |
+| **源与成品分离** | 视频/PDF **源文件入库**（`docs/video-src/`、`作品介绍.html/.md`），成品（mp4/pdf/pptx）不入库——可从源一键重建，避免"删了就没了" |
+| **供应链完整性** | `sbom.json`（130 文件 SHA-256）· `tools/New-Sbom.ps1 -Mode Verify` |
 | **架构与流程** | `docs/ARCHITECTURE.md` · `docs/RELEASE-PROCESS.md`（10 步发布清单）· `docs/ROADMAP.md` |
 | **规范** | `.editorconfig`（PS1 强制 BOM）· `.gitattributes`（换行/二进制策略） |
 | **模板** | `.gitee/ISSUE_TEMPLATE.zh-CN.md` · `.gitee/PULL_REQUEST_TEMPLATE.zh-CN.md` |
@@ -396,7 +415,7 @@ tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
 
 ![视频片尾鸣谢卡](docs/images/video-thanks-card.png)
 
-> 上图为演示视频 v14 片尾的鸣谢卡（5:18–5:45）。文字版见 `README`、`作品介绍 PDF` 与 `答辩 PPT` 结语页。
+> 上图为演示视频 v15 片尾的鸣谢卡（5:18–5:45）。文字版见 `README`、`作品介绍 PDF` 与 `答辩 PPT` 结语页。
 
 ## 📄 License
 
