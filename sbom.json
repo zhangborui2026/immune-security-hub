@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "efdcccbc1f8f3d5d04f3061b5f1b1d2a2b30f2e4",
-    "generated_at":  "2026-11-01T12:22:14+08:00",
+    "commit":  "175d7b59cdb78f1a2fe4b3ab291d63abba9fb411",
+    "generated_at":  "2026-11-01T12:30:59+08:00",
     "algorithm":  "SHA256",
-    "file_count":  126,
+    "file_count":  128,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  922993,
-                      "sha256":  "A5C0BCC22A5F81CDA81B29647DC4E8DBD13414B89E8E15AB346DEF0ADED98DF3"
+                      "size":  923006,
+                      "sha256":  "44A90E2881EBED2D4A7175E4C92C094BAFB968B3A23788C3FBD288ED621E21D7"
                   },
                   {
                       "path":  "CHANGELOG.md",
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  19122,
-                      "sha256":  "57667D4D63D4086F988490FB123BE9BE93398F058613ACBEC12A54C564C405A5"
+                      "size":  19631,
+                      "sha256":  "F0F9B279DAA45BD9DCAC425DA2201D53FA5F23F5A792E9E95BFE8F599F8580AF"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -333,6 +333,11 @@
                       "sha256":  "7C177C0879A58B60F3E9F9B1B36E939FE99390FE6E2EEFE94490067B5277B4DD"
                   },
                   {
+                      "path":  "docs/RELEASE-NOTES-v1.4.4.md",
+                      "size":  4770,
+                      "sha256":  "5684E28E7C891BAD4CA88F11B6A563FF1BDAB092CF4B3FE98512D0C52E1DB78C"
+                  },
+                  {
                       "path":  "docs/RELEASE-PROCESS.md",
                       "size":  3999,
                       "sha256":  "366C187019594A9217C0BA4B08B6CDA0247F32C3A1BA334CA83722C7286B342D"
@@ -354,8 +359,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  8204,
-                      "sha256":  "2C11CE1E1356086CCC75085DB8DE366A581FF8C88559DA6399C8A7EA6949E9F1"
+                      "size":  8209,
+                      "sha256":  "3C122C7F35A8FA5F89D4730187DA3D38CE305A058732A5640CD42EFC30A5076C"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -371,6 +376,11 @@
                       "path":  "docs/images/console-crop.png",
                       "size":  112682,
                       "sha256":  "AB538291693B60623185C6E3E1498DC78F32B7F21859BCF1DDDEC490F8083DD8"
+                  },
+                  {
+                      "path":  "docs/images/console-noise-zero.png",
+                      "size":  73406,
+                      "sha256":  "ABAA789EE430E0EE8709420F194AE0765E016AC1CB8A599F072DC0D5AEA5219C"
                   },
                   {
                       "path":  "docs/images/console-preview.png",
@@ -429,8 +439,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  30418,
-                      "sha256":  "3BBC773C13D9193BF1D5005327BA12BB4972480B0A52A4A386EE80676BDD3D26"
+                      "size":  30430,
+                      "sha256":  "F6F53A8966DBA0D1F6FA38529EEC2D2E61ED203C1C33623841ACF5FE58752907"
                   },
                   {
                       "path":  "driver/README.md",
