@@ -403,7 +403,7 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
-    ('演示视频', '5 分 45 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 实名鸣谢'),
+    ('演示视频', '5 分 53 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 实名鸣谢'),
     ('控制台', '本地 127.0.0.1:8808（双击 web\\启动控制台.bat，可离线演示）'),
     ('发行版', 'v1.4.3，含作品介绍 PDF（15 章）与完整源码包'),
 ]
@@ -427,8 +427,7 @@ line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(4.75), Inche
 line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(); line.shadow.inherit = False
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
      ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.7)
-text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.5), '特别致谢：群内同学「雪豹（陈卓）」的一句「单元测试呢」，补齐了工程化的最后一块拼图。也感谢所有提出质疑与建议的同学。', 10, color=COPPER)
-text(s, Inches(1.6), Inches(6.85), Inches(10.2), Inches(0.4), '亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向（认知层），本项目管动作（执行层）。两位均为本仓库点星。', 9, color=MUTED)
+text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.4), '致谢「雪豹（陈卓）」三件事：一句「单元测试呢」（62 项测试 + 抓出 IFEO 正则盲区）· 指出「白皮书」命名越界（已改称技术设计说明）· 点 Star。亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向，本项目管动作。', 9, color=COPPER)
 notes(s, '结尾回到免疫学比喻，一句话收束，然后留时间答问。')
 
 # ---------------- 切换动画（OOXML p:transition，PowerPoint / WPS 均支持） ----------------

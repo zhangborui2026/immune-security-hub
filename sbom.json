@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "ff72c26fa6ade90d2434ba722bd46f4f89532d2c",
-    "generated_at":  "2026-11-01T13:13:03+08:00",
+    "commit":  "377f937a985bea23ca9c79a896e03e2003e17158",
+    "generated_at":  "2026-11-01T13:19:10+08:00",
     "algorithm":  "SHA256",
-    "file_count":  133,
+    "file_count":  134,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,13 +69,13 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  923179,
-                      "sha256":  "97E31EE85463ACAAE70D5701E8E6CB4B03F1BB51996C4002ECC29264ED10089F"
+                      "size":  923118,
+                      "sha256":  "AF426E061E7CB9AD91087F21F008DF3021AE7C031205452746B51D18CC86B5B4"
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  17153,
-                      "sha256":  "AA5827F617394F11F57D0107EAA21B9A38C99460D0C9E5A14382BF977353EBB4"
+                      "size":  17243,
+                      "sha256":  "FB7E39B4FF4FBA6C4031E6219F229A175567523D7898BE6A10A7E5722FC02477"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  21352,
-                      "sha256":  "999AF6B27BBDE2BE962556ED2C3A04FA2CB7B69191A479CA30BF8B7B5C5DACF6"
+                      "size":  21404,
+                      "sha256":  "2489A78039634E707428CCC354E61B73E443CC829D484AC8BDCD2F5744532D10"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -448,9 +448,14 @@
                       "sha256":  "C337199C2988EBBBE081F4F1EE99A5BAE12D84431F43CC064B5F0BCFA976102B"
                   },
                   {
+                      "path":  "docs/images/video-thanks-card.png",
+                      "size":  78272,
+                      "sha256":  "864F87664827C9D3AF587B4A80B766E991950A9898ACB0C8D88418C63254A3AB"
+                  },
+                  {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  30701,
-                      "sha256":  "38E36D6FF7FA3AED19247BD567184CC02135E35123A7DC13EC55BB87B56D04CD"
+                      "size":  30581,
+                      "sha256":  "886980C48969BF6FFE45547065BB5166C2B86816DCDC1C131716FF98DE6C6D4D"
                   },
                   {
                       "path":  "driver/README.md",
@@ -689,13 +694,13 @@
                   },
                   {
                       "path":  "免疫型安全防御体系设计白皮书.md",
-                      "size":  17569,
-                      "sha256":  "2211C25595108F80ADD0DB525B643CBC3037AFE3CA6353C1739DA848E6A0C6BD"
+                      "size":  17711,
+                      "sha256":  "AF3413042C69D5A1EC6350D3F625B15DD967CEE0EF4DD2F7E5B82B7A3A55C8BE"
                   },
                   {
                       "path":  "免疫型安全防御体系设计白皮书.pdf",
-                      "size":  714227,
-                      "sha256":  "79D1C32F3A1AFB214E75B8714F6462E4A60DBF1622F8647EC7AA21B6E481827B"
+                      "size":  722758,
+                      "sha256":  "A8BDF9B508577C024514BD05684969237ADC58C53F47CB69E59F3479BC4ED830"
                   }
               ]
 }
