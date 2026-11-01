@@ -1,4 +1,4 @@
-﻿# ===== 运行日志 =====
+# ===== 运行日志 =====
 *.log
 *.log.old
 **/logs/
@@ -75,3 +75,6 @@ quarantine/
 
 # 本地 CI 历史报告（只保留 latest.md）
 docs/ci/ci-report-*.json
+
+# 使用指南：源（docs/使用指南.md）入库，成品不入库
+Aegis-Immune-使用指南.pdf

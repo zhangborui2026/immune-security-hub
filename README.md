@@ -211,6 +211,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 ## 📚 文档
 
 
+- [**Aegis-Immune 使用指南**](./docs/使用指南.md)　—— 面向使用者：安装三步、九大功能（解决什么/怎么用/看到什么）、场景路径、10 个常见问题
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
 - [免疫型安全防御体系设计蓝图](./免疫型安全防御体系设计蓝图.md)
 - [生产环境可用性评估报告（PRR）](./Production-Readiness-Review.md)
