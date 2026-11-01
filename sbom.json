@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "377f937a985bea23ca9c79a896e03e2003e17158",
-    "generated_at":  "2026-11-01T13:19:10+08:00",
+    "commit":  "62ed1dfaaf0a92a69213e6895d5a00fcf8855508",
+    "generated_at":  "2026-11-01T13:21:18+08:00",
     "algorithm":  "SHA256",
     "file_count":  134,
     "excluded":  [
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  923118,
-                      "sha256":  "AF426E061E7CB9AD91087F21F008DF3021AE7C031205452746B51D18CC86B5B4"
+                      "size":  923125,
+                      "sha256":  "25E521A058B16C0839490F9D33AEFE28C6BAA053A64313EA767857C773E31CB9"
                   },
                   {
                       "path":  "CHANGELOG.md",
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  21404,
-                      "sha256":  "2489A78039634E707428CCC354E61B73E443CC829D484AC8BDCD2F5744532D10"
+                      "size":  21488,
+                      "sha256":  "5AE5A346D19F46D8602538D93F9399E4FFC8EED5FADD0175DF318AB86A87CCB0"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -454,8 +454,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  30581,
-                      "sha256":  "886980C48969BF6FFE45547065BB5166C2B86816DCDC1C131716FF98DE6C6D4D"
+                      "size":  30605,
+                      "sha256":  "8B7051949C32F702916359DADDBA95C8338A03645F67812B594A080D2FFF9969"
                   },
                   {
                       "path":  "driver/README.md",
@@ -694,13 +694,13 @@
                   },
                   {
                       "path":  "免疫型安全防御体系设计白皮书.md",
-                      "size":  17711,
-                      "sha256":  "AF3413042C69D5A1EC6350D3F625B15DD967CEE0EF4DD2F7E5B82B7A3A55C8BE"
+                      "size":  18205,
+                      "sha256":  "5686BB96D66600C1BFB68225BF32B4CA1BEBB6977B5A9A57AC5199D3D64C1FBA"
                   },
                   {
                       "path":  "免疫型安全防御体系设计白皮书.pdf",
-                      "size":  722758,
-                      "sha256":  "A8BDF9B508577C024514BD05684969237ADC58C53F47CB69E59F3479BC4ED830"
+                      "size":  734402,
+                      "sha256":  "E4F286455C4212ED84BEEFEF25EB8267859A01E3D402F5EADF1D03DA1E42F4DA"
                   }
               ]
 }

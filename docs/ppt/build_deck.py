@@ -368,7 +368,7 @@ items = [
     ('许可证', 'Apache-2.0，含 LICENSE / NOTICE，商业使用与二次开发均无障碍'),
     ('治理', 'CONTRIBUTING / GOVERNANCE / SECURITY / CODE_OF_CONDUCT + Issue 与 PR 模板'),
     ('版本', '语义化版本，当前 v1.4.3；CHANGELOG 逐版本记录变更'),
-    ('文档', '设计白皮书 + 13 章作品介绍（含架构、场景、创新点）+ 演示视频 + 控制台使用手册'),
+    ('文档', '设计设计蓝图 + 13 章作品介绍（含架构、场景、创新点）+ 演示视频 + 控制台使用手册'),
     ('工程', '纯 PowerShell + 标准库 Python，零第三方运行时依赖，可离线部署与审计'),
 ]
 y = Inches(1.9)
@@ -427,7 +427,7 @@ line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(4.75), Inche
 line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(); line.shadow.inherit = False
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
      ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.7)
-text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.4), '致谢「雪豹（陈卓）」三件事：一句「单元测试呢」（62 项测试 + 抓出 IFEO 正则盲区）· 指出「白皮书」命名越界（已改称技术设计说明）· 点 Star。亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向，本项目管动作。', 9, color=COPPER)
+text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.4), '致谢「雪豹（陈卓）」三件事：一句「单元测试呢」（62 项测试 + 抓出 IFEO 盲区）· 两次追问「设计蓝图」（命名越界 + "最多算愿景"→ 已正名设计蓝图）· 点 Star。亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向，本项目管动作。', 9, color=COPPER)
 notes(s, '结尾回到免疫学比喻，一句话收束，然后留时间答问。')
 
 # ---------------- 切换动画（OOXML p:transition，PowerPoint / WPS 均支持） ----------------
