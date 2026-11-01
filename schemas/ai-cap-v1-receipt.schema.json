@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gitee.com/zhangborui_2026/immune-security-hub/raw/main/schemas/ai-cap-v1-receipt.schema.json",
+  "title": "AI-CAP v1.0 决策回执（Receipt）",
+  "description": "每次 Allow/Confirm/Deny 决策必须产出一条回执，按时间顺序写入 JSONL，形成哈希链。",
+  "type": "object",
+  "required": ["cap_version", "receipt_id", "ts", "actor", "agent", "action_class", "command", "decision", "risk", "rollback", "outcome", "prev_hash", "hash"],
+  "additionalProperties": false,
+  "properties": {
+    "cap_version": { "const": "1.0" },
+    "receipt_id": { "type": "string", "pattern": "^cap-\\d{8}-\\d{4}$", "description": "格式 cap-YYYYMMDD-NNNN" },
+    "ts": { "type": "string", "format": "date-time" },
+    "actor": { "type": "string", "minLength": 1, "description": "人（授权主体）" },
+    "agent": { "type": "string", "description": "AI 智能体标识" },
+    "action_class": { "type": "string", "enum": ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5", "AC-6", "AC-7"] },
+    "command": { "type": "string", "minLength": 1 },
+    "decision": { "type": "string", "enum": ["Allow", "Confirm", "Deny"] },
+    "approval": {
+      "type": "object",
+      "description": "decision=Confirm 时必填；Allow/Deny 可省略",
+      "required": ["nonce", "approved_by", "approved_at", "ttl_s"],
+      "additionalProperties": false,
+      "properties": {
+        "nonce": { "type": "string", "minLength": 8, "description": "单次性令牌，禁止复用" },
+        "approved_by": { "type": "string" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "ttl_s": { "type": "integer", "minimum": 1, "maximum": 600 }
+      }
+    },
+    "risk": {
+      "type": "object",
+      "required": ["reversibility", "blast_radius", "precedent"],
+      "additionalProperties": false,
+      "properties": {
+        "reversibility": { "type": "string", "enum": ["high", "medium", "low", "none"] },
+        "blast_radius": { "type": "string", "enum": ["file", "directory", "host", "network", "system", "history"] },
+        "precedent": { "type": "string" }
+      }
+    },
+    "rollback": { "type": "string", "minLength": 1 },
+    "outcome": { "type": "string", "enum": ["executed", "blocked", "aborted", "failed", "rolled_back"] },
+    "evidence": { "type": "string", "description": "外部见证：事件日志、告警编号、Git 提交等" },
+    "prev_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$", "description": "对除 hash 外全部字段规范化后的 SHA-256" }
+  }
+}

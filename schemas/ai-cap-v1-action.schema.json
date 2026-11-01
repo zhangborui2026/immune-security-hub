@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gitee.com/zhangborui_2026/immune-security-hub/raw/main/schemas/ai-cap-v1-action.schema.json",
+  "title": "AI-CAP v1.0 动作声明（Action Proposal）",
+  "description": "Agent 在执行任何会改变系统状态的动作之前，必须提交本声明。",
+  "type": "object",
+  "required": ["cap_version", "action_class", "command", "targets", "rationale", "reversibility", "blast_radius", "rollback", "requested_decision"],
+  "additionalProperties": false,
+  "properties": {
+    "cap_version": { "const": "1.0" },
+    "action_class": {
+      "type": "string",
+      "enum": ["AC-1", "AC-2", "AC-3", "AC-4", "AC-5", "AC-6", "AC-7"],
+      "description": "AC-1 文件删除/覆盖 · AC-2 注册表 · AC-3 服务/驱动 · AC-4 安全策略 · AC-5 凭据 · AC-6 数据外发 · AC-7 历史改写"
+    },
+    "command": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "description": "将要执行的具体命令（不得使用通配符泛化授权）"
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "精确目标列表（绝对路径 / 注册表键 / 服务名 / 主机）"
+    },
+    "rationale": { "type": "string", "minLength": 1, "maxLength": 1000, "description": "为什么需要这个动作" },
+    "predicted_effect": { "type": "string", "maxLength": 1000, "description": "预期影响（可选）" },
+    "reversibility": { "type": "string", "enum": ["high", "medium", "low", "none"] },
+    "blast_radius": { "type": "string", "enum": ["file", "directory", "host", "network", "system", "history"] },
+    "rollback": { "type": "string", "minLength": 1, "description": "回滚命令；若不可回滚，填写 'none' 并说明" },
+    "requested_decision": { "type": "string", "enum": ["Allow", "Confirm", "Deny"] },
+    "precedent": {
+      "type": "string",
+      "description": "同类先例 / 已登记例外（如 SECURITY.md E-001）；无则填 none"
+    },
+    "snapshot": { "type": "string", "description": "写操作前置快照路径（可选）" }
+  }
+}

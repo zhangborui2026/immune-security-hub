@@ -2,6 +2,21 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 新增
+- **AI-CAP v1.0 · AI 协作动作协议**（`docs/AI-CAP-v1.0.md`）：把「AI 不得擅自执行破坏性操作」从原则升级为可执行协议——
+  7 类动作（AC-1 ~ AC-7）、三态决策（Allow / Confirm / Deny）、单次性确认令牌（nonce + TTL ≤ 10 分钟）、
+  回执哈希链（`docs/AI-CAP-receipts.jsonl`）。附两份 JSON Schema：`schemas/ai-cap-v1-action.schema.json`、
+  `schemas/ai-cap-v1-receipt.schema.json`。
+- **README 新增「可核验证据」卡片区**：62 项测试 / CI 5-5 / SBOM 130 文件 / R16 实弹命中 / 误报清零 /
+  后门清理验证 / AI-CAP，逐项可直接点开验证。
+
+### 说明
+- 与 IAAP（Intent Alignment Audit Protocol）的边界已在本项目文档中声明：IAAP 管"方向是否被带偏"（认知层），
+  AI-CAP 管"动作是否越权"（执行层），二者互补而非竞争。
+- 本次为**文档增量**，不改变运行时行为；`v1.4.4` tag 与其 Release 不受影响。
+
 ## [v1.4.4] - 2026-11-01
 
 ### 实测：自己对自己执行一次 IFEO 劫持（真实捕获）

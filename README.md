@@ -38,6 +38,21 @@ C:\Ops\web\启动控制台.bat                                                  
 
 想看效果不必装：**作品介绍 PDF**（15 章）· **答辩 PPT**（16 页）· **演示视频 v10**（5 分 09 秒）· **v1.4.4 发布包**。
 
+
+## 🔍 可核验证据（每一格都可点开验证）
+
+| 证据 | 数字 | 在哪验证 |
+| :--- | :--- | :--- |
+| **自动化测试** | 16 自测 + **62** Pester | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
+| **本地 CI** | **5 / 5 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
+| **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
+| **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
+| **误报清零** | 压制 **1,505** 条 / 误报 **0** | [对比截图](docs/images/console-noise-zero.png) |
+| **后门清理验证** | `reg query` 退出码 **1**、IFEO 残留 **0** | 见 [v1.4.4 Release Notes](docs/RELEASE-NOTES-v1.4.4.md) |
+| **动作治理协议** | **AI-CAP v1.0** · 7 类动作 · 回执哈希链 | [docs/AI-CAP-v1.0.md](docs/AI-CAP-v1.0.md) |
+
+> 上面没有一个数字是"声称"——每条都对应一条可执行的命令、一个可打开的文件，或一张来自真实运行时的截图。
+
 ## 🎯 赛道定位与评测维度对照
 
 
