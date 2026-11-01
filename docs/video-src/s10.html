@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
+     padding:90px 140px;overflow:hidden;display:flex;flex-direction:column}
+h2{font-size:52px;font-weight:800;margin-bottom:14px}
+h2 span{color:#C17A45}
+.sub{font-size:24px;color:#6B7785;margin-bottom:46px}
+.row{display:flex;gap:26px}
+.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:30px 30px}
+.card b{display:block;font-size:26px;color:#C17A45;margin-bottom:14px}
+.card p{font-size:21px;line-height:1.75;color:#3A4652}
+.num{display:flex;align-items:baseline;gap:22px;margin-top:44px;
+     background:#1F2933;border-radius:16px;padding:30px 40px}
+.num .k{font-size:22px;color:#C9B9A6}
+.num .v{font-size:56px;font-weight:800;color:#F3EDE4}
+.num .v em{font-style:normal;color:#C17A45}
+.num .to{font-size:22px;color:#C9B9A6}
+.num .note{margin-left:auto;font-size:19px;color:#9AA7B4;text-align:right;line-height:1.5}
+</style>
+</head>
+<body>
+  <h2>不只是发现，更要<span>报得准</span></h2>
+  <div class="sub">R5 上下文降噪：路径白名单 + 速率限制</div>
+  <div class="row">
+    <div class="card">
+      <b>路径白名单</b>
+      <p>临时目录、下载目录、缓存目录<br>属开发高噪声区，直接放行<br><span style="color:#6B7785;font-size:19px">%TEMP% · Downloads · INetCache</span></p>
+    </div>
+    <div class="card">
+      <b>速率限制</b>
+      <p>同一程序或同一目录，5 分钟内<br>超过 10 次 → 自动静默<br><span style="color:#6B7785;font-size:19px">只保留一条低危汇总</span></p>
+    </div>
+    <div class="card" style="border-color:#C17A45">
+      <b>零容忍保留</b>
+      <p>开机启动项、计划任务目录<br>落盘仍逐条告警<br><span style="color:#6B7785;font-size:19px">降噪不削弱关键检测面</span></p>
+    </div>
+  </div>
+  <div class="num">
+    <div class="k">D:\Temp 落盘告警（10 分钟）</div>
+    <div class="v">51 <em>→</em> 0</div>
+    <div class="to">误报率 89% → 0%</div>
+    <div class="note">同机实测：20 分钟内 1,150 次<br>临时目录落盘被放行，Startup 仍告警</div>
+  </div>
+</body>
+</html>

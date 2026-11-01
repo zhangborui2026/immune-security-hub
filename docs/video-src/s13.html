@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
+     padding:80px 140px;display:flex;flex-direction:column;overflow:hidden}
+.kicker{font-size:22px;letter-spacing:6px;color:#C17A45;font-weight:700;margin-bottom:18px}
+h2{font-size:52px;font-weight:800;line-height:1.25}
+h2 em{font-style:normal;color:#C17A45}
+.sub{font-size:23px;color:#6B7785;margin-top:16px}
+.mid{display:flex;gap:32px;margin-top:40px}
+.col{flex:1}
+.card{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:14px;padding:24px 26px;margin-bottom:20px}
+.card .t{font-size:21px;font-weight:800;color:#1F2933}
+.card .d{font-size:18px;color:#4A5661;line-height:1.75;margin-top:10px}
+.card .d code{font-family:Consolas,monospace;font-size:17px;background:#F0E8DC;padding:1px 6px;border-radius:4px;color:#8A4B22}
+.hl{border-color:#2F7068;background:#E9F3F0}
+.warn{border-color:#C17A45;background:#FBEFE6}
+.stat{display:flex;gap:14px;margin-top:4px}
+.stat div{flex:1;text-align:center;background:#1F2933;border-radius:12px;padding:16px 10px}
+.stat .n{font-size:34px;font-weight:800;color:#C17A45;line-height:1}
+.stat .l{font-size:15px;color:#D8CFC2;margin-top:8px}
+</style>
+</head>
+<body>
+  <div class="kicker">工 程 化 · 一 次 翻 车</div>
+  <h2>测试抓出一个<em>永远匹配不上</em>的规则</h2>
+  <div class="sub">有人问："单元测试呢？" —— 于是补了 33 个用例，红了 1 条，牵出 1 个真实盲区</div>
+
+  <div class="mid">
+    <div class="col">
+      <div class="card warn">
+        <div class="t">① Bug 本身</div>
+        <div class="d">R16 的 IFEO 劫持正则多了一个转义括号：<br>
+          <code>\\(Image File Execution Options\\)</code><br>
+          应为 <code>\\Image File Execution Options\\</code><br>
+          → <strong>IFEO\&lt;程序&gt;\Debugger 劫持检测，一直是瞎的</strong></div>
+      </div>
+      <div class="card hl">
+        <div class="t">② 怎么补：源码提取法</div>
+        <div class="d">从源码文本截取函数定义，在测试作用域 dot-source：<br>
+          <strong>不执行生产脚本 / 不加测试接缝 / 生产代码 0 改动</strong><br>
+          因为代码一个字节没变，<strong>行为等价是构造性保证</strong>，不是抽样验证</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card">
+        <div class="t">③ 一个主动放弃</div>
+        <div class="d"><code>Wallpaper-Guard</code> 每 2 分钟运行、依赖系统状态。<br>
+          为它补测试：覆盖率 +2 个点；<br>
+          风险：动一台<strong>已交卷</strong>的机器。<br>
+          <strong>→ 不做，写进"诚实清单"</strong></div>
+      </div>
+      <div class="stat">
+        <div><div class="n">62</div><div class="l">测试全绿<br>（53 → 62）</div></div>
+        <div><div class="n">0</div><div class="l">生产代码<br>改动文件</div></div>
+        <div><div class="n">1</div><div class="l">真实规则 Bug<br>被抓出</div></div>
+        <div><div class="n">2%</div><div class="l">主动放弃的<br>覆盖率</div></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

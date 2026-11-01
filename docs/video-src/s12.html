@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
+     padding:86px 140px;overflow:hidden;display:flex;flex-direction:column}
+h2{font-size:52px;font-weight:800;margin-bottom:14px}
+h2 span{color:#C17A45}
+.sub{font-size:24px;color:#6B7785;margin-bottom:44px}
+.cards{display:flex;gap:28px}
+.c{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:30px 26px;text-align:center}
+.c .n{font-size:62px;font-weight:800;color:#C17A45;line-height:1}
+.c .l{font-size:21px;color:#1F2933;margin-top:14px;font-weight:700}
+.c .d{font-size:17px;color:#6B7785;margin-top:10px;line-height:1.5}
+.line{margin-top:44px;background:#1F2933;border-radius:16px;padding:28px 36px}
+.line .t{font-size:23px;color:#F3EDE4;line-height:1.7}
+.line .t b{color:#C17A45}
+.tag{display:inline-block;margin-top:16px;font-family:Consolas,monospace;font-size:19px;color:#8FC48A}
+</style>
+</head>
+<body>
+  <h2>能跑，还要<span>能证明</span></h2>
+  <div class="sub">把检测逻辑拆成纯函数，用回归测试锁住行为</div>
+  <div class="cards">
+    <div class="c"><div class="n">16</div><div class="l">检测规则</div><div class="d">R1–R16<br>覆盖 22 项 ATT&amp;CK 技术</div></div>
+    <div class="c"><div class="n">12</div><div class="l">内置自测</div><div class="d">合成事件<br>无需 Sysmon 即可验证</div></div>
+    <div class="c"><div class="n">23</div><div class="l">Pester 用例</div><div class="d">正反样例 / 白名单压制<br>降噪 / 速率限制</div></div>
+    <div class="c"><div class="n">0</div><div class="l">真机告警</div><div class="d">10 分钟窗口<br>2,000 条事件</div></div>
+  </div>
+  <div class="line">
+    <div class="t">测试还抓出一个<b>真实缺陷</b>：R5 白名单原来用"当前用户绝对路径"，<b>换台机器就失效</b> —— 已改为路径模式匹配。</div>
+    <div class="tag">Passed: 23 / Failed: 0 · SelfTest: 12 / 12</div>
+  </div>
+</body>
+</html>

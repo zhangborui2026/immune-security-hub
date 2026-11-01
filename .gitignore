@@ -36,7 +36,11 @@ tools/*
 !tools/*.ps1
 
 # 作品介绍（本地交付物，不入库）
-Aegis-Immune-作品介绍.*
+# 作品介绍：成品不入库，但保留 HTML/MD 源（可重建 PDF）
+Aegis-Immune-作品介绍.pdf
+Aegis-Immune-作品介绍.docx
+!Aegis-Immune-作品介绍.html
+!Aegis-Immune-作品介绍.md
 
 # logo 预览临时文件
 assets/_*

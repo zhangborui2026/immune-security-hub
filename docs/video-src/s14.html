@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
+     padding:72px 110px;display:flex;flex-direction:column;overflow:hidden}
+.kicker{font-size:21px;letter-spacing:6px;color:#C17A45;font-weight:700;margin-bottom:14px}
+h2{font-size:46px;font-weight:800}
+h2 em{font-style:normal;color:#C17A45}
+.sub{font-size:21px;color:#6B7785;margin-top:12px}
+.mid{display:flex;gap:28px;margin-top:30px;align-items:flex-start}
+.shot{width:1180px;border:2px solid #D8CBB8;border-radius:12px;overflow:hidden;background:#fff}
+.shot img{width:100%;display:block}
+.right{flex:1}
+.card{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.card.co{border-color:#C17A45}
+.card.te{border-color:#2F7068;background:#E9F3F0}
+.card .t{font-size:17px;font-weight:800;margin-bottom:8px}
+.card .d{font-size:15px;line-height:1.7;color:#4A5661}
+.foot{margin-top:20px;font-size:19px;color:#6B7785}
+.foot b{color:#C17A45}
+</style>
+</head>
+<body>
+  <div class="kicker">不 是 演 示 数 据</div>
+  <h2>实测：我自己<em>执行了一次 IFEO 劫持</em></h2>
+  <div class="sub">2026-11-01 12:06 · 本机真实操作 · 控制台告警原文</div>
+
+  <div class="mid">
+    <div class="shot"><img src="console-r16-alert.png" alt="console alert"></div>
+    <div class="right">
+      <div class="card co">
+        <div class="t" style="color:#C17A45">① 攻击动作</div>
+        <div class="d">reg add …\Image File Execution Options\sethc.exe<br>/v Debugger /d cmd.exe</div>
+      </div>
+      <div class="card">
+        <div class="t">② Defender 先报</div>
+        <div class="d">安全中心弹「发现威胁」——第一层防御生效</div>
+      </div>
+      <div class="card te">
+        <div class="t" style="color:#2F7068">③ Aegis 独立捕获</div>
+        <div class="d">Sysmon EventID 13 → R16 命中 → HIGH 告警落日志</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">顺手抓出两个真 bug：Sysmon 未采 IFEO（R16 分支成死代码）· 白名单加载方式错误（从未生效）—— 均已修复</div>
+</body>
+</html>
