@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "90274d0e520a900802704fcb0443c934586eadb3",
-    "generated_at":  "2026-11-01T12:45:06+08:00",
+    "commit":  "5391919244dbf256edfefd0fd08ecdbdad4cd445",
+    "generated_at":  "2026-11-01T12:46:49+08:00",
     "algorithm":  "SHA256",
-    "file_count":  128,
+    "file_count":  132,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -318,6 +318,16 @@
                       "sha256":  "39B2A015588414FF2E4AA82AF6AE0EF08ED15FC0B49FBC1D843BDF292D57C225"
                   },
                   {
+                      "path":  "docs/AI-CAP-receipts.jsonl",
+                      "size":  2511,
+                      "sha256":  "73358E7B9F7B258793553168720342B10D7DDB979DD7BFB8F5C0AE8FE8C4FECD"
+                  },
+                  {
+                      "path":  "docs/AI-CAP-v1.0.md",
+                      "size":  7603,
+                      "sha256":  "B99D44BAAB80A08E5075FC91CF0A245973ADD00C661F89F2F61787C5295B2787"
+                  },
+                  {
                       "path":  "docs/AI-协作安全边界.md",
                       "size":  3579,
                       "sha256":  "431E68C62CE6263B88AABB169C321B93CEB98098D7A4E78C7B6691769D8CB7FC"
@@ -466,6 +476,16 @@
                       "path":  "driver/src/AegisFilter.inf",
                       "size":  1669,
                       "sha256":  "4E37437C5D0859AC4DEE1A0E30650F0234E069BFF672A134DA1D6F2EE3298AEA"
+                  },
+                  {
+                      "path":  "schemas/ai-cap-v1-action.schema.json",
+                      "size":  2178,
+                      "sha256":  "124534C20E4141FBB45BF607E7161E95277DEAFD46B2D849B4C4063EB4A8CAD9"
+                  },
+                  {
+                      "path":  "schemas/ai-cap-v1-receipt.schema.json",
+                      "size":  2658,
+                      "sha256":  "E96CE08EBF2981E936030CEF425E4B07F7DCCAC60CCC0AD15CD44EDF5222912F"
                   },
                   {
                       "path":  "server/.gitignore",
