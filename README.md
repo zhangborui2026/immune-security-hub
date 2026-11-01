@@ -233,6 +233,10 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 > 上图来自 Web 控制台「事件驱动告警」原始截图；上方四条 R2 为**修复白名单加载前**的自我噪声。
 
+**噪声清零（同一台机器、同一条命令）**：修复白名单后，20 分钟窗口采集 2,000 条事件、**命中 0 条告警**、免疫压制 **1,505 条**自我噪声。
+
+![噪声清零](docs/images/console-noise-zero.png)
+
 **这次实测抓出两个真 bug**：① Sysmon 未采集 `Image File Execution Options` → R16 的 IFEO 分支是死代码；② `Load-Immunity.ps1` 是函数库，检测器却用 `&` 直接调用（不返回值）→ **免疫白名单从未生效**。两处均已修复：补齐采集后 R16 实测命中；修复加载后单次检测**压制 1,396 条自我噪声、0 误报**。
 
 ## 🐞 工程化的一次真实翻车（诚实记录）
