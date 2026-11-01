@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "b020afb4c9f840a26ed1b0a1f27c925c31843f3e",
-    "generated_at":  "2026-11-01T13:26:00+08:00",
+    "commit":  "250f9042bb535794b9d4d9a48e279983818d1761",
+    "generated_at":  "2026-11-01T13:34:50+08:00",
     "algorithm":  "SHA256",
     "file_count":  134,
     "excluded":  [
@@ -69,13 +69,13 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  923274,
-                      "sha256":  "8786A418B0BA5458AE417B822BB245F37E5B50E2C5D23972BBDE5F2089D215BD"
+                      "size":  927087,
+                      "sha256":  "4F8038B4ED4002658C584502EDC4D1311EC0CD1F28671A392F0A541229E52B98"
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  17417,
-                      "sha256":  "26EE0ADEBBEE9247364C6BC030B242EA96F7DBB15194D396725A07428535676D"
+                      "size":  17423,
+                      "sha256":  "A88F448265051232F046E3DE021E710E92216EFD3EE6D35706ADABA6AF2E6D9E"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  22545,
-                      "sha256":  "5A7C76427F402B991E4B1164AC748F3A328BAE0BF532CDE7F7A3FB81F11E8880"
+                      "size":  23996,
+                      "sha256":  "0E0B16D586981B0528015503950FAB59AA8C6A6F8A628982DB6B936A0D2A7920"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -454,8 +454,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  30852,
-                      "sha256":  "D40DD55B81B455AE2DC818F03BA8CC7F023624B59DD28F9A878CE658B4315A51"
+                      "size":  33287,
+                      "sha256":  "AF90EDC5B47DC54BDF70F5DE0944681D1CA81D579D083B0D346E30EFDF5FDD39"
                   },
                   {
                       "path":  "driver/README.md",
