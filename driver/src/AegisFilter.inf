@@ -1,0 +1,52 @@
+; AegisFilter.inf —— 微过滤驱动安装信息（阶段三 M2）
+; 安装：pnputil /add-driver AegisFilter.inf /install   （需已签名或在 testsigning 模式下）
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = "ActivityMonitor"
+ClassGuid   = {b86dff51-a31e-4bac-b3cf-e8cfe75c9fc2}
+Provider    = %ProviderName%
+CatalogFile = AegisFilter.cat
+DriverVer   = 11/01/2026,3.0.0.0
+
+[DestinationDirs]
+DefaultDestDir = 12
+AegisFilter.DriverFiles = 12
+
+[DefaultInstall]
+OptionDescrition = %ServiceDescription%
+CopyFiles        = AegisFilter.DriverFiles
+
+[DefaultInstall.Services]
+AddService = AegisFilter,%SPSVCINST_ASSOCSERVICE%,AegisFilter.Service
+
+[AegisFilter.Service]
+DisplayName    = %ServiceName%
+Description    = %ServiceDescription%
+ServiceBinary  = %12%\AegisFilter.sys
+ServiceType    = 2            ; SERVICE_FILE_SYSTEM_DRIVER
+StartType      = 1            ; SERVICE_SYSTEM_START（minifilter 建议 3=demand 便于调试）
+ErrorControl   = 1
+LoadOrderGroup = "FSFilter Activity Monitor"
+AddReg         = AegisFilter.AddRegistry
+
+[AegisFilter.AddRegistry]
+HKR,,"SupportedFeatures",0x00010001,0x3
+HKR,"Instances","DefaultInstance",0x00000000,"Aegis Instance"
+HKR,"Instances\Aegis Instance","Altitude",0x00000000,"385100"
+HKR,"Instances\Aegis Instance","Flags",0x00010001,0x0
+
+[AegisFilter.DriverFiles]
+AegisFilter.sys,,,0x00004000
+
+[SourceDisksFiles]
+AegisFilter.sys = 1,,
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[Strings]
+ProviderName       = "Aegis-Immune Project"
+ServiceName        = "AegisFilter"
+ServiceDescription = "Aegis-Immune minifilter: policy-based pre-execution blocking"
+DiskName           = "Aegis-Immune Driver Installation Disk"

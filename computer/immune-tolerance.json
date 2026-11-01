@@ -179,5 +179,8 @@
                              "winlogon",
                              "lsass",
                              "services"
-                         ]
+                         ],
+    "cmdlinePatterns":  [
+                            "-File\\s+\"?C:\\\\Ops\\\\"
+                        ]
 }

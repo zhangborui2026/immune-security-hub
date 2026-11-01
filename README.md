@@ -209,14 +209,14 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 # 内置自测（12 个合成事件，无需 Sysmon）
 computer\Sysmon-Collector.ps1 -SelfTest
 
-# Pester 套件（23 个用例：R1–R16 正反样例 / 白名单压制 / R5 上下文白名单 / 速率限制）
+# Pester 套件（23 个用例：R1–R19 正反样例 / 白名单压制 / R5 上下文白名单 / 速率限制）
 tests\Run-Tests.ps1 -Detailed
 ```
 
 | 套件 | 用例数 | 状态 |
 | :--- | ---: | :--- |
-| `-SelfTest` | 12 | ✅ 全通过 |
-| Pester | 23 | ✅ 全通过 |
+| `-SelfTest` | 16 | ✅ 全通过 |
+| Pester | 29 | ✅ 全通过 |
 ## 🚧 第三方组件软禁（Confine）
 
 对"卸载后仍留驻"的第三方安全/清理类组件（自启动、常驻服务、改写壁纸、联网推送），提供**保留功能、切断能力**的软禁方案：
@@ -229,6 +229,28 @@ tests\Run-Tests.ps1 -Detailed
 | **壁纸守卫** | `computer/Wallpaper-Guard.ps1` + 计划任务 `AegisWallpaperGuard`（每 2 分钟） | 壁纸被改回第三方推广路径即自动恢复并记日志 |
 
 所有操作先备份到 `C:\Ops\quarantine\360-remnants\<时间戳>\`，附完整回滚命令；变更记录写入 `C:\Logs\360-confine_*.log`。
+## 🧩 内核级路线（阶段三）
+
+用户态体系只能"事后发现"，对手的第一选择是让检测器看不见（直接系统调用、进程镂空、关闭 ETW）。
+阶段三分两步走，**只把验证过的写成"已完成"**：
+
+| 里程碑 | 内容 | 状态 |
+| :--- | :--- | :--- |
+| M0 | 可行性评估（工具链/签名/虚拟化） | ✅ 完成 → 本机无 WDK、CPU 虚拟化关闭、无 EV 证书 |
+| **M1** | **注入与篡改检测**：Sysmon 8/10/25 + R17–R19 | ✅ 完成，自测 16/16、Pester 29/29 |
+| M2 | 驱动工程骨架（minifilter + 进程回调 + 通信协议） | 🟡 代码就绪，**未编译** |
+| M3 | 编译/签名/加载验证 + Driver Verifier | ⬜ 阻塞于 WDK 与 EV 证书 |
+
+详见 [`docs/Stage3-Kernel-Roadmap.md`](docs/Stage3-Kernel-Roadmap.md) 与 [`driver/README.md`](driver/README.md)。
+
+## 📦 供应链完整性（SBOM）
+
+```powershell
+tools\New-Sbom.ps1 -Mode New      # 生成 sbom.json（103 文件 SHA-256 + 依赖清单）
+tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
+```
+
+实测结果：**103/103 一致，0 篡改、0 缺失**。零第三方运行时依赖（PowerShell 5.1 + .NET；控制台用 Python 标准库）。
 ## 🙏 致谢
 
 **特别致谢：杭州深度求索人工智能基础技术研究有限公司。**

@@ -2,6 +2,34 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.4.0] - 2026-11-01
+
+### 新增（阶段三 M1：注入与篡改检测）
+- **Sysmon 采集扩容**：新增 `CreateRemoteThread`(ID 8)、`ProcessAccess`(ID 10，仅 lsass)、`ProcessTampering`(ID 25)，配置已热应用（`Configuration updated.`）。
+- **R17 远程线程注入**（T1055.002）：来源≠目标，目标为高价值进程或来源来自临时目录即告警。
+- **R18 lsass 内存访问**（T1003.001）：排除系统组件正常访问，按 `GrantedAccess` 读取权限位判定。
+- **R19 进程篡改**（T1055.012）：识别影像替换 / 镂空（hempaderping）。
+- 规则总数 **15 → 19**；ATT&CK 技术 **21 → 23 项**。
+
+### 新增（阶段三 M2：内核驱动工程骨架）
+- `driver/` —— minifilter（Create 前置阻断）+ 进程内核回调 + 通信端口协议 + INF + `build.ps1`。
+- `docs/Stage3-Kernel-Roadmap.md` —— M0–M4 路线图、可行性评估、DoD、风险与答辩口径。
+- **诚实标注**：本机无 VS/WDK/签名证书，驱动**未编译**，不计入"已实现"能力。
+
+### 新增（供应链完整性）
+- `tools/New-Sbom.ps1` —— 生成 `sbom.json`（103 个受控文件的 SHA-256 + 依赖清单）并支持 `-Mode Verify` 校验。
+- 实测：**103/103 一致，0 篡改、0 缺失**。
+
+### 修复
+- **自我噪音**：`-WindowStyle Hidden -File C:\Ops\...` 自调用触发 R2，已加入免疫耐受 `cmdlinePatterns`。
+- SBOM 中文路径乱码：git 输出改用 `ProcessStartInfo` + UTF-8 显式解码；JSON 读取显式 `-Encoding UTF8`。
+
+### 测试
+| 套件 | 结果 |
+| :--- | :--- |
+| 内置自测 `-SelfTest` | **16 / 16** |
+| Pester | **29 / 29** |
+| SBOM 校验 | **103 / 103** |
 ## [v1.3.7] - 2026-11-01
 
 ### 变更（游击战战术按红队复盘加固）

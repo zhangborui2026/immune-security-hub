@@ -204,3 +204,48 @@ Describe '速率限制（防刷屏）' {
         $summaries | Should Be 1
     }
 }
+
+Describe '注入与篡改检测（R17–R19）' {
+
+    It 'R17：临时目录进程向 lsass 注入远程线程应命中' {
+        $ev = New-Ev -Image 'C:\Users\u\AppData\Local\Temp\x.exe'
+        Add-Member -InputObject $ev -NotePropertyName SourceImage -NotePropertyValue 'C:\Users\u\AppData\Local\Temp\x.exe' -Force
+        Add-Member -InputObject $ev -NotePropertyName TargetImage -NotePropertyValue 'C:\Windows\System32\lsass.exe' -Force
+        ((Get-RuleIds $ev $noImmune) -contains 'R17') | Should Be $true
+    }
+
+    It 'R17：系统组件之间不告警' {
+        $ev = New-Ev -Image 'C:\Windows\System32\svchost.exe'
+        Add-Member -InputObject $ev -NotePropertyName SourceImage -NotePropertyValue 'C:\Windows\System32\svchost.exe' -Force
+        Add-Member -InputObject $ev -NotePropertyName TargetImage -NotePropertyValue 'C:\Windows\System32\svchost.exe' -Force
+        ((Get-RuleIds $ev $noImmune) -notcontains 'R17') | Should Be $true
+    }
+
+    It 'R18：非系统进程读取 lsass 内存应命中' {
+        $ev = New-Ev -Image 'C:\Users\u\a.exe'
+        Add-Member -InputObject $ev -NotePropertyName SourceImage -NotePropertyValue 'C:\Users\u\a.exe' -Force
+        Add-Member -InputObject $ev -NotePropertyName TargetImage -NotePropertyValue 'C:\Windows\System32\lsass.exe' -Force
+        Add-Member -InputObject $ev -NotePropertyName GrantedAccess -NotePropertyValue '0x1410' -Force
+        ((Get-RuleIds $ev $noImmune) -contains 'R18') | Should Be $true
+    }
+
+    It 'R18：系统服务访问 lsass 不告警' {
+        $ev = New-Ev -Image 'C:\Windows\System32\svchost.exe'
+        Add-Member -InputObject $ev -NotePropertyName SourceImage -NotePropertyValue 'C:\Windows\System32\svchost.exe' -Force
+        Add-Member -InputObject $ev -NotePropertyName TargetImage -NotePropertyValue 'C:\Windows\System32\lsass.exe' -Force
+        Add-Member -InputObject $ev -NotePropertyName GrantedAccess -NotePropertyValue '0x1410' -Force
+        ((Get-RuleIds $ev $noImmune) -notcontains 'R18') | Should Be $true
+    }
+
+    It 'R19：进程映像被替换应命中' {
+        $ev = New-Ev -Image 'C:\Windows\explorer.exe'
+        Add-Member -InputObject $ev -NotePropertyName TamperType -NotePropertyValue 'Image is replaced' -Force
+        ((Get-RuleIds $ev $noImmune) -contains 'R19') | Should Be $true
+    }
+
+    It 'R19：普通进程创建不告警' {
+        $ev = New-Ev -Image 'C:\Windows\System32\notepad.exe'
+        Add-Member -InputObject $ev -NotePropertyName TamperType -NotePropertyValue '' -Force
+        ((Get-RuleIds $ev $noImmune) -notcontains 'R19') | Should Be $true
+    }
+}

@@ -351,6 +351,55 @@ $script:Rules = @(
         }
         detail = { param($e) "注册表自启动项被写入：$($e.TargetObject)" }
     }
+    @{
+        id = 'R17'; level = 'high'; technique = 'T1055.002'
+        name = '远程线程注入'
+        test = {
+            param($e)
+            $src = [string]$e.SourceImage
+            $tgt = [string]$e.TargetImage
+            if (-not $src -or -not $tgt) { return $false }
+            # 排除"同映像自注入"与系统调试类场景
+            if ($src -ieq $tgt) { return $false }
+            if ($src -match '(?i)\\(System32|SysWOW64)\\(csrss|services|lsass|smss|wininit|svchost)\.exe$') { return $false }
+            # 目标为高价值进程或来源为临时目录，视为高危
+            $highValue = $tgt -match '(?i)\\(lsass|winlogon|services|csrss)\.exe$'
+            $fromTemp = $src -match '(?i)(\\Temp\\|\\Downloads\\|\\AppData\\Local\\Temp\\)'
+            return [bool]($highValue -or $fromTemp)
+        }
+        detail = { param($e) "远程线程：$([System.IO.Path]::GetFileName($e.SourceImage)) → $([System.IO.Path]::GetFileName($e.TargetImage))" }
+    },
+    @{
+        id = 'R18'; level = 'high'; technique = 'T1003.001'
+        name = 'lsass 内存访问'
+        test = {
+            param($e)
+            $tgt = [string]$e.TargetImage
+            if (-not $tgt) { return $false }
+            if ($tgt -notmatch '(?i)\\lsass\.exe$') { return $false }
+            $src = [string]$e.SourceImage
+            # 系统组件对 lsass 的正常访问放行
+            if ($src -match '(?i)\\(System32|SysWOW64)\\(svchost|MsMpEng|csrss|services|wininit|lsm|wmiprvse)\.exe$') { return $false }
+            if ($src -match '(?i)\\Windows Defender\\') { return $false }
+            $acc = [string]$e.GrantedAccess
+            # 含读取/查询权限（0x10 / 0x410 / 0x1410 / 0x1F0FFF 等）才视为可疑
+            if ($acc -match '(?i)(0x10$|0x410|0x1410|0x1F0FFF|0x1FFFFF|0x1010)') { return $true }
+            return $false
+        }
+        detail = { param($e) "可疑进程访问 lsass：$([System.IO.Path]::GetFileName($e.SourceImage)) GrantedAccess=$($e.GrantedAccess)" }
+    },
+    @{
+        id = 'R19'; level = 'high'; technique = 'T1055.012'
+        name = '进程篡改（Process Tampering）'
+        test = {
+            param($e)
+            $tt = [string]$e.TamperType
+            if (-not $tt) { return $false }
+            # Sysmon EventID 25 的 Type 字段：Image is replaced / Image is locked for access
+            return [bool]($tt -match '(?i)(replaced|locked for access|herpaderping|hollowing)')
+        }
+        detail = { param($e) "进程映像被篡改：$([System.IO.Path]::GetFileName($e.Image)) Type=$($e.TamperType)" }
+    }
 )
 function Invoke-RuleEngine {
     <# 对一个标准化事件跑全部规则，返回命中列表。 #>
@@ -419,6 +468,12 @@ function ConvertFrom-SysmonEvent {
         ParentProcessId = $h['ParentProcessId']
         TargetFilename  = $h['TargetFilename']
         TargetObject    = $h['TargetObject']
+        # 阶段三 M1：注入 / lsass 访问 / 进程篡改 相关字段
+        SourceImage     = $h['SourceImage']
+        TargetImage     = $h['TargetImage']
+        GrantedAccess   = $h['GrantedAccess']
+        CallTrace       = $h['CallTrace']
+        TamperType      = $h['Type']
         ImageLoaded     = $h['ImageLoaded']
         DestinationIp   = $h['DestinationIp']
         DestinationPort = $h['DestinationPort']
@@ -563,7 +618,7 @@ function Invoke-Follow {
             if ($poll % 30 -eq 0) { $immune = Get-ImmuneTolerance }   # 每 ~60s 刷新白名单
             $recs = @()
             try {
-                $recs = @(Get-WinEvent -FilterHashtable @{ LogName = $script:Channel; Id = 1, 3, 11, 13, 22 } -MaxEvents 200 -ErrorAction Stop |
+                $recs = @(Get-WinEvent -FilterHashtable @{ LogName = $script:Channel; Id = 1, 3, 8, 10, 11, 13, 22, 25 } -MaxEvents 200 -ErrorAction Stop |
                         Where-Object { $_.RecordId -gt $lastRecordId } |
                         Sort-Object RecordId)
             } catch {
@@ -613,6 +668,10 @@ function Invoke-SelfTest {
         @{ name = '注册表 Run 键写入（应命中 R16）'; expect = 'R16'; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetObject = 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\Updater' } },
         @{ name = 'Winlogon Shell 篡改（应命中 R16）'; expect = 'R16'; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetObject = 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\Shell' } },
         @{ name = '普通注册表写入（不应命中）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; TargetObject = 'HKLM\SOFTWARE\Contoso\Settings\Theme' } }
+        @{ name = '远程线程注入到 lsass（应命中 R17）'; expect = 'R17'; ev = [pscustomobject]@{ TimeCreated = Get-Date; SourceImage = 'C:\Users\u\AppData\Local\Temp\x.exe'; TargetImage = 'C:\Windows\System32\lsass.exe' } },
+        @{ name = '可疑进程读取 lsass（应命中 R18）'; expect = 'R18'; ev = [pscustomobject]@{ TimeCreated = Get-Date; SourceImage = 'C:\Users\u\a.exe'; TargetImage = 'C:\Windows\System32\lsass.exe'; GrantedAccess = '0x1410' } },
+        @{ name = '进程映像被替换（应命中 R19）'; expect = 'R19'; ev = [pscustomobject]@{ TimeCreated = Get-Date; Image = 'C:\Windows\explorer.exe'; TamperType = 'Image is replaced' } },
+        @{ name = '系统组件访问 lsass（不应命中）'; expect = ''; ev = [pscustomobject]@{ TimeCreated = Get-Date; SourceImage = 'C:\Windows\System32\svchost.exe'; TargetImage = 'C:\Windows\System32\lsass.exe'; GrantedAccess = '0x1410' } }
     )
 
     $pass = 0; $fail = 0
