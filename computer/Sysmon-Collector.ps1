@@ -148,7 +148,7 @@ $script:RateMuted = @{}
 function Get-R16Pattern {
     # 注册表自启动位置（T1547.001）：Run/RunOnce、Winlogon 的 Shell/Userinit/Notify、
     # Explorer\Run 策略项、IFEO Debugger 劫持
-    return '(?i)(\\CurrentVersion\\Run(Once)?\\|\\Winlogon\\(Shell|Userinit|Notify)($|\\)|\\(Explorer\\Run|Policies\\Explorer\\Run)\\|\\(Image File Execution Options\\)\\[^\\]+\\Debugger)'
+    return '(?i)(\\CurrentVersion\\Run(Once)?\\|\\Winlogon\\(Shell|Userinit|Notify)($|\\)|\\(Explorer\\Run|Policies\\Explorer\\Run)\\|\\Image File Execution Options\\[^\\]+\\Debugger)'
 }
 # ── 检测规则（明文正则，便于审计与维护）──────────────────────────────────────
 # 说明：规则中的特征串（如凭据转储工具名、下载执行函数名）是"检测目标"，不是"执行动作"。
@@ -401,6 +401,14 @@ $script:Rules = @(
         detail = { param($e) "进程映像被篡改：$([System.IO.Path]::GetFileName($e.Image)) Type=$($e.TamperType)" }
     }
 )
+function ConvertFrom-SysmonEvent {
+    <# 薄包装：从 EventRecord 解析 XML 后交给纯函数。 #>
+    param([System.Diagnostics.Eventing.Reader.EventRecord]$Record)
+    $x = [xml]$Record.ToXml()
+    $h = @{}
+    foreach ($d in $x.Event.EventData.Data) { $h[[string]$d.Name] = [string]$d.'#text' }
+    return ConvertFrom-SysmonEventData -Data $h -TimeCreated $Record.TimeCreated -EventId $Record.Id
+}
 function Invoke-RuleEngine {
     <# 对一个标准化事件跑全部规则，返回命中列表。 #>
     param($Event, $Immune)
@@ -442,11 +450,18 @@ function Invoke-RuleEngine {
 }
 
 # ---------------------------------------------------------------- 事件标准化
-function ConvertFrom-SysmonEvent {
-    param([System.Diagnostics.Eventing.Reader.EventRecord]$Record)
-    $x = [xml]$Record.ToXml()
-    $h = @{}
-    foreach ($d in $x.Event.EventData.Data) { $h[[string]$d.Name] = [string]$d.'#text' }
+function ConvertFrom-SysmonEventData {
+    <#
+      纯函数：把 Sysmon 事件字段表标准化为内部对象。
+      与 EventRecord 解耦，便于单元测试（不依赖真实事件日志）。
+    #>
+    param(
+        [hashtable]$Data,
+        $TimeCreated,
+        [int]$EventId
+    )
+    $h = $Data
+    if ($null -eq $h) { $h = @{} }
 
     # 命令行分级：CmdScan 只取前 400 字符用于规则判定（避免"脚本正文里出现关键字"的误报）；
     # 存储时截断到 600 字符，避免告警日志膨胀。
@@ -455,8 +470,8 @@ function ConvertFrom-SysmonEvent {
     $cmdStore = if ($cmd.Length -gt 600) { $cmd.Substring(0, 600) + '...[truncated]' } else { $cmd }
 
     return [pscustomobject]@{
-        TimeCreated     = $Record.TimeCreated
-        EventId         = $Record.Id
+        TimeCreated     = $TimeCreated
+        EventId         = $EventId
         Image           = $h['Image']
         CommandLine     = $cmdStore
         CmdScan         = $cmdScan

@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.1",
-    "commit":  "e24aad05a454cffc7ddbd2140458499aceec4cea",
-    "generated_at":  "2026-11-01T11:13:37+08:00",
+    "version":  "v1.4.2",
+    "commit":  "901b401cd4257b977a464be47e4e21bda870213a",
+    "generated_at":  "2026-11-01T11:17:41+08:00",
     "algorithm":  "SHA256",
-    "file_count":  119,
+    "file_count":  120,
     "dependencies":  [
                          {
                              "name":  "PowerShell",
@@ -70,8 +70,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  11944,
-                      "sha256":  "6F32DD3A9F693B2E1CBEEF8F2E36A37E2A01F8C05D6386E069A2482B9DBC4332"
+                      "size":  13183,
+                      "sha256":  "DC42646BEAF8EB138FC673D27F74738E3539CC4F07757186FFEC2FE66574FA49"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -115,8 +115,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  18613,
-                      "sha256":  "74A28F707ACD3F28973BBAAC34119789BC5AF46DA71ABB8E13B63837674028DA"
+                      "size":  18638,
+                      "sha256":  "D06C7444FF1FF3468EDAF6F420A472F8D2DE3B7851B5AB8306A30ECC087FACE7"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -275,8 +275,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  36010,
-                      "sha256":  "A65DD92873F824C75F6D33E00FE6E1BBFDECFFE2A349E18741052B08947A78DB"
+                      "size":  36534,
+                      "sha256":  "8FF339B977ACEEAEF3BF43BA3CFD8CB589871AE207F7D901148D86809A54286C"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -350,8 +350,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  4380,
-                      "sha256":  "F808DF8EE6203D6DCCED67680DF1BCA6F581DA96104D79117F8040328F7C524E"
+                      "size":  6416,
+                      "sha256":  "46866F7EC3112272EE9DD9557475E225B41DBDA98D6602A9639915D2B57A4649"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -362,6 +362,11 @@
                       "path":  "docs/build_pdf.py",
                       "size":  2976,
                       "sha256":  "337E9E661B3CA853F36DB0246E41822EA646719C8A3BD4D6FA46113029E2E47A"
+                  },
+                  {
+                      "path":  "docs/ci/ci-report-latest.md",
+                      "size":  1077,
+                      "sha256":  "D3BAA50696EA9BFB462338862AA9C7098E65411496397482B7057124B5D1AD07"
                   },
                   {
                       "path":  "docs/images/console-crop.png",
@@ -570,8 +575,8 @@
                   },
                   {
                       "path":  "tests/Run-Tests.ps1",
-                      "size":  1994,
-                      "sha256":  "24C6184DD6DD2AB269B4DD4355024D44CBEEE2016B9D13932F8F700DB21F9789"
+                      "size":  2055,
+                      "sha256":  "2FB16CD20CB6EC44D7EF303E4913904F5481FBC6AA61098196A72EDB8FDFFD62"
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",

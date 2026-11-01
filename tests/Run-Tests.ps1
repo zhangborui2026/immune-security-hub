@@ -16,9 +16,9 @@ param([switch]$Detailed)
 
 $ErrorActionPreference = 'Continue'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$tests = Join-Path $here 'Sysmon-Collector.Tests.ps1'
+$tests = @(Get-ChildItem $here -Filter '*.Tests.ps1' | ForEach-Object { $_.FullName })
 
-if (-not (Test-Path $tests)) { throw "找不到测试文件：$tests" }
+if (-not $tests -or $tests.Count -eq 0) { throw '未找到任何 *.Tests.ps1 测试文件' }
 if (-not (Get-Module -ListAvailable Pester)) {
     Write-Host '✗ 未安装 Pester。' -ForegroundColor Red
     Write-Host '  安装：Install-Module Pester -Scope CurrentUser -Force' -ForegroundColor Yellow
@@ -27,7 +27,7 @@ if (-not (Get-Module -ListAvailable Pester)) {
 
 $pester = Get-Module -ListAvailable Pester | Sort-Object Version -Descending | Select-Object -First 1
 Write-Host ('Pester 版本: ' + $pester.Version) -ForegroundColor Cyan
-Write-Host ('测试文件  : ' + $tests) -ForegroundColor DarkGray
+Write-Host ('测试文件  : ' + ( -join ', ')) -ForegroundColor DarkGray
 
 Import-Module Pester -MinimumVersion $pester.Version -Force
 

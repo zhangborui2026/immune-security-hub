@@ -2,6 +2,25 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.4.2] - 2026-11-01
+
+### 新增（单元测试）
+- **`tests/Unit.Tests.ps1`（24 个用例）**：针对单个函数的输入/输出契约，与规则引擎测试互补。
+  - `ConvertFrom-SysmonEventData`：字段映射、CmdScan 400 截断、CommandLine 600 截断与标记、空数据容错
+  - `Test-ImmuneSuppressed`：进程名 / 路径前缀 / 命令行正则三类匹配 + 空事件防误放行
+  - `Get-R16Pattern`：Run / RunOnce / Winlogon(Shell, Userinit) / IFEO Debugger / 普通键不命中
+  - `Test-RateLimited`：**键隔离语义**（不同父进程互不影响）+ 阈值内放行
+  - `Get-ImmuneTolerance`：返回结构契约（三个集合、元素类型）
+- **测试总数 29 → 53**。
+
+### 重构
+- 抽出纯函数 **`ConvertFrom-SysmonEventData`**：把"事件字段表 → 标准化对象"与 `EventRecord` 解耦，
+  使事件标准化逻辑可被单元测试直接验证；`ConvertFrom-SysmonEvent` 退化为薄包装。
+
+### 修复
+- **R16 IFEO 分支正则错误**：`\\(Image File Execution Options\\)` 中多了一个转义括号，
+  导致 `IFEO\<程序>\Debugger` 劫持**永远无法命中**。由新增单元测试发现，已修正为
+  `\\Image File Execution Options\\[^\\]+\\Debugger`。
 ## [v1.4.1] - 2026-11-01
 
 ### 新增（工程化与开源治理补齐）
