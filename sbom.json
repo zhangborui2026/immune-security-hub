@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.2",
-    "commit":  "890deea9dc9c7461e39c0c4f4e067ae057d00512",
-    "generated_at":  "2026-11-01T11:19:42+08:00",
+    "commit":  "e695cff71138c2bfa81e20b435ad7e544d3ccb21",
+    "generated_at":  "2026-11-01T11:20:14+08:00",
     "algorithm":  "SHA256",
-    "file_count":  120,
+    "file_count":  125,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1119,
-                      "sha256":  "57CE633C70ADD9E0599AD7A51661D440CE71DF68632EC61E76135DA1BEAAA1CC"
+                      "size":  1246,
+                      "sha256":  "F56EE5518425C43538900149C7407A0D34CB02A70F9FB1194DB7BD4C82DDB30E"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -586,6 +586,31 @@
                       "path":  "tests/Unit.Tests.ps1",
                       "size":  8534,
                       "sha256":  "71EBB020D67CD92A9F75CAAB82EF7FD24B84260E60400DA6F1F679FF571EA717"
+                  },
+                  {
+                      "path":  "tools/Check-Version.ps1",
+                      "size":  4139,
+                      "sha256":  "43510352A686729D6550F65C3609CEF3A7C983C22D2B1EFC70FBEE25B50842D4"
+                  },
+                  {
+                      "path":  "tools/New-Sbom.ps1",
+                      "size":  7536,
+                      "sha256":  "B1F33008F9F574B70D06488222DADB72D0409960B31FBDDC89E2452C48273AF3"
+                  },
+                  {
+                      "path":  "tools/Run-Local-CI.ps1",
+                      "size":  7939,
+                      "sha256":  "ECBA89A336537656B61804902ECBAA1505649430036B90A8FF687D4124796E7A"
+                  },
+                  {
+                      "path":  "tools/clean-360.ps1",
+                      "size":  5984,
+                      "sha256":  "E1EE54A156317471BBE06B409C9E1A597FC155CBAAD8350FCBD1CB9F95FE6978"
+                  },
+                  {
+                      "path":  "tools/scan-360.ps1",
+                      "size":  9221,
+                      "sha256":  "37E0D260CE9FD5A30571DFB7CFE2FF6C22020A59D3636505F319970CF6C2D7A2"
                   },
                   {
                       "path":  "web/Get-Status.ps1",
