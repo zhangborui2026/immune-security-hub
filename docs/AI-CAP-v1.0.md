@@ -25,6 +25,9 @@ AI-CAP 不讨论"AI 该不该被信任"，只规定**信任如何被工程化地
 | **IAAP v1.0**（Intent Alignment Audit Protocol） | AI 输出是否**偏离人的真实方向**（谄臣效应/意图漂移） | 人的判断（认知层） |
 | **AI-CAP v1.0**（本协议） | AI 提出的**动作**是否越权、是否需人确认、确认是否留痕 | 系统状态（执行层） |
 
+> IAAP 由 **蒋平**（TrueFellow 项目）提出并公开：[jackyjinggit.github.io/TrueFellow](https://jackyjinggit.github.io/TrueFellow/index.html)。
+> 本协议**参考其问题域与分层思路，未使用其协议条款**，二者互补而非衍生。
+
 两者是**一条链上的两段**：IAAP 管"想得对不对"，AI-CAP 管"做得该不该"。
 一个被对齐的 AI 仍可能在正确方向上执行一次不可逆的破坏动作——所以**下游的闸门是必需的**。
 
