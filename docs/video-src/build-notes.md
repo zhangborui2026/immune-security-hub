@@ -94,3 +94,20 @@ arration.md；各场景 HTML 内亦有版式标题可直接对读。
 | v10 | 新增「实弹测试」场景（IFEO 捕获） |
 | v11~v13 | 片尾实名鸣谢卡（三人）；三次追问叙事 |
 | v14 | 新增「自我校准」场景；旁白含三轮追问全过程 |
+## 8. 场景源对照表（重建时按此对应）
+
+| 片段 | 画面来源 | 旁白来源 |
+| :--- | :--- | :--- |
+| seg1–seg7 | `s1.html` … `s7.html` | 早期旁白（未留存原文，按 HTML 文案重录） |
+| seg_meta | `docs/images/immune-network.png`（神经-内分泌-免疫图） | 早期旁白 |
+| seg8 | `s8.html` | 早期旁白 |
+| seg10 | `s10.html` | 早期旁白（上下文降噪） |
+| seg11 | **图片场景**：`docs/images/redteam-paths.png`（无 HTML） | 早期旁白（红队推演） |
+| seg12 | `s12.html` | 早期旁白（可验证性） |
+| seg13 | `s13.html` | `narration.md` §s13 |
+| seg16 | `s16.html` | `narration.md` §s16 |
+| seg14 | `s14.html` | `narration.md` §s14 |
+| seg9b | `s9.html` | `narration.md` §s9b |
+| seg15c | `s15.html` | `narration.md` §s15c |
+
+> 说明：`s11` 无独立 HTML——该场景直接使用红队推演图 PNG 作画面。

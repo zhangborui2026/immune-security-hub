@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "8c70df633ff476ca2dcee8da09297bf77d8d1895",
-    "generated_at":  "2026-11-01T14:41:46+08:00",
+    "commit":  "c573b8ee059ef21da31c540a4b886e897295267a",
+    "generated_at":  "2026-11-01T14:42:19+08:00",
     "algorithm":  "SHA256",
     "file_count":  153,
     "excluded":  [
@@ -469,8 +469,8 @@
                   },
                   {
                       "path":  "docs/video-src/build-notes.md",
-                      "size":  2839,
-                      "sha256":  "1D3AF69902C8C2C90742A0607EBF0A14B6BD80E83721AA1852246A60FA0C30AF"
+                      "size":  3737,
+                      "sha256":  "3A7B1FF87004DB026CC45B34CF8CF02BF8C07B93FFAFEE22978E8D3992AEBBB2"
                   },
                   {
                       "path":  "docs/video-src/narration.md",
