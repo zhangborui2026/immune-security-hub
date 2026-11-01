@@ -79,7 +79,7 @@ Decision = f(Class, Reversibility, BlastRadius, Precedent)
 
 ## 6. 回执格式（Receipt）
 
-每条回执一行 JSON（`docs/AI-CAP-receipts.jsonl`），字段定义见 [`schemas/ai-cap-v1-receipt.schema.json`](../schemas/ai-cap-v1-receipt.schema.json)。
+每条回执一行 JSON（`docs/AI-CAP-receipts.jsonl`，当前 3 条，已用 `tools\AI-CAP-Receipt.ps1 -Mode Verify` 实测通过），字段定义见 [`schemas/ai-cap-v1-receipt.schema.json`](../schemas/ai-cap-v1-receipt.schema.json)。
 
 ```json
 {
@@ -89,15 +89,24 @@ Decision = f(Class, Reversibility, BlastRadius, Precedent)
   "actor": "zhangborui",
   "agent": "deepseek-dsh",
   "action_class": "AC-2",
-  "command": "reg add \"HKLM\\SOFTWARE\\...\\IFEO\\sethc.exe\" /v Debugger /d cmd.exe /f",
+  "command": "reg add \"HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options\\sethc.exe\" /v Debugger /d \"C:\\Windows\\System32\\cmd.exe\" /f",
   "decision": "Confirm",
-  "approval": { "nonce": "a1b2c3", "approved_by": "zhangborui", "approved_at": "2026-11-01T12:05:58+08:00", "ttl_s": 600 },
-  "risk": { "reversibility": "medium", "blast_radius": "host", "precedent": "none" },
-  "rollback": "reg delete \"HKLM\\...\\sethc.exe\" /v Debugger /f",
-  "outcome": "executed",
-  "evidence": "Sysmon EventID 13 ×2；Aegis R16 命中 2 条 HIGH",
-  "prev_hash": "sha256:…",
-  "hash": "sha256:…"
+  "approval": {
+    "nonce": "ifeo-test-r16",
+    "approved_by": "zhangborui",
+    "approved_at": "2026-11-01T12:05:00+08:00",
+    "ttl_s": 600
+  },
+  "risk": {
+    "reversibility": "medium",
+    "blast_radius": "host",
+    "precedent": "none"
+  },
+  "rollback": "reg delete \"HKLM\\...\\Image File Execution Options\\sethc.exe\" /f",
+  "outcome": "rolled_back",
+  "evidence": "Defender 弹「发现威胁」；Sysmon EventID 13 ×2；Aegis R16 命中 2 条 HIGH；reg query 退出码 1（已清除）",
+  "prev_hash": "sha256:2c21df08e7d998f3839524a66e4e8e8fb6f029ad0e2ff64d0543bde41536a536",
+  "hash": "sha256:af0db3df58d87daf17c328a6d1a5bfc6f75c5a28f68c30176238751c926d9ec9"
 }
 ```
 
@@ -131,6 +140,7 @@ Agent 在执行前须提交动作声明，字段定义见 [`schemas/ai-cap-v1-ac
 | 回执 | `docs/AI-CAP-receipts.jsonl`（哈希链） |
 | 回滚 | 每条回执带 `rollback` 字段；本项目另有 Git + 快照兜底 |
 | 审计 | 本文件 + `CHANGELOG.md` + Git 历史三处互证 |
+| **链校验** | `tools\AI-CAP-Receipt.ps1 -Mode Verify`：逐条重算 SHA-256 并校验 prev_hash 衔接，任何一条被改即失败 |
 
 ## 9. 为什么需要它（动机，来自真实事故）
 

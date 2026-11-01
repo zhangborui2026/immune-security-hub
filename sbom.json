@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "5391919244dbf256edfefd0fd08ecdbdad4cd445",
-    "generated_at":  "2026-11-01T12:46:49+08:00",
+    "commit":  "49fe1eab3b718deb7e1f3fca90d116949d2803a7",
+    "generated_at":  "2026-11-01T12:47:19+08:00",
     "algorithm":  "SHA256",
-    "file_count":  132,
+    "file_count":  133,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -324,8 +324,8 @@
                   },
                   {
                       "path":  "docs/AI-CAP-v1.0.md",
-                      "size":  7603,
-                      "sha256":  "B99D44BAAB80A08E5075FC91CF0A245973ADD00C661F89F2F61787C5295B2787"
+                      "size":  8159,
+                      "sha256":  "729F02F68AB5744FF5A4D03545789CB51804BE3BB8B37D59E1C8E5C96DEC1649"
                   },
                   {
                       "path":  "docs/AI-协作安全边界.md",
@@ -621,6 +621,11 @@
                       "path":  "tests/Unit.Tests.ps1",
                       "size":  13532,
                       "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
+                  },
+                  {
+                      "path":  "tools/AI-CAP-Receipt.ps1",
+                      "size":  5335,
+                      "sha256":  "0A89AE3E851722382C395117BD042C9D60B212BF46162AEF7447ACBE60EE3233"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",
