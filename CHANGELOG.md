@@ -2,6 +2,26 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.4.1] - 2026-11-01
+
+### 新增（工程化与开源治理补齐）
+- **CI 流水线**：`.github/workflows/ci.yml`（GitHub Actions）+ `.workflow/ci.yml`（Gitee Go）。
+- **本地 CI 执行器**：`tools/Run-Local-CI.ps1` —— 与 CI 等价，产出 `docs/ci/ci-report-<时间戳>.json` + `ci-report-latest.md` 入库，作为可审查的执行证据（本机实测 **5/5 通过，9.1 s**）。
+- **架构文档** `docs/ARCHITECTURE.md`（分层视图 / 数据流 / 设计取舍 / 扩展点）。
+- **测试文档** `docs/TESTING.md`（规则↔用例映射 + 未覆盖诚实清单 + 编写约定）。
+- **发布流程** `docs/RELEASE-PROCESS.md`（语义化版本策略 + 10 步发布清单 + 打包脚本 + 回滚）。
+- **路线图** `docs/ROADMAP.md`（阶段三/四 + 明确不做的事）。
+- **版本一致性检查** `tools/Check-Version.ps1`（CHANGELOG / tag / SBOM / README 四处对齐，CI 门禁）。
+- **规范文件** `.editorconfig`（PS1 强制 UTF-8 BOM）、`.gitattributes`（换行/二进制/导出策略）、`PSScriptAnalyzerSettings.psd1`。
+
+### 修复
+- SBOM 自引用问题：`sbom.json` 生成与比对均排除自身，否则写入后哈希变化导致永久校验失败。
+- 本地 CI 报告序列化：PS 5.1 下 `@{ steps = @($List) }` 触发 `Argument types do not match`，改用 `.ToArray()`。
+- `Run-Local-CI.ps1` 参数默认值用 `$MyInvocation` 在 param 阶段不可用，改用 `$PSScriptRoot`。
+
+### 说明（关于 CI 平台）
+Gitee Go 为**付费增值服务**且模板无 Windows/PowerShell runner；GitHub Actions 需镜像仓库。
+因此采用「CI 定义 + 本地 CI 执行器 + 报告入库」的组合，保证可复现、可审查，且零成本。
 ## [v1.4.0] - 2026-11-01
 
 ### 新增（阶段三 M1：注入与篡改检测）

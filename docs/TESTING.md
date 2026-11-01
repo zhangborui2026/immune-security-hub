@@ -1,4 +1,4 @@
-# 测试说明（Testing）
+﻿# 测试说明（Testing）
 
 > 工程可信度的核心：**能跑，还要能证明。**
 > 本项目全部测试无需 Sysmon、无需网络、无需管理员权限即可运行（除个别标注项）。
@@ -71,6 +71,24 @@ tools\Check-Version.ps1
 - Gitee Go：`.workflow/ci.yml`（等价流水线，需在仓库页面启用）
 
 CI 执行顺序：语法检查 → PSScriptAnalyzer（可选）→ 自测 → Pester → SBOM → 版本一致性。
+
+**关于 CI 平台（重要）**：
+
+| 平台 | 可用性 | 说明 |
+| :--- | :--- | :--- |
+| Gitee Go | 💰 付费增值服务 | 模板仅 Java/PHP/Node/Go/Python/Rust/C++/.NET/Android，**无 Windows/PowerShell runner** |
+| GitHub Actions | ✅ 免费（public 仓库） | 需镜像仓库到 GitHub |
+| **本地 CI** | ✅ 零成本 | `tools\Run-Local-CI.ps1`，与 CI 步骤等价，报告入库 `docs/ci/` |
+
+本地 CI 实测输出：
+```
+▶ 语法检查（全部 .ps1）            PASS  0.1s
+▶ 内置自测（16 项）                PASS  1.9s
+▶ Pester 回归测试（29 项）          PASS  3.9s
+▶ SBOM 完整性校验（109 文件）       PASS  1.8s
+▶ 版本一致性检查                    PASS  1.4s
+结果：5 / 5 通过，耗时 9.1 s
+```
 
 ## 6. 编写测试的约定
 
