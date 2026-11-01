@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.3",
-    "commit":  "7ec8c1341713856e64a01155869d1b7b16d23121",
-    "generated_at":  "2026-11-01T11:35:43+08:00",
+    "commit":  "528299653f0ea6d320740c0a5dd0a662497c8f2f",
+    "generated_at":  "2026-11-01T11:53:14+08:00",
     "algorithm":  "SHA256",
     "file_count":  125,
     "excluded":  [
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  503626,
-                      "sha256":  "BDB4BBFEB9BF17643DBED0258C75FD64E59BE9368E52B898DE3FAD3EED9065A1"
+                      "size":  508151,
+                      "sha256":  "21EC76A1614794701FF207602246AF1CB526DC1E427CB69E0087BB0BA0451467"
                   },
                   {
                       "path":  "CHANGELOG.md",
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  18638,
-                      "sha256":  "C8D6E921C6DE25B782AFEB94B072402319DC25088E248C5B1DFC87D5768AB5C7"
+                      "size":  19680,
+                      "sha256":  "8CB18BB8901CE9E11578C4E4B69A118D3C1AA09749D17B7074CD681EA810C036"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -354,8 +354,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  7103,
-                      "sha256":  "6E4F17DC84513CAA2426EDE1BB9B7BBF0F95D99DBB03E242FC81400B2CF42F07"
+                      "size":  8204,
+                      "sha256":  "2C11CE1E1356086CCC75085DB8DE366A581FF8C88559DA6399C8A7EA6949E9F1"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -424,8 +424,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  24710,
-                      "sha256":  "F418D88514B5902AC7C774FD892E29255C14662CB86F8A764507E43CE3B971A3"
+                      "size":  28072,
+                      "sha256":  "07CB9A6F399CF4DA822C08BDD6D4A89742AED92A2740256E50F4406EDD35F3F3"
                   },
                   {
                       "path":  "driver/README.md",
