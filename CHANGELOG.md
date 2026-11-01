@@ -2,6 +2,31 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.4.4] - 2026-11-01
+
+### 实测：自己对自己执行一次 IFEO 劫持（真实捕获）
+在本机真实执行 `reg add "...\Image File Execution Options\sethc.exe" /v Debugger /d cmd.exe`
+（ATT&CK T1547.001 教科书手法），结果：
+
+| 层级 | 结果 |
+| :--- | :--- |
+| Windows Defender | 弹出「发现威胁」——第一层防御生效 |
+| Sysmon | 采集到 EventID 13 注册表写入（TargetObject / Details 完整） |
+| **Aegis R16** | **命中并落 HIGH 告警**（12:06:04 / 12:06:17 两条），控制台可见 |
+
+### 修复（这次实测直接暴露的两个真 bug）
+- **Sysmon 未采集 IFEO**：配置只含 `\CurrentVersion\Run`，导致 R16 的 IFEO 分支形同死代码。
+  已补 `Image File Execution Options` 与 `\Winlogon\` 采集项并复测通过。
+- **免疫白名单从未生效**：`Load-Immunity.ps1` 是函数库，检测器却用 `&` 直接调用（不返回值），
+  白名单恒为空。改为 dot-source + `Get-ImmunityTolerance` 后：白名单加载 **45 进程 / 19 路径 / 22 命令行模式**，
+  单次检测**压制 1,396 条自我噪声、0 误报**。
+
+### 媒体与文档
+- 作品介绍 PDF：第十一章新增实测证据图（控制台原始截图）。
+- 答辩 PPT：新增第 11 页「实测：我自己执行了一次 IFEO 劫持」（共 16 页）。
+- README：新增「实测证据」章节与截图。
+- 演示视频 **v10（5 分 09 秒）**：新增实测场景。
+
 ## [v1.4.3] - 2026-11-01
 
 ### 新增（测试，生产代码零改动）

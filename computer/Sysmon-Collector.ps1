@@ -60,15 +60,13 @@ function Get-ImmuneTolerance {
     try {
         $loader = Join-Path $script:OpsRoot 'computer\Load-Immunity.ps1'
         if (Test-Path $loader) {
-            $data = & $loader -ErrorAction Stop
-            if ($data.categories) {
-                foreach ($c in $data.categories.PSObject.Properties) {
-                    $result.processNames += @($c.Value.processNames)
-                    $result.paths += @($c.Value.hardPaths)
-                    $result.paths += @($c.Value.pathPrefixes)
-                    $result.cmdlinePatterns += @($c.Value.cmdlinePatterns)
-                }
-            }
+            # Load-Immunity 是「函数库」：必须 dot-source 后调用 Get-ImmunityTolerance。
+            # 历史 bug：此前用 & 直接调用，脚本只定义函数不返回值，导致白名单从未生效。
+            . $loader
+            $tol = Get-ImmunityTolerance
+            $result.processNames = @($tol.ProcessNames)
+            $result.paths = @(@($tol.HardPaths) + @($tol.PathPrefixes))
+            $result.cmdlinePatterns = @($tol.CmdlinePatterns)
             return $result
         }
         $json = Join-Path $script:OpsRoot 'computer\immune-tolerance.json'

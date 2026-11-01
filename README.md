@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v1.4.3</strong> · Apache-2.0 · Windows 10/11 + 阿里云 ECS</p>
+<p align="center"><strong>当前 v1.4.4</strong> · Apache-2.0 · Windows 10/11 + 阿里云 ECS</p>
 
 ---
 
@@ -222,6 +222,19 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 **明确未做**：内核隔离 HVCI（实测未启用）、内存执行检测（ETW/AMSI）、注册表自启规则、供应链完整性 —— 全部进入路线图，不假装不存在。
 
 详见 [红队推演文档](docs/Threat-Model-APT-红队推演.md) 与 [AI 协作安全边界](docs/AI-协作安全边界.md)。
+## 🎯 实测证据：自己打自己一拳
+
+2026-11-01 12:06，作者在本机真实执行了一次 **IFEO 劫持**（`reg add "...\Image File Execution Options\sethc.exe" /v Debugger /d cmd.exe`）：
+
+- **Windows Defender** 先弹「发现威胁」（第一层防御）
+- **Aegis R16** 同时命中，落 HIGH 告警（T1547.001），控制台可见
+
+![控制台告警截图](docs/images/console-r16-alert.png)
+
+> 上图来自 Web 控制台「事件驱动告警」原始截图；上方四条 R2 为**修复白名单加载前**的自我噪声。
+
+**这次实测抓出两个真 bug**：① Sysmon 未采集 `Image File Execution Options` → R16 的 IFEO 分支是死代码；② `Load-Immunity.ps1` 是函数库，检测器却用 `&` 直接调用（不返回值）→ **免疫白名单从未生效**。两处均已修复：补齐采集后 R16 实测命中；修复加载后单次检测**压制 1,396 条自我噪声、0 误报**。
+
 ## 🐞 工程化的一次真实翻车（诚实记录）
 
 补齐单元测试时，一条用例红了：**R16 的 IFEO 劫持正则多了一个转义括号**（`\\(Image File Execution Options\\)`），导致 `IFEO\<程序>\Debugger` 这条持久化手法的**检测一直失效**。规则写了、测试没写，等于没写。

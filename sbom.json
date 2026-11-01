@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.3",
-    "commit":  "adf474041bfa83c119c515ea3cff04962724dec1",
-    "generated_at":  "2026-11-01T12:01:01+08:00",
+    "version":  "v1.4.4",
+    "commit":  "315a93ea242ea664fd88b35c0b24e5aadfd62442",
+    "generated_at":  "2026-11-01T12:16:22+08:00",
     "algorithm":  "SHA256",
-    "file_count":  125,
+    "file_count":  126,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,13 +69,13 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  508182,
-                      "sha256":  "36E814B7097AB445393118067094FB8B1783670FF6AE70BF79939DDB471F6135"
+                      "size":  922993,
+                      "sha256":  "A5C0BCC22A5F81CDA81B29647DC4E8DBD13414B89E8E15AB346DEF0ADED98DF3"
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  14522,
-                      "sha256":  "09D5185AD652E90A42C7F512A437E98DDA8740D8F07E342C4FF1259C3CD4A906"
+                      "size":  15974,
+                      "sha256":  "2C7324D2843EBDB4186D492F0D841EEFDF01B5CAECA1E6DDDAA4004D9EA65647"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  17946,
-                      "sha256":  "3387E88A4BB764C56183E87ADA2C9CBB0DC1BF67534AF2EA2CAA31F4408F2E80"
+                      "size":  18882,
+                      "sha256":  "2310E2D6400495897ADF1FC34A71D6474310A99DC734AEB00229F6E78A165240"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -279,8 +279,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  36534,
-                      "sha256":  "8FF339B977ACEEAEF3BF43BA3CFD8CB589871AE207F7D901148D86809A54286C"
+                      "size":  36556,
+                      "sha256":  "AB8ED1BE0310D3575FB7D038700B4F13236BBB63B46648BEEA9EEA16B0A659C6"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -378,6 +378,11 @@
                       "sha256":  "24649F38BF636DCFB0452C6176CF97E9CF4F13F65E7B1A18502BC274113F5E88"
                   },
                   {
+                      "path":  "docs/images/console-r16-alert.png",
+                      "size":  419352,
+                      "sha256":  "9683E7EE8B8CD9D5B82FE75E4E2D3BA14C1DF3A9DA5F8F836C0A3F09BF3329BC"
+                  },
+                  {
                       "path":  "docs/images/console.png",
                       "size":  165313,
                       "sha256":  "48D8710C13A54B523623584C32175B9DF23EE9A9849B121DC64DE40D3B79D6BC"
@@ -424,8 +429,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  28116,
-                      "sha256":  "4284878D997D703BA4E7B2FD7D0E15A6D2CF982C0673A03D2C3F3DAEE2ABE32C"
+                      "size":  30418,
+                      "sha256":  "3BBC773C13D9193BF1D5005327BA12BB4972480B0A52A4A386EE80676BDD3D26"
                   },
                   {
                       "path":  "driver/README.md",

@@ -314,6 +314,31 @@ text(s, Inches(0.9), Inches(5.5), Inches(11.6), Inches(0.5),
      '测试的价值不在于数字，而在于它会红 —— 红的那一条，往往是你最不愿承认的盲区。', 13, color=MUTED)
 notes(s, '这一页讲“翻车现场”。评委最愿意听的不是“我的系统多完美”，而是“我踩了什么坑、怎么用工程手段填上”。① 单测抓出 R16 IFEO 正则永不匹配（真实检测盲区，覆盖 T1547.001 的 IFEO 劫持）；② 补测用“源码提取法”：从源码文本截取函数定义、在测试作用域跑，生产代码零改动，因此行为等价是构造性保证；③ 主动放弃 Wallpaper-Guard 的覆盖率——它每 2 分钟运行、依赖系统状态，为 +2% 去动已交卷的常驻脚本不值得。')
 
+# ---------------- S11 实测：我自己打了自己一拳 ----------------
+s = prs.slides.add_slide(BLANK); bg(s)
+title(s, '实测：我自己执行了一次 IFEO 劫持', '时间是 2026-11-01 12:06——不是演示数据，是日志原文')
+
+pic(s, 'console-r16-alert.png', Inches(0.95), Inches(1.62), w=Inches(7.55))
+
+card(s, Inches(8.72), Inches(1.62), Inches(3.72), Inches(1.32), fill=CARD, border=COPPER)
+text(s, Inches(8.92), Inches(1.74), Inches(3.35), Inches(0.35), '① 攻击动作', 15, bold=True, color=COPPER)
+text(s, Inches(8.92), Inches(2.06), Inches(3.35), Inches(0.8),
+     'reg add ...\\Image File Execution Options\\sethc.exe /v Debugger /d cmd.exe', 10, color=INK, line_spacing=1.25)
+
+card(s, Inches(8.72), Inches(3.06), Inches(3.72), Inches(1.32), fill=CARD, border=LINE)
+text(s, Inches(8.92), Inches(3.18), Inches(3.35), Inches(0.35), '② Defender 先报', 15, bold=True, color=INK)
+text(s, Inches(8.92), Inches(3.5), Inches(3.35), Inches(0.8),
+     'Windows 安全中心弹出「发现威胁」——第一层防御生效', 10, color=MUTED, line_spacing=1.25)
+
+card(s, Inches(8.72), Inches(4.5), Inches(3.72), Inches(1.56), fill=RGBColor(0xE9, 0xF3, 0xF0), border=TEAL)
+text(s, Inches(8.92), Inches(4.62), Inches(3.35), Inches(0.35), '③ Aegis 独立捕获', 15, bold=True, color=TEAL)
+text(s, Inches(8.92), Inches(4.94), Inches(3.35), Inches(0.95),
+     'Sysmon EventID 13 采集到写入 → R16 命中 → HIGH 告警落日志（左图 12:06:04 / 12:06:17 两条）', 10, color=INK, line_spacing=1.25)
+
+text(s, Inches(0.95), Inches(6.28), Inches(11.5), Inches(0.7),
+     '顺手还抓出一个真 bug：Sysmon 只采 Run 键、没采 IFEO → R16 的 IFEO 分支等于死代码。已补采集并实测通过。', 12, color=MUTED)
+notes(s, '这一页是“自己打自己”的实测证据：评审最认这种东西——不是 PPT 画的架构图，而是“我真的执行了一次 IFEO 劫持，我的系统把它记下来了”。注意三点：① Defender 先报（说明是真实攻击手法）；② Aegis 独立捕获（不依赖 Defender）；③ 顺手发现 Sysmon 漏采 IFEO，补上后才真正生效——这就是“检测链要闭环”的意义。左侧上四条 R2 是修复白名单加载前的自我噪声，正好说明降噪的价值。')
+
 # ---------------- S10 产业价值 ----------------
 s = prs.slides.add_slide(BLANK); bg(s)
 title(s, '产业价值：谁会用、为什么用', '零授权费 + 复用现有硬件 + 一条命令部署')
@@ -378,7 +403,7 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
-    ('演示视频', '4 分 27 秒：部署 → 加白 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车'),
+    ('演示视频', '5 分 09 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测'),
     ('控制台', '本地 127.0.0.1:8808（双击 web\\启动控制台.bat，可离线演示）'),
     ('发行版', 'v1.4.3，含作品介绍 PDF（15 章）与完整源码包'),
 ]
