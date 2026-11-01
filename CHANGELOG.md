@@ -1,4 +1,4 @@
-﻿# 变更日志（Changelog）
+# 变更日志（Changelog）
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
@@ -11,6 +11,9 @@
   `schemas/ai-cap-v1-receipt.schema.json`。
 - **README 新增「可核验证据」卡片区**：62 项测试 / CI 5-5 / SBOM 130 文件 / R16 实弹命中 / 误报清零 /
   后门清理验证 / AI-CAP，逐项可直接点开验证。
+
+### 媒体
+- 演示视频 **v11（5 分 45 秒）**：新增实名鸣谢场景（「雪豹（陈卓）」与「蒋平」），致谢从"群里那位同学"改为具名致谢。
 
 ### 说明
 - 与 IAAP（Intent Alignment Audit Protocol）的边界已在本项目文档中声明：IAAP 管"方向是否被带偏"（认知层），

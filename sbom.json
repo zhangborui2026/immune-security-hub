@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "8e8b58231cc8c5584a7c51fc2a9fa40997ceedf8",
-    "generated_at":  "2026-11-01T13:04:42+08:00",
+    "commit":  "84887213941dd4dadb487c15b47fdff01dca32c2",
+    "generated_at":  "2026-11-01T13:07:46+08:00",
     "algorithm":  "SHA256",
     "file_count":  133,
     "excluded":  [
@@ -69,13 +69,13 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  923169,
-                      "sha256":  "E01F173A497B2DA037759BD5C42F28D96B543D247F49C7E829E3CF487ACF5DE3"
+                      "size":  923179,
+                      "sha256":  "97E31EE85463ACAAE70D5701E8E6CB4B03F1BB51996C4002ECC29264ED10089F"
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  16978,
-                      "sha256":  "8EB5B4149F8DA6321D2FA4077AC1670DC7B4951C6061AB49A16C8E051974AFB3"
+                      "size":  17153,
+                      "sha256":  "AA5827F617394F11F57D0107EAA21B9A38C99460D0C9E5A14382BF977353EBB4"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -120,7 +120,7 @@
                   {
                       "path":  "README.md",
                       "size":  21150,
-                      "sha256":  "D65C5713521F0280728CF948CE7A02F82C183807C474548BE2A96A7128A95F91"
+                      "sha256":  "6F8ED0E47FB58288C13FC8D1C59A509E0031E067132AFBB7338AEEB2A4666CAB"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -449,8 +449,8 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  30684,
-                      "sha256":  "948C2541AF60D33D847ED2733EA26C485B46A98E0602DEB1B99D04A278542575"
+                      "size":  30701,
+                      "sha256":  "38E36D6FF7FA3AED19247BD567184CC02135E35123A7DC13EC55BB87B56D04CD"
                   },
                   {
                       "path":  "driver/README.md",

@@ -36,7 +36,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deploy-All.ps1   # 部�
 C:\Ops\web\启动控制台.bat                                                  # 打开 Web 控制台
 ```
 
-想看效果不必装：**作品介绍 PDF**（15 章）· **答辩 PPT**（16 页）· **演示视频 v10**（5 分 09 秒）· **v1.4.4 发布包**。
+想看效果不必装：**作品介绍 PDF**（15 章）· **答辩 PPT**（16 页）· **演示视频 v11**（5 分 09 秒）· **v1.4.4 发布包**。
 
 
 ## 🔍 可核验证据（每一格都可点开验证）

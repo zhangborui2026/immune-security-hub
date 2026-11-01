@@ -403,7 +403,7 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
-    ('演示视频', '5 分 09 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测'),
+    ('演示视频', '5 分 45 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 实名鸣谢'),
     ('控制台', '本地 127.0.0.1:8808（双击 web\\启动控制台.bat，可离线演示）'),
     ('发行版', 'v1.4.3，含作品介绍 PDF（15 章）与完整源码包'),
 ]
