@@ -9,7 +9,7 @@
 # ① 内置自测：16 个合成事件，验证规则命中与不命中
 computer\Sysmon-Collector.ps1 -SelfTest
 
-# ② Pester 回归套件：53 个用例（35 规则 + 18 单元）
+# ② Pester 回归套件：62 个用例（35 规则 + 27 单元）
 tests\Run-Tests.ps1 -Detailed
 
 # ③ SBOM 完整性：103 个受控文件哈希比对
@@ -27,7 +27,7 @@ tools\Check-Version.ps1
 | :--- | :--- | ---: | :--- |
 | 规则单元 | `-SelfTest` | 16 | R1–R19 正反样例 + 白名单压制 + 上下文降噪 |
 | 规则单元 | Pester（`Sysmon-Collector.Tests.ps1`） | 35 | 同上（更细的断言）+ 速率限制 + 免疫耐受 |
-| **函数单元** | **Pester（`Unit.Tests.ps1`）** | **24** | **事件标准化 / 白名单匹配 / R16 正则表 / 限速键隔离 / 白名单结构契约** |
+| **函数单元** | **Pester（`Unit.Tests.ps1`）** | **33** | **事件标准化 / 白名单匹配 / R16 正则表 / 限速键隔离 / 白名单结构契约 / 随机源边界 / 进程树递归** |
 | 片段验证 | Pester | 6（含于 29） | R17 远程线程 / R18 lsass 访问 / R19 进程篡改 |
 | 完整性 | `New-Sbom.ps1` | 103 文件 | 篡改/缺失/新增检测 |
 | 一致性 | `Check-Version.ps1` | — | 版本号跨文件一致 |
@@ -112,10 +112,24 @@ CI 执行顺序：语法检查 → PSScriptAnalyzer（可选）→ 自测 → Pe
 | Sysmon-Collector.ps1 | `Invoke-Once` / `Invoke-Follow` | ❌ | 依赖事件日志与系统状态；由实机运行 + 基线脚本覆盖 |
 | Sysmon-Collector.ps1 | `Write-Alert` / `Show-Stats` | ❌ | 副作用型（写文件/打印），价值低 |
 | Sysmon-Collector.ps1 | `Invoke-SelfTest` | ✅（自举） | 本身就是测试执行器 |
-| Rotate-Canaries.ps1 | `Get-RandomInt` | ❌ | 依赖脚本级 RNG 状态；建议下次重构为纯函数 |
+| Rotate-Canaries.ps1 | `Get-RandomInt` | ✅ | 提取法测试：区间/边界/随机性 4 个用例 |
 | Verify-SysmonIntegrity.ps1 | `Get-HashOrEmpty` | ❌ | 5 行纯查询，风险低 |
-| Guerrilla-Response.ps1 | `Get-ProcessTreeIds` | ❌ | 只读但会加载整个脚本并触发阶段；建议拆模块后补 |
+| Guerrilla-Response.ps1 | `Get-ProcessTreeIds` | ✅ | 提取法测试 5 个用例（含确定性递归验证） |
 | Wallpaper-Guard.ps1 | 判定逻辑 | ❌ | 脚本式结构，建议抽 `Test-WallpaperCompromised` 后补 |
 
 > 结论：**核心判定路径（事件标准化 → 白名单 → 规则 → 限速）已全部覆盖单元测试**；
 > 未覆盖的集中在"副作用型/依赖系统状态"的函数，已在表中逐项说明原因。
+
+## 8. 源码提取法（测试对生产代码零改动）
+
+对带 `return` 早退的脚本，`dot-source` 会终止调用方（实测 Pester 3 下整份测试中断）。
+因此对 `Rotate-Canaries.ps1` / `Guerrilla-Response.ps1` 采用：
+
+```powershell
+$def = Get-FunctionDefText -Path $脚本 -Name 函数名   # 从源码文本中截取函数定义
+. ([scriptblock]::Create($def))                        # 在当前作用域定义该函数
+```
+
+优点：**不执行生产脚本、不引入测试接缝、不修改任何运行逻辑**。
+局限（诚实）：只验证函数体逻辑，不验证它与脚本主流程的接线；接线由实机运行覆盖。
+

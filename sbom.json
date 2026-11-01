@@ -1,9 +1,9 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.2",
-    "commit":  "e695cff71138c2bfa81e20b435ad7e544d3ccb21",
-    "generated_at":  "2026-11-01T11:20:14+08:00",
+    "version":  "v1.4.3",
+    "commit":  "7ec8c1341713856e64a01155869d1b7b16d23121",
+    "generated_at":  "2026-11-01T11:35:43+08:00",
     "algorithm":  "SHA256",
     "file_count":  125,
     "excluded":  [
@@ -74,8 +74,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  13183,
-                      "sha256":  "DC42646BEAF8EB138FC673D27F74738E3539CC4F07757186FFEC2FE66574FA49"
+                      "size":  14522,
+                      "sha256":  "09D5185AD652E90A42C7F512A437E98DDA8740D8F07E342C4FF1259C3CD4A906"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -120,7 +120,7 @@
                   {
                       "path":  "README.md",
                       "size":  18638,
-                      "sha256":  "D06C7444FF1FF3468EDAF6F420A472F8D2DE3B7851B5AB8306A30ECC087FACE7"
+                      "sha256":  "C8D6E921C6DE25B782AFEB94B072402319DC25088E248C5B1DFC87D5768AB5C7"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -229,8 +229,8 @@
                   },
                   {
                       "path":  "computer/Guerrilla-Response.ps1",
-                      "size":  19278,
-                      "sha256":  "10A0492312158640507B4E6658A82787B4B46BF35F3B27662F8260886ACD44B5"
+                      "size":  19630,
+                      "sha256":  "D1C4835A3D55F1A426DA2CD0C6A28BD41E092B7383C7581C0011CD0527225162"
                   },
                   {
                       "path":  "computer/Load-Immunity.ps1",
@@ -269,8 +269,8 @@
                   },
                   {
                       "path":  "computer/Rotate-Canaries.ps1",
-                      "size":  6424,
-                      "sha256":  "7F0796BF73998216F7BBBCC70FC405F470C6F40855B53736D06264D8699D70A4"
+                      "size":  6585,
+                      "sha256":  "E6EFD099DA1F5FF1C8ECF0BE22B6A84E29166DE0D92950229BE3F98059505B1D"
                   },
                   {
                       "path":  "computer/Scan-PromptInjection.ps1",
@@ -354,8 +354,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  6416,
-                      "sha256":  "46866F7EC3112272EE9DD9557475E225B41DBDA98D6602A9639915D2B57A4649"
+                      "size":  7103,
+                      "sha256":  "6E4F17DC84513CAA2426EDE1BB9B7BBF0F95D99DBB03E242FC81400B2CF42F07"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -584,8 +584,8 @@
                   },
                   {
                       "path":  "tests/Unit.Tests.ps1",
-                      "size":  8534,
-                      "sha256":  "71EBB020D67CD92A9F75CAAB82EF7FD24B84260E60400DA6F1F679FF571EA717"
+                      "size":  13532,
+                      "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",

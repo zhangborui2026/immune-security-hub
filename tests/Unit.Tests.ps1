@@ -18,6 +18,8 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $root = Split-Path -Parent $here
 . (Join-Path $root 'computer\Sysmon-Collector.ps1') -LoadOnly
 
+
+
 Describe 'ConvertFrom-SysmonEventData（事件标准化纯函数）' {
 
     It '进程创建事件：Image / ParentImage / CommandLine 正确映射' {
@@ -197,3 +199,102 @@ Describe 'Get-ImmuneTolerance（结构契约）' {
         @($imm.paths | Where-Object { $_ -isnot [string] }).Count | Should Be 0
     }
 }
+
+# ══════════════════════════════════════════════════════════════════════
+# 以下测试**不执行**生产脚本，而是从源码中「提取函数定义」后在测试作用域内验证。
+# 理由：
+#   1) 生产脚本带 `return` 早退，dot-source 会终止调用方文件（Pester 3 实测）
+#   2) 提取法对生产代码零改动、零副作用 —— 符合「已交卷，不改核心代码」的约束
+# 局限（诚实声明）：
+#   提取的是「函数定义文本」，因此只验证函数体逻辑，不验证它与脚本主流程的接线。
+# ══════════════════════════════════════════════════════════════════════
+
+function Get-FunctionDefText {
+    <# 从脚本源码中提取指定函数的定义文本（不执行脚本本身）。 #>
+    param([string]$Path, [string]$Name)
+    $lines = Get-Content -LiteralPath $Path -Encoding UTF8
+    $start = $null
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match ('^function\s+' + [regex]::Escape($Name) + '\b')) { $start = $i; break }
+    }
+    if ($null -eq $start) { throw ('未找到函数定义: ' + $Name) }
+    $end = $null
+    for ($j = $start + 1; $j -lt $lines.Count; $j++) {
+        if ($lines[$j] -match '^\}') { $end = $j; break }
+    }
+    if ($null -eq $end) { throw ('未找到函数结束: ' + $Name) }
+    return (($lines[$start..$end]) -join "`r`n")
+}
+
+Describe 'Get-RandomInt（金丝雀随机源）' {
+
+    $rcPath = Join-Path $root 'computer\Rotate-Canaries.ps1'
+
+    It '函数定义可被提取（存在性守卫）' {
+        ((Get-FunctionDefText -Path $rcPath -Name 'Get-RandomInt').Length -gt 0) | Should Be $true
+    }
+
+    It '100 次取值全部落在 [Min, Max] 区间内' {
+        $def = Get-FunctionDefText -Path $rcPath -Name 'Get-RandomInt'; . ([scriptblock]::Create($def))
+        $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+        $bad = 0
+        for ($i = 0; $i -lt 100; $i++) {
+            $v = Get-RandomInt -Min 10 -Max 20
+            if ($v -lt 10 -or $v -gt 20) { $bad++ }
+        }
+        $rng.Dispose()
+        $bad | Should Be 0
+    }
+
+    It 'Min = Max 时恒等于该值（边界包含）' {
+        $def = Get-FunctionDefText -Path $rcPath -Name 'Get-RandomInt'; . ([scriptblock]::Create($def))
+        $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+        $vals = @(for ($i = 0; $i -lt 20; $i++) { Get-RandomInt -Min 7 -Max 7 })
+        $rng.Dispose()
+        (@($vals | Where-Object { $_ -ne 7 }).Count) | Should Be 0
+    }
+
+    It '多次取值不恒定（随机源有效）' {
+        $def = Get-FunctionDefText -Path $rcPath -Name 'Get-RandomInt'; . ([scriptblock]::Create($def))
+        $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+        $vals = @(for ($i = 0; $i -lt 40; $i++) { Get-RandomInt -Min 1 -Max 1000 })
+        $rng.Dispose()
+        (($vals | Select-Object -Unique).Count -gt 1) | Should Be $true
+    }
+}
+
+Describe 'Get-ProcessTreeIds（进程树展开）' {
+
+    $gPath = Join-Path $root 'computer\Guerrilla-Response.ps1'
+
+    It '函数定义可被提取（存在性守卫）' {
+        ((Get-FunctionDefText -Path $gPath -Name 'Get-ProcessTreeIds').Length -gt 0) | Should Be $true
+    }
+
+    It '返回值包含根 PID 本身' {
+        $def = Get-FunctionDefText -Path $gPath -Name 'Get-ProcessTreeIds'; . ([scriptblock]::Create($def))
+        (@(Get-ProcessTreeIds -RootId $PID) -contains $PID) | Should Be $true
+    }
+
+    It '当前进程树至少包含 1 个节点' {
+        $def = Get-FunctionDefText -Path $gPath -Name 'Get-ProcessTreeIds'; . ([scriptblock]::Create($def))
+        (@(Get-ProcessTreeIds -RootId $PID).Count -ge 1) | Should Be $true
+    }
+
+    It '不存在的 PID 只返回根节点且不抛异常' {
+        $def = Get-FunctionDefText -Path $gPath -Name 'Get-ProcessTreeIds'; . ([scriptblock]::Create($def))
+        $ok = $false
+        try { $ok = (@(Get-ProcessTreeIds -RootId 999998).Count -eq 1) } catch { $ok = $false }
+        $ok | Should Be $true
+    }
+
+    It '递归有效：自己拉起的子进程出现在进程树中' {
+        $def = Get-FunctionDefText -Path $gPath -Name 'Get-ProcessTreeIds'; . ([scriptblock]::Create($def))
+        $child = Start-Process -FilePath 'powershell.exe' -ArgumentList '-NoProfile', '-Command', 'Start-Sleep -Seconds 20' -PassThru -WindowStyle Hidden
+        try {
+            Start-Sleep -Milliseconds 1200
+            (@(Get-ProcessTreeIds -RootId $PID) -contains $child.Id) | Should Be $true
+        } finally {
+            if ($child -and -not $child.HasExited) { $child.Kill() }
+        }
+    }}
