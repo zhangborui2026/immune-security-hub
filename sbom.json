@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "84887213941dd4dadb487c15b47fdff01dca32c2",
-    "generated_at":  "2026-11-01T13:07:46+08:00",
+    "commit":  "ff72c26fa6ade90d2434ba722bd46f4f89532d2c",
+    "generated_at":  "2026-11-01T13:13:03+08:00",
     "algorithm":  "SHA256",
     "file_count":  133,
     "excluded":  [
@@ -119,8 +119,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  21150,
-                      "sha256":  "6F8ED0E47FB58288C13FC8D1C59A509E0031E067132AFBB7338AEEB2A4666CAB"
+                      "size":  21352,
+                      "sha256":  "999AF6B27BBDE2BE962556ED2C3A04FA2CB7B69191A479CA30BF8B7B5C5DACF6"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -689,13 +689,13 @@
                   },
                   {
                       "path":  "免疫型安全防御体系设计白皮书.md",
-                      "size":  16752,
-                      "sha256":  "9C84BCD0F28190790F2850BCCC93BC362647BEFC4C57029817EFAD110127B62D"
+                      "size":  17569,
+                      "sha256":  "2211C25595108F80ADD0DB525B643CBC3037AFE3CA6353C1739DA848E6A0C6BD"
                   },
                   {
                       "path":  "免疫型安全防御体系设计白皮书.pdf",
-                      "size":  693159,
-                      "sha256":  "7702ADDFFD47CF3223AECA82FC10E146E420A7136FC9610F6568F289230B6E77"
+                      "size":  714227,
+                      "sha256":  "79D1C32F3A1AFB214E75B8714F6462E4A60DBF1622F8647EC7AA21B6E481827B"
                   }
               ]
 }
