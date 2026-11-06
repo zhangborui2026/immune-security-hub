@@ -5,6 +5,10 @@
 ## [Unreleased]
 
 ### 跨平台
+- **Android 适配器（Tier 3，ADB 旁路）**：`adapters/android/`（包/权限/设备管理员/设置解析 + 风险判定，74 项测试）；
+  不在设备驻留、不做自动处置；**未在真机验证**。
+- **24 小时压测启动**：服务器后台跑 `soak_linux.sh --minutes 1440`，收数脚本 `tools/Collect-Soak24h.ps1`；
+  入口文档 `docs/platforms/linux-soak-24h.md`（结果待 2026-11-08 01:20 后采集）。
 - **macOS 适配器（Tier 2，只读）**：`adapters/macos/`（OpenBSM `praudit` → 标准事件，45 项测试）；
   自动处置明确不做（`dry_run=False` 抛 `NotImplementedError`）；统一日志/ESF 未实现，文档写清。
 - **Linux 采集压测**：`tools/soak_linux.sh` + 真机 10 分钟样本（33.19 事件/s、**lost=0**、日志 27 MiB、

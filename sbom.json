@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "1e2d1f1cebc620c1731d77a57df9e5f4a7f142cc",
-    "generated_at":  "2026-11-07T01:21:29+08:00",
+    "commit":  "1295d7c918b2eac9a2320f164b417cec34380475",
+    "generated_at":  "2026-11-07T01:33:52+08:00",
     "algorithm":  "SHA256",
-    "file_count":  229,
+    "file_count":  236,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  10223,
-                      "sha256":  "45B5ACC370F81958E7F1076AAFF95DCC09073F55CB6A511A6EF49A618F7EF657"
+                      "size":  10310,
+                      "sha256":  "AF41A1FA8FC036CC43A0A62C7B385EFECE8F8BE382D29F7C242CCCC45B0B357E"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  20488,
-                      "sha256":  "2572E4CAAC140F5A114DACAB5D0DACE87A3FA2FB387B81A3110F1C56CBC11227"
+                      "size":  20928,
+                      "sha256":  "83364D9B8AD15B7864A7A589AF297E77EE2F75743E365F019B71C5541FEF892F"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,13 +144,28 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  35844,
-                      "sha256":  "D1B305A763F61F4AB4448539F0443AE248A75A092B59453FDE69BF2028C49DED"
+                      "size":  36106,
+                      "sha256":  "90C97021C458E4BAC08A94DCE42CCCBE3419DA0DB4FFC18087EC5BCCE5BF1B8C"
                   },
                   {
                       "path":  "SECURITY.md",
                       "size":  6460,
                       "sha256":  "251E61B5F375A5EB8EE55AC1881516B8F66BEA1DF4B160AA9229A2E811DA881B"
+                  },
+                  {
+                      "path":  "adapters/android/__init__.py",
+                      "size":  2592,
+                      "sha256":  "A3165C74B17AB7A1F76C6024CEB94E5830EC9466EB9D7FCA7A095DAC50219B41"
+                  },
+                  {
+                      "path":  "adapters/android/adapter.py",
+                      "size":  29452,
+                      "sha256":  "82FA4D65B6DB747A6486124FDA09B9DA009B4870AC4210296C3759550F9381D5"
+                  },
+                  {
+                      "path":  "adapters/android/adb.py",
+                      "size":  26436,
+                      "sha256":  "C2151C342486B4BAD25D7F94E409B174271A6B62CEB5EBD0CF1C66B8F315A2F3"
                   },
                   {
                       "path":  "adapters/linux/__init__.py",
@@ -504,8 +519,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10161,
-                      "sha256":  "35B7636A7DA451183185B6C4D2B0F23F61C67B661877347D3E23BA7D70335CB3"
+                      "size":  10264,
+                      "sha256":  "FF71AD74F43A552137DFC8739754BC2A929F0A957A714D0AAD5C225A4B4DB5EE"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -643,6 +658,16 @@
                       "sha256":  "72AE55C39B6D1CB6EBD6615EA55384703DB174436826D12D6845615DBC1332D0"
                   },
                   {
+                      "path":  "docs/platforms/android.md",
+                      "size":  27641,
+                      "sha256":  "EEA6577BAE9D9E7072B754C70D3704E0417115A6D0B91A0A6670E553A5199ABE"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h.md",
+                      "size":  8462,
+                      "sha256":  "1716D30B5308B7DF53402C044AC20B9B67D424C8C9CBBA3BD6D4332BD28A62A0"
+                  },
+                  {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
                       "size":  408,
                       "sha256":  "4AAC705D2EB73FE85286738EEC9F033C2C19E71353F9A5540A73AEB812FF200D"
@@ -709,8 +734,8 @@
                   },
                   {
                       "path":  "docs/platforms/parity.md",
-                      "size":  4872,
-                      "sha256":  "852CFCD9CB2F522BB05E52B81B193293B0835AE4983994C7298E35329E71F818"
+                      "size":  4905,
+                      "sha256":  "4DC1B6F504DF79B05F6E01437B319AD6BD1C6EEAA8AC7CA24D934B4A4DAB5432"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
@@ -1048,6 +1073,11 @@
                       "sha256":  "B1F2A23AADC902856E23FA46EC3627559FDCA9B53DC1A36F3DD5859864A960A9"
                   },
                   {
+                      "path":  "tests/test_adapter_android.py",
+                      "size":  42723,
+                      "sha256":  "919B2150A289B034D2CD0AC063BA46C87796A707529A3E5860DE647C45DC2C1F"
+                  },
+                  {
                       "path":  "tests/test_adapter_linux.py",
                       "size":  25653,
                       "sha256":  "098DBE7D85BFE2ABC3609F928841188201EED7ED794B2E3E6FEFC3D3EB6C9BFF"
@@ -1096,6 +1126,11 @@
                       "path":  "tools/Check-Version.ps1",
                       "size":  4139,
                       "sha256":  "43510352A686729D6550F65C3609CEF3A7C983C22D2B1EFC70FBEE25B50842D4"
+                  },
+                  {
+                      "path":  "tools/Collect-Soak24h.ps1",
+                      "size":  53232,
+                      "sha256":  "34D3ADFF715D8CE461F245553054F9BCA6C1A81D895FB0F6DD40859D317A2603"
                   },
                   {
                       "path":  "tools/Compare-Adapters.ps1",

@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 | 证据 | 数字 | 在哪验证 |
 | :--- | :--- | :--- |
-| **自动化测试** | 16 自测 + **118** Pester + **268** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
+| **自动化测试** | 16 自测 + **118** Pester + **342** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
 | **本地 CI** | **6 / 6 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
 | **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 11 个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **386 测试 · CI 6/6 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **460 测试 · CI 6/6 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ## 🚀 快速开始
@@ -249,6 +249,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - [**扩展规则指南：3 步加一条检测规则**](./docs/扩展规则.md)
 - [**两个大赛 20 个入围项目拆解 → 本项目的改造清单**](./docs/赛道拆解-20个入围项目.md)　—— 共性规律、已落地改动、待办清单
 - [**AGENTS.md：给 AI 智能体的安装与操作说明书**](./AGENTS.md)　—— 任何智能体可据此独立完成部署与验收
+- [**Android 适配说明（Tier 3，ADB 旁路）**](./docs/platforms/android.md)
+- [**Linux 24 小时压测（进行中）**](./docs/platforms/linux-soak-24h.md)
 - [**开发者环境适配：写编译器时不必关掉防护**](./docs/开发者环境适配.md)
 - [**最终测试硬化清单（功能冻结后执行）**](./docs/最终测试硬化清单.md)　—— 按模块列"已覆盖/待补/不测及理由"，含 E2E 与验收门槛
 - [**Aegis-Immune 使用指南**](./docs/使用指南.md)　—— 面向使用者：安装三步、九大功能（解决什么/怎么用/看到什么）、场景路径、10 个常见问题
@@ -347,7 +349,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - **免疫耐受是一等公民**：统一 JSON 清单 + 生命周期工具（预览/提交/撤销），不是散落各脚本的 if 判断
 - **Git 即免疫记忆**：安全基线交给版本控制，天然可追溯、可回滚
 - **实弹取证，而非架构图**：真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → `reg query` 验证清除
-- **可核验台账**：386 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
+- **可核验台账**：460 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
 
 **明确不领先的（写在这里，而不是藏起来）：**
 
@@ -357,7 +359,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | 学术规范 | 无预印本、无第三方时间戳、无大样本统计（对比 TrueFellow/IAAP 的 20,000+ 轮数据） |
 | 生产就绪 | TRL 4–5，三条结构性上限已写入 PRR |
 
-**"意识"证据（被问就翻）：** 红队推演 5 条攻击路径 · PRR 三条结构性上限 · 386 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。
+**"意识"证据（被问就翻）：** 红队推演 5 条攻击路径 · PRR 三条结构性上限 · 460 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。
 
 > 结论：**赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。**
 
@@ -422,8 +424,9 @@ tests\Run-Tests.ps1 -Detailed
 | Python（Windows 适配器） | 50 | ✅ 全通过（Sysmon XML/JSONL → Event、动作干跑） |
 | Python（Linux 适配器） | 58 |
 | Python（Linux 自愈） | 19 |
+| Python（Android 适配器） | 74 | ✅ 全通过（ADB 解析/风险判定/Tier 3 干跑） |
 | Python（macOS 适配器） | 45 | ✅ 全通过（OpenBSM 解析/干跑动作/Tier 2） | ✅ 全通过（unit 校验/干跑/确认/重试） | ✅ 全通过（auditd 解析/hex/sockaddr/数字 syscall/规则命中） |
-| **合计** | **386** | ✅ 全绿，CI 6/6 |
+| **合计** | **460** | ✅ 全绿，CI 6/6 |
 ## 🚧 第三方组件软禁（Confine）
 
 
