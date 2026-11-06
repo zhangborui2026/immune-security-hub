@@ -1,0 +1,55 @@
+# auditd 采集压测 summary
+# 注意：这是 10 分钟样本，不是 24h 长稳测试。
+
+run_start              = 2026-11-07T00:50:13+08:00
+run_end                = 2026-11-07T01:00:18+08:00
+minutes_arg            = 10
+duration_target_s      = 600
+duration_actual_s      = 600
+rules                  = execve
+audit_key              = aegis_soak
+sample_interval_s      = 30
+drive_sleep_s          = 0.1
+drive_cmds_per_iter    = 4
+drive_iterations       = 4863
+drive_expected_execve  = 19452
+base_log_bytes         = 7362206
+base_key_events        = 5191
+log_rotations          = 4
+cleanup_residual_key   = 0
+auditd_state_end       = active
+
+# ---- 从 soak.csv 推导的指标 ----
+samples                = 21
+key_events_total       = 19913
+key_lines_total        = 179217
+log_bytes_total        = 28313515
+log_bytes_total_mib    = 27.00
+event_rate_per_s       = 33.19
+event_rate_interval_mean = 33.16
+line_rate_per_s        = 298.69
+log_bytes_per_s        = 47189
+log_bytes_per_event    = 1422
+log_lines_per_event    = 9.0
+max_events_interval    = 1065
+log_rotations          = 4
+lost_max               = 0
+lost_samples_gt0       = 0 / 21
+backlog_max            = 0
+backlog_limit          = 8192
+sys_cpu_pct_mean       = 17.86
+sys_cpu_pct_max        = 22.90
+auditd_cpu_pct_mean    = 0.50
+auditd_cpu_pct_max     = 0.50
+cpu_samples_used       = 20 / 21
+auditd_rss_kb_max      = 1576
+mem_available_kb_min   = 631532
+loadavg1_max           = 0.76
+last_sample_time       = 2026-11-07T01:00:18+08:00
+
+# ---- 口径说明 ----
+key_events_total  = audit.log 中 key=aegis_soak 的 SYSCALL 记录数（= 事件数，已按日志滚动补偿）
+sys_cpu_pct       = /proc/stat 相邻采样差值算出的整机 CPU 忙碌率（含压测驱动与采样器自身）
+auditd_cpu_pct    = /proc/<auditd pid>/stat utime+stime 差值 / 整机 jiffies 差值
+log_bytes_total   = audit.log 自规则生效起的净增长字节（滚动已补偿），不含历史日志
+lost / backlog    = 采样时刻 auditctl -s 的内核侧丢事件数与排队深度（瞬时值，非累计峰值）

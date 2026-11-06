@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 跨平台
+- **macOS 适配器（Tier 2，只读）**：`adapters/macos/`（OpenBSM `praudit` → 标准事件，45 项测试）；
+  自动处置明确不做（`dry_run=False` 抛 `NotImplementedError`）；统一日志/ESF 未实现，文档写清。
+- **Linux 采集压测**：`tools/soak_linux.sh` + 真机 10 分钟样本（33.19 事件/s、**lost=0**、日志 27 MiB、
+  auditd 进程 CPU 0.5%）。**运维发现**：`5×8 MiB` 的 audit 日志在 33 事件/s 下只够留 ≈15 分钟历史，
+  生产环境需调大 `max_log_file`/`num_logs`。证据见 `docs/platforms/linux-soak-evidence/`。
+
 ### 安全修复（来自第三方复现反馈，2026-11-07）
 - **白名单加载 fail-open → fail-closed**：`core/policy.py` 现在区分 `status=ok/missing/error`；
   白名单缺失或损坏时，系统关键进程（lsass/csrss/winlogon/wininit/services）**仍是禁区**，

@@ -162,6 +162,7 @@ $def = Get-FunctionDefText -Path $脚本 -Name 函数名   # 从源码文本中�
 | 生产纯函数 | `tests/Production.Tests.ps1` | 44 | 白名单匹配、进程判定、受保护路径、回执哈希、排除规则、注入扫描、安全契约 | 同上 |
 | Python 控制台 | `tests/test_console.py` | 25 | 控制台路径/解析/日志/资源防穿越/路由 | `python -m unittest discover -s tests` |
 | Python 内核 | `tests/test_core.py` | 41 | 跨平台模型/白名单/规则/回执链/存储 | 同上 |
+| macOS 适配器 | `tests/test_adapter_macos.py` | 45 | OpenBSM 解析/干跑/Tier 2 | 同上 |
 | Python CLI | `tests/test_cli.py` | 12 | detect / verify-receipts / 参数 | 同上 |
 | Windows 适配器 | `tests/test_adapter_windows.py` | 50 | Sysmon XML/JSONL → Event、动作干跑 | 同上 |
 | Linux 适配器 | `tests/test_adapter_linux.py` | 58 | auditd 解析/hex/sockaddr/规则命中 | 同上 |

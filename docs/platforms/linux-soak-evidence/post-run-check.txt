@@ -1,0 +1,47 @@
+# auditd soak 压测后服务器状态核对
+checked_at = 2026-11-07T01:00:28+08:00
+
+=== auditctl -l（期望：No rules）===
+No rules
+
+=== 残留规则检查：auditctl -l | grep aegis_soak ===
+EMPTY_OK（无 aegis_soak 规则残留）
+
+=== auditctl -s ===
+enabled 1
+failure 1
+pid 85344
+rate_limit 0
+backlog_limit 8192
+lost 0
+backlog 0
+backlog_wait_time 60000
+backlog_wait_time_actual 0
+loginuid_immutable 0 unlocked
+
+=== auditd 状态（期望：active，压测只加/删规则，不重启 auditd）===
+active
+85344
+Fri 2026-11-06 23:47:57 CST
+
+=== /var/log/audit 目录 ===
+total 34892
+-rw-r----- 1 root adm 2138095 Nov  7 01:00 audit.log
+-r--r----- 1 root adm 8388613 Nov  7 00:59 audit.log.1
+-r--r----- 1 root adm 8388822 Nov  7 00:56 audit.log.2
+-r--r----- 1 root adm 8388730 Nov  7 00:53 audit.log.3
+-r--r----- 1 root adm 8388727 Nov  7 00:50 audit.log.4
+
+=== 磁盘 ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda3        40G   12G   26G  31% /
+
+=== 是否残留压测进程 ===
+NONE
+
+=== /etc 下审计相关配置是否被改动（mtime）===
+-rw-r----- 1 root root  881 2026-07-15 01:13:46.000000000 +0800 /etc/audit/auditd.conf
+
+/etc/audit/rules.d/:
+total 4
+-rw-r----- 1 root root 244 2026-07-15 01:13:46.000000000 +0800 audit.rules

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "dd9fda2f36a2118f65c899d3ab5210e3c17899f8",
-    "generated_at":  "2026-11-07T00:33:34+08:00",
+    "commit":  "11d28049a18f9215cc7ec95363db5d6734377784",
+    "generated_at":  "2026-11-07T01:04:25+08:00",
     "algorithm":  "SHA256",
-    "file_count":  198,
+    "file_count":  217,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1587,
-                      "sha256":  "40D1A3624708AC90A16BDFB904B360A08B54FAE2F754979EF8BFA2AADD6CB9AC"
+                      "size":  1629,
+                      "sha256":  "952E258A4BF76AC8F0F5E19F02F4B6ED30E6AD23B2F9BC78C191328D1E60E7A1"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  10134,
-                      "sha256":  "64EFC46141F9B6BD15D9175679A0C18510755884A74BD28B5F983E922A9F769B"
+                      "size":  10223,
+                      "sha256":  "45B5ACC370F81958E7F1076AAFF95DCC09073F55CB6A511A6EF49A618F7EF657"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  19878,
-                      "sha256":  "5F3B71811209529DBD880F998D4825AABBD1DE3BCAA91722BB3B85A83DFAC5BB"
+                      "size":  20488,
+                      "sha256":  "2572E4CAAC140F5A114DACAB5D0DACE87A3FA2FB387B81A3110F1C56CBC11227"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  34542,
-                      "sha256":  "C9F835E3BFB7E6898A04CDDB05BA8DF88D2134CAD7E7DC69BBF8882FA5386AAB"
+                      "size":  35567,
+                      "sha256":  "E73822714358BFE4967778ECBEE4F51D570D271DFCF4004B0CE9FA1784200F47"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -171,6 +171,21 @@
                       "path":  "adapters/linux/selfheal.py",
                       "size":  5773,
                       "sha256":  "500DF4379A76ABE611D76CA26B8A1304F8CE3D38096D960254917C09E7884F2A"
+                  },
+                  {
+                      "path":  "adapters/macos/__init__.py",
+                      "size":  1528,
+                      "sha256":  "26A0143E4C77465E297944C3C90E45AF7658E4A0CCB97B47A1171D78E24E273C"
+                  },
+                  {
+                      "path":  "adapters/macos/adapter.py",
+                      "size":  14215,
+                      "sha256":  "D9403C16EF21B92041D7A4F1D5F158F2C82C99A6BAB2A115D74E5954B2218957"
+                  },
+                  {
+                      "path":  "adapters/macos/openbsm.py",
+                      "size":  18745,
+                      "sha256":  "E5AAF660D565855F363FDBC929EB61DC04D936010FF1915BD002C98924A4B7D0"
                   },
                   {
                       "path":  "adapters/windows/__init__.py",
@@ -474,8 +489,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  3494,
-                      "sha256":  "AE38E4D0C37EA3C3A3435A8544380B6EAB70075B79C89C5FF55B3453E5C63B94"
+                      "size":  3547,
+                      "sha256":  "BEAD12AA383B2A5E71FE1C55394F0641337FC1834DFD075B7FF595AC823F7BC1"
                   },
                   {
                       "path":  "docs/Stage3-Kernel-Roadmap.md",
@@ -489,8 +504,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10064,
-                      "sha256":  "B1E64E50F75C772D31481859B1E38A21DDD36F0F6951A231E2CF61D9A0F48CA1"
+                      "size":  10161,
+                      "sha256":  "35B7636A7DA451183185B6C4D2B0F23F61C67B661877347D3E23BA7D70335CB3"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -578,6 +593,56 @@
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
                   },
                   {
+                      "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
+                      "size":  408,
+                      "sha256":  "4AAC705D2EB73FE85286738EEC9F033C2C19E71353F9A5540A73AEB812FF200D"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/auditctl-before.txt",
+                      "size":  9,
+                      "sha256":  "61501E69A61DBBC1A41605EA15C34807E6B1D3992BEE195DDE36A7EBDD95DD87"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/env.txt",
+                      "size":  2292,
+                      "sha256":  "ADC35F81309EEA5D612DE1ABFD41763426DB753B3F8CAD90C74E768264ED7FF7"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/post-run-check.txt",
+                      "size":  1260,
+                      "sha256":  "EAC836304E1804C825D545D54474C76B3F52B770207FD21FDA037AA181ED418D"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/rules-added.txt",
+                      "size":  232,
+                      "sha256":  "88EE5D60F94C49A52724FFBB9D5197259DC69495041595AB031CA51B6CA588DB"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/run.log",
+                      "size":  4209,
+                      "sha256":  "530B0D5F171F3699BBCB3013350CA6A4B6705E97D0E20DDF510C3C6878D58BB2"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/sample-events.txt",
+                      "size":  8161,
+                      "sha256":  "69F57128FB30A7F99A481DF0B0FB78775A19D9CFDC0901BE26DCC8AF7AE2DC85"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/soak.csv",
+                      "size":  3505,
+                      "sha256":  "9C3697EA7893481ED597BF393564DA2EA87CC7EAE19D6DBDBF0F1016DEF4D009"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-evidence/summary.txt",
+                      "size":  2072,
+                      "sha256":  "3DF7FDC494FBCCCB43213E8D830AFB6A23EDAFE1547512819483FCC9CAE8B684"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak.md",
+                      "size":  10948,
+                      "sha256":  "40F5700FFB1C8E3E12A0F475CE669627F28425732AD67913FE4C34D00E6FCA44"
+                  },
+                  {
                       "path":  "docs/platforms/linux-verification.md",
                       "size":  5136,
                       "sha256":  "68043AF82B56499E0925B38CCA54E3605A74259541A4F91B0BAACD21A36CC762"
@@ -588,9 +653,19 @@
                       "sha256":  "0FF4716E24F122A29CDF86D0957F4101478F3A1C43A79748B868F375CF17D04F"
                   },
                   {
+                      "path":  "docs/platforms/macos.md",
+                      "size":  18969,
+                      "sha256":  "051C2AAE777BBE6D39C96EE870602BC63683500DE78394F6B6F92CE1F81325DA"
+                  },
+                  {
                       "path":  "docs/platforms/parity.md",
-                      "size":  4841,
-                      "sha256":  "1A1F6E74817F50C99202A42A9564FE1DB03A5B8C42414721C245FD89B6CBBDFF"
+                      "size":  4872,
+                      "sha256":  "852CFCD9CB2F522BB05E52B81B193293B0835AE4983994C7298E35329E71F818"
+                  },
+                  {
+                      "path":  "docs/platforms/windows-dualrun.md",
+                      "size":  1155,
+                      "sha256":  "2773E28CDE1DACEDBCCC3E20636A59EC1CD0669E92DDCB33C63959F9DE767A7F"
                   },
                   {
                       "path":  "docs/platforms/windows.md",
@@ -703,14 +778,24 @@
                       "sha256":  "4A85B23611EE8CD2F450B52C43A93108D3992F61639AAF776203BDC5ABD24C70"
                   },
                   {
+                      "path":  "docs/第三方反馈-2026-11-07-回复.md",
+                      "size":  5416,
+                      "sha256":  "85989FFACB5142387A1B0FDEF0A2FD569B2D48043D360F748AD7F124667C4F15"
+                  },
+                  {
+                      "path":  "docs/第三方反馈-2026-11-07-处置.md",
+                      "size":  4229,
+                      "sha256":  "B6E6800825336D7928C91656090A36D00B3EBA83C8C2029A15E52435B2CDD42B"
+                  },
+                  {
                       "path":  "docs/赛道拆解-20个入围项目.md",
                       "size":  5966,
                       "sha256":  "4CD58AF25ED078DFC0BED38715A68518246D862730BB183764507A52A79DAADA"
                   },
                   {
                       "path":  "docs/跨平台改造方案.md",
-                      "size":  10217,
-                      "sha256":  "D2D7278252F36C0D8EB796EA7DB96C41C02F43BF69350743CCE331AF0CD82412"
+                      "size":  10334,
+                      "sha256":  "2EEF6E0497637EAC465DB5CF1860195BBC15AFA055A072535F3E1462BA8D5377"
                   },
                   {
                       "path":  "driver/README.md",
@@ -908,6 +993,11 @@
                       "sha256":  "098DBE7D85BFE2ABC3609F928841188201EED7ED794B2E3E6FEFC3D3EB6C9BFF"
                   },
                   {
+                      "path":  "tests/test_adapter_macos.py",
+                      "size":  20331,
+                      "sha256":  "9F22106B3B43BAE2E023142CDAA221C6A4B5D0200AE59B9372CD39D01B55AB0D"
+                  },
+                  {
                       "path":  "tests/test_adapter_windows.py",
                       "size":  24064,
                       "sha256":  "A589E9F143621253C2CD5D5E40D700A3E715D71DB74DC4F68B7466D35DAA1F7E"
@@ -946,6 +1036,11 @@
                       "path":  "tools/Check-Version.ps1",
                       "size":  4139,
                       "sha256":  "43510352A686729D6550F65C3609CEF3A7C983C22D2B1EFC70FBEE25B50842D4"
+                  },
+                  {
+                      "path":  "tools/Compare-Adapters.ps1",
+                      "size":  7928,
+                      "sha256":  "63EFF9AD9AC873287BB9A60FF00D0AE820E6087EB99477CF98A769E5F649EB75"
                   },
                   {
                       "path":  "tools/Demo-Aegis.ps1",

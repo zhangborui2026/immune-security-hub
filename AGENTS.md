@@ -168,6 +168,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `tools/Build-Release.ps1` | 打包 |
 | `core/` | 跨平台内核（Python 零依赖）：models/policy/rules/receipts/store/cli |
 | `adapters/windows/` | Sysmon XML/JSONL → 标准事件（只读采集，动作干跑） |
+| `adapters/macos/` | OpenBSM → 标准事件（Tier 2 只读，未在真机验证） |
 | `adapters/linux/` | auditd → 标准事件（解析已离线验证，真实采集待 Ubuntu） |
 | `tests/` | 301 项自动化测试（118 Pester + 183 Python） |
 | `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP |

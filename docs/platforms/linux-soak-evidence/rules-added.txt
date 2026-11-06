@@ -1,0 +1,5 @@
+# 添加时间 2026-11-07T00:50:13+08:00
+ADD  ok   auditctl -a always,exit -F arch=b64 -S execve -k aegis_soak
+# 当前规则：
+-a always,exit -F arch=b64 -S execve -F key=aegis_soak
+CLEANUP rc=0 residual_key_rules=0 auditd=active

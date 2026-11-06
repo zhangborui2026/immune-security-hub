@@ -85,3 +85,4 @@ INSTALL-REPORT.md
 
 # 测试固件（真实日志片段）需要入库
 !tests/fixtures/*.log
+!docs/platforms/linux-soak-evidence/*.log
