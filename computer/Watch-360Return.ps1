@@ -84,12 +84,17 @@ $findings.autoRun = $runHits
 
 # ---------- ⑤ 进程 ----------
 $procs = @(Get-Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.ProcessName -match '360|ZhuDongFangYu|safesvr|QHSafe' })
+    Where-Object { $_.ProcessName -ne 'Aegis360Sentinel' -and $_.ProcessName -match '360|ZhuDongFangYu|safesvr|QHSafe' })
 $findings.processes = @($procs | ForEach-Object { $_.ProcessName + '#' + $_.Id })
 
 # ---------- ⑥ 计划任务 ----------
 $tasks = @(Get-ScheduledTask -ErrorAction SilentlyContinue |
-    Where-Object { $_.TaskName -match '(?i)qihoo|360' -or (($_.Actions | ForEach-Object { $_.Execute }) -join ' ') -match '(?i)360' })
+    Where-Object {
+        $_.TaskName -notmatch '^Aegis' -and (          # 排除本项目自身任务（Aegis360Sentinel 含 "360"）
+            $_.TaskName -match '(?i)qihoo|360' -or
+            (($_.Actions | ForEach-Object { $_.Execute }) -join ' ') -match '(?i)\\360\\|360Safe'
+        )
+    })
 $findings.tasks = @($tasks | ForEach-Object { $_.TaskPath + $_.TaskName })
 
 # ---------- 汇总 ----------

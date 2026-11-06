@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "c521e735ed3deea9644208d19e80a822c0e9fc78",
-    "generated_at":  "2026-11-06T20:55:45+08:00",
+    "commit":  "73f3d0ec35f1db0b0b14f301e2ecc8d53365b8a7",
+    "generated_at":  "2026-11-06T20:56:29+08:00",
     "algorithm":  "SHA256",
     "file_count":  156,
     "excluded":  [
@@ -314,8 +314,8 @@
                   },
                   {
                       "path":  "computer/Watch-360Return.ps1",
-                      "size":  8060,
-                      "sha256":  "89900EF4214AD74F4F9DF24F92A06654713153A57D7BA71E7603579BC400154B"
+                      "size":  8270,
+                      "sha256":  "42CE43FDCB3083979329981804468B7CB6D816F99B258232A40B3BA8BB1A7381"
                   },
                   {
                       "path":  "computer/Watchdog.ps1",
