@@ -2,23 +2,39 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v1.4.5] - 2026-11-06
+
+> 主题：**把"能跑"变成"能装、能给 AI 装、能一次装完"**。纯增量，不改检测逻辑。
 
 ### 新增
-- **AI-CAP v1.0 · AI 协作动作协议**（`docs/AI-CAP-v1.0.md`）：把「AI 不得擅自执行破坏性操作」从原则升级为可执行协议——
-  7 类动作（AC-1 ~ AC-7）、三态决策（Allow / Confirm / Deny）、单次性确认令牌（nonce + TTL ≤ 10 分钟）、
-  回执哈希链（`docs/AI-CAP-receipts.jsonl`）。附两份 JSON Schema：`schemas/ai-cap-v1-action.schema.json`、
-  `schemas/ai-cap-v1-receipt.schema.json`。
-- **README 新增「可核验证据」卡片区**：62 项测试 / CI 5-5 / SBOM 130 文件 / R16 实弹命中 / 误报清零 /
-  后门清理验证 / AI-CAP，逐项可直接点开验证。
+- **一键安装器** `Install-Aegis.ps1` + `install.cmd`：
+  环境检查 → 代码定位/克隆 → 组件部署（已有安装则跳过覆盖，避免冲掉白名单）→ 8 项验收 → 落盘 `INSTALL-REPORT.md`。
+  幂等、可修复、默认不动数据；`-ForceDeploy` 才会覆盖组件脚本（且自动备份/恢复白名单与加载库）。
+- **AGENTS.md（给 AI 智能体的安装与操作说明书）**：环境前置、成功判据、操作目录（只读 / 需确认 / 禁止）、
+  故障树、项目地图、输出契约。任何编程智能体可据此独立完成部署与验收。
+- **发布包构建器** `tools/Build-Release.ps1`：自动读版本 → 跑 CI → `git archive` 源码树 →
+  追加四份 PDF 与 PPT → 生成 `MANIFEST.txt` / `SHA256SUMS.txt` → 打 zip 并输出 SHA256。
+- **《使用指南》附录 D**：懒人路径——把 `AGENTS.md` 交给 DeepSeek Harness / 腾讯 WorkBuddy / 字节 Trae。
+- **卸载器** `computer/Uninstall-Aegis.ps1`：默认预览、先备份任务 XML、保留数据，`-Confirm` 才执行。
 
-### 媒体
-- 演示视频 **v14（6 分 38 秒）**：新增「自我校准：领先在哪、不领先在哪」场景；鸣谢旁白覆盖「三次追问、三次返工」全过程；文件与文档同步正名为《设计蓝图》。片尾实名鸣谢卡与旁白完整覆盖三人——DeepSeek、「雪豹（陈卓）」（三件事：单元测试 / 白皮书命名 / Star）、「蒋平」（TrueFellow·IAAP 作者，1993·吉大机械）。
+### 测试
+- 自动化测试 **62 → 118（Pester）→ 143（+25 Python）**：
+  - `tests/Production.Tests.ps1`（44 项）：白名单匹配、进程判定、受保护路径、回执哈希链、SBOM 排除规则、注入扫描、安全契约；
+  - `tests/Hardening.Tests.ps1`（12 项）：360 哨兵/清创/拦截/演示脚本的回归；
+  - `tests/test_console.py`（25 项）：控制台路径、JSONL 解析、日志读取、**资源路径防穿越**、路由分发。
+- 本地 CI **5 → 6 步**（新增 Python 单元测试；解释器探测会先验证 `--version`）。
 
-### 说明
-- 与 IAAP（Intent Alignment Audit Protocol）的边界已在本项目文档中声明：IAAP 管"方向是否被带偏"（认知层），
-  AI-CAP 管"动作是否越权"（执行层），二者互补而非竞争。
-- 本次为**文档增量**，不改变运行时行为；`v1.4.4` tag 与其 Release 不受影响。
+### 修复
+- **`asset_path()` 目录穿越**：`../secret.txt` 可逃出 assets 目录；改为 `basename` 归一化（3 行），并加 3 条穿越用例。
+- **文档假命令**：`使用指南` 曾写 `Deploy-All.ps1 -Uninstall`（该参数不存在），改为真实卸载器。
+- **CI 脚本 BOM 丢失**：脚本化改 `.ps1` 时丢 BOM 会导致 PowerShell 5.1 按 ANSI 读取、中文乱码语法崩；已修复并重申规则。
+
+### 文档与发布
+- 新增 `docs/benchmark.md`（三窗口实测：吞吐 85–89 事件/秒、Sysmon 19 MB、CPU 占空比 1.2%，并**标注 2000 条采集上限**）。
+- 新增 `docs/赛道拆解-20个入围项目.md`、`docs/扩展规则.md`、`docs/事件复盘-360-回归.md`。
+- README 新增「一键演示」「和别的方案比」「比赛结束后的收尾：测试 62 → 143」章节；英文 `README.en.md`。
+- 演示视频 **v16（7 分 06 秒）**：s13 旁白更新为「补到 143 项，还顺手修了三行真正的漏洞」。
+- 发布包可一键安装：解压到 `C:\Ops` → 右键 `install.cmd` 以管理员运行 → 打开控制台。
 
 ## [v1.4.4] - 2026-11-01
 

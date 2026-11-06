@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v1.4.4</strong> · Apache-2.0 · Windows 10/11 + 阿里云 ECS</p>
+<p align="center"><strong>当前 v1.4.5</strong> · Apache-2.0 · Windows 10/11 + 阿里云 ECS</p>
 
 ---
 
@@ -31,12 +31,17 @@
 ## ⏱️ 3 步跑起来
 
 ```powershell
+# 方式 A：一键安装（推荐，自动部署 + 验收）
+git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops
+powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -OpenConsole
+
+# 方式 B：只要部署，不要验收
 git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops
 powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deploy-All.ps1   # 部署 9 组件 + 计划任务
 C:\Ops\web\启动控制台.bat                                                  # 打开 Web 控制台
 ```
 
-想看效果不必装：**作品介绍 PDF**（15 章）· **答辩 PPT**（16 页）· **演示视频 v16**（5 分 09 秒）· **v1.4.4 发布包**。
+想看效果不必装：**作品介绍 PDF**（17 页）· **答辩 PPT**（17 页）· **演示视频 v16**（7 分 06 秒）· **v1.4.5 发布包**。
 
 
 
@@ -66,7 +71,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
 | **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
 | **误报清零** | 压制 **1,505** 条 / 误报 **0** | [对比截图](docs/images/console-noise-zero.png) |
-| **后门清理验证** | `reg query` 退出码 **1**、IFEO 残留 **0** | 见 [v1.4.4 Release Notes](docs/RELEASE-NOTES-v1.4.4.md) |
+| **后门清理验证** | `reg query` 退出码 **1**、IFEO 残留 **0** | 见 [v1.4.5 Release Notes](docs/RELEASE-NOTES-v1.4.5.md) |
 | **动作治理协议** | **AI-CAP v1.0** · 7 类动作 · 回执哈希链 | [docs/AI-CAP-v1.0.md](docs/AI-CAP-v1.0.md) |
 
 > 上面没有一个数字是"声称"——每条都对应一条可执行的命令、一个可打开的文件，或一张来自真实运行时的截图。
@@ -81,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | **技术创新** 30% | 免疫耐受一等公民、Git 即免疫记忆、游击战四阶段、服务级自愈、双沙箱物理隔离 | 作品介绍 第 3、5 章 |
 | **场景落地** 30% | Windows 11 本机 + 阿里云 ECS 真实运行；一键部署（9 文件 + 8 任务）；控制台实时可查 | 第 7、8、10 章 |
 | **开源治理** 20% | Apache-2.0 + CONTRIBUTING / SECURITY / GOVERNANCE / 行为准则 + Issue & PR 模板 + 语义化版本 v1.4.4 + CHANGELOG | 仓库根目录 |
-| **长期发展** 20% | 三步可验证路线：v1.4.4（已发布）→ 策略库与一键体检 → 跨平台与团队版 | 第 12 章 |
+| **长期发展** 20% | 三步可验证路线：v1.4.5（已发布，含一键安装）→ 策略库与一键体检 → 跨平台与团队版 | 第 12 章 |
 
 > 说明：以上对照为项目自述，证据均可在仓库中直接验证（脚本、日志、截图、Git 历史）。
 
@@ -243,6 +248,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 - [**扩展规则指南：3 步加一条检测规则**](./docs/扩展规则.md)
 - [**两个大赛 20 个入围项目拆解 → 本项目的改造清单**](./docs/赛道拆解-20个入围项目.md)　—— 共性规律、已落地改动、待办清单
+- [**AGENTS.md：给 AI 智能体的安装与操作说明书**](./AGENTS.md)　—— 任何智能体可据此独立完成部署与验收
 - [**Aegis-Immune 使用指南**](./docs/使用指南.md)　—— 面向使用者：安装三步、九大功能（解决什么/怎么用/看到什么）、场景路径、10 个常见问题
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
 - [免疫型安全防御体系设计蓝图](./免疫型安全防御体系设计蓝图.md)

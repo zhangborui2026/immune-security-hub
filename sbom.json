@@ -1,9 +1,9 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.4",
-    "commit":  "dc71743b7b81c165f89cb49c3be67d2afea97c2d",
-    "generated_at":  "2026-11-06T22:43:41+08:00",
+    "version":  "v1.4.5",
+    "commit":  "aaccf954c14538ac9ceb1135348e0885b3863f98",
+    "generated_at":  "2026-11-06T22:57:19+08:00",
     "algorithm":  "SHA256",
     "file_count":  168,
     "excluded":  [
@@ -84,8 +84,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  17423,
-                      "sha256":  "A88F448265051232F046E3DE021E710E92216EFD3EE6D35706ADABA6AF2E6D9E"
+                      "size":  18895,
+                      "sha256":  "1C71F9ACA8E896412E61B612BC8023D5D365B0879658871B9ADDED72E8F1E204"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -134,8 +134,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  32715,
-                      "sha256":  "0C261F880D814EA9991A0B97B478742141F70DCE0B77A7394E88603E515409D0"
+                      "size":  33129,
+                      "sha256":  "F382D74862D320B979E003FE3AF33D6B35C69A313705D9953A229B78E80A2B6C"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -589,8 +589,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  15853,
-                      "sha256":  "1D4927F9A2BFCED88E330C77089EF474B20F1D88650BAB393B984DA151126585"
+                      "size":  16447,
+                      "sha256":  "2BE52F1332AF405D8FFFF58E53CA4407C6C5589460CD194A76F9DBB8290F54D0"
                   },
                   {
                       "path":  "docs/扩展规则.md",
