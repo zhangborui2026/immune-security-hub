@@ -21,7 +21,8 @@
 [CmdletBinding()]
 param(
     [string]$Version = '',
-    [switch]$SkipCi
+    [switch]$SkipCi,
+    [switch]$IncludeContestDocs
 )
 
 $ErrorActionPreference = 'Stop'
@@ -70,13 +71,20 @@ Write-Host ('        源码文件数：' + (@(Get-ChildItem $stage -Recurse -Fil
 
 # ---------- 追加文档 ----------
 Write-Host '  [3/5] 追加文档与安装器 …' -ForegroundColor Gray
+# 面向使用者的文档（默认只放使用指南）
 $docs = @(
-    @{ Source = (Join-Path $root 'Aegis-Immune-使用指南.pdf');        Target = 'Aegis-Immune-使用指南.pdf' },
-    @{ Source = (Join-Path $root 'Aegis-Immune-作品介绍.pdf');        Target = 'Aegis-Immune-作品介绍.pdf' },
-    @{ Source = (Join-Path $root '免疫型安全防御体系设计蓝图.pdf');   Target = '免疫型安全防御体系设计蓝图.pdf' },
-    @{ Source = (Join-Path $root 'Production-Readiness-Review.pdf');  Target = 'Production-Readiness-Review.pdf' },
-    @{ Source = (Join-Path $root 'Aegis-Immune-答辩演示.pptx');       Target = 'Aegis-Immune-答辩演示.pptx' }
+    @{ Source = (Join-Path $root 'Aegis-Immune-使用指南.pdf'); Target = 'Aegis-Immune-使用指南.pdf' }
 )
+# 竞赛/评审材料：不面向最终用户，默认不打进发布包（需要时加 -IncludeContestDocs）
+if ($IncludeContestDocs) {
+    $docs += @(
+        @{ Source = (Join-Path $root 'Aegis-Immune-作品介绍.pdf');       Target = 'Aegis-Immune-作品介绍.pdf' },
+        @{ Source = (Join-Path $root '免疫型安全防御体系设计蓝图.pdf');  Target = '免疫型安全防御体系设计蓝图.pdf' },
+        @{ Source = (Join-Path $root 'Production-Readiness-Review.pdf'); Target = 'Production-Readiness-Review.pdf' },
+        @{ Source = (Join-Path $root 'Aegis-Immune-答辩演示.pptx');      Target = 'Aegis-Immune-答辩演示.pptx' },
+        @{ Source = (Join-Path $root 'docs\赛道拆解-20个入围项目.md');   Target = 'docs\赛道拆解-20个入围项目.md' }
+    )
+}
 $added = 0
 foreach ($d in $docs) {
     if (Test-Path $d.Source) {
@@ -100,8 +108,8 @@ $manifest += ''
 $manifest += 'Contents:'
 $manifest += '  - 源码树（含 Install-Aegis.ps1 / install.cmd 一键安装器）'
 $manifest += '  - AGENTS.md（给 AI 智能体的安装与操作说明书）'
-$manifest += '  - 使用指南 / 作品介绍 / 设计蓝图 / PRR 四份 PDF'
-$manifest += '  - 答辩 PPT'
+$manifest += '  - 使用指南 PDF（面向使用者）'
+$manifest += '  - 竞赛/评审材料默认不入包（构建时加 -IncludeContestDocs 才会包含）'
 $manifest += '  - 发行说明（docs/RELEASE-NOTES-' + $Version + '.md）'
 $manifest += ''
 $manifest += 'Quick start:'

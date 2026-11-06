@@ -1,4 +1,4 @@
-# [一键安装] v1.4.5 · 从"能跑"到"能给 AI 装"
+﻿# [一键安装] v1.4.5 · 从"能跑"到"能给 AI 装"
 
 **发布日期**：2026-11-06
 **主题**：这个版本不加新能力，只解决一件事——**怎么让别人（或别人的 AI）在 10 分钟内把它装好、验完、用起来。**
@@ -54,7 +54,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -OpenConsole
       → MANIFEST.txt + SHA256SUMS.txt → zip + SHA256
 ```
 
-发布包内容：源码树（含安装器）、AGENTS.md、使用指南 PDF、作品介绍 PDF、设计蓝图 PDF、PRR PDF、答辩 PPT、发行说明。
+发布包内容（**面向使用者**）：源码树（含安装器）、`AGENTS.md`、使用指南 PDF、发行说明、`MANIFEST.txt` 与 `SHA256SUMS.txt`。
+作品介绍 / 设计蓝图 / PRR / 答辩 PPT 属竞赛与评审材料，**默认不打进发布包**（构建时加 `-IncludeContestDocs` 才包含）。
 
 ### 4. 《使用指南》附录 D：懒人路径
 
