@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -86,7 +86,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | **技术创新** 30% | 免疫耐受一等公民、Git 即免疫记忆、游击战四阶段、服务级自愈、双沙箱物理隔离 | 作品介绍 第 3、5 章 |
 | **场景落地** 30% | Windows 11 本机 + 阿里云 ECS 真实运行；一键部署（9 文件 + 8 任务）；控制台实时可查 | 第 7、8、10 章 |
 | **开源治理** 20% | Apache-2.0 + CONTRIBUTING / SECURITY / GOVERNANCE / 行为准则 + Issue & PR 模板 + 语义化版本 v1.4.4 + CHANGELOG | 仓库根目录 |
-| **长期发展** 20% | 三步可验证路线：v1.4.5（已发布，含一键安装）→ 策略库与一键体检 → 跨平台与团队版 | 第 12 章 |
+| **长期发展** 20% | 三步可验证路线：v1.4.5（已发布，含一键安装）→ 策略库与一键体检 → **跨平台分级适配**（[方案](docs/跨平台改造方案.md)） | 第 12 章 |
 
 > 说明：以上对照为项目自述，证据均可在仓库中直接验证（脚本、日志、截图、Git 历史）。
 
