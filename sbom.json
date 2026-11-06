@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "5f7a289e4571d9dbe3bc3b1cbdd6e05b8c104eca",
-    "generated_at":  "2026-11-06T21:53:44+08:00",
+    "commit":  "b217ae0b6338d8af62488cc4d0e89190b35f4ee4",
+    "generated_at":  "2026-11-06T21:54:54+08:00",
     "algorithm":  "SHA256",
-    "file_count":  157,
+    "file_count":  159,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  0,
-                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                      "size":  27890,
+                      "sha256":  "FCB59A17B0DEEE3A600C33EC453DE14DB7557326FF2405741C3E41DF5C581F8B"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -281,6 +281,11 @@
                       "path":  "computer/Register-SysmonTasks.ps1",
                       "size":  4241,
                       "sha256":  "BAF183FE12CDE23039BC050C2F74BC45E02433CD32D7F30B1F9A58138F03118E"
+                  },
+                  {
+                      "path":  "computer/Remove-360Leftovers.ps1",
+                      "size":  9340,
+                      "sha256":  "8858A732C7EF5B629B051CC7775242CEDE960EE8385FFE854452BF934E6D04BD"
                   },
                   {
                       "path":  "computer/Rotate-Canaries.ps1",
@@ -561,6 +566,11 @@
                       "path":  "docs/video-src/s9.html",
                       "size":  1809,
                       "sha256":  "7DE29D1B73130F67A92127C2EE4397A46428500EE51949C64068BF2783F819C7"
+                  },
+                  {
+                      "path":  "docs/事件复盘-360-回归.md",
+                      "size":  5534,
+                      "sha256":  "5772B2CFB21920971C9F7DF57F13FBE784D2335E019EE552D93D23DB4F70E12B"
                   },
                   {
                       "path":  "docs/使用指南.md",
