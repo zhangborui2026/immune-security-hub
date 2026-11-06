@@ -1,4 +1,4 @@
-# Linux 真实验证记录（Ubuntu 22.04.5）
+﻿# Linux 真实验证记录（Ubuntu 22.04.5）
 
 > 2026-11-07 在阿里云 ECS（Ubuntu 22.04.5 LTS / kernel 5.15.0-164 / auditd 3.0.7 / Python 3.10.12）上完成。
 > 目的：证明 `adapters/linux/` 不是"只在 Windows 上对着假样例跑通"，而是**能解析真实 auditd 日志并命中规则**。
@@ -57,3 +57,47 @@ print('事件', len(evs), '告警', len(rules.evaluate_all(evs)))
 - 验证的是**采集 → 解析 → 规则命中**这条链路；**未验证**：真实攻击场景、auditd 规则长期运行的性能、`journalctl` 回退、IPv6 saddr。
 - 动作层仍为**干跑**（只生成 `systemctl` 命令，不执行）——Linux 侧自愈属 P1 剩余工作。
 - auditd 可被 root 停用/清日志；本项目不承诺对抗 root 级对手。
+
+---
+
+# A-2 追加验证：systemd 自愈 + journalctl 回退（2026-11-07）
+
+## 验证方式（不碰服务器现有关键服务）
+
+自建一个临时 unit 作为"被测服务"：
+
+```ini
+# /etc/systemd/system/aegis-demo.service
+[Service]
+Type=simple
+ExecStart=/bin/sleep 300
+Restart=no
+```
+
+1. `systemctl start aegis-demo.service` → active
+2. `systemctl stop aegis-demo.service` → inactive（模拟服务挂掉）
+3. **干跑**：`python3 -m core.cli heal --unit aegis-demo.service --json` → 只输出命令，**状态仍 inactive**
+4. **真执行**：`python3 -m core.cli heal --unit aegis-demo.service --execute --confirm EXECUTE --json`
+5. 验证 `systemctl is-active` → **active**
+6. 清理：停服务、删 unit、`daemon-reload`、清审计规则
+
+## 实测结果
+
+| 项 | 结果 |
+| :--- | :--- |
+| 干跑 | `executed=false`，`commands=["systemctl restart aegis-demo.service"]`，**状态未变（inactive）** |
+| 真执行 | `executed=true`，`ok=true`，`before=inactive` → `after=active`，退出码 0 |
+| 安全门槛 | 无 `--confirm EXECUTE` 时**拒绝执行**（单测覆盖） |
+| unit 校验 | 非法字符 / 系统关键单元 / `systemd-*` 前缀一律拒绝 |
+| journalctl 回退 | 无文件参数时自动回退：**解析出 1,365 条事件**，`last_error` 为空 |
+| Linux 上整套测试 | `Ran 186 tests … OK (skipped=12)` |
+
+## 自愈的安全设计（为什么敢真跑）
+
+| 约束 | 实现 |
+| :--- | :--- |
+| 默认干跑 | `dry_run=True` 是默认值 |
+| 双重确认 | 真执行需要 `--execute` **且** `--confirm EXECUTE` |
+| unit 白名单 | 正则 `^[A-Za-z0-9][A-Za-z0-9._@:-]{0,63}$`；拒绝 `ssh/dbus/systemd-*` 等 |
+| 无 shell | 参数数组 + `shell=False` + 超时（10s） |
+| 可回执 | 每次返回结构化 `HealResult`（unit/before/after/commands/ok），可写进 AI-CAP |

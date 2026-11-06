@@ -36,7 +36,7 @@
 | 平台 | Tier | 能力 | 状态 |
 | :--- | :---: | :--- | :--- |
 | Windows | 1 | 采集 + 规则 + 白名单 + 动作 + 自愈 + 控制台 | ✅ 当前 |
-| Linux | 1 | auditd 采集 + core 规则 | ✅ 真机验证（Ubuntu 22.04：4,359 行原始日志 → 494 事件 → 16 条 R3）；systemd 自愈仍待做 |
+| Linux | 1 | auditd 采集 + core 规则 + systemd 自愈 | ✅ 真机验证（Ubuntu 22.04：494 事件 / 16 条 R3 / 自愈 inactive→active） |
 | macOS | 2 | OpenBSM / 统一日志采集，只读动作 | ⬜ P2 |
 | Android | 3 | ADB 旁路采集 + 网络侧 | ⬜ P3 |
 | 鸿蒙 | 4 | 基线检查 + 网关接收 | ⬜ P4 |

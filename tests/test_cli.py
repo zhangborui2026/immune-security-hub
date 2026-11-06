@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """core/cli.py 的命令行测试（不启子进程，直接调用 main()）。"""
 import io
 import json
@@ -138,3 +138,61 @@ class TestCliParser(CliTestBase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class TestCliHeal(CliTestBase):
+    """heal 子命令：用假的 SystemdSelfHeal 注入，保证跨平台确定性（不碰真实 systemd）。"""
+
+    class _FakeHealer:
+        def __init__(self, *a, **k):
+            pass
+
+        def heal(self, unit, dry_run=True, confirm='', attempts=1):
+            from adapters.linux.selfheal import HealResult, validate_unit
+            err = validate_unit(unit)
+            if err:
+                return HealResult(unit=unit, action='restart', dry_run=dry_run, note=err)
+            ok = (not dry_run) and confirm == 'EXECUTE'
+            r = HealResult(unit=unit, action='restart', dry_run=dry_run,
+                           executed=ok, ok=ok,
+                           commands=['systemctl restart ' + unit])
+            r.note = '干跑：未执行' if dry_run else ('已重启' if ok else '拒绝执行：缺少 confirm=EXECUTE')
+            return r
+
+    def setUp(self):
+        super().setUp()
+        import adapters.linux.selfheal as sh
+        self._sh = sh
+        self._orig = sh.SystemdSelfHeal
+        sh.SystemdSelfHeal = self._FakeHealer
+
+    def tearDown(self):
+        self._sh.SystemdSelfHeal = self._orig
+        super().tearDown()
+
+    def test_heal_requires_unit(self):
+        parser = cli.build_parser()
+        with self.assertRaises(SystemExit):
+            parser.parse_args(['heal'])
+
+    def test_heal_dry_run_returns_zero(self):
+        code, out, _ = self.run_cli(['heal', '--unit', 'cron.service'])
+        self.assertEqual(code, 0)
+        self.assertIn('干跑', out)
+        self.assertIn('systemctl restart cron.service', out)
+
+    def test_heal_invalid_unit_rejected(self):
+        code, out, _ = self.run_cli(['heal', '--unit', 'rm -rf /', '--json'])
+        self.assertEqual(code, 0)
+        self.assertIn('不合法', out)
+
+    def test_heal_execute_needs_confirm(self):
+        code, out, _ = self.run_cli(['heal', '--unit', 'cron.service', '--execute'])
+        self.assertEqual(code, 1)
+        self.assertIn('拒绝执行', out)
+
+    def test_heal_execute_with_confirm_ok(self):
+        code, out, _ = self.run_cli(['heal', '--unit', 'cron.service',
+                                     '--execute', '--confirm', 'EXECUTE'])
+        self.assertEqual(code, 0)
+        self.assertIn('已重启', out)

@@ -1,4 +1,4 @@
-"""Linux 平台适配器包（P1）：auditd → :class:`core.models.Event`。
+﻿"""Linux 平台适配器包（P1）：auditd → :class:`core.models.Event`。
 
 对外入口：
 
@@ -38,3 +38,7 @@ __all__ = [
     'parse_sockaddr',
     'parse_text',
 ]
+
+from .selfheal import HealResult, SystemdSelfHeal, validate_unit
+
+__all__ = list(globals().get('__all__', [])) + ['HealResult', 'SystemdSelfHeal', 'validate_unit']

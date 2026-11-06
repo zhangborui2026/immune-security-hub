@@ -311,3 +311,24 @@ sudo ausearch -if /var/log/audit/audit.log -k aegis_exec -i > /tmp/aegis-audit-s
 
 另外：`EXECVE` 记录**不带 key**，只用 `grep 'key="aegis_exec"'` 抽行会丢掉命令参数，
 必须用 `ausearch`（它会带上同 msg id 的全部记录）。这两点已写进本文件，避免复现。
+
+## 自愈（systemd）：`adapters/linux/selfheal.py`
+
+```bash
+# 干跑（默认）：只报告会执行什么
+python3 -m core.cli heal --unit nginx.service --json
+
+# 真执行：必须双重确认
+python3 -m core.cli heal --unit nginx.service --execute --confirm EXECUTE
+```
+
+| 安全约束 | 说明 |
+| :--- | :--- |
+| 默认干跑 | `dry_run=True`；干跑**不会**改变服务状态（真机已验证） |
+| 双重确认 | `--execute` + `--confirm EXECUTE` |
+| unit 白名单 | 正则 + 拒绝系统关键单元（ssh/dbus/systemd-*） |
+| 执行方式 | 参数数组、`shell=False`、10 秒超时、最多重试 3 次 |
+| 结果结构 | `HealResult(unit, action, before, after, commands, ok, note)` → 可写 AI-CAP 回执 |
+
+**真机验证**：Ubuntu 22.04 上自建 `aegis-demo.service` → 停掉 → 干跑（状态不变）→ 真执行（
+inactive → active），详见 [linux-verification.md](linux-verification.md) A-2 节。

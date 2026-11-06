@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "4dea1e22be29c6ec60934317dcb7a96f65ae317f",
-    "generated_at":  "2026-11-07T00:10:31+08:00",
+    "commit":  "3c15fc14e177fa933712d7101a336f9a227c7442",
+    "generated_at":  "2026-11-07T00:16:35+08:00",
     "algorithm":  "SHA256",
-    "file_count":  195,
+    "file_count":  196,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  33592,
-                      "sha256":  "0DD72FBDE87AF25A26133701959A1A268FE53857D8CD61582576217C2AE71E34"
+                      "size":  33680,
+                      "sha256":  "63B88BDA70015F14E967E9973C14648F10081A0FA04F708A558847C3A60BEE30"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -154,8 +154,8 @@
                   },
                   {
                       "path":  "adapters/linux/__init__.py",
-                      "size":  1032,
-                      "sha256":  "44F193D4F0DBDF97C57DCB4DF35A74FA5159C2773C9C3E914D8B14C9D0FC25CB"
+                      "size":  1200,
+                      "sha256":  "71E037137D6DD2CC687CC1ADDEF27F7A47DED5A941B4E8FE278EFBC2A3EF8D75"
                   },
                   {
                       "path":  "adapters/linux/adapter.py",
@@ -399,8 +399,8 @@
                   },
                   {
                       "path":  "core/cli.py",
-                      "size":  2982,
-                      "sha256":  "1F1E44B3640AEEF0DD51A24D357DC7115366F003E1162BE2589263CD4693AFE0"
+                      "size":  4509,
+                      "sha256":  "86662ED3471C3C0AC855E7D8E9CF9A745146055BD278826D151DB99DE642D311"
                   },
                   {
                       "path":  "core/models.py",
@@ -469,8 +469,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  3504,
-                      "sha256":  "C39927A4DAF79BC639F59533EAA2CF7436532667F58B3BDB73FB070933EF615E"
+                      "size":  3494,
+                      "sha256":  "AE38E4D0C37EA3C3A3435A8544380B6EAB70075B79C89C5FF55B3453E5C63B94"
                   },
                   {
                       "path":  "docs/Stage3-Kernel-Roadmap.md",
@@ -574,13 +574,13 @@
                   },
                   {
                       "path":  "docs/platforms/linux-verification.md",
-                      "size":  3286,
-                      "sha256":  "21EBCF650623111A9A1E58F009FE4A9B18808D92557A0761B84ACAF833262D99"
+                      "size":  5136,
+                      "sha256":  "68043AF82B56499E0925B38CCA54E3605A74259541A4F91B0BAACD21A36CC762"
                   },
                   {
                       "path":  "docs/platforms/linux.md",
-                      "size":  16332,
-                      "sha256":  "BFC5A5586F12CA51BCC6AC90F38BA199BFC990730BF1BCA08B6CAE43BC13634C"
+                      "size":  17276,
+                      "sha256":  "0FF4716E24F122A29CDF86D0957F4101478F3A1C43A79748B868F375CF17D04F"
                   },
                   {
                       "path":  "docs/platforms/parity.md",
@@ -704,8 +704,8 @@
                   },
                   {
                       "path":  "docs/跨平台改造方案.md",
-                      "size":  10228,
-                      "sha256":  "5F9B537D226DC64E33DE17280005FAB582FA75D4752CF4055886774ADAEC8E08"
+                      "size":  10217,
+                      "sha256":  "D2D7278252F36C0D8EB796EA7DB96C41C02F43BF69350743CCE331AF0CD82412"
                   },
                   {
                       "path":  "driver/README.md",
@@ -893,6 +893,11 @@
                       "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
                   },
                   {
+                      "path":  "tests/fixtures/linux-audit-sample.log",
+                      "size":  1473,
+                      "sha256":  "B1F2A23AADC902856E23FA46EC3627559FDCA9B53DC1A36F3DD5859864A960A9"
+                  },
+                  {
                       "path":  "tests/test_adapter_linux.py",
                       "size":  25653,
                       "sha256":  "098DBE7D85BFE2ABC3609F928841188201EED7ED794B2E3E6FEFC3D3EB6C9BFF"
@@ -904,8 +909,8 @@
                   },
                   {
                       "path":  "tests/test_cli.py",
-                      "size":  5426,
-                      "sha256":  "DDEAC884E3CDFAC41138F5CFDCE56354D57BA4993D9131978B01DB8F89FF6CD6"
+                      "size":  7723,
+                      "sha256":  "EC47A80B45665E9A7CC1ACF14C4A360FC5882BA279502BA25A79D7EC47DBEA3B"
                   },
                   {
                       "path":  "tests/test_console.py",

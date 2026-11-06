@@ -1,4 +1,4 @@
-"""Aegis core 命令行入口（跨平台，零第三方依赖）。
+﻿"""Aegis core 命令行入口（跨平台，零第三方依赖）。
 
 用法：
     python -m core.cli detect --events events.jsonl [--json]
@@ -54,6 +54,29 @@ def cmd_verify_receipts(args: argparse.Namespace) -> int:
     return 1
 
 
+def cmd_heal(args: argparse.Namespace) -> int:
+    """Linux 自愈：默认干跑；真执行需 --execute 且 --confirm EXECUTE。"""
+    from adapters.linux.selfheal import SystemdSelfHeal
+    healer = SystemdSelfHeal()
+    dry_run = not args.execute
+    res = healer.heal(args.unit, dry_run=dry_run, confirm=args.confirm, attempts=args.attempts)
+    if args.json:
+        print(json.dumps(res.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        print('unit=%s 动作=%s 干跑=%s 已执行=%s 结果=%s' % (
+            res.unit, res.action, res.dry_run, res.executed, 'OK' if res.ok else 'FAIL'))
+        print('  前状态=%s  后状态=%s' % (res.before or '-', res.after or '-'))
+        if res.commands:
+            print('  命令: ' + ' ; '.join(res.commands))
+        if res.note:
+            print('  说明: ' + res.note)
+        if res.error:
+            print('  错误: ' + res.error)
+    if dry_run:
+        return 0
+    return 0 if res.ok else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog='aegis', description='Aegis-Immune 跨平台内核 CLI')
     p.add_argument('--version', action='version', version='aegis core ' + __version__)
@@ -68,6 +91,14 @@ def build_parser() -> argparse.ArgumentParser:
     v = sub.add_parser('verify-receipts', help='校验 AI-CAP 回执哈希链')
     v.add_argument('--file', required=True, help='回执 jsonl 路径')
     v.set_defaults(func=cmd_verify_receipts)
+
+    h = sub.add_parser('heal', help='Linux 自愈（systemd，默认干跑）')
+    h.add_argument('--unit', required=True, help='systemd unit 名，如 cron.service')
+    h.add_argument('--attempts', type=int, default=1, help='失败重试次数（最多 3）')
+    h.add_argument('--execute', action='store_true', help='真正执行（还需 --confirm EXECUTE）')
+    h.add_argument('--confirm', default='', help='执行确认字：EXECUTE')
+    h.add_argument('--json', action='store_true', help='输出 JSON')
+    h.set_defaults(func=cmd_heal)
     return p
 
 
