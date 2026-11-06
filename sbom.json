@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "0564ce26f9ce2565f461436a070c050473aa27b3",
-    "generated_at":  "2026-11-06T22:13:38+08:00",
+    "commit":  "1a912a4f6b8de8cd68d3e68e8c774b77315986c6",
+    "generated_at":  "2026-11-06T22:24:32+08:00",
     "algorithm":  "SHA256",
-    "file_count":  162,
+    "file_count":  163,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -134,8 +134,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  29554,
-                      "sha256":  "DA1F390A4A2F789711773B7736D78528FC9823EF112F82B28468E0D45F8343D8"
+                      "size":  30271,
+                      "sha256":  "68D2767C8F4B6F5A292D44E9F5A5C91447FA0CF3B4E6BA5F0310ECF4B7723A08"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -581,6 +581,11 @@
                       "path":  "docs/使用指南.md",
                       "size":  15515,
                       "sha256":  "75E7C4DEB6263BC7A6CE61AC838004375E7D2A310809A1D55EC0A9ACAED64380"
+                  },
+                  {
+                      "path":  "docs/扩展规则.md",
+                      "size":  3322,
+                      "sha256":  "4A85B23611EE8CD2F450B52C43A93108D3992F61639AAF776203BDC5ABD24C70"
                   },
                   {
                       "path":  "docs/赛道拆解-20个入围项目.md",

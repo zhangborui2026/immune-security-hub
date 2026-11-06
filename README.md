@@ -61,7 +61,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 | 证据 | 数字 | 在哪验证 |
 | :--- | :--- | :--- |
-| **自动化测试** | 16 自测 + **62** Pester | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
+| **自动化测试** | 16 自测 + **74** Pester | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
 | **本地 CI** | **5 / 5 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
 | **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
@@ -122,7 +122,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 11 个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **62 测试 · CI 5/5 · SBOM · 回执哈希链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **74 测试 · CI 5/5 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ## 🚀 快速开始
@@ -308,7 +308,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - **免疫耐受是一等公民**：统一 JSON 清单 + 生命周期工具（预览/提交/撤销），不是散落各脚本的 if 判断
 - **Git 即免疫记忆**：安全基线交给版本控制，天然可追溯、可回滚
 - **实弹取证，而非架构图**：真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → `reg query` 验证清除
-- **可核验台账**：62 项测试 / CI 5-5 / SBOM 130 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
+- **可核验台账**：74 项测试 / CI 5-5 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
 
 **明确不领先的（写在这里，而不是藏起来）：**
 
@@ -349,6 +349,17 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 **为什么写进来**：技术缺陷可以靠测试自查，但"名不副实""自我抬高"这类问题，**只有别人点破才看得见**。
 三次追问分别对应三个层次——**代码正确性 → 行业惯例 → 文档自律**，一次比一次难承认，也一次比一次值钱。
 
+## ⏱️ Benchmark（实测）
+
+| 窗口 | 采集事件 | 命中告警 | 白名单压制 | 统计耗时 | 墙钟耗时 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 分钟 | 681 | **0** | 343 | 8.4 s | 10.0 s |
+| 15 分钟 | 2000（触顶） | **0** | 1,213 | 22.4 s | 25.0 s |
+| 30 分钟 | 2000（触顶） | **0** | 1,205 | 22.4 s | 25.4 s |
+
+**吞吐 ≈ 85–89 事件/秒**；Sysmon 内存 **19.1 MB**；单次 CPU 占空比 ≈ **1.2%**（PRR 目标 < 3% 达标）。
+**诚实说明**：15/30 分钟窗口都停在 2000 条 —— 是采集上限截断，不是处理不过来；改进项已写入 [docs/benchmark.md](docs/benchmark.md)。
+
 ## 🧪 测试
 
 
@@ -365,7 +376,7 @@ tests\Run-Tests.ps1 -Detailed
 | 套件 | 用例数 | 状态 |
 | :--- | ---: | :--- |
 | `-SelfTest` | 16 | ✅ 全通过 |
-| Pester | 62 | ✅ 全通过 |
+| Pester | 74 | ✅ 全通过（35 规则 + 27 单元 + 12 加固回归） |
 ## 🚧 第三方组件软禁（Confine）
 
 
@@ -472,7 +483,7 @@ tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
 | **许可与合规** | `LICENSE`（Apache-2.0）· `NOTICE` · 依赖清单见 `sbom.json` |
 | **治理文件** | `CONTRIBUTING.md` · `GOVERNANCE.md` · `CODE_OF_CONDUCT.md` · `SECURITY.md`（含例外登记 E-001） |
 | **版本管理** | 语义化版本 · `CHANGELOG.md` 逐版本记录 · annotated tag · `tools/Check-Version.ps1` 强制一致性 |
-| **测试体系** | 16 项内置自测 + **62 项 Pester**（规则 + 单元） · `docs/TESTING.md`（含规则↔用例映射与未覆盖清单） |
+| **测试体系** | 16 项内置自测 + **74 项 Pester**（规则 35 + 单元 27 + 加固回归 12） · `docs/TESTING.md`（含规则↔用例映射与未覆盖清单） |
 | **CI 流水线** | `.github/workflows/ci.yml`（GitHub Actions）· `.workflow/ci.yml`（Gitee Go）· **本地 CI 执行器** `tools/Run-Local-CI.ps1`，报告见 [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **静态检查** | `PSScriptAnalyzerSettings.psd1` · 全脚本语法门禁 |
 | **源与成品分离** | 视频/PDF **源文件入库**（`docs/video-src/`、`作品介绍.html/.md`），成品（mp4/pdf/pptx）不入库——可从源一键重建，避免"删了就没了" |
