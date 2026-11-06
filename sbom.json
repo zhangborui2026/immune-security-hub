@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "8f2f6a5874abb22b05d9da9c9bc9aff3804a7001",
-    "generated_at":  "2026-11-06T21:04:40+08:00",
+    "commit":  "5f7a289e4571d9dbe3bc3b1cbdd6e05b8c104eca",
+    "generated_at":  "2026-11-06T21:53:44+08:00",
     "algorithm":  "SHA256",
-    "file_count":  156,
+    "file_count":  157,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  26600,
-                      "sha256":  "8936FFC17744B3A7A8054BD569AAD8654286BDCB0420135FBF6E6F9BE51A106F"
+                      "size":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -221,6 +221,11 @@
                       "path":  "computer/Deep-Cleaner.ps1",
                       "size":  6154,
                       "sha256":  "B32847C83D4888BE949050FA658732D0AD5BFF6D922D21267324A91D9C225CAA"
+                  },
+                  {
+                      "path":  "computer/Deny-360Install.ps1",
+                      "size":  8392,
+                      "sha256":  "525F59D736CD160B20EB722FA4880490AA27A38C14CFA555CD770205C3B6D84B"
                   },
                   {
                       "path":  "computer/Deploy-All.ps1",
