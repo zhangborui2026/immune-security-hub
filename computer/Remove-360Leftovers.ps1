@@ -184,7 +184,7 @@ switch ($Phase) {
         if ($leftSvc.Count -eq 0 -and $leftFiles.Count -eq 0 -and $leftDirs.Count -eq 0) {
             Log '✅ 360 已彻底清除'
         } else {
-            Log '⚠ 仍有残留，可能需要进微PE 离线删除（见 C:\Ops\_releases\pe-360\README-PE.md）'
+            Log '⚠ 仍有残留，可能需要进微PE 离线删除（见 C:\Ops\docs\pe-360\README-PE.md）'
         }
     }
 }

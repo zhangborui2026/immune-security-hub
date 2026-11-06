@@ -38,6 +38,11 @@ $script:SvcName = 'Sysmon64'
 $script:Dir = 'C:\Ops\tools\sysmon'
 $script:ConfigPath = Join-Path $script:Dir 'aegis-sysmon.xml'
 $script:BinaryPath = Join-Path $script:Dir 'Sysmon64.exe'
+  # 仓库内副本已归档/不存在时，回退到系统安装路径（2026-11-07 精简仓库）
+  if (-not (Test-Path -LiteralPath $script:BinaryPath)) {
+      $sysBinary = Join-Path $env:WINDIR 'Sysmon64.exe'
+      if (Test-Path -LiteralPath $sysBinary) { $script:BinaryPath = $sysBinary }
+  }
 
 $drift = @()
 $state = [ordered]@{}

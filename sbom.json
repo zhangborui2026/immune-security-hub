@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "11d28049a18f9215cc7ec95363db5d6734377784",
-    "generated_at":  "2026-11-07T01:04:25+08:00",
+    "commit":  "0255766cab1c82bccf5756fcca636b090072b208",
+    "generated_at":  "2026-11-07T01:14:21+08:00",
     "algorithm":  "SHA256",
     "file_count":  217,
     "excluded":  [
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  35567,
-                      "sha256":  "E73822714358BFE4967778ECBEE4F51D570D271DFCF4004B0CE9FA1784200F47"
+                      "size":  35666,
+                      "sha256":  "816B9B560D5B679D1F97F04A33C1AD7ABEFE1680AEBFBA359EED4FF355F5A847"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -349,8 +349,8 @@
                   },
                   {
                       "path":  "computer/Remove-360Leftovers.ps1",
-                      "size":  9340,
-                      "sha256":  "8858A732C7EF5B629B051CC7775242CEDE960EE8385FFE854452BF934E6D04BD"
+                      "size":  9335,
+                      "sha256":  "24E4CD8D99D603D9B1A79A7ACC840956D9789DD0AE963E373156EACD55262559"
                   },
                   {
                       "path":  "computer/Rotate-Canaries.ps1",
@@ -384,8 +384,8 @@
                   },
                   {
                       "path":  "computer/Verify-SysmonIntegrity.ps1",
-                      "size":  7015,
-                      "sha256":  "A7D1CEDF07BBE1D090FBA1EE2F6640099FFA1F7463A89A243BD69D34788A4607"
+                      "size":  7315,
+                      "sha256":  "FB85752AC69675C63D00A9D0D6EDE6D63783FE75D8E7A2CAB01E0B4F54DC7995"
                   },
                   {
                       "path":  "computer/Wallpaper-Guard.ps1",
