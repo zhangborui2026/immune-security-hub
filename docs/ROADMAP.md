@@ -36,13 +36,13 @@
 | 平台 | Tier | 能力 | 状态 |
 | :--- | :---: | :--- | :--- |
 | Windows | 1 | 采集 + 规则 + 白名单 + 动作 + 自愈 + 控制台 | ✅ 当前 |
-| Linux | 1 | auditd / `/proc` 采集 + systemd 自愈 | ⬜ P1 |
+| Linux | 1 | auditd / `/proc` 采集 + systemd 自愈 | 🟡 适配器已就绪（55 项测试离线验证），真实采集待 Ubuntu |
 | macOS | 2 | OpenBSM / 统一日志采集，只读动作 | ⬜ P2 |
 | Android | 3 | ADB 旁路采集 + 网络侧 | ⬜ P3 |
 | 鸿蒙 | 4 | 基线检查 + 网关接收 | ⬜ P4 |
 | FreeBSD / OpenWrt（二选一） | 2 / 3 | audit(4) 或网络侧转发 | ⬜ P5 |
 
-**前置**：P0 抽核 —— 🟡 进行中：`core/`（models/policy/rules/receipts/store）已落地，41 项 Python 测试通过，PowerShell 与 Python 对同一份回执台账校验结果一致；**Windows 适配器尚未切换**（双跑对比待做）。
+**前置**：P0 抽核 —— ✅ 已完成：`core/`（含 CLI）+ `adapters/windows/`（50 项测试）落地，PowerShell 与 Python 对同一份回执台账校验结果一致；**Windows 双跑对比仍待做**（PS 检测器暂为权威）。
 
 | 团队版能力 | 说明 | 状态 |
 | :--- | :--- | :--- |

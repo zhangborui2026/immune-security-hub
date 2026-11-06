@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "068126a8f87a593c00c4c4eb3734fd7487f6eeb3",
-    "generated_at":  "2026-11-06T23:23:46+08:00",
+    "commit":  "414227626958b7aae85b1bf3362fb2bc8e4c2f84",
+    "generated_at":  "2026-11-06T23:40:33+08:00",
     "algorithm":  "SHA256",
-    "file_count":  174,
+    "file_count":  182,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1507,
-                      "sha256":  "5233D0E341AEACCB8CFC4608AA6A31375E7EBA54795C22CB22DB5E40E870D8FF"
+                      "size":  1513,
+                      "sha256":  "58F647DBED042FE65B53B2F2B1FFC6DECF969BD6BB0BCD8B1B1FA6A097666691"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  9713,
-                      "sha256":  "8C9F7EC5E331383022A90BB9B11A235C974A6B4D203F0D94E591E2CD0D470A9B"
+                      "size":  10134,
+                      "sha256":  "64EFC46141F9B6BD15D9175679A0C18510755884A74BD28B5F983E922A9F769B"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  33285,
-                      "sha256":  "12762F53F32445492F6F957A4B659EACDCF076D2BCA43B1BCB09B302FCEC10E1"
+                      "size":  33577,
+                      "sha256":  "ECC891D63BED39416D1B316D949602FDCB8BACC91D3083663F078A8A774A536E"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -363,6 +363,36 @@
                       "sha256":  "39B2A015588414FF2E4AA82AF6AE0EF08ED15FC0B49FBC1D843BDF292D57C225"
                   },
                   {
+                      "path":  "core/__init__.py",
+                      "size":  656,
+                      "sha256":  "B47B8F408B96DB2E9E45B0F94EFC089D5AB699C3EDF92348754677489B3D7C0E"
+                  },
+                  {
+                      "path":  "core/models.py",
+                      "size":  5924,
+                      "sha256":  "B7201F741DC82CDEF9BB72220B7AF2BA5893CA35C168C35D1786E0BF9FD22AFC"
+                  },
+                  {
+                      "path":  "core/policy.py",
+                      "size":  2437,
+                      "sha256":  "3176F52242790413EF9F4A4BD722101254A1097D74DF086D398A7A65516AEA5B"
+                  },
+                  {
+                      "path":  "core/receipts.py",
+                      "size":  3309,
+                      "sha256":  "0B71F126EC9EB5BC2FF4D0ADCF09D3967CDBD8D499CDEA04B60870EEB11E2863"
+                  },
+                  {
+                      "path":  "core/rules.py",
+                      "size":  4019,
+                      "sha256":  "12CAD2F28E39A97392FA989935454DC14EF05641BDDE3B7CA6D1340701315D5C"
+                  },
+                  {
+                      "path":  "core/store.py",
+                      "size":  1628,
+                      "sha256":  "17D63E346E437A3019CEA25371239A514638D7A200DCF88DAAF9FBFB43D3AE31"
+                  },
+                  {
                       "path":  "docs/AI-CAP-receipts.jsonl",
                       "size":  2511,
                       "sha256":  "73358E7B9F7B258793553168720342B10D7DDB979DD7BFB8F5C0AE8FE8C4FECD"
@@ -404,8 +434,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  3425,
-                      "sha256":  "51FB6AF45775D24C377E85FDE397C5972A0CDD61FEB188CBDA307EB9C136F0AE"
+                      "size":  3482,
+                      "sha256":  "1B8C000EC136A9900E305EF6F889E27F46EA10BF21CEAD7B4695115C8CE4C139"
                   },
                   {
                       "path":  "docs/Stage3-Kernel-Roadmap.md",
@@ -419,8 +449,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  9755,
-                      "sha256":  "346DFF643A5478CFE56AF3D4BA4DE5FA0A7C50C1F5FE1679F18E3F76BF6A68C2"
+                      "size":  10064,
+                      "sha256":  "9C98668214C0245F22E3CB53A86A010CB79007584FB589CC2B70025DF3098D09"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -506,6 +536,11 @@
                       "path":  "docs/images/video-thanks-card.png",
                       "size":  79219,
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
+                  },
+                  {
+                      "path":  "docs/platforms/parity.md",
+                      "size":  4841,
+                      "sha256":  "2C7A54F3147C479B5D995297FC2F0FDD623B8E9E3725436AD5BF1EA2127B98E6"
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
@@ -619,8 +654,8 @@
                   },
                   {
                       "path":  "docs/跨平台改造方案.md",
-                      "size":  9940,
-                      "sha256":  "AA1B4460C56DA684085058075EAC41B9FF49123AE2DB5CCC411A8CCA9E3DF3AA"
+                      "size":  10118,
+                      "sha256":  "F7D6826E46429578C8E7371CD0C22DEBB7F495428FDFE990C77D4EAE19981150"
                   },
                   {
                       "path":  "driver/README.md",
@@ -811,6 +846,11 @@
                       "path":  "tests/test_console.py",
                       "size":  8527,
                       "sha256":  "4D1663E3F0BE85628F5E2F1DE8E7D3FC35E1E17CFA299D219286CA0836CB7888"
+                  },
+                  {
+                      "path":  "tests/test_core.py",
+                      "size":  13087,
+                      "sha256":  "76AD2DC0E3437725E3315C732D5F7517008E7A6C5F382B9B0EC5399EFFA955BB"
                   },
                   {
                       "path":  "tools/AI-CAP-Receipt.ps1",

@@ -1,4 +1,4 @@
-# PowerShell → Python 移植对照表（P0 抽核）
+﻿# PowerShell → Python 移植对照表（P0 抽核）
 
 > 目的：证明 `core/`（Python）与 Windows 侧既有实现**语义一致**，不是"另写一套"。
 > 每一项：PowerShell 源 → Python 对应 → Python 测试用例。
@@ -55,9 +55,12 @@
 | :--- | ---: |
 | PowerShell 生产纯函数测试 | 44 |
 | Python core 测试 | 41 |
+| Python CLI 测试 | 12 |
+| Windows 适配器测试 | 50 |
+| Linux 适配器测试 | 55 |
 | Python 控制台测试（既有） | 25 |
-| **Python 合计** | **66** |
-| **全部自动化测试** | **184**（118 Pester + 66 Python） |
+| **Python 合计** | **183** |
+| **全部自动化测试** | **301**（118 Pester + 183 Python） |
 
 ## 6. 一致性的验证方式（不是"看起来一样"）
 

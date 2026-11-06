@@ -94,6 +94,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | 完整性校验 | `tools\New-Sbom.ps1 -Mode Verify` |
 | 回执链校验 | `tools\AI-CAP-Receipt.ps1 -Mode Verify` |
 | 版本一致性 | `tools\Check-Version.ps1` |
+| 跨平台检测（标准事件） | `python -m core.cli detect --events ev.jsonl`（退出码 2 = 有告警） |
+| 回执链校验（跨实现） | `python -m core.cli verify-receipts --file docs\AI-CAP-receipts.jsonl` |
 | 本地 CI | `tools\Run-Local-CI.ps1` |
 
 ### 4.2 需要用户确认后执行（会改系统状态）
@@ -164,8 +166,10 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `tools/Demo-Aegis.ps1` | 只读演示 |
 | `tools/Run-Local-CI.ps1` | 本地 CI（6 步） |
 | `tools/Build-Release.ps1` | 打包 |
-| `core/` | 跨平台内核（Python 零依赖）：models/policy/rules/receipts/store |
-| `tests/` | 184 项自动化测试（118 Pester + 66 Python） |
+| `core/` | 跨平台内核（Python 零依赖）：models/policy/rules/receipts/store/cli |
+| `adapters/windows/` | Sysmon XML/JSONL → 标准事件（只读采集，动作干跑） |
+| `adapters/linux/` | auditd → 标准事件（解析已离线验证，真实采集待 Ubuntu） |
+| `tests/` | 301 项自动化测试（118 Pester + 183 Python） |
 | `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP |
 | `C:\Logs\` | 运行日志与告警（jsonl） |
 
