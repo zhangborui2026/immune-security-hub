@@ -17,17 +17,26 @@
     .\Add-ImmuneTolerance.ps1 windbg -Undo
 #>
 param(
-    [Parameter(Mandatory = $true, Position = 0)][string]$ProcessName,
+    # 进程名（不带 .exe）：只允许字母数字与 . _ -，防止把路径/通配符写进白名单
+    [Parameter(Mandatory = $true, Position = 0)]
+    [ValidatePattern('^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')]
+    [string]$ProcessName,
     [string]$Category = 'systemBaseline',
     [switch]$Undo,
     [switch]$Preview,
-    [string]$Git = ''
+    [string]$Git = '',
+    # 白名单目录（默认 C:\Ops\computer；测试/多实例时可指向临时目录）
+    [string]$Root = 'C:\Ops\computer',
+    # 不提交 Git（测试/离线场景）
+    [switch]$NoGit,
+    # 不重启守护进程（测试/预览场景）
+    [switch]$NoReload
 )
 $ErrorActionPreference = 'Continue'
 
-# ==================== Git 自动探测 ====================
+# ==================== Git 自动探测（-NoGit 时跳过）====================
 # 顺序：PATH(git.exe) -> 硬编码 G 盘便携版 -> 友好报错
-if (-not $Git) {
+if (-not $NoGit -and -not $Git) {
     $found = Get-Command git.exe -ErrorAction SilentlyContinue
     if ($found) {
         $Git = $found.Source
@@ -37,9 +46,9 @@ if (-not $Git) {
         throw '找不到 git.exe：请安装 Git 并加入 PATH，或修改本脚本开头的 $Git 默认路径（当前: G:\05_Development\Git\cmd\git.exe）。'
     }
 }
-Write-Host ("Git: " + $Git)
-$Root = 'C:\Ops\computer'
+if (-not $NoGit) { Write-Host ("Git: " + $Git) }
 $Json = Join-Path $Root 'immune-tolerance.json'
+if (-not (Test-Path -LiteralPath $Json)) { throw ('白名单不存在: ' + $Json) }
 
 function Restart-Daemons {
     $targets = @(
@@ -84,13 +93,20 @@ $cat.processNames = $newList
 $obj | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $Json -Encoding UTF8
 Write-Host ("OK 已{0} [{1}]: {2}" -f $action, $Category, $ProcessName)
 
-Push-Location $Root
-try {
-    & $Git add -A 2>&1 | Out-Null
-    $msg = if ($Undo) { "revert: 免疫耐受移除 $ProcessName" } else { "chore: 免疫耐受新增 $ProcessName" }
-    & $Git commit -m $msg 2>&1 | Out-Null
-    Write-Host ("OK 已提交: {0}" -f ((& $Git log --oneline -1 2>&1) | Out-String).Trim())
-} finally { Pop-Location }
+if (-not $NoGit) {
+    Push-Location $Root
+    try {
+        # 只 add/commit 白名单文件本身，防止把工作区其它未提交改动一起带进 commit
+        & $Git add -- immune-tolerance.json 2>&1 | Out-Null
+        $msg = if ($Undo) { "revert: 免疫耐受移除 $ProcessName" } else { "chore: 免疫耐受新增 $ProcessName" }
+        & $Git commit -m $msg -- immune-tolerance.json 2>&1 | Out-Null
+        Write-Host ("OK 已提交: {0}" -f ((& $Git log --oneline -1 2>&1) | Out-String).Trim())
+    } finally { Pop-Location }
+}
 
-Write-Host '=== 热生效：重启守护 ==='
-Restart-Daemons
+if (-not $NoReload) {
+    Write-Host '=== 热生效：重启守护 ==='
+    Restart-Daemons
+} else {
+    Write-Host '（已跳过重启守护：-NoReload）'
+}

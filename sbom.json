@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "53a23331d7bad323cc7140aabd53b94867cd73d3",
-    "generated_at":  "2026-11-07T01:44:56+08:00",
+    "commit":  "61be52a85eaff7079edfd4c04e88b3cd6adc4341",
+    "generated_at":  "2026-11-07T01:51:20+08:00",
     "algorithm":  "SHA256",
-    "file_count":  239,
+    "file_count":  244,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  21490,
-                      "sha256":  "7F06528A05CFF37B6F86620CF048D808D137C27C19D6C968348A929EF68B906D"
+                      "size":  21942,
+                      "sha256":  "B3B2F499053EFE39E269E9F850AADC9AA4881FB3E79EAFAFF1CD4F27D89FEB3F"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  36684,
-                      "sha256":  "26762FCC6DE24780C9AEA524B376A043C9F6D8D1ECDA3804EBE19FB1A03F9DAC"
+                      "size":  36795,
+                      "sha256":  "6BFD59D9434CEAAFFFCB5B951BFE5A5AD059B397A785BCE980D3BD823B8E154C"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -166,6 +166,21 @@
                       "path":  "adapters/android/adb.py",
                       "size":  26436,
                       "sha256":  "C2151C342486B4BAD25D7F94E409B174271A6B62CEB5EBD0CF1C66B8F315A2F3"
+                  },
+                  {
+                      "path":  "adapters/freebsd/__init__.py",
+                      "size":  2401,
+                      "sha256":  "5C3AD03EC252DF1970519441841F2A6EA5119807DD2699248D24B6C4BA738BDF"
+                  },
+                  {
+                      "path":  "adapters/freebsd/adapter.py",
+                      "size":  17615,
+                      "sha256":  "3974DACD59799275686A1CCE7E5CE0026C6A0B795B1987AE073B26FD517BF2A1"
+                  },
+                  {
+                      "path":  "adapters/freebsd/audit.py",
+                      "size":  13618,
+                      "sha256":  "10A32326E8030D73B055192390BCDCD89C3545303D4001FCF9CA6F1CDDB80A6E"
                   },
                   {
                       "path":  "adapters/linux/__init__.py",
@@ -284,8 +299,8 @@
                   },
                   {
                       "path":  "computer/Add-ImmuneTolerance.ps1",
-                      "size":  3907,
-                      "sha256":  "485A74F40753F27EEC112C44971A8EF47A15D208713FDCDBC18111635B855025"
+                      "size":  4772,
+                      "sha256":  "2B31A482C1281F319FFCC34FDAE2E2FE98CDBA94AAB058847244901E1A093C35"
                   },
                   {
                       "path":  "computer/Cleaner.ps1",
@@ -519,8 +534,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10367,
-                      "sha256":  "DC176D00443327EE166055743E302383B186964734CBD5742310A2730490DC3C"
+                      "size":  10657,
+                      "sha256":  "ADC79351C5304732D43D1446CCDF149B3C9FF621DCE5BD65E0F8AD0D72E4D3B5"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -663,6 +678,11 @@
                       "sha256":  "EEA6577BAE9D9E7072B754C70D3704E0417115A6D0B91A0A6670E553A5199ABE"
                   },
                   {
+                      "path":  "docs/platforms/freebsd.md",
+                      "size":  24249,
+                      "sha256":  "F2943652AE7D9E75E00E7F2E8C9144DC3B11D522FAF9A85A78359759404DD9A7"
+                  },
+                  {
                       "path":  "docs/platforms/linux-soak-24h.md",
                       "size":  8462,
                       "sha256":  "1716D30B5308B7DF53402C044AC20B9B67D424C8C9CBBA3BD6D4332BD28A62A0"
@@ -740,7 +760,7 @@
                   {
                       "path":  "docs/platforms/parity.md",
                       "size":  4938,
-                      "sha256":  "D4D34860B95B754D754C0E176115B42F0CC858DDD7313F6E6A477CA0D3828D79"
+                      "sha256":  "216C00822AECE11279C92FB7D87CF849600518D5683E31A63215FE1159544FEB"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
@@ -874,8 +894,8 @@
                   },
                   {
                       "path":  "docs/最终测试硬化清单.md",
-                      "size":  5517,
-                      "sha256":  "8D72395AC9C66E90935CAE5B1FB3581C41AB582CDBA36546FC00D39E652AAC81"
+                      "size":  6902,
+                      "sha256":  "060A0266E671C75D62FCDBCD270A71060773849EC022669C034BE2520FE2DD69"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-回复.md",
@@ -1091,6 +1111,11 @@
                       "path":  "tests/test_adapter_android.py",
                       "size":  42723,
                       "sha256":  "919B2150A289B034D2CD0AC063BA46C87796A707529A3E5860DE647C45DC2C1F"
+                  },
+                  {
+                      "path":  "tests/test_adapter_freebsd.py",
+                      "size":  32540,
+                      "sha256":  "2F4997FCA25D39B30CE0D142C2C7D6AC39F66CCB37D7EBC442CD6B5400CEF35E"
                   },
                   {
                       "path":  "tests/test_adapter_linux.py",
