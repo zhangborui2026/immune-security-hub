@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "b217ae0b6338d8af62488cc4d0e89190b35f4ee4",
-    "generated_at":  "2026-11-06T21:54:54+08:00",
+    "commit":  "19286df7ad224eaf81787595ca7422320bb6d352",
+    "generated_at":  "2026-11-06T21:59:35+08:00",
     "algorithm":  "SHA256",
     "file_count":  159,
     "excluded":  [
@@ -224,8 +224,8 @@
                   },
                   {
                       "path":  "computer/Deny-360Install.ps1",
-                      "size":  8392,
-                      "sha256":  "525F59D736CD160B20EB722FA4880490AA27A38C14CFA555CD770205C3B6D84B"
+                      "size":  9189,
+                      "sha256":  "2A5453C1DA91F2BC67A48033966E744217DAEFDC6B4321C91FBA11E9D16644A5"
                   },
                   {
                       "path":  "computer/Deploy-All.ps1",
