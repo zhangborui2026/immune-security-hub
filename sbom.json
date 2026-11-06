@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "2fad5b37c59d0eafbe18654110eedb416bb88d56",
-    "generated_at":  "2026-11-07T01:42:59+08:00",
+    "commit":  "53a23331d7bad323cc7140aabd53b94867cd73d3",
+    "generated_at":  "2026-11-07T01:44:56+08:00",
     "algorithm":  "SHA256",
-    "file_count":  238,
+    "file_count":  239,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  10310,
-                      "sha256":  "AF41A1FA8FC036CC43A0A62C7B385EFECE8F8BE382D29F7C242CCCC45B0B357E"
+                      "size":  10403,
+                      "sha256":  "164376CC60BFFD580256E986AFF1381A9C7B2227A35487BE7166317AC2F97972"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  21209,
-                      "sha256":  "6E781C9F454E609D7A6E65EB71E28DC7D78A38C3937F2CE377B90162DD625481"
+                      "size":  21490,
+                      "sha256":  "7F06528A05CFF37B6F86620CF048D808D137C27C19D6C968348A929EF68B906D"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  36473,
-                      "sha256":  "7F3B4094F1725A645E53A46A32EA6CA5878F6F819EBB9CACDE1A4BE297E03245"
+                      "size":  36684,
+                      "sha256":  "26762FCC6DE24780C9AEA524B376A043C9F6D8D1ECDA3804EBE19FB1A03F9DAC"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -519,8 +519,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10264,
-                      "sha256":  "FF71AD74F43A552137DFC8739754BC2A929F0A957A714D0AAD5C225A4B4DB5EE"
+                      "size":  10367,
+                      "sha256":  "DC176D00443327EE166055743E302383B186964734CBD5742310A2730490DC3C"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -739,8 +739,8 @@
                   },
                   {
                       "path":  "docs/platforms/parity.md",
-                      "size":  4905,
-                      "sha256":  "4DC1B6F504DF79B05F6E01437B319AD6BD1C6EEAA8AC7CA24D934B4A4DAB5432"
+                      "size":  4938,
+                      "sha256":  "D4D34860B95B754D754C0E176115B42F0CC858DDD7313F6E6A477CA0D3828D79"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
@@ -851,6 +851,11 @@
                       "path":  "docs/使用指南.md",
                       "size":  16447,
                       "sha256":  "2BE52F1332AF405D8FFFF58E53CA4407C6C5589460CD194A76F9DBB8290F54D0"
+                  },
+                  {
+                      "path":  "docs/决策记录-不做鸿蒙.md",
+                      "size":  2765,
+                      "sha256":  "D0F8CC43C355CDCBBB78AA9DC8FD4DA316EC6C4A61A2B74A7341A727F49E84F3"
                   },
                   {
                       "path":  "docs/开发者环境适配.md",

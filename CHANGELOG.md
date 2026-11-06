@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+- **FreeBSD 适配器（Tier 2，audit(4)/BSM）**：`adapters/freebsd/`——**复用 `adapters/macos/openbsm.py`**
+  的 token 解析，只补 FreeBSD 短 header/subject/return 差异；72 项测试（含"同一 BSM 文本两侧解析一致"断言）；
+  **未真机验证**。
 ### 决策
 - **取消 P4 鸿蒙适配器**：无真机可验证、需求薄、维护成本不对称；实验代码归档到 `D:\Aegis-Archive`，
   跨平台矩阵固定为 Windows/Linux/macOS/Android/FreeBSD。理由与重新评估条件见 `docs/决策记录-不做鸿蒙.md`。
