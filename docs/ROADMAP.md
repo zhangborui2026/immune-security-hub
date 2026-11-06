@@ -39,7 +39,7 @@
 | Linux | 1 | auditd 采集 + core 规则 + systemd 自愈 + 压测 | ✅ 真机验证（494 事件 / 16 条 R3 / 自愈通过 / 10 分钟 soak：33 事件×s、lost=0） |
 | macOS | 2 | OpenBSM 采集（适配器就绪，45 项测试；**未真机验证**） | 🟡 P2 |
 | Android | 3 | ADB 旁路采集 + 网络侧 | ⬜ P3 |
-| 鸿蒙 | 4 | 基线检查 + 网关接收 | ⬜ P4 |
+| 鸿蒙 | 4 | ⛔ 取消（无真机、需求薄，见 docs/决策记录-不做鸿蒙.md） | ⛔ |
 | FreeBSD / OpenWrt（二选一） | 2 / 3 | audit(4) 或网络侧转发 | ⬜ P5 |
 
 **前置**：P0 抽核 —— ✅ 已完成：`core/`（含 CLI）+ `adapters/windows/`（50 项测试）落地，PowerShell 与 Python 对同一份回执台账校验结果一致；**Windows 双跑对比仍待做**（PS 检测器暂为权威）。

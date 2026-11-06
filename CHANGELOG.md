@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### 决策
+- **取消 P4 鸿蒙适配器**：无真机可验证、需求薄、维护成本不对称；实验代码归档到 `D:\Aegis-Archive`，
+  跨平台矩阵固定为 Windows/Linux/macOS/Android/FreeBSD。理由与重新评估条件见 `docs/决策记录-不做鸿蒙.md`。
 ### 跨平台
 - **Android 适配器（Tier 3，ADB 旁路）**：`adapters/android/`（包/权限/设备管理员/设置解析 + 风险判定，74 项测试）；
   不在设备驻留、不做自动处置；**未在真机验证**。

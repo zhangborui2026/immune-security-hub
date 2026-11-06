@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "e86d0c3d8df8e96a6f0e3df3ca33aa8241c0ee2f",
-    "generated_at":  "2026-11-07T01:41:13+08:00",
+    "commit":  "2fad5b37c59d0eafbe18654110eedb416bb88d56",
+    "generated_at":  "2026-11-07T01:42:59+08:00",
     "algorithm":  "SHA256",
-    "file_count":  237,
+    "file_count":  238,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  20928,
-                      "sha256":  "83364D9B8AD15B7864A7A589AF297E77EE2F75743E365F019B71C5541FEF892F"
+                      "size":  21209,
+                      "sha256":  "6E781C9F454E609D7A6E65EB71E28DC7D78A38C3937F2CE377B90162DD625481"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -145,7 +145,7 @@
                   {
                       "path":  "README.md",
                       "size":  36473,
-                      "sha256":  "8997F3C6C856F430B5556B034937F6C2F0652F2BD2D2E296AE223743F86EDE6F"
+                      "sha256":  "7F3B4094F1725A645E53A46A32EA6CA5878F6F819EBB9CACDE1A4BE297E03245"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -504,8 +504,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  3547,
-                      "sha256":  "BEAD12AA383B2A5E71FE1C55394F0641337FC1834DFD075B7FF595AC823F7BC1"
+                      "size":  3594,
+                      "sha256":  "54B86B00D6BB0E842A9C450D9C8260A8698D2E926C3E14ED04A1216ED51A882B"
                   },
                   {
                       "path":  "docs/Stage3-Kernel-Roadmap.md",
@@ -728,6 +728,11 @@
                       "sha256":  "0FF4716E24F122A29CDF86D0957F4101478F3A1C43A79748B868F375CF17D04F"
                   },
                   {
+                      "path":  "docs/platforms/macos-verification.md",
+                      "size":  3550,
+                      "sha256":  "EA6A35624EA9C80415D88794A29A27CA05F6FCEDF1A55CBC9E0E2C8698D8F84A"
+                  },
+                  {
                       "path":  "docs/platforms/macos.md",
                       "size":  18969,
                       "sha256":  "051C2AAE777BBE6D39C96EE870602BC63683500DE78394F6B6F92CE1F81325DA"
@@ -884,8 +889,8 @@
                   },
                   {
                       "path":  "docs/跨平台改造方案.md",
-                      "size":  10334,
-                      "sha256":  "2EEF6E0497637EAC465DB5CF1860195BBC15AFA055A072535F3E1462BA8D5377"
+                      "size":  10459,
+                      "sha256":  "4E54716511558B48EF2E751120B416E40E35A29604F9E12D7A62A39D993E75F1"
                   },
                   {
                       "path":  "driver/README.md",

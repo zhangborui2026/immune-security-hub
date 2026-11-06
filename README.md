@@ -424,10 +424,10 @@ tests\Run-Tests.ps1 -Detailed
 | Python（core 跨平台内核） | 41 | ✅ 全通过（模型/白名单/规则/回执链/存储） |
 | Python（core CLI） | 12 | ✅ 全通过（detect / verify-receipts / 参数校验） |
 | Python（Windows 适配器） | 50 | ✅ 全通过（Sysmon XML/JSONL → Event、动作干跑） |
-| Python（Linux 适配器） | 58 |
-| Python（Linux 自愈） | 19 |
+| Python（Linux 适配器） | 58 | ✅ 全通过（auditd 解析/hex/sockaddr/数字 syscall/规则命中） |
+| Python（Linux 自愈） | 19 | ✅ 全通过（unit 校验/干跑/确认/重试） |
 | Python（Android 适配器） | 74 | ✅ 全通过（ADB 解析/风险判定/Tier 3 干跑） |
-| Python（macOS 适配器） | 45 | ✅ 全通过（OpenBSM 解析/干跑动作/Tier 2） | ✅ 全通过（unit 校验/干跑/确认/重试） | ✅ 全通过（auditd 解析/hex/sockaddr/数字 syscall/规则命中） |
+| Python（macOS 适配器） | 45 | ✅ 全通过（OpenBSM 解析/干跑动作/Tier 2） |
 | **合计** | **460** | ✅ 全绿，CI 6/6 |
 ## 🚧 第三方组件软禁（Confine）
 
