@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "1a912a4f6b8de8cd68d3e68e8c774b77315986c6",
-    "generated_at":  "2026-11-06T22:24:32+08:00",
+    "commit":  "53416979a67ab349c7e3c5d8a947c8dbc2b13c88",
+    "generated_at":  "2026-11-06T22:30:27+08:00",
     "algorithm":  "SHA256",
-    "file_count":  163,
+    "file_count":  165,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -134,8 +134,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  30271,
-                      "sha256":  "68D2767C8F4B6F5A292D44E9F5A5C91447FA0CF3B4E6BA5F0310ECF4B7723A08"
+                      "size":  30318,
+                      "sha256":  "1EDA990A5AA5CD1D6D0C0A53D05CEE2E70211E30B1483971CD67ECF25BBC4E07"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -399,13 +399,18 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  8209,
-                      "sha256":  "3C122C7F35A8FA5F89D4730187DA3D38CE305A058732A5640CD42EFC30A5076C"
+                      "size":  8206,
+                      "sha256":  "55A39C72F0B63FC10ECB87829257E394919798A357B842F2A5D8B8064F46AEC8"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
                       "size":  12687,
                       "sha256":  "E4CEB2C8639CEA8B4DF0AA762EDC509C07FA649A413DDB6324E82798BB8E1E3F"
+                  },
+                  {
+                      "path":  "docs/benchmark.md",
+                      "size":  3090,
+                      "sha256":  "A5FB4B120F8DFF8C81ADD6918DAA955D2A4AB4C38FAC910BA6F556C1B21B8498"
                   },
                   {
                       "path":  "docs/build_pdf.py",
@@ -579,8 +584,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  15515,
-                      "sha256":  "75E7C4DEB6263BC7A6CE61AC838004375E7D2A310809A1D55EC0A9ACAED64380"
+                      "size":  15728,
+                      "sha256":  "25C61C97C53A144A01798975D960B79BEDEBA10BD986EAA8F8C8E0C4151FE350"
                   },
                   {
                       "path":  "docs/扩展规则.md",
@@ -746,6 +751,11 @@
                       "path":  "server/攻击日报/攻击日报汇总.md",
                       "size":  3319,
                       "sha256":  "5AFC3A1F3882974D44577AE4C9629FD35FA0E27D39A38CB7E051C760B1AD5130"
+                  },
+                  {
+                      "path":  "tests/Hardening.Tests.ps1",
+                      "size":  5536,
+                      "sha256":  "D6098A365C57DF8AB3F638083B75C54986195E9405EA0912B279E2BFE80FEB11"
                   },
                   {
                       "path":  "tests/Run-Tests.ps1",
