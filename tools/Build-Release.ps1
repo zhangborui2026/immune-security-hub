@@ -69,6 +69,21 @@ Expand-Archive -LiteralPath $srcZip -DestinationPath $stage -Force
 Remove-Item $srcZip -Force
 Write-Host ('        源码文件数：' + (@(Get-ChildItem $stage -Recurse -File)).Count) -ForegroundColor Gray
 
+# ---------- 排除：竞赛/评审材料（git archive 会把已入库的它们带进来）----------
+$excludeFromPackage = @(
+    'Aegis-Immune-作品介绍.pdf', 'Aegis-Immune-作品介绍.html', 'Aegis-Immune-作品介绍.md',
+    'Aegis-Immune-答辩演示.pptx',
+    '免疫型安全防御体系设计蓝图.pdf', '免疫型安全防御体系设计蓝图.docx',
+    'Production-Readiness-Review.pdf',
+    'Aegis-Immune-使用指南.pdf'
+)
+$removed = 0
+foreach ($rel in $excludeFromPackage) {
+    $p = Join-Path $stage $rel
+    if (Test-Path $p) { Remove-Item $p -Force; $removed++; Write-Host ('        - 排除 ' + $rel) -ForegroundColor DarkGray }
+}
+Write-Host ('        已排除竞赛/评审材料 ' + $removed + ' 个') -ForegroundColor Gray
+
 # ---------- 追加文档 ----------
 Write-Host '  [3/5] 追加文档与安装器 …' -ForegroundColor Gray
 # 面向使用者的文档（默认只放使用指南）
