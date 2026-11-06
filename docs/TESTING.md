@@ -164,7 +164,7 @@ $def = Get-FunctionDefText -Path $脚本 -Name 函数名   # 从源码文本中�
 | Python 内核 | `tests/test_core.py` | 41 | 跨平台模型/白名单/规则/回执链/存储 | 同上 |
 | Python CLI | `tests/test_cli.py` | 12 | detect / verify-receipts / 参数 | 同上 |
 | Windows 适配器 | `tests/test_adapter_windows.py` | 50 | Sysmon XML/JSONL → Event、动作干跑 | 同上 |
-| Linux 适配器 | `tests/test_adapter_linux.py` | 55 | auditd 解析/hex/sockaddr/规则命中 | 同上 |
+| Linux 适配器 | `tests/test_adapter_linux.py` | 58 | auditd 解析/hex/sockaddr/规则命中 | 同上 |
 
 ### 未覆盖与理由（不假装全测）
 

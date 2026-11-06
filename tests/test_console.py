@@ -30,6 +30,8 @@ def load_console():
 class ConsoleTestBase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if os.name != 'nt':
+            raise unittest.SkipTest('web/console.py 是 Windows 侧组件（调用 PowerShell），非 Windows 平台跳过')
         cls.c = load_console()
 
     def setUp(self):

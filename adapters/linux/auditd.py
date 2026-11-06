@@ -1,4 +1,4 @@
-"""auditd 日志解析：把 ``audit.log`` / ``ausearch -i`` 输出转换成 :class:`core.models.Event`。
+﻿"""auditd 日志解析：把 ``audit.log`` / ``ausearch -i`` 输出转换成 :class:`core.models.Event`。
 
 纯标准库、纯函数、不读内核、不执行命令——因此可以在任意平台（含 Windows CI）
 上验证解析逻辑；真实采集由 :class:`adapters.linux.adapter.LinuxAdapter` 负责。
@@ -62,6 +62,15 @@ _IPV6_ADDR_OFFSET = 8
 
 _HEXISH = re.compile(r'^[0-9A-Fa-f]+$')
 _ARG_KEY = re.compile(r'^a(\d+)$')
+
+#: 数字 syscall → 名字（x86_64 编号；aarch64 编号不同，见 docs/platforms/linux.md）
+#: 真实 audit.log 里 syscall 是数字（如 execve = 59），只在 ``ausearch -i`` 里才是名字。
+_NUMERIC_SYSCALL = {
+    '59': 'execve', '322': 'execveat',
+    '42': 'connect', '43': 'accept', '288': 'accept4',
+    '44': 'sendto', '46': 'sendmsg', '307': 'sendmmsg', '49': 'bind',
+    '101': 'ptrace', '310': 'process_vm_readv', '311': 'process_vm_writev',
+}
 
 #: 一条 audit 记录的头部：node= 可选、type= 可选（缺失时按 UNKNOWN 容错）
 _HEADER = re.compile(
@@ -377,7 +386,8 @@ def _classify_event_type(records: List[AuditRecord]) -> str:
     nametypes = set()
     for rec in records:
         if rec.type == 'SYSCALL':
-            syscall = (rec.fields.get('syscall') or '').lower()
+            raw = (rec.fields.get('syscall') or '').strip().lower()
+            syscall = _NUMERIC_SYSCALL.get(raw, raw)
         elif rec.type == 'EXECVE':
             has_execve = True
         elif rec.type in _ADDR_RECORD_TYPES:

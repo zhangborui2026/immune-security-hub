@@ -1,4 +1,4 @@
-# Linux 适配器（P1 / Tier 1 目标）
+﻿# Linux 适配器（P1 / Tier 1 目标）
 
 > 状态：**解析逻辑已用内置真实格式样例验证**；**真实采集待 Ubuntu 机器验证**。
 > 本机是 Windows，`verify()` 返回 `available=False` 是预期结果，不是失败（见第 8 节）。
@@ -298,3 +298,16 @@ python -m unittest discover -s tests -p "test_*.py"
 3. 接入 `core.policy` 白名单做压制验证（同一 `immune-tolerance.json`）；
 4. `act()` 从干跑升级为可选执行（需人工确认开关 + 回执链 `core.receipts` 记录）；
 5. systemd 服务化 + 自愈 + 控制台 Linux 路径适配，补齐 Tier 1 全项。
+
+## 实测坑：非交互式 shell 下 `ausearch` 会读 stdin
+
+2026-11-07 在 Ubuntu 22.04.5（auditd 3.0.7）实测：
+`ausearch -ts recent -k aegis_exec` 在 SSH 非交互式会话里返回 **0 行**（它把 stdin 当成输入），
+显式指定日志文件才正常：
+
+```bash
+sudo ausearch -if /var/log/audit/audit.log -k aegis_exec -i > /tmp/aegis-audit-sample.log
+```
+
+另外：`EXECVE` 记录**不带 key**，只用 `grep 'key="aegis_exec"'` 抽行会丢掉命令参数，
+必须用 `ausearch`（它会带上同 msg id 的全部记录）。这两点已写进本文件，避免复现。

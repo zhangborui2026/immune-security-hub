@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """adapters/linux 的单元测试（标准库 unittest，任何平台都能跑）。
 
 样本使用 audit.log / ``ausearch -i`` 风格的真实记录行，覆盖：
@@ -516,6 +516,47 @@ class LinuxAdapterTest(unittest.TestCase):
             ('unsupported', {}),
         ):
             json.dumps(adapter.act(action, params), ensure_ascii=False)
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
+
+
+class RawSyscallNumberTest(unittest.TestCase):
+    """真实 audit.log 用数字 syscall（如 59），必须有映射（2026-11-07 Ubuntu 实测发现）。"""
+
+    RAW = (
+        'type=SYSCALL msg=audit(1793981109.811:1021): arch=c000003e syscall=59 success=yes exit=0 '
+        'ppid=1000 pid=2000 auid=0 uid=0 comm="bash" exe="/usr/bin/bash"\n'
+        'type=EXECVE msg=audit(1793981109.811:1021): argc=3 a0="curl" a1="-s" '
+        'a2="http://127.0.0.1/x.sh"\n'
+        'type=PATH msg=audit(1793981109.811:1021): item=0 name="/usr/bin/bash" inode=111 nametype=NORMAL\n'
+    )
+
+    def test_numeric_execve_maps_to_process_create(self):
+        from adapters.linux.auditd import parse_events
+        evs = parse_events(self.RAW.splitlines())
+        self.assertTrue(evs, '数字 syscall=59 应解析出事件')
+        self.assertEqual(evs[0].event_type, 'process_create')
+
+    def test_numeric_execve_command_line_and_r3(self):
+        from adapters.linux.auditd import parse_events
+        from core import rules
+        evs = parse_events(self.RAW.splitlines())
+        self.assertIn('curl', evs[0].command_line or '')
+        hits = rules.evaluate_all(evs)
+        self.assertTrue(any(a.rule == 'R3' for a in hits), 'curl+URL 应命中 R3')
+
+    def test_numeric_connect_maps_to_network(self):
+        raw = (
+            'type=SYSCALL msg=audit(1793981109.900:1030): arch=c000003e syscall=42 success=yes '
+            'comm="nc" exe="/usr/bin/nc"\n'
+            'type=SOCKADDR msg=audit(1793981109.900:1030): saddr=0200115C010203040000000000000000\n'
+        )
+        from adapters.linux.auditd import parse_events
+        evs = parse_events(raw.splitlines())
+        self.assertTrue(evs)
+        self.assertEqual(evs[0].event_type, 'network_connect')
 
 
 if __name__ == '__main__':

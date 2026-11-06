@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 | 证据 | 数字 | 在哪验证 |
 | :--- | :--- | :--- |
-| **自动化测试** | 16 自测 + **118** Pester + **183** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
+| **自动化测试** | 16 自测 + **118** Pester + **186** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
 | **本地 CI** | **6 / 6 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
 | **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 11 个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **301 测试 · CI 6/6 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **304 测试 · CI 6/6 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ## 🚀 快速开始
@@ -314,7 +314,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - **免疫耐受是一等公民**：统一 JSON 清单 + 生命周期工具（预览/提交/撤销），不是散落各脚本的 if 判断
 - **Git 即免疫记忆**：安全基线交给版本控制，天然可追溯、可回滚
 - **实弹取证，而非架构图**：真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → `reg query` 验证清除
-- **可核验台账**：301 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
+- **可核验台账**：304 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
 
 **明确不领先的（写在这里，而不是藏起来）：**
 
@@ -324,7 +324,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | 学术规范 | 无预印本、无第三方时间戳、无大样本统计（对比 TrueFellow/IAAP 的 20,000+ 轮数据） |
 | 生产就绪 | TRL 4–5，三条结构性上限已写入 PRR |
 
-**"意识"证据（被问就翻）：** 红队推演 5 条攻击路径 · PRR 三条结构性上限 · 301 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。
+**"意识"证据（被问就翻）：** 红队推演 5 条攻击路径 · PRR 三条结构性上限 · 304 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。
 
 > 结论：**赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。**
 
@@ -387,8 +387,8 @@ tests\Run-Tests.ps1 -Detailed
 | Python（core 跨平台内核） | 41 | ✅ 全通过（模型/白名单/规则/回执链/存储） |
 | Python（core CLI） | 12 | ✅ 全通过（detect / verify-receipts / 参数校验） |
 | Python（Windows 适配器） | 50 | ✅ 全通过（Sysmon XML/JSONL → Event、动作干跑） |
-| Python（Linux 适配器） | 55 | ✅ 全通过（auditd 解析/hex/sockaddr/规则命中） |
-| **合计** | **301** | ✅ 全绿，CI 6/6 |
+| Python（Linux 适配器） | 58 | ✅ 全通过（auditd 解析/hex/sockaddr/数字 syscall/规则命中） |
+| **合计** | **304** | ✅ 全绿，CI 6/6 |
 ## 🚧 第三方组件软禁（Confine）
 
 
