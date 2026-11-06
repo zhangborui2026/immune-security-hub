@@ -561,3 +561,23 @@ class RawSyscallNumberTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class RealAuditFixtureTest(unittest.TestCase):
+    """用 2026-11-07 从 Ubuntu 真实采集的 auditd 片段做回归（离线、无网络）。"""
+
+    FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'linux-audit-sample.log')
+
+    def test_real_fixture_parses_and_hits_r3(self):
+        if not os.path.isfile(self.FIXTURE):
+            self.skipTest('真实样例 fixture 不存在')
+        from adapters.linux.auditd import parse_events
+        from core import rules
+        with io.open(self.FIXTURE, encoding='utf-8') as f:
+            lines = f.read().splitlines()
+        evs = parse_events(lines)
+        self.assertTrue(evs, '真实样例应解析出事件')
+        self.assertEqual(evs[0].event_type, 'process_create')
+        self.assertIn('curl', evs[0].command_line or '')
+        hits = rules.evaluate_all(evs)
+        self.assertTrue(any(a.rule == 'R3' for a in hits), '真实样例应命中 R3')

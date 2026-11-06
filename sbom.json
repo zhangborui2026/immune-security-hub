@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "02be4d6a4caadf6403fee108cb496c80736bb678",
-    "generated_at":  "2026-11-07T00:09:45+08:00",
+    "commit":  "4dea1e22be29c6ec60934317dcb7a96f65ae317f",
+    "generated_at":  "2026-11-07T00:10:31+08:00",
     "algorithm":  "SHA256",
-    "file_count":  194,
+    "file_count":  195,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1513,
-                      "sha256":  "58F647DBED042FE65B53B2F2B1FFC6DECF969BD6BB0BCD8B1B1FA6A097666691"
+                      "size":  1587,
+                      "sha256":  "40D1A3624708AC90A16BDFB904B360A08B54FAE2F754979EF8BFA2AADD6CB9AC"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -573,6 +573,11 @@
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
                   },
                   {
+                      "path":  "docs/platforms/linux-verification.md",
+                      "size":  3286,
+                      "sha256":  "21EBCF650623111A9A1E58F009FE4A9B18808D92557A0761B84ACAF833262D99"
+                  },
+                  {
                       "path":  "docs/platforms/linux.md",
                       "size":  16332,
                       "sha256":  "BFC5A5586F12CA51BCC6AC90F38BA199BFC990730BF1BCA08B6CAE43BC13634C"
@@ -889,8 +894,8 @@
                   },
                   {
                       "path":  "tests/test_adapter_linux.py",
-                      "size":  24705,
-                      "sha256":  "8BC2D6B7D8B0773163F0A11CA1259A57FB0B064000BB41CAA70B9F74D7204FFE"
+                      "size":  25653,
+                      "sha256":  "098DBE7D85BFE2ABC3609F928841188201EED7ED794B2E3E6FEFC3D3EB6C9BFF"
                   },
                   {
                       "path":  "tests/test_adapter_windows.py",

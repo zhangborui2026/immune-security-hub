@@ -82,3 +82,6 @@ Aegis-Immune-使用指南.pdf
 # 安装验收报告（运行时产物）
 INSTALL-REPORT.md
 *.pyc
+
+# 测试固件（真实日志片段）需要入库
+!tests/fixtures/*.log
