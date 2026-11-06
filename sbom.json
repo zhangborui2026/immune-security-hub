@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "aaccf954c14538ac9ceb1135348e0885b3863f98",
-    "generated_at":  "2026-11-06T22:57:19+08:00",
+    "commit":  "b3835fc4ef54a1d61924eda36999f1c5cc4e2eb1",
+    "generated_at":  "2026-11-06T22:57:37+08:00",
     "algorithm":  "SHA256",
-    "file_count":  168,
+    "file_count":  173,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,13 +59,18 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1443,
-                      "sha256":  "5AA9573959C638A74B6906AF457D37D55BC323B29070F539FE31EC7AA3B50146"
+                      "size":  1507,
+                      "sha256":  "5233D0E341AEACCB8CFC4608AA6A31375E7EBA54795C22CB22DB5E40E870D8FF"
                   },
                   {
                       "path":  ".workflow/ci.yml",
                       "size":  1967,
                       "sha256":  "E20C111422767ABA376010A3F263844813A7B4BC3C5E618961EE66A7C6CC0D87"
+                  },
+                  {
+                      "path":  "AGENTS.md",
+                      "size":  9596,
+                      "sha256":  "AAF35ECC755BF2ACEBC5947526D93138E2405584819C423CF969364BB5097308"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
@@ -101,6 +106,11 @@
                       "path":  "GOVERNANCE.md",
                       "size":  1077,
                       "sha256":  "F8C2FF06D64629CA777DF4D5FABFAE544EF22DC4B795A73BE38F8808A3B6F747"
+                  },
+                  {
+                      "path":  "Install-Aegis.ps1",
+                      "size":  12487,
+                      "sha256":  "0C3853452EA3B79F5036B6789537E7479550A4CF6755BEDCAAC510F23F4C0D19"
                   },
                   {
                       "path":  "LICENSE",
@@ -383,6 +393,11 @@
                       "sha256":  "B86AD9EDB82DD63633FED7BB12B7EEAAD23136BB902ACC3E370B62646FEF3EC5"
                   },
                   {
+                      "path":  "docs/RELEASE-NOTES-v1.4.5.md",
+                      "size":  4385,
+                      "sha256":  "682560C8B4A19A33EF06F1269DC20C4FA4D8093FFE7AB3E309AC31F83D43DD80"
+                  },
+                  {
                       "path":  "docs/RELEASE-PROCESS.md",
                       "size":  3999,
                       "sha256":  "366C187019594A9217C0BA4B08B6CDA0247F32C3A1BA334CA83722C7286B342D"
@@ -628,6 +643,11 @@
                       "sha256":  "4E37437C5D0859AC4DEE1A0E30650F0234E069BFF672A134DA1D6F2EE3298AEA"
                   },
                   {
+                      "path":  "install.cmd",
+                      "size":  298,
+                      "sha256":  "3AA1B6F213A93C433AF6A0DE038261A877DA8699A9A75A1CDBDCB5E7B840FACA"
+                  },
+                  {
                       "path":  "schemas/ai-cap-v1-action.schema.json",
                       "size":  2178,
                       "sha256":  "124534C20E4141FBB45BF607E7161E95277DEAFD46B2D849B4C4063EB4A8CAD9"
@@ -791,6 +811,11 @@
                       "path":  "tools/AI-CAP-Receipt.ps1",
                       "size":  5335,
                       "sha256":  "0A89AE3E851722382C395117BD042C9D60B212BF46162AEF7447ACBE60EE3233"
+                  },
+                  {
+                      "path":  "tools/Build-Release.ps1",
+                      "size":  6400,
+                      "sha256":  "A8B7859D8087AFEAE49BC1C0646B38AC750C24459FE40EA35899EC9A9DBF92DF"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",

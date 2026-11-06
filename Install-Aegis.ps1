@@ -221,7 +221,7 @@ $md += ''
 $md += '| 检查项 | 结果 | 证据 |'
 $md += '| :--- | :--- | :--- |'
 foreach ($r in $report) { $md += ('| ' + $r.检查项 + ' | ' + $r.结果 + ' | ' + ($r.证据 -replace '\|', '/') + ' |') }
-$reportPath = Join-Path $InstallDir 'INSTALL-REPORT.md'
+$reportPath = Join-Path 'C:\Logs' 'INSTALL-REPORT.md'
 [System.IO.File]::WriteAllText($reportPath, ($md -join "`r`n"), (New-Object System.Text.UTF8Encoding($true)))
 Write-Host ''
 Write-Host ('  报告已写入：' + $reportPath)
