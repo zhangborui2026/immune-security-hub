@@ -682,7 +682,13 @@ refresh(); loadProcs(); setInterval(quick, 3000); setInterval(refresh, 15000);
 
 
 def asset_path(name):
-    """优先用防御系统目录的资源；未连接时回退到控制台自带 assets（保证离线可展示）。"""
+    """优先用防御系统目录的资源；未连接时回退到控制台自带 assets（保证离线可展示）。
+
+    防御：只接受纯文件名（剥离目录分隔符），避免 ../ 穿越到 assets 之外。
+    """
+    name = os.path.basename(str(name or '').replace('\\', '/'))
+    if not name:
+        return ''
     for base in (os.path.join(OPS, 'assets'), os.path.join(HERE, 'assets')):
         p = os.path.join(base, name)
         if os.path.isfile(p):

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "53416979a67ab349c7e3c5d8a947c8dbc2b13c88",
-    "generated_at":  "2026-11-06T22:30:27+08:00",
+    "commit":  "b2f160dd440290a7c181fb68defe09250861a6e7",
+    "generated_at":  "2026-11-06T22:35:40+08:00",
     "algorithm":  "SHA256",
-    "file_count":  165,
+    "file_count":  167,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -134,8 +134,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  30318,
-                      "sha256":  "1EDA990A5AA5CD1D6D0C0A53D05CEE2E70211E30B1483971CD67ECF25BBC4E07"
+                      "size":  30334,
+                      "sha256":  "AE014660594C8B67D8654B3354435C9F108B6B585CD6CE01C2BE04500C6C026F"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -311,6 +311,11 @@
                       "path":  "computer/Test-AegisBaseline.ps1",
                       "size":  7199,
                       "sha256":  "CFD4D45017B67CA213A618669F35676236CA2E362DB57650A66FF7E756DAA9BF"
+                  },
+                  {
+                      "path":  "computer/Uninstall-Aegis.ps1",
+                      "size":  8190,
+                      "sha256":  "E5DED2D0D95B8DD7AB10A99A0C67360915B20D7189BA3A4BAC0C2C35B3FA8CDB"
                   },
                   {
                       "path":  "computer/Verify-ImmuneTolerance.ps1",
@@ -758,6 +763,11 @@
                       "sha256":  "D6098A365C57DF8AB3F638083B75C54986195E9405EA0912B279E2BFE80FEB11"
                   },
                   {
+                      "path":  "tests/Production.Tests.ps1",
+                      "size":  15320,
+                      "sha256":  "0215E0FBAE9FD08D0167198BA8B4446AE2499DFD080492BD4F289E9F7FDB21B3"
+                  },
+                  {
                       "path":  "tests/Run-Tests.ps1",
                       "size":  2055,
                       "sha256":  "2FB16CD20CB6EC44D7EF303E4913904F5481FBC6AA61098196A72EDB8FDFFD62"
@@ -794,8 +804,8 @@
                   },
                   {
                       "path":  "tools/Run-Local-CI.ps1",
-                      "size":  7939,
-                      "sha256":  "ECBA89A336537656B61804902ECBAA1505649430036B90A8FF687D4124796E7A"
+                      "size":  9167,
+                      "sha256":  "231C5FCD4A294FDEB006CBA4584269F5753195FB732931FED70191EFFD7BF8B4"
                   },
                   {
                       "path":  "tools/clean-360.ps1",
@@ -834,8 +844,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  39825,
-                      "sha256":  "A45A22B3CD2CA4CF2FEADEC24A80E6E66F2E4CAC5CDA44B23EEB79819A08671B"
+                      "size":  40032,
+                      "sha256":  "CA692AF7F95619F69FD9916E38157BA62F4F19F165BE679C008CD8B652954EA3"
                   },
                   {
                       "path":  "web/启动控制台.bat",

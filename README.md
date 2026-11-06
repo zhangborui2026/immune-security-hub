@@ -61,8 +61,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 | 证据 | 数字 | 在哪验证 |
 | :--- | :--- | :--- |
-| **自动化测试** | 16 自测 + **118** Pester | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
-| **本地 CI** | **5 / 5 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
+| **自动化测试** | 16 自测 + **118** Pester + **25** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
+| **本地 CI** | **6 / 6 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
 | **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
 | **误报清零** | 压制 **1,505** 条 / 误报 **0** | [对比截图](docs/images/console-noise-zero.png) |
@@ -308,7 +308,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - **免疫耐受是一等公民**：统一 JSON 清单 + 生命周期工具（预览/提交/撤销），不是散落各脚本的 if 判断
 - **Git 即免疫记忆**：安全基线交给版本控制，天然可追溯、可回滚
 - **实弹取证，而非架构图**：真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → `reg query` 验证清除
-- **可核验台账**：118 项测试 / CI 5-5 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
+- **可核验台账**：143 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
 
 **明确不领先的（写在这里，而不是藏起来）：**
 

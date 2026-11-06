@@ -109,12 +109,40 @@ Add-Step 'Pester 回归测试' {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $RepoRoot 'tests\Run-Tests.ps1')
 }
 
-# ---------- 5) SBOM ----------
+# ---------- 5) Python 单元测试（console.py） ----------
+Add-Step 'Python 单元测试（console.py）' {
+    $cands = @('python', 'python3', 'G:\05_Development\Miniconda3\python.exe')
+    $py = $null
+    foreach ($c in $cands) {
+        $exe = $null
+        $cmd = Get-Command $c -ErrorAction SilentlyContinue
+        if ($cmd -and $cmd.Source) { $exe = $cmd.Source }
+        elseif (Test-Path $c) { $exe = $c }
+        if (-not $exe) { continue }
+        # 验证可用（Windows 商店别名会返回 9009，应跳过）
+        $ver = (& $exe --version 2>&1) | Out-String
+        if ($LASTEXITCODE -eq 0 -and $ver -match 'Python\s+3\.') { $py = $exe; break }
+    }
+    if (-not $py) {
+        Write-Output '[SKIP] 未检测到 Python 解释器（不影响 PowerShell 测试）；安装后本步骤会自动执行'
+        $global:LASTEXITCODE = 0
+        return
+    }
+    Push-Location $RepoRoot
+    try {
+        & $py -m unittest discover -s tests -p 'test_*.py' 2>&1 | Select-Object -Last 6 | ForEach-Object { Write-Output $_ }
+        $code = $LASTEXITCODE
+        if ($code -ne 0) { Write-Output ('[FAIL] Python 测试退出码: ' + $code) }
+        $global:LASTEXITCODE = $code
+    } finally { Pop-Location }
+}
+
+# ---------- 7) SBOM ----------
 Add-Step 'SBOM 完整性校验' {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $RepoRoot 'tools\New-Sbom.ps1') -Mode Verify -RepoRoot $RepoRoot
 }
 
-# ---------- 6) 版本一致性 ----------
+# ---------- 8) 版本一致性 ----------
 Add-Step '版本一致性检查' {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $RepoRoot 'tools\Check-Version.ps1') -RepoRoot $RepoRoot
 }
