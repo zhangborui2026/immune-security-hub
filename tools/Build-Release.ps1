@@ -60,10 +60,12 @@ if (Test-Path $zip) { Remove-Item $zip -Force }
 
 # ---------- 源码树 ----------
 Write-Host '  [2/5] 导出源码树（git archive）…' -ForegroundColor Gray
-& $git -C $root archive --format=zip --output=(Join-Path $outDir '_src.zip') HEAD
-if (-not (Test-Path (Join-Path $outDir '_src.zip'))) { throw 'git archive 失败' }
-Expand-Archive -LiteralPath (Join-Path $outDir '_src.zip') -DestinationPath $stage -Force
-Remove-Item (Join-Path $outDir '_src.zip') -Force
+$srcZip = Join-Path $outDir '_src.zip'
+if (Test-Path $srcZip) { Remove-Item $srcZip -Force }
+& $git -C $root archive --format=zip --output=$srcZip HEAD
+if (-not (Test-Path $srcZip)) { throw 'git archive 失败' }
+Expand-Archive -LiteralPath $srcZip -DestinationPath $stage -Force
+Remove-Item $srcZip -Force
 Write-Host ('        源码文件数：' + (@(Get-ChildItem $stage -Recurse -File)).Count) -ForegroundColor Gray
 
 # ---------- 追加文档 ----------
