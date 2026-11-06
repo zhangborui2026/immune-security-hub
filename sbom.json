@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "b6b81e0b829eb57bbbf1794cde4197351e771e5a",
-    "generated_at":  "2026-11-06T22:12:57+08:00",
+    "commit":  "0564ce26f9ce2565f461436a070c050473aa27b3",
+    "generated_at":  "2026-11-06T22:13:38+08:00",
     "algorithm":  "SHA256",
-    "file_count":  159,
+    "file_count":  162,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -128,9 +128,14 @@
                       "sha256":  "54F8E2D55900AAA2FF75D826A8F4340320D7A25D8FAEB4B1CDE93E74A3B26C68"
                   },
                   {
+                      "path":  "README.en.md",
+                      "size":  5413,
+                      "sha256":  "329D38A3F7833E2C062001636827E8F0D038DCCCED34E2F34252708348BE8876"
+                  },
+                  {
                       "path":  "README.md",
-                      "size":  29474,
-                      "sha256":  "1A1AD2F525A9414DE45B82C72D06303EEC2219DF1581C6236C898CAB47B5575C"
+                      "size":  29554,
+                      "sha256":  "DA1F390A4A2F789711773B7736D78528FC9823EF112F82B28468E0D45F8343D8"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -578,6 +583,11 @@
                       "sha256":  "75E7C4DEB6263BC7A6CE61AC838004375E7D2A310809A1D55EC0A9ACAED64380"
                   },
                   {
+                      "path":  "docs/赛道拆解-20个入围项目.md",
+                      "size":  5966,
+                      "sha256":  "4CD58AF25ED078DFC0BED38715A68518246D862730BB183764507A52A79DAADA"
+                  },
+                  {
                       "path":  "driver/README.md",
                       "size":  5796,
                       "sha256":  "C0F56D52F6A248E4C6F3CC7BC708138209EFC46E1BDAD4D96FB5E1FD62F6B4D5"
@@ -756,6 +766,11 @@
                       "path":  "tools/Check-Version.ps1",
                       "size":  4139,
                       "sha256":  "43510352A686729D6550F65C3609CEF3A7C983C22D2B1EFC70FBEE25B50842D4"
+                  },
+                  {
+                      "path":  "tools/Demo-Aegis.ps1",
+                      "size":  8076,
+                      "sha256":  "9BA000A2FDA4D955C2CAC3C7373B8EC381537E63A778AC8062ACE0CF50EA899A"
                   },
                   {
                       "path":  "tools/New-Sbom.ps1",
