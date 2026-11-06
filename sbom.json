@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "0255766cab1c82bccf5756fcca636b090072b208",
-    "generated_at":  "2026-11-07T01:14:21+08:00",
+    "commit":  "365cceadd3efb38838588b0ceed609dccf4653c3",
+    "generated_at":  "2026-11-07T01:21:08+08:00",
     "algorithm":  "SHA256",
-    "file_count":  217,
+    "file_count":  228,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -593,6 +593,56 @@
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
                   },
                   {
+                      "path":  "docs/pe-360/00-BACKUP.bat",
+                      "size":  2121,
+                      "sha256":  "295330309139CF098D1A9DBCD170166103FA043EE0016E2ADB9B3DBA98812B40"
+                  },
+                  {
+                      "path":  "docs/pe-360/10-REMOVE-SERVICES.bat",
+                      "size":  1608,
+                      "sha256":  "A5E7A30ABCB7CC999A6C3375F299AB1E41AB1FAE0CDC26346EB033A9832E8BF6"
+                  },
+                  {
+                      "path":  "docs/pe-360/15-CHECK-FILTERS.bat",
+                      "size":  1644,
+                      "sha256":  "FE3842B3B768157A323894FD354D16A22AE943C6DB8B12A8996A7D8A04953120"
+                  },
+                  {
+                      "path":  "docs/pe-360/20-REMOVE-RUN.bat",
+                      "size":  1748,
+                      "sha256":  "B3E10D2CCF58C3F331EA97CB9657F5DF7E74E7DBE712CA83E3C446FCCFC40DAC"
+                  },
+                  {
+                      "path":  "docs/pe-360/25-REMOVE-UNINSTALL.bat",
+                      "size":  553,
+                      "sha256":  "87C2DAD5D08C16E20B7B81865E123BEDC5296085B93881DF924807B4C16C9150"
+                  },
+                  {
+                      "path":  "docs/pe-360/25-REMOVE-UNINSTALL.reg",
+                      "size":  4086,
+                      "sha256":  "5EDB9735A5A94DFD563053937981AB632CE100E45CB36F7ABBAA9F77734DC5DC"
+                  },
+                  {
+                      "path":  "docs/pe-360/30-REMOVE-TASKS.bat",
+                      "size":  642,
+                      "sha256":  "D55A4E0D921EE70CCB2C7FD0F0A09A85F9EAE859D2BCA20CE2F365A285868D26"
+                  },
+                  {
+                      "path":  "docs/pe-360/40-REMOVE-FILES.bat",
+                      "size":  1958,
+                      "sha256":  "7C5CD4E59605F004FC5C2382A0EC2E7C6CA18818C3864474D4579D9EAA575CC3"
+                  },
+                  {
+                      "path":  "docs/pe-360/99-VERIFY.bat",
+                      "size":  1170,
+                      "sha256":  "5A7B3D5A437E15022E3D17C93AD561D345969F1275925C7DCD614E00DE4A914A"
+                  },
+                  {
+                      "path":  "docs/pe-360/README-PE.md",
+                      "size":  5174,
+                      "sha256":  "72AE55C39B6D1CB6EBD6615EA55384703DB174436826D12D6845615DBC1332D0"
+                  },
+                  {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
                       "size":  408,
                       "sha256":  "4AAC705D2EB73FE85286738EEC9F033C2C19E71353F9A5540A73AEB812FF200D"
@@ -771,6 +821,11 @@
                       "path":  "docs/使用指南.md",
                       "size":  16447,
                       "sha256":  "2BE52F1332AF405D8FFFF58E53CA4407C6C5589460CD194A76F9DBB8290F54D0"
+                  },
+                  {
+                      "path":  "docs/开发者环境适配.md",
+                      "size":  5274,
+                      "sha256":  "1B2F7E6B125F946DA14F30C6AC71E03E8169EA3ACE52BB6E780B7D28172C49BB"
                   },
                   {
                       "path":  "docs/扩展规则.md",
