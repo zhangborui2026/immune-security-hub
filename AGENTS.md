@@ -164,7 +164,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `tools/Demo-Aegis.ps1` | 只读演示 |
 | `tools/Run-Local-CI.ps1` | 本地 CI（6 步） |
 | `tools/Build-Release.ps1` | 打包 |
-| `tests/` | 143 项自动化测试 |
+| `core/` | 跨平台内核（Python 零依赖）：models/policy/rules/receipts/store |
+| `tests/` | 184 项自动化测试（118 Pester + 66 Python） |
 | `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP |
 | `C:\Logs\` | 运行日志与告警（jsonl） |
 

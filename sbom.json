@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "62bac259bdf1821795a83a3fcd7119f44eb0e9d2",
-    "generated_at":  "2026-11-06T23:14:26+08:00",
+    "commit":  "068126a8f87a593c00c4c4eb3734fd7487f6eeb3",
+    "generated_at":  "2026-11-06T23:23:46+08:00",
     "algorithm":  "SHA256",
-    "file_count":  173,
+    "file_count":  174,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  9596,
-                      "sha256":  "AAF35ECC755BF2ACEBC5947526D93138E2405584819C423CF969364BB5097308"
+                      "size":  9713,
+                      "sha256":  "8C9F7EC5E331383022A90BB9B11A235C974A6B4D203F0D94E591E2CD0D470A9B"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  33181,
-                      "sha256":  "482B8A42F3465E7E08E88D6FABCC86F811ACBA5AB4B1975FD9D391DC761B00A4"
+                      "size":  33285,
+                      "sha256":  "12762F53F32445492F6F957A4B659EACDCF076D2BCA43B1BCB09B302FCEC10E1"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -404,8 +404,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  3274,
-                      "sha256":  "40289F7DE909C3D06023E0BEB82DCE01BBE9CB208BCD31B77C73AE62B9E894D4"
+                      "size":  3425,
+                      "sha256":  "51FB6AF45775D24C377E85FDE397C5972A0CDD61FEB188CBDA307EB9C136F0AE"
                   },
                   {
                       "path":  "docs/Stage3-Kernel-Roadmap.md",
@@ -419,8 +419,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  9635,
-                      "sha256":  "23E7A5B314272A6D24F8FE03053736CD45EDBB589F0424BEF5B07F5D69C8DA27"
+                      "size":  9755,
+                      "sha256":  "346DFF643A5478CFE56AF3D4BA4DE5FA0A7C50C1F5FE1679F18E3F76BF6A68C2"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -616,6 +616,11 @@
                       "path":  "docs/赛道拆解-20个入围项目.md",
                       "size":  5966,
                       "sha256":  "4CD58AF25ED078DFC0BED38715A68518246D862730BB183764507A52A79DAADA"
+                  },
+                  {
+                      "path":  "docs/跨平台改造方案.md",
+                      "size":  9940,
+                      "sha256":  "AA1B4460C56DA684085058075EAC41B9FF49123AE2DB5CCC411A8CCA9E3DF3AA"
                   },
                   {
                       "path":  "driver/README.md",

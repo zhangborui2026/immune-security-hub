@@ -1,4 +1,4 @@
-# 测试说明（Testing）
+﻿# 测试说明（Testing）
 
 > **这一节是一次真实的翻车记录，建议先读。**
 >
@@ -160,7 +160,8 @@ $def = Get-FunctionDefText -Path $脚本 -Name 函数名   # 从源码文本中�
 | 纯函数 | `tests/Unit.Tests.ps1` | 27 | 事件标准化/白名单/速率/正则/随机数 | 同上 |
 | 加固回归 | `tests/Hardening.Tests.ps1` | 12 | 360 哨兵/清创/拦截/演示脚本 | 同上 |
 | 生产纯函数 | `tests/Production.Tests.ps1` | 44 | 白名单匹配、进程判定、受保护路径、回执哈希、排除规则、注入扫描、安全契约 | 同上 |
-| Python | `tests/test_console.py` | 25 | 控制台路径/解析/日志/资源防穿越/路由 | `python -m unittest discover -s tests` |
+| Python 控制台 | `tests/test_console.py` | 25 | 控制台路径/解析/日志/资源防穿越/路由 | `python -m unittest discover -s tests` |
+| Python 内核 | `tests/test_core.py` | 41 | 跨平台模型/白名单/规则/回执链/存储 | 同上 |
 
 ### 未覆盖与理由（不假装全测）
 

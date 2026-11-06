@@ -42,7 +42,7 @@
 | 鸿蒙 | 4 | 基线检查 + 网关接收 | ⬜ P4 |
 | FreeBSD / OpenWrt（二选一） | 2 / 3 | audit(4) 或网络侧转发 | ⬜ P5 |
 
-**前置**：P0 抽核（`core/` 纯 Python，Windows 适配器改为调用 core，143 项测试零回归）。
+**前置**：P0 抽核 —— 🟡 进行中：`core/`（models/policy/rules/receipts/store）已落地，41 项 Python 测试通过，PowerShell 与 Python 对同一份回执台账校验结果一致；**Windows 适配器尚未切换**（双跑对比待做）。
 
 | 团队版能力 | 说明 | 状态 |
 | :--- | :--- | :--- |
