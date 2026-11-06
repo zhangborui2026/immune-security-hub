@@ -18,7 +18,7 @@ docs/video/               ← 本地工作目录（不入库）
   _concat_v*.txt          ← 拼接清单
 `
 
-## 2. 场景顺序（v14 / 6 分 38 秒）
+## 2. 场景顺序（v16 / 7 分 06 秒）
 
 | 片段 | 时长 | 内容 |
 | :--- | ---: | :--- |
@@ -79,7 +79,7 @@ ffmpeg -y -loop 1 -i s\.png -i s\.mp3
   -c:a aac -b:a 160k -shortest -pix_fmt yuv420p -vf scale=1920:1080 seg\.mp4
 
 # 按清单无损拼接
-ffmpeg -y -f concat -safe 0 -i _concat_v14.txt -c copy Aegis-Immune-演示视频-v14.mp4
+ffmpeg -y -f concat -safe 0 -i _concat_v16.txt -c copy Aegis-Immune-演示视频-v16.mp4
 `
 
 ## 6. 字幕/口播要点（讲稿）
@@ -94,6 +94,7 @@ arration.md；各场景 HTML 内亦有版式标题可直接对读。
 | v10 | 新增「实弹测试」场景（IFEO 捕获） |
 | v11~v13 | 片尾实名鸣谢卡（三人）；三次追问叙事 |
 | v14 | 新增「自我校准」场景；旁白含三轮追问全过程 |
+| v16 | s13 旁白更新（测试 62 → 143，含 asset_path 漏洞修复）；片尾卡同步 |
 ## 8. 场景源对照表（重建时按此对应）
 
 | 片段 | 画面来源 | 旁白来源 |
@@ -104,7 +105,7 @@ arration.md；各场景 HTML 内亦有版式标题可直接对读。
 | seg10 | `s10.html` | 早期旁白（上下文降噪） |
 | seg11 | **图片场景**：`docs/images/redteam-paths.png`（无 HTML） | 早期旁白（红队推演） |
 | seg12 | `s12.html` | 早期旁白（可验证性） |
-| seg13 | `s13.html` | `narration.md` §s13 |
+| seg13c | `s13.html` | `narration.md` §s13 |
 | seg16 | `s16.html` | `narration.md` §s16 |
 | seg14 | `s14.html` | `narration.md` §s14 |
 | seg9b | `s9.html` | `narration.md` §s9b |

@@ -304,7 +304,7 @@ text(s, Inches(7.36), Inches(2.3), Inches(4.9), Inches(1.1),
      '→ 不做，写进「诚实清单」', 12, color=INK, line_spacing=1.4)
 
 x = 7.12
-for n, l in [('62', '测试全绿\n53 → 62'), ('0', '生产代码\n改动文件'), ('1', '真实规则 Bug\n被抓出'), ('2%', '主动放弃的\n覆盖率')]:
+for n, l in [('143', '测试全绿\n53 → 143'), ('3', '生产代码\n改动行数'), ('1', '真实规则 Bug\n被抓出'), ('2%', '主动放弃的\n覆盖率')]:
     card(s, Inches(x), Inches(3.62), Inches(1.22), Inches(1.62), fill=INK, border=INK)
     text(s, Inches(x), Inches(3.8), Inches(1.22), Inches(0.5), n, 28, bold=True, color=COPPER, align=PP_ALIGN.CENTER)
     text(s, Inches(x + 0.04), Inches(4.38), Inches(1.14), Inches(0.8), l, 10, color=BONE, align=PP_ALIGN.CENTER, line_spacing=1.15)
@@ -405,7 +405,7 @@ s = prs.slides.add_slide(BLANK); bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
-    ('演示视频', '7 分 00 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 自我校准 → 实名鸣谢（含源与成品分离）'),
+    ('演示视频', '7 分 06 秒：部署 → 自愈 → 检测 → 降噪 → 红队推演 → 可验证性 → 工程化翻车 → 实弹实测 → 自我校准 → 实名鸣谢（含源与成品分离）'),
     ('控制台', '本地 127.0.0.1:8808（双击 web\\启动控制台.bat，可离线演示）'),
     ('发行版', 'v1.4.4，含使用指南 / 作品介绍 / 蓝图 / 演示视频与完整源码包'),
 ]
@@ -425,7 +425,7 @@ title(s, '自我校准：我领先在哪，不领先在哪', '有朋友说"你�
 card(s, Inches(0.9), Inches(1.72), Inches(3.85), Inches(3.05), fill=RGBColor(0xE9, 0xF3, 0xF0), border=TEAL)
 text(s, Inches(1.1), Inches(1.84), Inches(3.5), Inches(0.35), '✓ 真正领先的', 16, bold=True, color=TEAL)
 text(s, Inches(1.1), Inches(2.2), Inches(3.5), Inches(2.4),
-     '· 免疫耐受一等公民：统一清单 + 生命周期工具\n· Git 即免疫记忆：可追溯、可回滚\n· 实弹取证而非架构图：IFEO → EventID 13 → R16 → 回滚验证\n· 可核验台账：62 测试 / CI 5-5 / SBOM 130 / AI-CAP 哈希链', 11, color=INK, line_spacing=1.5)
+     '· 免疫耐受一等公民：统一清单 + 生命周期工具\n· Git 即免疫记忆：可追溯、可回滚\n· 实弹取证而非架构图：IFEO → EventID 13 → R16 → 回滚验证\n· 可核验台账：143 测试 / CI 6-6 / SBOM 130+ / AI-CAP 哈希链', 11, color=INK, line_spacing=1.5)
 
 card(s, Inches(4.92), Inches(1.72), Inches(3.85), Inches(3.05), fill=RGBColor(0xFB, 0xEF, 0xE6), border=COPPER)
 text(s, Inches(5.12), Inches(1.84), Inches(3.5), Inches(0.35), '✗ 明确不领先的', 16, bold=True, color=COPPER)
@@ -435,7 +435,7 @@ text(s, Inches(5.12), Inches(2.2), Inches(3.5), Inches(2.4),
 card(s, Inches(8.94), Inches(1.72), Inches(3.5), Inches(3.05), fill=CARD, border=LINE)
 text(s, Inches(9.14), Inches(1.84), Inches(3.1), Inches(0.35), '◆ "意识"证据', 16, bold=True, color=INK)
 text(s, Inches(9.14), Inches(2.2), Inches(3.1), Inches(2.4),
-     '· 红队推演 5 条攻击路径\n· PRR 三条结构性上限\n· 62 测试抓出"永不匹配"真 Bug\n· 三次追问三次返工：单测 → 白皮书 → 愿景', 11, color=INK, line_spacing=1.5)
+     '· 红队推演 5 条攻击路径\n· PRR 三条结构性上限\n· 143 测试抓出"永不匹配"真 Bug\n· 三次追问三次返工：单测 → 白皮书 → 愿景', 11, color=INK, line_spacing=1.5)
 
 text(s, Inches(0.9), Inches(5.0), Inches(11.5), Inches(0.5),
      '结论：赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。', 14, bold=True, color=COPPER)
@@ -452,7 +452,7 @@ line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(4.75), Inche
 line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(); line.shadow.inherit = False
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
      ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.7)
-text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.4), '致谢「雪豹（陈卓）」三件事：一句「单元测试呢」（62 项测试 + 抓出 IFEO 盲区）· 两次追问「设计蓝图」（命名越界 + "最多算愿景"→ 已正名设计蓝图）· 点 Star。亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向，本项目管动作。', 9, color=COPPER)
+text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.4), '致谢「雪豹（陈卓）」三件事：一句「单元测试呢」（当时 62 项、现 143 项测试，并抓出 IFEO 盲区）· 两次追问「设计蓝图」（命名越界 + "最多算愿景"→ 已正名设计蓝图）· 点 Star。亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向，本项目管动作。', 9, color=COPPER)
 notes(s, '结尾回到免疫学比喻，一句话收束，然后留时间答问。')
 
 # ---------------- 切换动画（OOXML p:transition，PowerPoint / WPS 均支持） ----------------

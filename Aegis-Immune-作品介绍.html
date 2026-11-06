@@ -221,7 +221,7 @@ strong { color: #1F2933; }
 <p><strong>工程化的一次真实翻车：测试抓出一个"永远匹配不上"的规则。</strong>补齐单元测试时，一条用例红了——R16 的 IFEO 劫持正则多了一个转义括号（<code>\\(Image File Execution Options\\)</code>，应为 <code>\\Image File Execution Options\\</code>），导致 <code>IFEO\&lt;程序&gt;\Debugger</code> 这条持久化手法的检测<strong>一直是失效的</strong>。规则写了、测试没写，等于没写。</p>
 <p><strong>补测方式：源码提取法。</strong>为了不惊动已交卷的生产代码，测试不 dot-source 执行脚本，而是从源码文本中截取函数定义、在测试作用域内运行：<strong>不执行生产脚本、不加测试接缝、生产代码零改动</strong>。因为代码一个字节没变，<strong>行为等价是构造性保证，而非抽样验证</strong>。</p>
 <p><strong>一个主动放弃。</strong><code>Wallpaper-Guard</code> 每 2 分钟运行、依赖系统状态；为它补测试只能换来约 +2% 覆盖率，却要动一台已交卷机器上的常驻脚本。<strong>权衡后明确不做，并写进《测试说明》的"诚实清单"</strong>——这比刷到 100% 更有说服力。</p>
-<div class="intro" style="margin-top:10px"><strong>结果</strong>：测试 53 → <strong>62 项全绿</strong>；生产代码改动 <strong>0 个文件</strong>；抓出真实规则盲区 <strong>1 处</strong>。感谢群内同学「雪豹（陈卓）」的一句"单元测试呢"——它补齐了工程化的最后一块拼图。</div>
+<div class="intro" style="margin-top:10px"><strong>结果</strong>：测试 53 → <strong>143 项全绿</strong>（Pester 118 + Python 25）；生产代码改动 <strong>0 个文件</strong>；抓出真实规则盲区 <strong>1 处</strong>。感谢群内同学「雪豹（陈卓）」的一句"单元测试呢"——它补齐了工程化的最后一块拼图。</div>
 <p><strong>实测证据（2026-11-01 12:06）。</strong>作者在自己的机器上真实执行了一次 IFEO 劫持：<code>reg add "...\Image File Execution Options\sethc.exe" /v Debugger /d cmd.exe</code>。Windows Defender 先弹出「发现威胁」（第一层防御）；同时 Sysmon 采集到 EventID 13，Aegis 的 R16 规则命中并落 HIGH 告警。两者独立取证，互为印证。</p>
 <img src="docs/images/console-r16-alert.png" style="width:96%;display:block;margin:12px auto 4px;border:1px solid #D8CBB8;border-radius:8px">
 <p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：Web 控制台「事件驱动告警」原始截图（12:06:04 / 12:06:17 两条 R16 命中；上方四条 R2 为修复白名单加载前的自我噪声）</p>
@@ -229,12 +229,12 @@ strong { color: #1F2933; }
 <img src="docs/images/console-noise-zero.png" style="width:92%;display:block;margin:12px auto 4px;border:1px solid #D8CBB8;border-radius:8px">
 <p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：降噪效果与控制台告警同一时刻取证（左：告警原文；本图：噪声清零统计）</p>
 <div class="intro" style="margin-top:8px"><strong>这次实测还暴露了一个真实缺陷</strong>：Sysmon 原先只采集 <code>\CurrentVersion\Run</code>，未采集 <code>Image File Execution Options</code>，导致 R16 的 IFEO 分支形同死代码。已补充采集项并复测通过——同时修复了免疫白名单的加载方式（此前用 <code>&amp;</code> 调用函数库不返回值，白名单实际从未生效），修复后单次检测压制 1,396 条自我噪声、0 误报。</div>
-<p><strong>三次追问，三次返工（同一个同学）。</strong>这不是 bug 故事，是<strong>认知校准</strong>故事：① 他问"<strong>单元测试呢</strong>"→ 补 33 个用例、共 62 项测试，并抓出 R16 IFEO 正则永不匹配；② 他问"<strong>你知道一般什么资格才能发白皮书吗</strong>"→ 承认命名越界，补《命名说明》；③ 他说"<strong>你那个最多算愿景</strong>"→ 承认文体错位，文档正名为《设计蓝图（Vision &amp; Roadmap）》。三次追问分别对应<strong>代码正确性 → 行业惯例 → 文档自律</strong>——技术缺陷能靠测试自查，而"名不副实"只有别人点破才看得见。</p>
+<p><strong>三次追问，三次返工（同一个同学）。</strong>这不是 bug 故事，是<strong>认知校准</strong>故事：① 他问"<strong>单元测试呢</strong>"→ 补 33 个用例、共 62 项测试（收尾阶段扩展到 143 项），并抓出 R16 IFEO 正则永不匹配；② 他问"<strong>你知道一般什么资格才能发白皮书吗</strong>"→ 承认命名越界，补《命名说明》；③ 他说"<strong>你那个最多算愿景</strong>"→ 承认文体错位，文档正名为《设计蓝图（Vision &amp; Roadmap）》。三次追问分别对应<strong>代码正确性 → 行业惯例 → 文档自律</strong>——技术缺陷能靠测试自查，而"名不副实"只有别人点破才看得见。</p>
 <h2><span class="num">十一之一</span>自我校准：领先在哪，不领先在哪</h2>
 <p>有朋友评价这个项目"是领先的"。我们把它拆开看——<strong>只在交叉点上成立，整体并不领先</strong>。</p>
 <p><strong>真正领先的：</strong>① 免疫耐受一等公民（统一 JSON 清单 + 生命周期工具）；② Git 即免疫记忆（可追溯、可回滚）；③ 实弹取证而非架构图（真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → <code>reg query</code> 验证清除）；④ 可核验台账（62 项测试 / CI 5-5 / SBOM 130 文件 / AI-CAP 回执哈希链）。</p>
 <p><strong>明确不领先的：</strong>内核深度——无 EDR 驱动，minifilter 仅到工程骨架（未编译）；学术规范——无预印本、无第三方时间戳、无大样本统计；生产就绪——TRL 4–5，三条结构性上限已写入 PRR。</p>
-<div class="intro" style="margin-top:10px"><strong>"意识"证据</strong>：红队推演 5 条攻击路径 · PRR 三条结构性上限 · 62 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。<br><strong>结论：赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。</strong></div>
+<div class="intro" style="margin-top:10px"><strong>"意识"证据</strong>：红队推演 5 条攻击路径 · PRR 三条结构性上限 · 143 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。<br><strong>结论：赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。</strong></div>
 <p><strong>源与成品分离（可重建原则）。</strong>本项目曾遇到一次真实事故：另一个项目的两个补丁脚本被误删、且从未入库，无法恢复。由此确立规则——<strong>源入库，成品不入库</strong>：视频 16 个场景 HTML、旁白稿与构建手册（<code>docs/video-src/</code>）、作品介绍源（HTML/MD）全部入库；而渲染图、TTS 音频、片段与成片留在本地，随时可按 <code>build-notes.md</code> 一键重建。判断标准只有一句：<strong>"删了能不能再生？"</strong></p>
 <h2><span class="num">十二</span>红队推演：我可以被打穿的地方</h2>
 <p>安全体系的可信度，不取决于"写了多少规则"，而取决于<strong>是否知道自己会在哪里漏</strong>。本节以<strong>定向 APT 攻击者</strong>的视角对 Aegis-Immune 自我建模，逐条推演攻击路径、给出加固与残余风险。完整版见仓库 <code>docs/Threat-Model-APT-红队推演.md</code>。</p>
@@ -252,7 +252,8 @@ strong { color: #1F2933; }
 <p style="text-align:center;color:#6B7785;font-size:12px;margin:6px 0 0">下面这张不是截图装饰，而是加固跑通后的真实输出——"检测源完整性 PASS"与"金丝雀已随机化轮换"。</p>
 <img src="docs/images/redteam-terminal.png" style="width:86%;display:block;margin:12px auto 4px;border:1px solid #D8CBB8;border-radius:8px">
 <p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：Sysmon 完整性校验 PASS + 金丝雀轮换（真实命令输出）</p>
-<p><strong>可验证性：16 项自测 + 62 项 Pester 测试。</strong>安全工具最忌讳"看起来能跑"。本项目把检测逻辑拆成纯函数，并用 Pester 建立回归测试，覆盖规则命中与不命中、白名单压制、上下文降噪与速率限制：</p>
+<p><strong>可验证性：16 项自测 + 118 项 Pester + 25 项 Python 单元测试（合计 143）。</strong>安全工具最忌讳"看起来能跑"。本项目把检测逻辑拆成纯函数，并用 Pester 建立回归测试，覆盖规则命中与不命中、白名单压制、上下文降噪与速率限制：</p>
+<p><strong>收尾阶段（比赛结束后）</strong>：又做了三轮纯加固——① 用 AST 从源码提取函数，补齐白名单匹配、进程判定、受保护路径、回执哈希链等 44 项生产纯函数测试；② 新增 25 项 Python 单元测试覆盖控制台（含<b>路径穿越防护</b>，并据此修复了 <code>asset_path</code> 的 3 行漏洞）；③ 本地 CI 从 5 步扩到 6 步。测试总数 <b>62 → 143</b>，生产代码仅改 3 行。</p>
 <table>
 <tr><th style="width:26%">测试套件</th><th style="width:12%">用例</th><th>覆盖内容</th></tr>
 <tr><td>内置自测 <code>-SelfTest</code></td><td>16</td><td>12 个合成事件，无需 Sysmon 即可验证规则逻辑</td></tr>
@@ -263,7 +264,7 @@ strong { color: #1F2933; }
 <h2><span class="num">十三</span>版本演进</h2>
 <table>
 <tr><th style="width:18%">版本</th><th>关键能力</th></tr>
-<tr><td>v1.4.3</td><td>阶段三 M1（R17–R19 注入检测）+ 驱动工程骨架 + SBOM + 工程化补齐（CI/架构/测试文档）+ 单元测试 62 项</td></tr>
+<tr><td>v1.4.3</td><td>阶段三 M1（R17–R19 注入检测）+ 驱动工程骨架 + SBOM + 工程化补齐（CI/架构/测试文档）+ 单元测试 62 项（后扩展至 143）</td></tr>
 <tr><td>v1.3.6</td><td>R16 注册表自启规则（T1547.001）+ Pester 23 项测试；R5 白名单改为路径模式；规则 16 条 / 22 项 ATT&amp;CK 技术</td></tr>
 <tr><td>v1.0</td><td>双沙箱架构 + 免疫耐受 JSON + Git 基线</td></tr>
 <tr><td>v1.1.0</td><td>动态诱饵 + 服务级 Watchdog + Deep-Cleaner + FIM + 注入扫描</td></tr>
@@ -275,7 +276,7 @@ strong { color: #1F2933; }
 <div class="footer-note">本作品采用 Apache License 2.0 开源许可证 · Aegis-Immune v1.4.4</div>
 
 <h2><span class="num">十五</span>致谢</h2>
-<p>特别感谢群内同学<strong>「雪豹（陈卓）」</strong>——他做了三件事，一件比一件值钱：<strong>①</strong> 在项目即将收尾时问了一句"单元测试呢"，让本项目追加 62 项自动化测试，并抓出一个"永远匹配不上"的规则盲区（详见第十一章）；<strong>②</strong> 两次追问「白皮书」问题——先指出命名越界（行业白皮书需机构/联盟资质），再点破文体错位（"你那个最多算愿景"），促使文档补充《命名说明》并正名为《设计蓝图（Vision & Roadmap）》；<strong>③</strong> 为本仓库点了 Star。</p>
+<p>特别感谢群内同学<strong>「雪豹（陈卓）」</strong>——他做了三件事，一件比一件值钱：<strong>①</strong> 在项目即将收尾时问了一句"单元测试呢"，让本项目追加第一批 62 项自动化测试（收尾阶段扩展到 143 项），并抓出一个"永远匹配不上"的规则盲区（详见第十一章）；<strong>②</strong> 两次追问「白皮书」问题——先指出命名越界（行业白皮书需机构/联盟资质），再点破文体错位（"你那个最多算愿景"），促使文档补充《命名说明》并正名为《设计蓝图（Vision & Roadmap）》；<strong>③</strong> 为本仓库点了 Star。</p>
 <p>也感谢所有在开发过程中提出质疑与建议的同学——<strong>别人随口一问，往往是你最不愿承认的盲区；这些意见比赞美更有价值。</strong></p>
 
 <p>也感谢 <strong>「蒋平」</strong>（1993 年生，吉林大学机械专业）——TrueFellow 与 IAAP「执意对齐检测协议」的作者。本项目在定位阶段参考了他的问题域（AI 信任链），并因此明确了自身坐标：<strong>他管"方向是否被带偏"（认知层），本项目管"动作是否越权"（执行层）</strong>。两者的边界已在 <code>docs/AI-CAP-v1.0.md</code> 第 1 节中显式声明——参考其问题域，未使用其协议条款。感谢他与「雪豹（陈卓）」为本仓库点星。</p>

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "b2f160dd440290a7c181fb68defe09250861a6e7",
-    "generated_at":  "2026-11-06T22:35:40+08:00",
+    "commit":  "dc71743b7b81c165f89cb49c3be67d2afea97c2d",
+    "generated_at":  "2026-11-06T22:43:41+08:00",
     "algorithm":  "SHA256",
-    "file_count":  167,
+    "file_count":  168,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.html",
-                      "size":  37782,
-                      "sha256":  "44C32BE295CF8B8D2C0BFA1D9B130A41BB2B60E89B6D54FEEF85CBDD9840D7BC"
+                      "size":  38433,
+                      "sha256":  "8A1040E2115BA8E00FA7D3D4B6ED023F0AEFA1B9267627823CC3497321A6A8A7"
                   },
                   {
                       "path":  "Aegis-Immune-作品介绍.md",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  927258,
-                      "sha256":  "03F8EC46F54EB377BF27027D0BC7E681FDEB6345E57AEAA93BB71F0BCB6FB401"
+                      "size":  927275,
+                      "sha256":  "B8B74DC09BE1CF7C9FEB3DBC4E29238FC5C69367489EA1384971C3FCD3AB4466"
                   },
                   {
                       "path":  "CHANGELOG.md",
@@ -134,8 +134,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  30334,
-                      "sha256":  "AE014660594C8B67D8654B3354435C9F108B6B585CD6CE01C2BE04500C6C026F"
+                      "size":  32715,
+                      "sha256":  "0C261F880D814EA9991A0B97B478742141F70DCE0B77A7394E88603E515409D0"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -404,8 +404,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  8206,
-                      "sha256":  "55A39C72F0B63FC10ECB87829257E394919798A357B842F2A5D8B8064F46AEC8"
+                      "size":  9635,
+                      "sha256":  "23E7A5B314272A6D24F8FE03053736CD45EDBB589F0424BEF5B07F5D69C8DA27"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -494,18 +494,18 @@
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  33567,
-                      "sha256":  "BD1217E5ABED64B268EFC59916FDDFF1A69F9042D7D1CDA75D62BD38B4EE4A20"
+                      "size":  33596,
+                      "sha256":  "490B524B251B55D98FB21A3EF6E937B2D9A82F68A886B8A12B3D97D862503E96"
                   },
                   {
                       "path":  "docs/video-src/build-notes.md",
-                      "size":  3737,
-                      "sha256":  "3A7B1FF87004DB026CC45B34CF8CF02BF8C07B93FFAFEE22978E8D3992AEBBB2"
+                      "size":  3836,
+                      "sha256":  "D51207D6E18B22FA15C6063C18D25CB80D5492D35C4FD4BEC9C1127C89B78C4E"
                   },
                   {
                       "path":  "docs/video-src/narration.md",
-                      "size":  3037,
-                      "sha256":  "F865FC47C90A4DD5755572E7029C1A58EEB7109CC21EF5DD8656329E5E011829"
+                      "size":  3422,
+                      "sha256":  "F8A25B0217FB17CC28EF8AB105EFB4FFB96A56DA5551FCF2A96AF8C560886F5F"
                   },
                   {
                       "path":  "docs/video-src/s1.html",
@@ -534,8 +534,8 @@
                   },
                   {
                       "path":  "docs/video-src/s15.html",
-                      "size":  2513,
-                      "sha256":  "A0AA6641739804531BC76B4063F9D20833D818451C742375BEDA6C4C7E288D55"
+                      "size":  2534,
+                      "sha256":  "8E29FB60EBF2FE81DC696D270CA581791602374F0D7126C50B67272868E688CE"
                   },
                   {
                       "path":  "docs/video-src/s16.html",
@@ -589,8 +589,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  15728,
-                      "sha256":  "25C61C97C53A144A01798975D960B79BEDEBA10BD986EAA8F8C8E0C4151FE350"
+                      "size":  15853,
+                      "sha256":  "1D4927F9A2BFCED88E330C77089EF474B20F1D88650BAB393B984DA151126585"
                   },
                   {
                       "path":  "docs/扩展规则.md",
@@ -781,6 +781,11 @@
                       "path":  "tests/Unit.Tests.ps1",
                       "size":  13532,
                       "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
+                  },
+                  {
+                      "path":  "tests/test_console.py",
+                      "size":  8527,
+                      "sha256":  "4D1663E3F0BE85628F5E2F1DE8E7D3FC35E1E17CFA299D219286CA0836CB7888"
                   },
                   {
                       "path":  "tools/AI-CAP-Receipt.ps1",
