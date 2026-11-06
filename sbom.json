@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.4",
-    "commit":  "fc2e0533fdb3378ea7245aac7c361d2c0496d75e",
-    "generated_at":  "2026-11-01T15:33:50+08:00",
+    "commit":  "c521e735ed3deea9644208d19e80a822c0e9fc78",
+    "generated_at":  "2026-11-06T20:55:45+08:00",
     "algorithm":  "SHA256",
-    "file_count":  153,
+    "file_count":  156,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  25340,
-                      "sha256":  "0E70B48A63F968C48666928B8E2B2F21C38786012503B301D9B5426BFD4949AA"
+                      "size":  26600,
+                      "sha256":  "8936FFC17744B3A7A8054BD569AAD8654286BDCB0420135FBF6E6F9BE51A106F"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -311,6 +311,11 @@
                       "path":  "computer/Wallpaper-Guard.ps1",
                       "size":  2672,
                       "sha256":  "B9C464670E377A9279B3708BB7B791499300FCA099C089C26BB6F6599CD7A461"
+                  },
+                  {
+                      "path":  "computer/Watch-360Return.ps1",
+                      "size":  8060,
+                      "sha256":  "89900EF4214AD74F4F9DF24F92A06654713153A57D7BA71E7603579BC400154B"
                   },
                   {
                       "path":  "computer/Watchdog.ps1",
@@ -553,6 +558,11 @@
                       "sha256":  "7DE29D1B73130F67A92127C2EE4397A46428500EE51949C64068BF2783F819C7"
                   },
                   {
+                      "path":  "docs/使用指南.md",
+                      "size":  15515,
+                      "sha256":  "75E7C4DEB6263BC7A6CE61AC838004375E7D2A310809A1D55EC0A9ACAED64380"
+                  },
+                  {
                       "path":  "driver/README.md",
                       "size":  5796,
                       "sha256":  "C0F56D52F6A248E4C6F3CC7BC708138209EFC46E1BDAD4D96FB5E1FD62F6B4D5"
@@ -746,6 +756,11 @@
                       "path":  "tools/clean-360.ps1",
                       "size":  5984,
                       "sha256":  "E1EE54A156317471BBE06B409C9E1A597FC155CBAAD8350FCBD1CB9F95FE6978"
+                  },
+                  {
+                      "path":  "tools/forensic-360-return.ps1",
+                      "size":  6232,
+                      "sha256":  "2857F320E6392AAA36228DFE980945BE34B2DA72BE91FA68CE95975C2615706A"
                   },
                   {
                       "path":  "tools/scan-360.ps1",
