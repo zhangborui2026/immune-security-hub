@@ -40,6 +40,8 @@
 param(
     [Parameter(ParameterSetName = 'Once')][switch]$Once,
     [Parameter(ParameterSetName = 'Follow')][switch]$Follow,
+    [Parameter(ParameterSetName = 'Replay')][string]$ReplayXml,
+
     [Parameter(ParameterSetName = 'Once')][int]$Minutes = 30,
     [int]$MaxEvents = 2000,
     [string]$OutFile = 'C:\Logs\Sysmon-Alerts.jsonl',
@@ -188,7 +190,7 @@ $script:Rules = @(
             param($e)
             $c = [string]$e.CmdScan
             if (-not $c) { return $false }
-            return [bool]($c -match '(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache|bitsadmin|Invoke-WebRequest.*-out|curl\s+http|wget\s+http)')
+            return [bool]($c -match '(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache|bitsadmin|Invoke-WebRequest.*-out|(curl|wget)(\.exe)?\b.*\shttps?://)')
         }
         detail = { param($e) '命令行包含远程下载或落地特征' }
     },
@@ -701,6 +703,54 @@ function Invoke-SelfTest {
 
 # ---------------------------------------------------------------- 入口
 if ($LoadOnly) { return }
+
+# ---------------------------------------------------------------- 只读回放（双跑对比用）
+if ($ReplayXml) {
+    if (-not (Test-Path -LiteralPath $ReplayXml)) {
+        Write-Output ('{"error":"xml not found","path":"' + $ReplayXml + '"}')
+        exit 1
+    }
+    $doc = New-Object System.Xml.XmlDocument
+    $doc.Load($ReplayXml)
+    $counts = @{}
+    $matches = @()
+    $eventCount = 0
+    foreach ($evNode in @($doc.SelectNodes('//*[local-name()="Event"]'))) {
+        $eventCount++
+        $data = @{}
+        foreach ($d in $evNode.SelectNodes('.//*[local-name()="EventData"]/*[local-name()="Data"]')) {
+            $name = [string]$d.GetAttribute('Name')
+            if (-not $name) { $name = [string]$d.Name }
+            $data[$name] = [string]$d.InnerText
+        }
+        $idNode = $evNode.SelectSingleNode('.//*[local-name()="System"]/*[local-name()="EventID"]')
+        if (-not $idNode) { continue }
+        $eventId = [int]$idNode.InnerText
+        $tNode = $evNode.SelectSingleNode('.//*[local-name()="System"]/*[local-name()="TimeCreated"]')
+        $timeText = if ($tNode) { $tNode.GetAttribute('SystemTime') } else { '' }
+        $time = if ($timeText) { [datetime]::Parse($timeText, [System.Globalization.CultureInfo]::InvariantCulture, [System.Globalization.DateTimeStyles]::RoundtripKind) } else { Get-Date }
+        try {
+            $norm = ConvertFrom-SysmonEventData -Data $data -TimeCreated $time -EventId $eventId
+            # 回放刻意传 $null 作为免疫耐受：只比"纯规则命中"，与 Python core 口径一致
+            foreach ($hit in @(Invoke-RuleEngine -Event $norm -Immune $null)) {
+                $rid = [string]$hit.rule
+                if ($counts.ContainsKey($rid)) { $counts[$rid] = [int]$counts[$rid] + 1 } else { $counts[$rid] = 1 }
+                if ($matches.Count -lt 500) {
+                    $matches += [pscustomobject]@{
+                        rule = $rid
+                        ts   = [string]$norm.TimeCreated
+                        image = [string]$norm.Image
+                        cmd   = [string]$norm.CommandLine
+                        target = [string]$norm.TargetObject
+                    }
+                }
+            }
+        } catch { }
+    }
+    $result = [pscustomobject]@{ events = $eventCount; by_rule = $counts; matches = $matches }
+    Write-Output ($result | ConvertTo-Json -Compress -Depth 4)
+    exit 0
+}
 
 if ($SelfTest) {
     $ok = Invoke-SelfTest

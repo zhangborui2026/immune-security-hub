@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "3c15fc14e177fa933712d7101a336f9a227c7442",
-    "generated_at":  "2026-11-07T00:16:35+08:00",
+    "commit":  "dd9fda2f36a2118f65c899d3ab5210e3c17899f8",
+    "generated_at":  "2026-11-07T00:33:34+08:00",
     "algorithm":  "SHA256",
-    "file_count":  196,
+    "file_count":  198,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  18895,
-                      "sha256":  "1C71F9ACA8E896412E61B612BC8023D5D365B0879658871B9ADDED72E8F1E204"
+                      "size":  19878,
+                      "sha256":  "5F3B71811209529DBD880F998D4825AABBD1DE3BCAA91722BB3B85A83DFAC5BB"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  33680,
-                      "sha256":  "63B88BDA70015F14E967E9973C14648F10081A0FA04F708A558847C3A60BEE30"
+                      "size":  34542,
+                      "sha256":  "C9F835E3BFB7E6898A04CDDB05BA8DF88D2134CAD7E7DC69BBF8882FA5386AAB"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -168,6 +168,11 @@
                       "sha256":  "69E86888A18155C15D8D48C03B543D3912A604CC27C1C832526CEA4D7746157A"
                   },
                   {
+                      "path":  "adapters/linux/selfheal.py",
+                      "size":  5773,
+                      "sha256":  "500DF4379A76ABE611D76CA26B8A1304F8CE3D38096D960254917C09E7884F2A"
+                  },
+                  {
                       "path":  "adapters/windows/__init__.py",
                       "size":  698,
                       "sha256":  "024467FD9A5957C4F4281C858974BE966069480C823814CE92C051851157A8FE"
@@ -179,8 +184,8 @@
                   },
                   {
                       "path":  "adapters/windows/sysmon.py",
-                      "size":  16760,
-                      "sha256":  "F1277B410A501A2A7331174D4AB0230073034A0E701FA6FAA972046962EBFF75"
+                      "size":  16944,
+                      "sha256":  "D09715613FE5C9AAD5D552174E1895AB7EDB332E009DE5589DF752BB262066DB"
                   },
                   {
                       "path":  "archive/双沙箱安全指挥中心.md",
@@ -344,8 +349,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  36556,
-                      "sha256":  "AB8ED1BE0310D3575FB7D038700B4F13236BBB63B46648BEEA9EEA16B0A659C6"
+                      "size":  39047,
+                      "sha256":  "5E68FF3B02F910EABF95336C02072757DC863250855E67D08AA87587940BE3B4"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -404,13 +409,13 @@
                   },
                   {
                       "path":  "core/models.py",
-                      "size":  5924,
-                      "sha256":  "B7201F741DC82CDEF9BB72220B7AF2BA5893CA35C168C35D1786E0BF9FD22AFC"
+                      "size":  6328,
+                      "sha256":  "AA4C91F37B79AD4C7A10A231389819F989679961F3F5FC46FD74C1251BC77F29"
                   },
                   {
                       "path":  "core/policy.py",
-                      "size":  2437,
-                      "sha256":  "3176F52242790413EF9F4A4BD722101254A1097D74DF086D398A7A65516AEA5B"
+                      "size":  3904,
+                      "sha256":  "264B85974D13D77ADB8659733E19E5A81FC9772C3ADEACA8FBE7024296EAE4BA"
                   },
                   {
                       "path":  "core/receipts.py",
@@ -419,8 +424,8 @@
                   },
                   {
                       "path":  "core/rules.py",
-                      "size":  4019,
-                      "sha256":  "12CAD2F28E39A97392FA989935454DC14EF05641BDDE3B7CA6D1340701315D5C"
+                      "size":  5906,
+                      "sha256":  "F555E06D96B78E5FEECD38B77443F2C24BF10DBB7D0A58E3108C19921C34AAA2"
                   },
                   {
                       "path":  "core/store.py",
@@ -919,8 +924,13 @@
                   },
                   {
                       "path":  "tests/test_core.py",
-                      "size":  13087,
-                      "sha256":  "76AD2DC0E3437725E3315C732D5F7517008E7A6C5F382B9B0EC5399EFFA955BB"
+                      "size":  17533,
+                      "sha256":  "D380909A91914C50A4A9A7BA343B4E0349F045EB9A53E9ADCB6331ED90476E32"
+                  },
+                  {
+                      "path":  "tests/test_selfheal.py",
+                      "size":  7587,
+                      "sha256":  "C0D33B832E274A0D712B01777F3B0C14A0056343DF12E05B6820FAE75D1F8059"
                   },
                   {
                       "path":  "tools/AI-CAP-Receipt.ps1",

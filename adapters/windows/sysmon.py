@@ -1,4 +1,4 @@
-"""Sysmon 事件 → `core.models.Event`（Windows 适配器的纯数据层）。
+﻿"""Sysmon 事件 → `core.models.Event`（Windows 适配器的纯数据层）。
 
 输入格式（均为只读，本模块只做解析，不做 I/O、不执行命令）：
 
@@ -13,7 +13,7 @@
 
 映射约定（详见 `docs/platforms/windows.md`）：
   · EventID 1→process_create、3→network_connect、11→file_create、
-    13→registry_write、10→process_access、8→remote_thread、
+    12/13/14→registry_write（注册表修改）、10→process_access、8→remote_thread、
     22→network_connect（DNS 查询，core 无 dns 类型，折叠为网络事件并放 target["query"]）；
   · 未收录的 EventID → ``other``（保留事件，不假装识别）；
   · 无法解析 / 没有 EventID / 非对象 → 返回 None（批量解析时跳过，不中断）。
@@ -48,7 +48,9 @@ EVENT_ID_MAP: Dict[int, str] = {
     8: EVENT_REMOTE_THREAD,
     10: EVENT_PROCESS_ACCESS,
     11: EVENT_FILE_CREATE,
+    12: EVENT_REGISTRY_WRITE,
     13: EVENT_REGISTRY_WRITE,
+    14: EVENT_REGISTRY_WRITE,
     22: EVENT_NETWORK_CONNECT,
 }
 
@@ -406,9 +408,10 @@ def _build_target(event_id: int, data: Mapping[str, Any]) -> Dict[str, Any]:
         put('protocol', 'Protocol')
     elif event_id == 11:                   # 文件创建
         put('path', 'TargetFilename')
-    elif event_id == 13:                   # 注册表写入
+    elif event_id in (12, 13, 14):         # 注册表修改（12=键创建/删除，13=值写入，14=重命名）
         put('path', 'TargetObject')
         put('details', 'Details')
+        put('event_type', 'EventType')
     elif event_id == 10:                   # 进程访问（如 lsass）
         put('image', 'TargetImage')
         put('granted_access', 'GrantedAccess')

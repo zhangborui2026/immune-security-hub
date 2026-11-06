@@ -1,6 +1,24 @@
-# 变更日志（Changelog）
+﻿# 变更日志（Changelog）
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [Unreleased]
+
+### 安全修复（来自第三方复现反馈，2026-11-07）
+- **白名单加载 fail-open → fail-closed**：`core/policy.py` 现在区分 `status=ok/missing/error`；
+  白名单缺失或损坏时，系统关键进程（lsass/csrss/winlogon/wininit/services）**仍是禁区**，
+  且新增 `require_healthy()` 供动作路径做硬门槛。附 7 项回归测试。
+- Windows 适配器：Sysmon EventID **12/14** 也映射为 `registry_write`（此前只映射 13）。
+
+### 检测规则
+- **R3 漏报修复**：原正则只匹配 `curl http`，会漏 `curl -s --max-time 1 http://…`；
+  两侧统一为 `(curl|wget)(\.exe)?\b.*\shttps?://`。
+
+### 验证
+- 新增 **Windows 双跑对比**：`tools/Compare-Adapters.ps1` +
+  `Sysmon-Collector.ps1 -ReplayXml`（只读回放）+ `tools/compare_adapters.py`。
+  2026-11-07 实测：3000 事件，可移植规则 R1/R2/R3/R6/R16 命中 **PS=10 / PY=10，差异 0**。
+- 自动化测试 329 → **341**。
 
 ## [v1.4.5] - 2026-11-06
 

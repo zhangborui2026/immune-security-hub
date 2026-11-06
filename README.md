@@ -66,7 +66,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 | 证据 | 数字 | 在哪验证 |
 | :--- | :--- | :--- |
-| **自动化测试** | 16 自测 + **118** Pester + **211** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
+| **自动化测试** | 16 自测 + **118** Pester + **223** Python | `computer\Sysmon-Collector.ps1 -SelfTest` · `tests\Run-Tests.ps1` |
 | **本地 CI** | **6 / 6 通过** | [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **供应链完整性** | **130** 文件哈希锁定 | [sbom.json](sbom.json) · `tools\New-Sbom.ps1 -Mode Verify` |
 | **实弹检测** | R16 命中 **2** 条 HIGH | [告警截图](docs/images/console-r16-alert.png) · `C:\Logs\Sysmon-Alerts.jsonl` |
@@ -127,7 +127,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 11 个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **329 测试 · CI 6/6 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **341 测试 · CI 6/6 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ## 🚀 快速开始
@@ -305,6 +305,20 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 **这次实测抓出两个真 bug**：① Sysmon 未采集 `Image File Execution Options` → R16 的 IFEO 分支是死代码；② `Load-Immunity.ps1` 是函数库，检测器却用 `&` 直接调用（不返回值）→ **免疫白名单从未生效**。两处均已修复：补齐采集后 R16 实测命中；修复加载后单次检测**压制 1,396 条自我噪声、0 误报**。
 
 
+## 🛡️ 安全边界：白名单 fail-closed
+
+白名单（免疫耐受）是"已知良好"的信任来源，因此它的**加载失败不能等同于"没有白名单"**：
+
+| 状态 | 行为 |
+| :--- | :--- |
+| 文件缺失（`status=missing`） | 系统关键进程（lsass/csrss/winlogon/wininit/services）**仍是禁区**；动作路径需 `require_healthy()` 放行 |
+| 文件损坏（`status=error`） | 同上，并保留解析错误信息，不静默降级 |
+| 正常（`status=ok`） | 按名单匹配；禁区不可被白名单豁免 |
+
+> 这条来自 2026-11-07 的一份**第三方复现反馈**——他发现旧实现把"缺失/损坏"都当成空白名单，
+> 导致 `lsass` 从禁区消失。已修复并加 7 项回归测试，处置全过程见
+> [`docs/第三方反馈-2026-11-07-处置.md`](docs/第三方反馈-2026-11-07-处置.md)。
+
 ## 🧭 自我校准：领先在哪，不领先在哪
 
 > 有朋友评价这个项目"是领先的"。我把它拆开看——**只有交叉点上成立，整体并不领先**。
@@ -314,7 +328,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - **免疫耐受是一等公民**：统一 JSON 清单 + 生命周期工具（预览/提交/撤销），不是散落各脚本的 if 判断
 - **Git 即免疫记忆**：安全基线交给版本控制，天然可追溯、可回滚
 - **实弹取证，而非架构图**：真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → `reg query` 验证清除
-- **可核验台账**：329 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
+- **可核验台账**：341 项测试 / CI 6-6 / SBOM 130+ 文件 / AI-CAP 回执哈希链，每条都能用一条命令复现
 
 **明确不领先的（写在这里，而不是藏起来）：**
 
@@ -324,7 +338,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 | 学术规范 | 无预印本、无第三方时间戳、无大样本统计（对比 TrueFellow/IAAP 的 20,000+ 轮数据） |
 | 生产就绪 | TRL 4–5，三条结构性上限已写入 PRR |
 
-**"意识"证据（被问就翻）：** 红队推演 5 条攻击路径 · PRR 三条结构性上限 · 329 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。
+**"意识"证据（被问就翻）：** 红队推演 5 条攻击路径 · PRR 三条结构性上限 · 341 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。
 
 > 结论：**赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。**
 
@@ -389,7 +403,7 @@ tests\Run-Tests.ps1 -Detailed
 | Python（Windows 适配器） | 50 | ✅ 全通过（Sysmon XML/JSONL → Event、动作干跑） |
 | Python（Linux 适配器） | 58 |
 | Python（Linux 自愈） | 19 | ✅ 全通过（unit 校验/干跑/确认/重试） | ✅ 全通过（auditd 解析/hex/sockaddr/数字 syscall/规则命中） |
-| **合计** | **329** | ✅ 全绿，CI 6/6 |
+| **合计** | **341** | ✅ 全绿，CI 6/6 |
 ## 🚧 第三方组件软禁（Confine）
 
 

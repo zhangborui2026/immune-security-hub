@@ -1,85 +1,134 @@
-"""规则引擎（平台无关子集）。
+﻿"""规则引擎（平台无关子集）。
 
-说明：Windows 侧有 19 条规则；这里只移植"仅凭标准化事件即可判定"的部分，
-以证明规则与平台解耦。适配器越丰富，可移植的规则越多——但**不追求一次全搬**。
+**语义以 PowerShell 侧 `computer/Sysmon-Collector.ps1` 的规则表为准**——
+本文件逐条镜像 R1/R2/R3/R6/R16 的判定条件（正则、名单、端口集合），
+由 `tools/Compare-Adapters.ps1` 用同一批真实事件做双跑对比验证（R17 等 Windows 专属规则不在此）。
+
+约定：PS 侧的 `CmdScan` = CommandLine 前 400 字符，这里用同样的截断。
 """
 from __future__ import annotations
 
 import re
-from typing import Iterable, List, Optional
+from typing import Iterable, List
 
 from .models import (
     Alert, Event,
-    EVENT_PROCESS_CREATE, EVENT_NETWORK_CONNECT, EVENT_REGISTRY_WRITE,
+    EVENT_NETWORK_CONNECT, EVENT_PROCESS_CREATE, EVENT_REGISTRY_WRITE,
 )
 
-# ---- 可移植规则清单（与 Windows 侧编号对应）----
-RULE_OFFICE_SPAWNS_SHELL = ('R1', '办公软件派生脚本解释器', 'high', 'T1566.001')
-RULE_ENCODED_COMMAND = ('R2', '编码/混淆命令行', 'high', 'T1059.001')
-RULE_DOWNLOAD_EXEC = ('R3', '下载并执行', 'high', 'T1105')
-RULE_PERSIST_REGISTRY = ('R16', '注册表自启动项被写入', 'high', 'T1547.001')
-RULE_SUSPICIOUS_PORT = ('R6', '非常规端口外联', 'medium', 'T1571')
+RULES = [
+    ('R1', '可疑父进程派生脚本解释器', 'high', 'T1059.001 / T1566'),
+    ('R2', '编码或混淆的命令行', 'high', 'T1059.001 / T1027'),
+    ('R3', '下载执行或外联工具', 'high', 'T1105 / T1071'),
+    ('R6', '非常规端口外联', 'medium', 'T1041 / T1571'),
+    ('R16', '注册表自启动写入', 'high', 'T1547.001'),
+]
+PORTABLE_RULES = RULES
 
-_OFFICE = re.compile(r'(?i)\\(winword|excel|powerpnt|wps|et)\.exe$|/(winword|excel|powerpnt)$')
-_SHELL = re.compile(r'(?i)\\(powershell|pwsh|cmd|wscript|cscript|mshta|bash|sh)\.exe$|/(bash|sh|zsh|python3?|perl)$')
-_ENCODED = re.compile(r'(?i)(-enc(odedcommand)?\s+[A-Za-z0-9+/=]{20,}|frombase64string|base64\s+-d)')
-_DOWNLOAD = re.compile(r'(?i)((curl|wget|invoke-webrequest|iwr|bitsadmin|certutil)\b.*(https?://|ftp://))')
-_PERSIST_TARGET = re.compile(r'(?i)(\\currentversion\\run(once)?\\|\\winlogon\\(shell|userinit|notify))')
-_SUSPICIOUS_PORTS = {4444, 5555, 6666, 7777, 8888, 9200, 1337, 31337, 9001}
+# ---- R1：与 PowerShell 版完全一致的父/子进程名单 ----
+R1_BAD_PARENTS = ('winword.exe', 'excel.exe', 'powerpnt.exe', 'outlook.exe',
+                  'wscript.exe', 'cscript.exe', 'mshta.exe', 'acrord32.exe')
+R1_BAD_CHILDREN = ('powershell.exe', 'pwsh.exe', 'cmd.exe', 'mshta.exe',
+                   'wscript.exe', 'cscript.exe', 'rundll32.exe', 'regsvr32.exe')
 
-PORTABLE_RULES = [RULE_OFFICE_SPAWNS_SHELL, RULE_ENCODED_COMMAND,
-                  RULE_DOWNLOAD_EXEC, RULE_PERSIST_REGISTRY, RULE_SUSPICIOUS_PORT]
+# ---- R2：编码/隐藏窗口/动态执行 ----
+R2_RE = re.compile(r'(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression'
+                   r'|-w\s+hidden|-windowstyle\s+hidden|::Load\()')
+
+# ---- R3：下载/外联工具 ----
+R3_RE = re.compile(r'(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache'
+                   r'|bitsadmin|Invoke-WebRequest.*-out|(curl|wget)(\.exe)?\b.*\shttps?://)')
+
+# ---- R6：非常规端口（与 PowerShell 版一致） ----
+R6_PORTS = {22, 23, 445, 3389, 4444, 5555, 6379, 9200, 11211}
+R6_IMAGE_EXCLUDE = re.compile(r'(?i)(system|svchost|lsass|services\.exe)')
+
+# ---- R16：注册表自启动（与 Get-R16Pattern() 等价的四类位置） ----
+# PS 侧是一个大正则；这里拆成四条独立正则，避免跨语言转义歧义，语义一一对应：
+#   ① \CurrentVersion\Run(Once)?\      ② \Winlogon\(Shell|Userinit|Notify)(边界)
+#   ③ \(Explorer\Run|Policies\Explorer\Run)\   ④ \Image File Execution Options\<name>\Debugger
+R16_PATTERNS = [
+    re.compile(r'(?i)\\CurrentVersion\\Run(Once)?\\'),
+    re.compile(r'(?i)\\Winlogon\\(Shell|Userinit|Notify)(?=$|\\)'),
+    re.compile(r'(?i)\\(Explorer\\Run|Policies\\Explorer\\Run)\\'),
+    re.compile(r'(?i)\\Image File Execution Options\\[^\\]+\\Debugger'),
+]
 
 
-def _mk(rule, ev: Event, target: str = '', detail: str = '') -> Alert:
-    rid, name, level, tech = rule
-    return Alert(
-        rule=rid, rule_name=name, level=level, technique=tech,
-        host=ev.host, os=ev.os,
-        image=ev.image, parent=ev.parent_image, cmdline=ev.command_line,
-        target=target, detail=detail, pid=ev.process.pid,
-    )
+def match_r16(target: str) -> bool:
+    return any(p.search(target or '') for p in R16_PATTERNS)
+
+
+def _meta(rule_id: str):
+    for r in RULES:
+        if r[0] == rule_id:
+            return r
+    raise KeyError(rule_id)
+
+
+def _cmd_scan(ev: Event) -> str:
+    """PS 侧的 CmdScan = CommandLine 前 400 字符。"""
+    return (ev.command_line or '')[:400]
+
+
+def _mk(rule_id: str, ev: Event, target: str = '', detail: str = '') -> Alert:
+    rid, name, level, tech = _meta(rule_id)
+    return Alert(rule=rid, rule_name=name, level=level, technique=tech,
+                 host=ev.host, os=ev.os,
+                 image=ev.image, parent=ev.parent_image, cmdline=ev.command_line,
+                 target=target, detail=detail, pid=ev.process.pid)
+
+
+def _basename_lower(path: str) -> str:
+    return (path or '').replace('\\', '/').split('/')[-1].lower()
 
 
 def evaluate(ev: Event) -> List[Alert]:
-    """对单个标准事件跑全部可移植规则，返回命中的告警列表。"""
+    """对单个标准事件跑可移植规则，返回命中的告警列表。"""
     alerts: List[Alert] = []
-    image = ev.image or ''
-    parent = ev.parent_image or ''
-    cmd = ev.command_line or ''
 
-    # R1：办公软件派生 shell
-    if ev.event_type == EVENT_PROCESS_CREATE and _OFFICE.search(parent) and _SHELL.search(image):
-        alerts.append(_mk(RULE_OFFICE_SPAWNS_SHELL, ev, target=image,
-                          detail='办公软件派生了脚本解释器：' + parent))
+    # R1：父进程名单 × 子进程名单（EndsWith，大小写不敏感）
+    if ev.event_type == EVENT_PROCESS_CREATE:
+        parent = (ev.parent_image or '').lower()
+        child = (ev.image or '').lower()
+        if parent and child:
+            bad_p = any(parent.endswith(p) for p in R1_BAD_PARENTS)
+            bad_c = any(child.endswith(c) for c in R1_BAD_CHILDREN)
+            if bad_p and bad_c:
+                alerts.append(_mk('R1', ev, target=ev.image,
+                                  detail='父进程 %s 派生脚本宿主 %s'
+                                         % (_basename_lower(ev.parent_image), _basename_lower(ev.image))))
 
-    # R2：编码/混淆命令行
-    if ev.event_type == EVENT_PROCESS_CREATE and _ENCODED.search(cmd):
-        alerts.append(_mk(RULE_ENCODED_COMMAND, ev, target=image,
-                          detail='命令行含编码/隐藏执行特征'))
+    # R2：CmdScan 命中编码/隐藏/动态执行
+    scan = _cmd_scan(ev)
+    if scan and R2_RE.search(scan):
+        alerts.append(_mk('R2', ev, target=ev.image,
+                          detail='命令行包含编码、隐藏窗口或动态执行特征'))
 
-    # R3：下载并执行
-    if ev.event_type == EVENT_PROCESS_CREATE and _DOWNLOAD.search(cmd):
-        alerts.append(_mk(RULE_DOWNLOAD_EXEC, ev, target=image,
-                          detail='命令行含下载行为'))
+    # R3：CmdScan 命中下载/外联工具
+    if scan and R3_RE.search(scan):
+        alerts.append(_mk('R3', ev, target=ev.image,
+                          detail='命令行包含远程下载或落地特征'))
 
-    # R16：注册表自启动项写入
-    if ev.event_type == EVENT_REGISTRY_WRITE:
-        tgt = str(ev.target.get('path') or ev.target.get('key') or '')
-        if _PERSIST_TARGET.search(tgt):
-            alerts.append(_mk(RULE_PERSIST_REGISTRY, ev, target=tgt,
-                              detail='自启动项写入：' + tgt))
-
-    # R6：非常规端口外联
+    # R6：非常规端口外联（排除系统进程）
     if ev.event_type == EVENT_NETWORK_CONNECT:
         try:
             port = int(ev.target.get('port') or 0)
         except (TypeError, ValueError):
             port = 0
-        if port in _SUSPICIOUS_PORTS:
-            alerts.append(_mk(RULE_SUSPICIOUS_PORT, ev,
-                              target='%s:%s' % (ev.target.get('host', ''), port),
-                              detail='非常规端口外联'))
+        if port:
+            img = (ev.image or '').lower()
+            if not R6_IMAGE_EXCLUDE.search(img) and port in R6_PORTS:
+                dest = '%s:%s' % (ev.target.get('host', ''), port)
+                alerts.append(_mk('R6', ev, target=dest,
+                                  detail='非系统进程连接 ' + dest))
+
+    # R16：注册表自启动写入
+    if ev.event_type == EVENT_REGISTRY_WRITE:
+        tgt = str(ev.target.get('path') or ev.target.get('key') or '')
+        if tgt and match_r16(tgt):
+            alerts.append(_mk('R16', ev, target=tgt,
+                              detail='注册表自启动项被写入：' + tgt))
 
     return alerts
 

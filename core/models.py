@@ -1,4 +1,4 @@
-"""统一数据模型：Event / Alert / Tolerance。
+﻿"""统一数据模型：Event / Alert / Tolerance。
 
 字段命名与现有 Windows 侧的 `Sysmon-Alerts.jsonl` 保持兼容（ts/rule/level/image/...），
 这样迁移期间两套实现写出的告警可以用同一个控制台查看。
@@ -141,10 +141,14 @@ class Alert:
 class Tolerance:
     """免疫耐受清单（与 computer/immune-tolerance.json 结构兼容）。"""
 
-    def __init__(self, data: Optional[Dict[str, Any]] = None, source: str = 'default(empty)'):
+    def __init__(self, data: Optional[Dict[str, Any]] = None, source: str = 'default(empty)',
+                 status: str = 'ok', error: str = ''):
         data = data or {}
         self.version = data.get('version', 0)
         self.source = source
+        #: ok / missing / error —— fail-closed 判定的依据（见 core/policy.py）
+        self.status = status
+        self.error = error
         self.hard_paths: List[str] = []
         self.path_prefixes: List[str] = []
         self.cmdline_patterns: List[str] = []
@@ -164,6 +168,11 @@ class Tolerance:
         self.path_prefixes = sorted(set(self.path_prefixes))
         self.cmdline_patterns = sorted(set(self.cmdline_patterns))
         self.process_names = sorted(set(self.process_names))
+
+    @property
+    def degraded(self) -> bool:
+        """白名单是否处于不可信状态（缺失/解析失败）。安全动作必须据此拒绝执行。"""
+        return self.status != 'ok'
 
     @property
     def count(self) -> int:
