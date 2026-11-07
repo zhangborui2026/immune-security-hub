@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "b5678d56cc019401267a164df0f545ffe1d01457",
-    "generated_at":  "2026-11-08T00:10:17+08:00",
+    "commit":  "b0d26a58fb65fcdb8e67b9a4e256d7c9aecd5a35",
+    "generated_at":  "2026-11-08T00:18:17+08:00",
     "algorithm":  "SHA256",
     "file_count":  258,
     "excluded":  [
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  24915,
-                      "sha256":  "758A0DFA448CAB4C10C823BCFAC93E22D92D30AE58CD57170029C93ACC0B1A0A"
+                      "size":  25302,
+                      "sha256":  "37928CAA77665797A828F3062DF3F920CD8398575FEA24285788F613D6B78954"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  20504,
-                      "sha256":  "137984EA19B2B8E4B1571B317C98A072D24B8BC71F796C89CABB491992F1513C"
+                      "size":  20671,
+                      "sha256":  "3515375407E69E07074D4D3D9CEA9285EF391EDBC2B75E881D532D33C8DD474F"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -514,8 +514,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  17297,
-                      "sha256":  "CD7B8EE4782060F617491C50DDEA4634A7BF963ED04BB359FE27F5A34FCFE866"
+                      "size":  18009,
+                      "sha256":  "1D4EA9E4119A27E0944321650EC66DC5F1610A9407D698A1908EDBBD8910BD00"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -919,8 +919,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  14718,
-                      "sha256":  "564B7AD2C4139D61C1A4E83C9E0B633C4870F8E22C4538DA5FDB89EAC005807C"
+                      "size":  15146,
+                      "sha256":  "3CBA321055A4215C20F5FFFD748178DD010B3B4F065DB2F11EB26486C0EBF02C"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
