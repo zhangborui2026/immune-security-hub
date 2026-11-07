@@ -1,7 +1,7 @@
 ﻿# v1.4.6 发布说明
 
 > 状态：**已发布**（2026-11-08）。发布前 24h 压测数据已实测填入第 6 节；证据在 `docs/platforms/linux-soak-24h-evidence/`。
-> 再按 `docs/RELEASE-CHECKLIST-v1.4.6.md` 打 tag 发布。
+> 发布流程：版本对齐 → CI 6/6 → 打 tag `v1.4.6` → `tools\Build-Release.ps1` → Gitee Release。
 > 基线：v1.4.5（tag `02be4d6`）；本版累计 **20 个提交、103 个文件、+13,022 / −178 行**。
 
 ---
