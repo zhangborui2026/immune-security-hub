@@ -2,36 +2,107 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<title>Aegis-Immune 介绍视频 · s12 平台矩阵</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
-     padding:86px 140px;overflow:hidden;display:flex;flex-direction:column}
-h2{font-size:52px;font-weight:800;margin-bottom:14px}
-h2 span{color:#C17A45}
-.sub{font-size:24px;color:#6B7785;margin-bottom:44px}
-.cards{display:flex;gap:28px}
-.c{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:30px 26px;text-align:center}
-.c .n{font-size:62px;font-weight:800;color:#C17A45;line-height:1}
-.c .l{font-size:21px;color:#1F2933;margin-top:14px;font-weight:700}
-.c .d{font-size:17px;color:#6B7785;margin-top:10px;line-height:1.5}
-.line{margin-top:44px;background:#1F2933;border-radius:16px;padding:28px 36px}
-.line .t{font-size:23px;color:#F3EDE4;line-height:1.7}
-.line .t b{color:#C17A45}
-.tag{display:inline-block;margin-top:16px;font-family:Consolas,monospace;font-size:19px;color:#8FC48A}
+html{background:#F3EDE4}
+body{width:1920px;height:1080px;background:#F3EDE4;position:relative;overflow:hidden;
+     font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#1F2933}
+.stage{position:absolute;left:0;top:0;width:1920px;height:952px;padding:64px 116px 26px;
+       display:flex;flex-direction:column;overflow:hidden}
+.stage.center{align-items:center;justify-content:center;text-align:center}
+.cap{position:absolute;left:0;bottom:0;width:1920px;height:128px;background:#F3EDE4;
+     border-top:3px solid #C17A45;display:flex;align-items:center;justify-content:center;padding:0 92px}
+.cap p{font-size:31px;line-height:1.48;font-weight:600;color:#1F2933;text-align:center;letter-spacing:.6px}
+.kicker{font-size:21px;letter-spacing:8px;color:#C17A45;font-weight:800;margin-bottom:14px}
+h2{font-size:50px;font-weight:800;line-height:1.22;letter-spacing:.5px}
+h2 em{font-style:normal;color:#C17A45}
+.lead{font-size:24px;color:#6B7785;margin-top:14px;line-height:1.5}
+.h1{font-size:82px;font-weight:800;letter-spacing:3px;line-height:1.15}
+.sub1{font-size:32px;color:#C17A45;margin-top:26px;letter-spacing:5px;font-weight:700}
+.meta{font-size:21px;color:#6B7785;margin-top:20px;letter-spacing:1px}
+.logo{width:560px;margin-bottom:44px}
+.pills{display:flex;gap:16px;margin-top:34px}
+.pills span{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:999px;
+            padding:11px 28px;font-size:22px;font-weight:700;color:#8A4B22}
+.cards{display:flex;gap:26px;margin-top:32px}
+.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:26px 28px}
+.card .t{font-size:25px;font-weight:800;margin-bottom:12px;color:#C17A45}
+.card .d{font-size:20px;line-height:1.72;color:#3A4652}
+.card .d b{color:#1F2933}
+.card.warn{border-color:#C17A45;background:#FBEFE6}
+.card.good{border-color:#2F7068;background:#E9F3F0}
+.card.good .t{color:#2F7068}
+.band{margin-top:auto;background:#1F2933;border-radius:14px;padding:22px 34px;
+      color:#F3EDE4;font-size:23px;line-height:1.6}
+.band b{color:#E0A374}
+.band .r{margin-left:auto;color:#9AA7B4;font-size:19px}
+.band .row{display:flex;align-items:center;gap:18px}
+.stats{display:flex;gap:20px}
+.stat{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:24px 18px;text-align:center}
+.stat .n{font-size:54px;font-weight:800;color:#C17A45;line-height:1}
+.stat .n small{font-size:24px;font-weight:800}
+.stat .l{font-size:19px;color:#4A5661;margin-top:12px;line-height:1.5}
+.stat.dark{background:#1F2933;border-color:#1F2933}
+.stat.dark .n{color:#E0A374}
+.stat.dark .l{color:#D8CFC2}
+.shot{background:#fff;border:2px solid #D8CBB8;border-radius:14px;overflow:hidden;
+      box-shadow:0 16px 40px rgba(31,41,51,.13)}
+.shot img{display:block;width:100%}
+.foot{font-size:19px;color:#6B7785;margin-top:18px}
+.foot b{color:#8A4B22}
+.arch{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.bar{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:16px 26px;font-size:22px;color:#3A4652}
+.bar b{color:#1F2933}
+.bar.core{border-color:#2F7068;background:#E9F3F0}
+.bar.ctl{background:#1F2933;border-color:#1F2933;color:#F3EDE4}
+.bar.ctl b{color:#E0A374}
+.arrow{font-size:18px;color:#8A7A66;padding-left:26px;letter-spacing:1px}
+.adapters{display:flex;gap:14px;margin-top:4px}
+.ad{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:14px 12px;text-align:center}
+.ad b{display:block;font-size:21px;color:#1F2933}
+.ad span{display:block;font-size:17px;color:#6B7785;margin-top:4px}
+.ad em{display:block;font-style:normal;font-size:15px;font-weight:800;color:#8A4B22;margin-top:6px;letter-spacing:1px}
+.ad.no{border-color:#C9A88E;background:#FAF3EA}
+.ad.no em{color:#A8632F}
+.term{background:#1F2933;border-radius:14px;padding:26px 34px;font-family:Consolas,"Cascadia Mono",monospace;
+      font-size:22px;line-height:1.95;color:#F3EDE4;box-shadow:0 18px 46px rgba(31,41,51,.2)}
+.term .p{color:#E0A374}.term .g{color:#8FC48A}.term .d{color:#9AA7B4}
+.step{display:flex;gap:22px;margin-top:22px}
+.step .n{width:64px;height:64px;flex:none;border-radius:50%;background:#C17A45;color:#FFFDF9;
+         font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .box{flex:1;border-bottom:1px solid #E2D6C6;padding-bottom:16px}
+.step .box .t{font-size:26px;font-weight:800}
+.step .box .d{font-size:20px;color:#4A5661;margin-top:6px;line-height:1.6}
+.tbl{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;overflow:hidden;margin-top:22px}
+table{width:100%;border-collapse:collapse}
+th{background:#EDE3D6;font-size:18px;color:#5A4636;text-align:left;padding:13px 20px;letter-spacing:1px;font-weight:800}
+td{font-size:21px;padding:13px 20px;border-top:1px solid #E6DCCD;color:#2A3540}
+td.ok{color:#2F7068;font-weight:800;font-size:20px}
+td.no{color:#A8632F;font-weight:800;font-size:20px}
+td.tier{font-family:Consolas,monospace;color:#8A4B22;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.chip{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:10px;padding:11px 18px;font-size:19px;color:#3A4652}
+.chip b{color:#C17A45;margin-right:6px}
+.bleed{position:absolute;left:0;top:0;width:1920px;height:952px;display:flex;align-items:center;justify-content:center;background:#F3EDE4}
+.bleed img{height:952px;width:auto;display:block}
 </style>
 </head>
 <body>
-  <h2>能跑，还要<span>能证明</span></h2>
-  <div class="sub">把检测逻辑拆成纯函数，用回归测试锁住行为</div>
-  <div class="cards">
-    <div class="c"><div class="n">16</div><div class="l">检测规则</div><div class="d">R1–R16<br>覆盖 22 项 ATT&amp;CK 技术</div></div>
-    <div class="c"><div class="n">12</div><div class="l">内置自测</div><div class="d">合成事件<br>无需 Sysmon 即可验证</div></div>
-    <div class="c"><div class="n">23</div><div class="l">Pester 用例</div><div class="d">正反样例 / 白名单压制<br>降噪 / 速率限制</div></div>
-    <div class="c"><div class="n">0</div><div class="l">真机告警</div><div class="d">10 分钟窗口<br>2,000 条事件</div></div>
-  </div>
-  <div class="line">
-    <div class="t">测试还抓出一个<b>真实缺陷</b>：R5 白名单原来用"当前用户绝对路径"，<b>换台机器就失效</b> —— 已改为路径模式匹配。</div>
-    <div class="tag">Passed: 23 / Failed: 0 · SelfTest: 12 / 12</div>
-  </div>
+<div class="stage">
+  <div class="kicker">平 台 矩 阵</div>
+  <h2>能跑的说能跑，<em>没验证的说没验证</em></h2>
+  <div class="lead">Tier 1 为主平台并完成验证；Tier 2 / 3 是适配层，状态照实标注</div>
+  <div class="tbl"><table>
+    <tr><th style="width:24%">平台</th><th style="width:12%">等级</th><th style="width:26%">采集</th><th>验证状态</th></tr>
+    <tr><td><b>Windows 11</b></td><td class="tier">Tier 1</td><td>Sysmon</td><td class="ok">✅ 真机验证：双跑差异 0 + E2E</td></tr>
+    <tr><td><b>Linux（Ubuntu 22.04）</b></td><td class="tier">Tier 1</td><td>auditd + systemd 自愈</td><td class="ok">✅ 真机验证：采集 / 规则 / 自愈 / 压测 / E2E</td></tr>
+    <tr><td><b>macOS</b></td><td class="tier">Tier 2</td><td>OpenBSM</td><td class="no">🟡 适配器就绪，未真机验证</td></tr>
+    <tr><td><b>Android</b></td><td class="tier">Tier 3</td><td>ADB 旁路</td><td class="no">🟡 适配器就绪，未真机验证</td></tr>
+    <tr><td><b>FreeBSD</b></td><td class="tier">Tier 2</td><td>audit(4)</td><td class="no">🟡 适配器就绪，未真机验证</td></tr>
+  </table></div>
+  <div class="band"><div class="row"><span>未验证的平台不会写成「支持」。</span><span class="r">跨平台改造方案与分级定义：docs/跨平台改造方案.md</span></div></div>
+</div>
+<div class="cap"><p>Windows 主平台、Linux 已真机验证；<br>macOS / Android / FreeBSD 适配器就绪，未真机验证。</p></div>
 </body>
 </html>

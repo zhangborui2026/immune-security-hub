@@ -2,64 +2,108 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<title>Aegis-Immune 介绍视频 · s13 快速开始</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
-     padding:80px 140px;display:flex;flex-direction:column;overflow:hidden}
-.kicker{font-size:22px;letter-spacing:6px;color:#C17A45;font-weight:700;margin-bottom:18px}
-h2{font-size:52px;font-weight:800;line-height:1.25}
+html{background:#F3EDE4}
+body{width:1920px;height:1080px;background:#F3EDE4;position:relative;overflow:hidden;
+     font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#1F2933}
+.stage{position:absolute;left:0;top:0;width:1920px;height:952px;padding:64px 116px 26px;
+       display:flex;flex-direction:column;overflow:hidden}
+.stage.center{align-items:center;justify-content:center;text-align:center}
+.cap{position:absolute;left:0;bottom:0;width:1920px;height:128px;background:#F3EDE4;
+     border-top:3px solid #C17A45;display:flex;align-items:center;justify-content:center;padding:0 92px}
+.cap p{font-size:31px;line-height:1.48;font-weight:600;color:#1F2933;text-align:center;letter-spacing:.6px}
+.kicker{font-size:21px;letter-spacing:8px;color:#C17A45;font-weight:800;margin-bottom:14px}
+h2{font-size:50px;font-weight:800;line-height:1.22;letter-spacing:.5px}
 h2 em{font-style:normal;color:#C17A45}
-.sub{font-size:23px;color:#6B7785;margin-top:16px}
-.mid{display:flex;gap:32px;margin-top:40px}
-.col{flex:1}
-.card{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:14px;padding:24px 26px;margin-bottom:20px}
-.card .t{font-size:21px;font-weight:800;color:#1F2933}
-.card .d{font-size:18px;color:#4A5661;line-height:1.75;margin-top:10px}
-.card .d code{font-family:Consolas,monospace;font-size:17px;background:#F0E8DC;padding:1px 6px;border-radius:4px;color:#8A4B22}
-.hl{border-color:#2F7068;background:#E9F3F0}
-.warn{border-color:#C17A45;background:#FBEFE6}
-.stat{display:flex;gap:14px;margin-top:4px}
-.stat div{flex:1;text-align:center;background:#1F2933;border-radius:12px;padding:16px 10px}
-.stat .n{font-size:34px;font-weight:800;color:#C17A45;line-height:1}
-.stat .l{font-size:15px;color:#D8CFC2;margin-top:8px}
+.lead{font-size:24px;color:#6B7785;margin-top:14px;line-height:1.5}
+.h1{font-size:82px;font-weight:800;letter-spacing:3px;line-height:1.15}
+.sub1{font-size:32px;color:#C17A45;margin-top:26px;letter-spacing:5px;font-weight:700}
+.meta{font-size:21px;color:#6B7785;margin-top:20px;letter-spacing:1px}
+.logo{width:560px;margin-bottom:44px}
+.pills{display:flex;gap:16px;margin-top:34px}
+.pills span{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:999px;
+            padding:11px 28px;font-size:22px;font-weight:700;color:#8A4B22}
+.cards{display:flex;gap:26px;margin-top:32px}
+.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:26px 28px}
+.card .t{font-size:25px;font-weight:800;margin-bottom:12px;color:#C17A45}
+.card .d{font-size:20px;line-height:1.72;color:#3A4652}
+.card .d b{color:#1F2933}
+.card.warn{border-color:#C17A45;background:#FBEFE6}
+.card.good{border-color:#2F7068;background:#E9F3F0}
+.card.good .t{color:#2F7068}
+.band{margin-top:auto;background:#1F2933;border-radius:14px;padding:22px 34px;
+      color:#F3EDE4;font-size:23px;line-height:1.6}
+.band b{color:#E0A374}
+.band .r{margin-left:auto;color:#9AA7B4;font-size:19px}
+.band .row{display:flex;align-items:center;gap:18px}
+.stats{display:flex;gap:20px}
+.stat{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:24px 18px;text-align:center}
+.stat .n{font-size:54px;font-weight:800;color:#C17A45;line-height:1}
+.stat .n small{font-size:24px;font-weight:800}
+.stat .l{font-size:19px;color:#4A5661;margin-top:12px;line-height:1.5}
+.stat.dark{background:#1F2933;border-color:#1F2933}
+.stat.dark .n{color:#E0A374}
+.stat.dark .l{color:#D8CFC2}
+.shot{background:#fff;border:2px solid #D8CBB8;border-radius:14px;overflow:hidden;
+      box-shadow:0 16px 40px rgba(31,41,51,.13)}
+.shot img{display:block;width:100%}
+.foot{font-size:19px;color:#6B7785;margin-top:18px}
+.foot b{color:#8A4B22}
+.arch{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.bar{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:16px 26px;font-size:22px;color:#3A4652}
+.bar b{color:#1F2933}
+.bar.core{border-color:#2F7068;background:#E9F3F0}
+.bar.ctl{background:#1F2933;border-color:#1F2933;color:#F3EDE4}
+.bar.ctl b{color:#E0A374}
+.arrow{font-size:18px;color:#8A7A66;padding-left:26px;letter-spacing:1px}
+.adapters{display:flex;gap:14px;margin-top:4px}
+.ad{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:14px 12px;text-align:center}
+.ad b{display:block;font-size:21px;color:#1F2933}
+.ad span{display:block;font-size:17px;color:#6B7785;margin-top:4px}
+.ad em{display:block;font-style:normal;font-size:15px;font-weight:800;color:#8A4B22;margin-top:6px;letter-spacing:1px}
+.ad.no{border-color:#C9A88E;background:#FAF3EA}
+.ad.no em{color:#A8632F}
+.term{background:#1F2933;border-radius:14px;padding:26px 34px;font-family:Consolas,"Cascadia Mono",monospace;
+      font-size:22px;line-height:1.95;color:#F3EDE4;box-shadow:0 18px 46px rgba(31,41,51,.2)}
+.term .p{color:#E0A374}.term .g{color:#8FC48A}.term .d{color:#9AA7B4}
+.step{display:flex;gap:22px;margin-top:22px}
+.step .n{width:64px;height:64px;flex:none;border-radius:50%;background:#C17A45;color:#FFFDF9;
+         font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .box{flex:1;border-bottom:1px solid #E2D6C6;padding-bottom:16px}
+.step .box .t{font-size:26px;font-weight:800}
+.step .box .d{font-size:20px;color:#4A5661;margin-top:6px;line-height:1.6}
+.tbl{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;overflow:hidden;margin-top:22px}
+table{width:100%;border-collapse:collapse}
+th{background:#EDE3D6;font-size:18px;color:#5A4636;text-align:left;padding:13px 20px;letter-spacing:1px;font-weight:800}
+td{font-size:21px;padding:13px 20px;border-top:1px solid #E6DCCD;color:#2A3540}
+td.ok{color:#2F7068;font-weight:800;font-size:20px}
+td.no{color:#A8632F;font-weight:800;font-size:20px}
+td.tier{font-family:Consolas,monospace;color:#8A4B22;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.chip{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:10px;padding:11px 18px;font-size:19px;color:#3A4652}
+.chip b{color:#C17A45;margin-right:6px}
+.bleed{position:absolute;left:0;top:0;width:1920px;height:952px;display:flex;align-items:center;justify-content:center;background:#F3EDE4}
+.bleed img{height:952px;width:auto;display:block}
 </style>
 </head>
 <body>
-  <div class="kicker">工 程 化 · 一 次 翻 车</div>
-  <h2>测试抓出一个<em>永远匹配不上</em>的规则</h2>
-  <div class="sub">有人问："单元测试呢？" —— 于是补了 33 个用例，红了 1 条，牵出 1 个真实盲区</div>
-
-  <div class="mid">
-    <div class="col">
-      <div class="card warn">
-        <div class="t">① Bug 本身</div>
-        <div class="d">R16 的 IFEO 劫持正则多了一个转义括号：<br>
-          <code>\\(Image File Execution Options\\)</code><br>
-          应为 <code>\\Image File Execution Options\\</code><br>
-          → <strong>IFEO\&lt;程序&gt;\Debugger 劫持检测，一直是瞎的</strong></div>
-      </div>
-      <div class="card hl">
-        <div class="t">② 怎么补：源码提取法</div>
-        <div class="d">从源码文本截取函数定义，在测试作用域 dot-source：<br>
-          <strong>不执行生产脚本 / 不加测试接缝 / 生产代码 0 改动</strong><br>
-          因为代码一个字节没变，<strong>行为等价是构造性保证</strong>，不是抽样验证</div>
-      </div>
-    </div>
-    <div class="col">
-      <div class="card">
-        <div class="t">③ 一个主动放弃</div>
-        <div class="d"><code>Wallpaper-Guard</code> 每 2 分钟运行、依赖系统状态。<br>
-          为它补测试：覆盖率 +2 个点；<br>
-          风险：动一台<strong>已交卷</strong>的机器。<br>
-          <strong>→ 不做，写进"诚实清单"</strong></div>
-      </div>
-      <div class="stat">
-        <div><div class="n">62</div><div class="l">测试全绿<br>（53 → 62）</div></div>
-        <div><div class="n">0</div><div class="l">生产代码<br>改动文件</div></div>
-        <div><div class="n">1</div><div class="l">真实规则 Bug<br>被抓出</div></div>
-        <div><div class="n">2%</div><div class="l">主动放弃的<br>覆盖率</div></div>
-      </div>
-    </div>
+<div class="stage">
+  <div class="kicker">快 速 开 始</div>
+  <h2>三步跑起来，<em>装没装好有验收</em></h2>
+  <div class="lead">Windows 10 / 11 + PowerShell 5.1，主功能不需要 Python / Node</div>
+  <div class="term" style="margin-top:26px">
+    <span class="p">① 克隆</span><br>
+    PS&gt; git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops<br><br>
+    <span class="p">② 一键安装</span>　<span class="d">环境检查 → 部署 → 8 项验收，约 2 分钟</span><br>
+    PS&gt; powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1<br><br>
+    <span class="p">③ 控制台</span>　<span class="d">浏览器打开 http://127.0.0.1:8808</span><br>
+    PS&gt; python C:\Ops\web\console.py --no-open
   </div>
+  <div class="foot">只读演示（不改系统、展示检测 / 降噪 / 自愈 / 白名单）：<b>tools\Demo-Aegis.ps1</b>　·　卸载默认预览，-Confirm 才执行</div>
+  <div class="band"><div class="row"><span>主功能只要 <b>PowerShell 5.1</b>；跨平台内核才需要 Python 3.10+。</span><span class="r">装完跑一次 8 项验收，失败会明确告诉你哪一项没过</span></div></div>
+</div>
+<div class="cap"><p>克隆 → 一键安装（自带 8 项验收）→ 起本地控制台。<br>三步，一条命令一个环节。</p></div>
 </body>
 </html>

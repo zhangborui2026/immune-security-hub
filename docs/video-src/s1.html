@@ -1,15 +1,101 @@
-﻿<!DOCTYPE html><html><head><meta charset='utf-8'><style>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Aegis-Immune 介绍视频 · s1 片头</title>
+<style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 140px}
-.term{background:#1F2933;border-radius:14px;padding:48px 56px;font-family:Consolas,monospace;font-size:26px;line-height:1.9;box-shadow:0 20px 60px rgba(0,0,0,.18)}
-.p{color:#E0A374}.g{color:#8FC48A}.w{color:#F3EDE4}.d{color:#9AA7B4}
-h2{font-size:64px;font-weight:800;color:#1F2933;margin-bottom:36px}
-h2 span{color:#C17A45}
-.logo{width:620px;margin-bottom:46px}
-.title{font-size:88px;font-weight:800;letter-spacing:2px;color:#1F2933}
-.sub{font-size:34px;color:#C17A45;margin-top:22px;letter-spacing:4px}
-.box{display:flex;gap:60px;justify-content:center;margin-top:20px}
-.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:40px 34px}
-.card b{display:block;font-size:34px;color:#C17A45;margin-bottom:18px}
-.card p{font-size:22px;color:#3A4652;line-height:1.8}
-</style></head><body><img class="logo" src="aegis-logo-h.svg"><div class="title">双沙箱免疫安全中枢</div><div class="sub">AEGIS-IMMUNE · 免疫型开源终端安全体系</div></body></html>
+html{background:#F3EDE4}
+body{width:1920px;height:1080px;background:#F3EDE4;position:relative;overflow:hidden;
+     font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#1F2933}
+.stage{position:absolute;left:0;top:0;width:1920px;height:952px;padding:64px 116px 26px;
+       display:flex;flex-direction:column;overflow:hidden}
+.stage.center{align-items:center;justify-content:center;text-align:center}
+.cap{position:absolute;left:0;bottom:0;width:1920px;height:128px;background:#F3EDE4;
+     border-top:3px solid #C17A45;display:flex;align-items:center;justify-content:center;padding:0 92px}
+.cap p{font-size:31px;line-height:1.48;font-weight:600;color:#1F2933;text-align:center;letter-spacing:.6px}
+.kicker{font-size:21px;letter-spacing:8px;color:#C17A45;font-weight:800;margin-bottom:14px}
+h2{font-size:50px;font-weight:800;line-height:1.22;letter-spacing:.5px}
+h2 em{font-style:normal;color:#C17A45}
+.lead{font-size:24px;color:#6B7785;margin-top:14px;line-height:1.5}
+.h1{font-size:82px;font-weight:800;letter-spacing:3px;line-height:1.15}
+.sub1{font-size:32px;color:#C17A45;margin-top:26px;letter-spacing:5px;font-weight:700}
+.meta{font-size:21px;color:#6B7785;margin-top:20px;letter-spacing:1px}
+.logo{width:560px;margin-bottom:44px}
+.pills{display:flex;gap:16px;margin-top:34px}
+.pills span{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:999px;
+            padding:11px 28px;font-size:22px;font-weight:700;color:#8A4B22}
+.cards{display:flex;gap:26px;margin-top:32px}
+.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:26px 28px}
+.card .t{font-size:25px;font-weight:800;margin-bottom:12px;color:#C17A45}
+.card .d{font-size:20px;line-height:1.72;color:#3A4652}
+.card .d b{color:#1F2933}
+.card.warn{border-color:#C17A45;background:#FBEFE6}
+.card.good{border-color:#2F7068;background:#E9F3F0}
+.card.good .t{color:#2F7068}
+.band{margin-top:auto;background:#1F2933;border-radius:14px;padding:22px 34px;
+      color:#F3EDE4;font-size:23px;line-height:1.6}
+.band b{color:#E0A374}
+.band .r{margin-left:auto;color:#9AA7B4;font-size:19px}
+.band .row{display:flex;align-items:center;gap:18px}
+.stats{display:flex;gap:20px}
+.stat{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:24px 18px;text-align:center}
+.stat .n{font-size:54px;font-weight:800;color:#C17A45;line-height:1}
+.stat .n small{font-size:24px;font-weight:800}
+.stat .l{font-size:19px;color:#4A5661;margin-top:12px;line-height:1.5}
+.stat.dark{background:#1F2933;border-color:#1F2933}
+.stat.dark .n{color:#E0A374}
+.stat.dark .l{color:#D8CFC2}
+.shot{background:#fff;border:2px solid #D8CBB8;border-radius:14px;overflow:hidden;
+      box-shadow:0 16px 40px rgba(31,41,51,.13)}
+.shot img{display:block;width:100%}
+.foot{font-size:19px;color:#6B7785;margin-top:18px}
+.foot b{color:#8A4B22}
+.arch{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.bar{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:16px 26px;font-size:22px;color:#3A4652}
+.bar b{color:#1F2933}
+.bar.core{border-color:#2F7068;background:#E9F3F0}
+.bar.ctl{background:#1F2933;border-color:#1F2933;color:#F3EDE4}
+.bar.ctl b{color:#E0A374}
+.arrow{font-size:18px;color:#8A7A66;padding-left:26px;letter-spacing:1px}
+.adapters{display:flex;gap:14px;margin-top:4px}
+.ad{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:14px 12px;text-align:center}
+.ad b{display:block;font-size:21px;color:#1F2933}
+.ad span{display:block;font-size:17px;color:#6B7785;margin-top:4px}
+.ad em{display:block;font-style:normal;font-size:15px;font-weight:800;color:#8A4B22;margin-top:6px;letter-spacing:1px}
+.ad.no{border-color:#C9A88E;background:#FAF3EA}
+.ad.no em{color:#A8632F}
+.term{background:#1F2933;border-radius:14px;padding:26px 34px;font-family:Consolas,"Cascadia Mono",monospace;
+      font-size:22px;line-height:1.95;color:#F3EDE4;box-shadow:0 18px 46px rgba(31,41,51,.2)}
+.term .p{color:#E0A374}.term .g{color:#8FC48A}.term .d{color:#9AA7B4}
+.step{display:flex;gap:22px;margin-top:22px}
+.step .n{width:64px;height:64px;flex:none;border-radius:50%;background:#C17A45;color:#FFFDF9;
+         font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .box{flex:1;border-bottom:1px solid #E2D6C6;padding-bottom:16px}
+.step .box .t{font-size:26px;font-weight:800}
+.step .box .d{font-size:20px;color:#4A5661;margin-top:6px;line-height:1.6}
+.tbl{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;overflow:hidden;margin-top:22px}
+table{width:100%;border-collapse:collapse}
+th{background:#EDE3D6;font-size:18px;color:#5A4636;text-align:left;padding:13px 20px;letter-spacing:1px;font-weight:800}
+td{font-size:21px;padding:13px 20px;border-top:1px solid #E6DCCD;color:#2A3540}
+td.ok{color:#2F7068;font-weight:800;font-size:20px}
+td.no{color:#A8632F;font-weight:800;font-size:20px}
+td.tier{font-family:Consolas,monospace;color:#8A4B22;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.chip{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:10px;padding:11px 18px;font-size:19px;color:#3A4652}
+.chip b{color:#C17A45;margin-right:6px}
+.bleed{position:absolute;left:0;top:0;width:1920px;height:952px;display:flex;align-items:center;justify-content:center;background:#F3EDE4}
+.bleed img{height:952px;width:auto;display:block}
+</style>
+</head>
+<body>
+<div class="stage center">
+  <img class="logo" src="../../assets/aegis-logo-h.svg" alt="Aegis-Immune">
+  <div class="h1">把免疫系统装进电脑</div>
+  <div class="sub1">双 沙 箱 免 疫 安 全 中 枢</div>
+  <div class="meta">Apache-2.0 开源 · v1.4.6（2026-11-08）· Windows 为主平台，Linux 已真机验证</div>
+  <div class="pills"><span>可检测</span><span>可自愈</span><span>可回滚</span><span>可审计</span></div>
+</div>
+<div class="cap"><p>Aegis-Immune 是一个开源的终端安全项目：<br>它想做的事很简单，把免疫系统装进电脑。</p></div>
+</body>
+</html>

@@ -2,48 +2,102 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<title>Aegis-Immune 介绍视频 · s10 处置三步</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1920px;height:1080px;background:#F3EDE4;font-family:"Microsoft YaHei",sans-serif;color:#1F2933;
-     padding:90px 140px;overflow:hidden;display:flex;flex-direction:column}
-h2{font-size:52px;font-weight:800;margin-bottom:14px}
-h2 span{color:#C17A45}
-.sub{font-size:24px;color:#6B7785;margin-bottom:46px}
-.row{display:flex;gap:26px}
-.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:30px 30px}
-.card b{display:block;font-size:26px;color:#C17A45;margin-bottom:14px}
-.card p{font-size:21px;line-height:1.75;color:#3A4652}
-.num{display:flex;align-items:baseline;gap:22px;margin-top:44px;
-     background:#1F2933;border-radius:16px;padding:30px 40px}
-.num .k{font-size:22px;color:#C9B9A6}
-.num .v{font-size:56px;font-weight:800;color:#F3EDE4}
-.num .v em{font-style:normal;color:#C17A45}
-.num .to{font-size:22px;color:#C9B9A6}
-.num .note{margin-left:auto;font-size:19px;color:#9AA7B4;text-align:right;line-height:1.5}
+html{background:#F3EDE4}
+body{width:1920px;height:1080px;background:#F3EDE4;position:relative;overflow:hidden;
+     font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#1F2933}
+.stage{position:absolute;left:0;top:0;width:1920px;height:952px;padding:64px 116px 26px;
+       display:flex;flex-direction:column;overflow:hidden}
+.stage.center{align-items:center;justify-content:center;text-align:center}
+.cap{position:absolute;left:0;bottom:0;width:1920px;height:128px;background:#F3EDE4;
+     border-top:3px solid #C17A45;display:flex;align-items:center;justify-content:center;padding:0 92px}
+.cap p{font-size:31px;line-height:1.48;font-weight:600;color:#1F2933;text-align:center;letter-spacing:.6px}
+.kicker{font-size:21px;letter-spacing:8px;color:#C17A45;font-weight:800;margin-bottom:14px}
+h2{font-size:50px;font-weight:800;line-height:1.22;letter-spacing:.5px}
+h2 em{font-style:normal;color:#C17A45}
+.lead{font-size:24px;color:#6B7785;margin-top:14px;line-height:1.5}
+.h1{font-size:82px;font-weight:800;letter-spacing:3px;line-height:1.15}
+.sub1{font-size:32px;color:#C17A45;margin-top:26px;letter-spacing:5px;font-weight:700}
+.meta{font-size:21px;color:#6B7785;margin-top:20px;letter-spacing:1px}
+.logo{width:560px;margin-bottom:44px}
+.pills{display:flex;gap:16px;margin-top:34px}
+.pills span{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:999px;
+            padding:11px 28px;font-size:22px;font-weight:700;color:#8A4B22}
+.cards{display:flex;gap:26px;margin-top:32px}
+.card{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:26px 28px}
+.card .t{font-size:25px;font-weight:800;margin-bottom:12px;color:#C17A45}
+.card .d{font-size:20px;line-height:1.72;color:#3A4652}
+.card .d b{color:#1F2933}
+.card.warn{border-color:#C17A45;background:#FBEFE6}
+.card.good{border-color:#2F7068;background:#E9F3F0}
+.card.good .t{color:#2F7068}
+.band{margin-top:auto;background:#1F2933;border-radius:14px;padding:22px 34px;
+      color:#F3EDE4;font-size:23px;line-height:1.6}
+.band b{color:#E0A374}
+.band .r{margin-left:auto;color:#9AA7B4;font-size:19px}
+.band .row{display:flex;align-items:center;gap:18px}
+.stats{display:flex;gap:20px}
+.stat{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;padding:24px 18px;text-align:center}
+.stat .n{font-size:54px;font-weight:800;color:#C17A45;line-height:1}
+.stat .n small{font-size:24px;font-weight:800}
+.stat .l{font-size:19px;color:#4A5661;margin-top:12px;line-height:1.5}
+.stat.dark{background:#1F2933;border-color:#1F2933}
+.stat.dark .n{color:#E0A374}
+.stat.dark .l{color:#D8CFC2}
+.shot{background:#fff;border:2px solid #D8CBB8;border-radius:14px;overflow:hidden;
+      box-shadow:0 16px 40px rgba(31,41,51,.13)}
+.shot img{display:block;width:100%}
+.foot{font-size:19px;color:#6B7785;margin-top:18px}
+.foot b{color:#8A4B22}
+.arch{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.bar{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:16px 26px;font-size:22px;color:#3A4652}
+.bar b{color:#1F2933}
+.bar.core{border-color:#2F7068;background:#E9F3F0}
+.bar.ctl{background:#1F2933;border-color:#1F2933;color:#F3EDE4}
+.bar.ctl b{color:#E0A374}
+.arrow{font-size:18px;color:#8A7A66;padding-left:26px;letter-spacing:1px}
+.adapters{display:flex;gap:14px;margin-top:4px}
+.ad{flex:1;background:#FFFDF9;border:2px solid #D8CBB8;border-radius:12px;padding:14px 12px;text-align:center}
+.ad b{display:block;font-size:21px;color:#1F2933}
+.ad span{display:block;font-size:17px;color:#6B7785;margin-top:4px}
+.ad em{display:block;font-style:normal;font-size:15px;font-weight:800;color:#8A4B22;margin-top:6px;letter-spacing:1px}
+.ad.no{border-color:#C9A88E;background:#FAF3EA}
+.ad.no em{color:#A8632F}
+.term{background:#1F2933;border-radius:14px;padding:26px 34px;font-family:Consolas,"Cascadia Mono",monospace;
+      font-size:22px;line-height:1.95;color:#F3EDE4;box-shadow:0 18px 46px rgba(31,41,51,.2)}
+.term .p{color:#E0A374}.term .g{color:#8FC48A}.term .d{color:#9AA7B4}
+.step{display:flex;gap:22px;margin-top:22px}
+.step .n{width:64px;height:64px;flex:none;border-radius:50%;background:#C17A45;color:#FFFDF9;
+         font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .box{flex:1;border-bottom:1px solid #E2D6C6;padding-bottom:16px}
+.step .box .t{font-size:26px;font-weight:800}
+.step .box .d{font-size:20px;color:#4A5661;margin-top:6px;line-height:1.6}
+.tbl{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:16px;overflow:hidden;margin-top:22px}
+table{width:100%;border-collapse:collapse}
+th{background:#EDE3D6;font-size:18px;color:#5A4636;text-align:left;padding:13px 20px;letter-spacing:1px;font-weight:800}
+td{font-size:21px;padding:13px 20px;border-top:1px solid #E6DCCD;color:#2A3540}
+td.ok{color:#2F7068;font-weight:800;font-size:20px}
+td.no{color:#A8632F;font-weight:800;font-size:20px}
+td.tier{font-family:Consolas,monospace;color:#8A4B22;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.chip{background:#FFFDF9;border:2px solid #D8CBB8;border-radius:10px;padding:11px 18px;font-size:19px;color:#3A4652}
+.chip b{color:#C17A45;margin-right:6px}
+.bleed{position:absolute;left:0;top:0;width:1920px;height:952px;display:flex;align-items:center;justify-content:center;background:#F3EDE4}
+.bleed img{height:952px;width:auto;display:block}
 </style>
 </head>
 <body>
-  <h2>不只是发现，更要<span>报得准</span></h2>
-  <div class="sub">R5 上下文降噪：路径白名单 + 速率限制</div>
-  <div class="row">
-    <div class="card">
-      <b>路径白名单</b>
-      <p>临时目录、下载目录、缓存目录<br>属开发高噪声区，直接放行<br><span style="color:#6B7785;font-size:19px">%TEMP% · Downloads · INetCache</span></p>
-    </div>
-    <div class="card">
-      <b>速率限制</b>
-      <p>同一程序或同一目录，5 分钟内<br>超过 10 次 → 自动静默<br><span style="color:#6B7785;font-size:19px">只保留一条低危汇总</span></p>
-    </div>
-    <div class="card" style="border-color:#C17A45">
-      <b>零容忍保留</b>
-      <p>开机启动项、计划任务目录<br>落盘仍逐条告警<br><span style="color:#6B7785;font-size:19px">降噪不削弱关键检测面</span></p>
-    </div>
-  </div>
-  <div class="num">
-    <div class="k">D:\Temp 落盘告警（10 分钟）</div>
-    <div class="v">51 <em>→</em> 0</div>
-    <div class="to">误报率 89% → 0%</div>
-    <div class="note">同机实测：20 分钟内 1,150 次<br>临时目录落盘被放行，Startup 仍告警</div>
-  </div>
+<div class="stage">
+  <div class="kicker">处 置 流 程</div>
+  <h2>处置不是「先删」：<em>控制 → 询问 → 查杀</em></h2>
+  <div class="lead">游击战应急 / 自动查杀共用的三步；拒绝或忽略，等于什么都不执行</div>
+  <div class="step"><div class="n">1</div><div class="box"><div class="t">先控制，别先删</div><div class="d">挂起可疑进程、断开网络，先阻断扩散；可逆动作先做，不可逆动作留到最后。</div></div></div>
+  <div class="step"><div class="n">2</div><div class="box"><div class="t">弹窗问人</div><div class="d">把命中的规则、ATT&amp;CK 编号、将要执行的动作列出来，等一个明确的「同意」。</div></div></div>
+  <div class="step"><div class="n">3</div><div class="box"><div class="t">同意之后才查杀</div><div class="d">清理文件、留取证；动作结果写进 AI-CAP 哈希链回执，事后可核对。</div></div></div>
+  <div class="band"><div class="row"><span><b>默认只告警</b>：没人确认，就只记录不动手。</span><span class="r">反例：不弹窗、直接删文件 —— 这正是误杀的来源</span></div></div>
+</div>
+<div class="cap"><p>先控制 → 弹窗询问 → 同意后查杀，<br>每一步动作都进 AI-CAP 回执链。</p></div>
 </body>
 </html>

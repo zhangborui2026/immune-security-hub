@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "67d3fc42129c8f1fb6053ad64e543a1eade27232",
-    "generated_at":  "2026-11-08T01:47:11+08:00",
+    "commit":  "435baca146b5a8114c0b54cf76003ebdd94e851c",
+    "generated_at":  "2026-11-08T02:00:45+08:00",
     "algorithm":  "SHA256",
-    "file_count":  273,
+    "file_count":  271,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  25993,
-                      "sha256":  "CAD5E80850BBD008CDC9536C7A9FA64C549C1856D5F354321BCAA9F0088063C9"
+                      "size":  26336,
+                      "sha256":  "C4D234BE16B93CAB0F4B9C088A9C0B21B018ADF8F705B15B8CDF94AFD11EE1BD"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  20979,
-                      "sha256":  "365A61D0D5D8697CB58CE65E0938F3888F44160BE4E7995D2A09B97C6CD1766C"
+                      "size":  21072,
+                      "sha256":  "1D8CA925E9215C926F3279D35C656FA60D7043AA55BA4193DDF7327BE7982B6E"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -529,8 +529,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  19151,
-                      "sha256":  "65EF013EDD79D579CF1C09DC1136B0ABB5D607667A0F12ADCB4BE94377B50C61"
+                      "size":  19963,
+                      "sha256":  "CC6AB04D6FFC1303D589AC8E47A523A2C4B29EFD37BB62C2F749BEAFC29D4454"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -899,88 +899,78 @@
                   },
                   {
                       "path":  "docs/video-src/build-notes.md",
-                      "size":  3836,
-                      "sha256":  "D51207D6E18B22FA15C6063C18D25CB80D5492D35C4FD4BEC9C1127C89B78C4E"
+                      "size":  4123,
+                      "sha256":  "47D36EA4715506311727ACC7057CF41839EBAE7A7E3ED3BC1ACB2266171BC022"
                   },
                   {
                       "path":  "docs/video-src/narration.md",
-                      "size":  3410,
-                      "sha256":  "8783167B58BED7EF02E45E31473F38AB51769CB6449F53408AD0C85FF56638F6"
+                      "size":  415,
+                      "sha256":  "83C64A078F6E8B88CE67F5B21B46C29788273A42E6AEC97D6A8A466407662D6E"
                   },
                   {
                       "path":  "docs/video-src/s1.html",
-                      "size":  1292,
-                      "sha256":  "E0A83D3878AE0CD7D8E4AF3357C9766C8AE774BB5A957A1836D78D58D73DDE7B"
+                      "size":  6147,
+                      "sha256":  "78AD8F7F181EBA7CA8A98F5717C146C2094A3C9731E0D288826B047B7FE8DCEF"
                   },
                   {
                       "path":  "docs/video-src/s10.html",
-                      "size":  2301,
-                      "sha256":  "D55EB98C97D2FC2B83A9EB5FC131BABF19076808E783FECF66F2E662F581FDB9"
+                      "size":  6857,
+                      "sha256":  "8B8FFEFBF4C62C5C0204A0CAFE98939E4C3D1D314CA3D06896B699D8393F3FA6"
                   },
                   {
                       "path":  "docs/video-src/s12.html",
-                      "size":  2115,
-                      "sha256":  "0028D0A67A894BC1FBE4140B68C8382E0C21A9EF92007366B980BB1C2F30AE1E"
+                      "size":  7068,
+                      "sha256":  "6730C4C8EAAD09B37698594B19A1D706779CDE1A4F1C69EC43B8A76F9BE54DB4"
                   },
                   {
                       "path":  "docs/video-src/s13.html",
-                      "size":  3296,
-                      "sha256":  "18F7DF762B1BE212A1C13B352F574D3358446984D1BEA18CB561741205546E74"
+                      "size":  6896,
+                      "sha256":  "9CEF913649456F40E1095CA2EE646CF7AA0CAB8587A938E81E3DBB8793071016"
                   },
                   {
                       "path":  "docs/video-src/s14.html",
-                      "size":  2266,
-                      "sha256":  "C73F529402A8DB08060C2418503C84C0112AA881205DF33499638D3C98465185"
-                  },
-                  {
-                      "path":  "docs/video-src/s15.html",
-                      "size":  2534,
-                      "sha256":  "8E29FB60EBF2FE81DC696D270CA581791602374F0D7126C50B67272868E688CE"
-                  },
-                  {
-                      "path":  "docs/video-src/s16.html",
-                      "size":  2189,
-                      "sha256":  "1363F3D9AFF6286B6F95BE9D72D8DC970FDD14441E92F4532B34993F1ADCAAE3"
+                      "size":  6918,
+                      "sha256":  "85D13A3C6CEBAF8529806FBF3BB623601E7C3DE8CFAAC950901E9D1474CDD1DB"
                   },
                   {
                       "path":  "docs/video-src/s2.html",
-                      "size":  1421,
-                      "sha256":  "8F9AFFD8D2B4FF36C6EF4E220466F198DEE2BEF66E02799D4994ECA60502C597"
+                      "size":  6751,
+                      "sha256":  "90F19633FF5F07536BC0189C5A907869BAA0371C5B684A401DBE81814E04CBB8"
                   },
                   {
                       "path":  "docs/video-src/s3.html",
-                      "size":  1479,
-                      "sha256":  "E0554ECFFC4B5DE904C46DD636332B32225AC505B238B4633B2FE1BC80E09B58"
+                      "size":  6880,
+                      "sha256":  "F7F05CDCC960CBD4CB75B4D4D466DBC50451141788F17275ED035D8644716923"
                   },
                   {
                       "path":  "docs/video-src/s4.html",
-                      "size":  1452,
-                      "sha256":  "233A9D672FEE61A3286E0CC7959E3EFE12A61BFC503ACCB4FCFF109DDF9E260B"
+                      "size":  5849,
+                      "sha256":  "F90C108BC2444CBD53D9DA1AB456D6F4E19F7988C4A00061E2D88C98FEB5704A"
                   },
                   {
                       "path":  "docs/video-src/s5.html",
-                      "size":  1484,
-                      "sha256":  "4244DFF7084115467A338431F09BB7919A3AAF382280B0250A1C9616C7DECF03"
+                      "size":  7027,
+                      "sha256":  "A1166E2501F79E700971724812CF37D22735A4A9492CEE456C2D80183019AA41"
                   },
                   {
                       "path":  "docs/video-src/s6.html",
-                      "size":  1503,
-                      "sha256":  "A13D842C6C08EBED3F388208D8D1516FFA6386492BA47586A08B03475598820B"
+                      "size":  6340,
+                      "sha256":  "CF7E66FBA2F3425B839A6988F2A761B755BA7B828177C39FB913B912B177F91C"
                   },
                   {
                       "path":  "docs/video-src/s7.html",
-                      "size":  1526,
-                      "sha256":  "E1075D4B835163DC8121E275EEBFF49DFFFD34437D2CBB770363EC5F775E3399"
+                      "size":  6359,
+                      "sha256":  "0CF246DE5216D20BD391C6141A6DA9D0600F3AC0B8DB0F5B4063A9DA40832B52"
                   },
                   {
                       "path":  "docs/video-src/s8.html",
-                      "size":  1281,
-                      "sha256":  "7B912873614430DF8A30629D62BD9A45A2CF701DB762BA9A24ADE5FF1924B4A3"
+                      "size":  6888,
+                      "sha256":  "8E6D429DE22755640FDB5EE0FCB369A915F85CCC21AE336883E52D8B3A799E35"
                   },
                   {
                       "path":  "docs/video-src/s9.html",
-                      "size":  1809,
-                      "sha256":  "7DE29D1B73130F67A92127C2EE4397A46428500EE51949C64068BF2783F819C7"
+                      "size":  7193,
+                      "sha256":  "C6F4DAEA471FAB9316658F952F9771B91097D52DF9F4A20454B741D282FF569C"
                   },
                   {
                       "path":  "docs/使用指南.md",
