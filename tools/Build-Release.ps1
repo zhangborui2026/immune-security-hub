@@ -153,6 +153,28 @@ Write-Host ('        清单 ' + $files.Count + ' 个文件') -ForegroundColor Gr
 # ---------- 打包 ----------
 Write-Host '  [5/5] 打包 …' -ForegroundColor Gray
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal -Force
+
+  # 跨平台修正：Compress-Archive 写入反斜杠条目，macOS/Linux 解压会得到错误文件名；重写为 POSIX 路径。
+  Add-Type -AssemblyName System.IO.Compression
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  $tmpZip = $zip + '.posix.tmp'
+  Remove-Item -LiteralPath $tmpZip -Force -ErrorAction SilentlyContinue
+  $srcZip = [System.IO.Compression.ZipFile]::OpenRead($zip)
+  $dstZip = [System.IO.Compression.ZipFile]::Open($tmpZip, [System.IO.Compression.ZipArchiveMode]::Create)
+  foreach ($entry in $srcZip.Entries) {
+      $name = $entry.FullName.Replace('\', '/')
+      if ($name -eq '/') { continue }
+      $ne = $dstZip.CreateEntry($name, [System.IO.Compression.CompressionLevel]::Optimal)
+      $ne.LastWriteTime = $entry.LastWriteTime
+      if ($entry.Length -gt 0) {
+          $inS = $entry.Open(); $outS = $ne.Open()
+          $inS.CopyTo($outS)
+          $outS.Close(); $inS.Close()
+      }
+  }
+  $dstZip.Dispose(); $srcZip.Dispose()
+  Copy-Item -LiteralPath $tmpZip -Destination $zip -Force
+  Remove-Item -LiteralPath $tmpZip -Force -ErrorAction SilentlyContinue
 $sizeMB = [math]::Round((Get-Item $zip).Length / 1MB, 2)
 $zipHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
 Remove-Item $stage -Recurse -Force
