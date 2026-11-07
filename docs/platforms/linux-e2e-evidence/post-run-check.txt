@@ -1,0 +1,51 @@
+# Linux E2E post-run check
+checked_at = 2026-11-07T11:59:43+08:00
+
+## auditctl -l (expect only aegis_soak)
+-a always,exit -F arch=b64 -S execve -F key=aegis_soak
+
+## auditctl -s
+enabled 1
+failure 1
+pid 85344
+rate_limit 0
+backlog_limit 8192
+lost 0
+backlog 0
+backlog_wait_time 60000
+backlog_wait_time_actual 0
+loginuid_immutable 0 unlocked
+
+## aegis_e2e residual rule count (expect 0)
+0
+
+## aegis_soak rule count (expect 1)
+1
+
+## auditd state
+active
+
+## soak process
+123808 bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24
+123888 bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24
+123889 bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24
+    PID     ELAPSED CMD
+ 123808    10:39:39 bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24
+
+## soak csv tail (still advancing)
+1279,38370,2026-11-07T11:59:37+08:00,active,1,218,26516,5512407,33764,3748,1276388,11487585,1447,13045,2147432,1827636044,0,0,8192,24.2,0.8,2072,639372,1647532,0.91,311463
+
+## temporary unit
+unit_file=absent
+
+## aegis_e2e key records in current audit.log (historical CONFIG_CHANGE may remain; rule is gone)
+8
+
+## official CLI verify (good receipt, expect rc=0)
+✓ 哈希链完整：1 条回执全部通过
+cmd_rc=0
+
+## official CLI verify (tampered receipt, expect rc=1)
+✗ 校验失败：1 条回执，1 处问题
+  #1 hash mismatch
+cmd_rc=1

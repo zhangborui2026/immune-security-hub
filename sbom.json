@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "61be52a85eaff7079edfd4c04e88b3cd6adc4341",
-    "generated_at":  "2026-11-07T01:51:20+08:00",
+    "commit":  "b7f2437d04ea6e87f705f4b5565655766e3e8efe",
+    "generated_at":  "2026-11-07T12:00:47+08:00",
     "algorithm":  "SHA256",
-    "file_count":  244,
+    "file_count":  246,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  21942,
-                      "sha256":  "B3B2F499053EFE39E269E9F850AADC9AA4881FB3E79EAFAFF1CD4F27D89FEB3F"
+                      "size":  23103,
+                      "sha256":  "172833AB0C99F90E3E9D6C39CAD0FE9B68AF710E05A79FEEDA6B3C6DD67C0B37"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  36795,
-                      "sha256":  "6BFD59D9434CEAAFFFCB5B951BFE5A5AD059B397A785BCE980D3BD823B8E154C"
+                      "size":  36934,
+                      "sha256":  "E6268BD107121654E434D23462B80CE9D954C864483AD46B5D2B4C10EC6AF50D"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -189,8 +189,8 @@
                   },
                   {
                       "path":  "adapters/linux/adapter.py",
-                      "size":  11685,
-                      "sha256":  "98C6ACE1146546E4562C7F2308281F8B3ED737A7D24F1F196E8355BAC93958F2"
+                      "size":  14045,
+                      "sha256":  "D8C815904408E92FDB277905E7181103310CCA41C03ABE375A4CEC799EB96767"
                   },
                   {
                       "path":  "adapters/linux/auditd.py",
@@ -454,18 +454,18 @@
                   },
                   {
                       "path":  "core/models.py",
-                      "size":  6328,
-                      "sha256":  "AA4C91F37B79AD4C7A10A231389819F989679961F3F5FC46FD74C1251BC77F29"
+                      "size":  6940,
+                      "sha256":  "C075D422EAC87BD39C666D38B229CDF3A41A9C388E620AFCEC6D86A7C47B7394"
                   },
                   {
                       "path":  "core/policy.py",
-                      "size":  3904,
-                      "sha256":  "264B85974D13D77ADB8659733E19E5A81FC9772C3ADEACA8FBE7024296EAE4BA"
+                      "size":  3836,
+                      "sha256":  "43824BE691BD078E290E67E4CCA5D0A7C9C61E45BB1C0E5D5B588DB382790AF3"
                   },
                   {
                       "path":  "core/receipts.py",
-                      "size":  3309,
-                      "sha256":  "0B71F126EC9EB5BC2FF4D0ADCF09D3967CDBD8D499CDEA04B60870EEB11E2863"
+                      "size":  3645,
+                      "sha256":  "28A5DA76C539F3106E546EB52708E091E60030253175E53F7F97B3A62E420B89"
                   },
                   {
                       "path":  "core/rules.py",
@@ -534,8 +534,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10657,
-                      "sha256":  "ADC79351C5304732D43D1446CCDF149B3C9FF621DCE5BD65E0F8AD0D72E4D3B5"
+                      "size":  10770,
+                      "sha256":  "B911E0E4D7C92CC4D26DE521E99B5C7B43491A81F1B0E5CD77F0488A5B6173C3"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -739,13 +739,13 @@
                   },
                   {
                       "path":  "docs/platforms/linux-verification.md",
-                      "size":  5136,
-                      "sha256":  "68043AF82B56499E0925B38CCA54E3605A74259541A4F91B0BAACD21A36CC762"
+                      "size":  6237,
+                      "sha256":  "8A7A6297EA4AF20056719BF43E08A8284F44AE24DF9DBD0BED91D3DAAB5AA9F1"
                   },
                   {
                       "path":  "docs/platforms/linux.md",
-                      "size":  17276,
-                      "sha256":  "0FF4716E24F122A29CDF86D0957F4101478F3A1C43A79748B868F375CF17D04F"
+                      "size":  18042,
+                      "sha256":  "0A7B1692696F67007A6AEC78EA9F441D69DF3B53B9A66E39BC331860555A336E"
                   },
                   {
                       "path":  "docs/platforms/macos-verification.md",
@@ -760,7 +760,7 @@
                   {
                       "path":  "docs/platforms/parity.md",
                       "size":  4938,
-                      "sha256":  "216C00822AECE11279C92FB7D87CF849600518D5683E31A63215FE1159544FEB"
+                      "sha256":  "7C66C6F72F0FBC65A2DA231A5F7BC9E015A381880E23051850A6690E2B91C6B6"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
@@ -894,8 +894,8 @@
                   },
                   {
                       "path":  "docs/最终测试硬化清单.md",
-                      "size":  6902,
-                      "sha256":  "060A0266E671C75D62FCDBCD270A71060773849EC022669C034BE2520FE2DD69"
+                      "size":  9432,
+                      "sha256":  "B2987D0F0F3D956D0D3993623B1DE49ECAB087194F81A2C756FF8B2AD10831EA"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-回复.md",
@@ -1083,6 +1083,11 @@
                       "sha256":  "D6098A365C57DF8AB3F638083B75C54986195E9405EA0912B279E2BFE80FEB11"
                   },
                   {
+                      "path":  "tests/Immunity.Tests.ps1",
+                      "size":  7916,
+                      "sha256":  "F84250B6AE9A032AD87EBC57CC362CF57844FEC682920326E9A609DA62AFA125"
+                  },
+                  {
                       "path":  "tests/Production.Tests.ps1",
                       "size":  15320,
                       "sha256":  "0215E0FBAE9FD08D0167198BA8B4446AE2499DFD080492BD4F289E9F7FDB21B3"
@@ -1119,8 +1124,8 @@
                   },
                   {
                       "path":  "tests/test_adapter_linux.py",
-                      "size":  25653,
-                      "sha256":  "098DBE7D85BFE2ABC3609F928841188201EED7ED794B2E3E6FEFC3D3EB6C9BFF"
+                      "size":  31881,
+                      "sha256":  "9C489530D0D10D546CF2A27BCE02B3378C677E3447F2FB4399CB8423A4691F00"
                   },
                   {
                       "path":  "tests/test_adapter_macos.py",
@@ -1129,8 +1134,8 @@
                   },
                   {
                       "path":  "tests/test_adapter_windows.py",
-                      "size":  24064,
-                      "sha256":  "A589E9F143621253C2CD5D5E40D700A3E715D71DB74DC4F68B7466D35DAA1F7E"
+                      "size":  30788,
+                      "sha256":  "1B672B2D1BF838678BD3398EB5B2E5DD32914753262C5ACA7642D69702BFC61D"
                   },
                   {
                       "path":  "tests/test_cli.py",
@@ -1143,9 +1148,14 @@
                       "sha256":  "1E1053DEF4415A7AE9BAA7B1A824C5FE12BA3EF4C7B136BD1514AE14842CF6BD"
                   },
                   {
+                      "path":  "tests/test_console_http.py",
+                      "size":  4280,
+                      "sha256":  "9867C29C26EA048E803766B5B096230AABAA28F6236092EDFD1DEDFACAD062E6"
+                  },
+                  {
                       "path":  "tests/test_core.py",
-                      "size":  17533,
-                      "sha256":  "D380909A91914C50A4A9A7BA343B4E0349F045EB9A53E9ADCB6331ED90476E32"
+                      "size":  21706,
+                      "sha256":  "3F3D087C89F2C902ADEE0A05BA834FE544129577E39046391371DF3961D992E5"
                   },
                   {
                       "path":  "tests/test_selfheal.py",

@@ -55,6 +55,25 @@ def _process_create(**overrides):
     return _flat(1, **fields)
 
 
+def _xml_event(event_id, record_id='900', host='HOST-REG',
+               system_time='2026-11-07T02:00:00.1234567Z', **fields):
+    """构造一条 Sysmon 事件 XML（注册表事件 12/13/14 用，字段来自 EventData）。"""
+    data = ''.join(
+        '    <Data Name="%s">%s</Data>\n' % (name, value)
+        for name, value in fields.items())
+    return (
+        '<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">\n'
+        '  <System>\n'
+        '    <Provider Name="Microsoft-Windows-Sysmon"/>\n'
+        '    <EventID>%s</EventID>\n'
+        '    <TimeCreated SystemTime="%s"/>\n'
+        '    <EventRecordID>%s</EventRecordID>\n'
+        '    <Computer>%s</Computer>\n'
+        '  </System>\n'
+        '  <EventData>\n%s  </EventData>\n'
+        '</Event>' % (event_id, system_time, record_id, host, data))
+
+
 XML_ONE = '''<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
   <System>
     <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}"/>
@@ -533,6 +552,112 @@ class TestAdapterCoreIntegration(unittest.TestCase):
         self.assertEqual(data['event_type'], 'process_create')
         self.assertEqual(data['os'], 'windows')
         self.assertEqual(data['process']['name'], 'powershell.exe')
+
+
+# ---------------------------------------------------------------- 注册表事件边界（12/13/14）
+class TestSysmonRegistryWriteBoundary(unittest.TestCase):
+    """覆盖 EventID 12/13/14 → ``registry_write`` 的字段边界（近期新增分支）。
+
+    分支来源：``sysmon._build_target`` 的 ``elif event_id in (12, 13, 14)``。
+    关注点：
+      · 12 只有 TargetObject 时仅写 ``target.path``，不得凭空生成 details；
+      · 14 带 Details 时写入 ``target.details``（值重命名场景）；
+      · TargetObject 为空/空白时 ``put()`` 跳过，target 不含空的 path；
+      · 12/13/14 的 event_type 必须一致（registry_write）；
+      · raw_id 语义：Event.raw_id 取 Sysmon EventRecordID，EventID 没有对应字段。
+    """
+
+    REG_TARGET = r'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run\AegisTest'
+
+    def test_event_12_has_path_without_details(self):
+        """12（键创建/删除）：有 TargetObject、无 Details → 只有 path，没有 details。"""
+        event = sysmon.event_from_dict(_flat(
+            12, Image=r'C:\Windows\reg.exe', TargetObject=self.REG_TARGET))
+        self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+        self.assertEqual(event.target['path'], self.REG_TARGET)
+        self.assertNotIn('details', event.target)
+        # 未提供 EventType 时也不应写入空的 event_type
+        self.assertNotIn('event_type', event.target)
+
+    def test_event_14_includes_details(self):
+        """14（值重命名）：Details 原文写入 target['details']，同时保留 path。"""
+        event = sysmon.event_from_dict(_flat(
+            14, Image=r'C:\Windows\reg.exe', TargetObject=self.REG_TARGET,
+            Details=r'C:\Users\u\evil.exe', EventType='RenameValue'))
+        self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+        self.assertEqual(event.target['path'], self.REG_TARGET)
+        self.assertEqual(event.target['details'], r'C:\Users\u\evil.exe')
+        self.assertEqual(event.target['event_type'], 'RenameValue')
+
+    def test_empty_target_object_omits_path(self):
+        """TargetObject 为空串或纯空白：put() 不写空值，target 不应含 path。"""
+        for empty in ('', '   '):
+            event = sysmon.event_from_dict(_flat(
+                12, Image=r'C:\Windows\reg.exe', TargetObject=empty))
+            self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+            self.assertNotIn('path', event.target, repr(empty))
+            self.assertEqual(event.target, {}, repr(empty))
+
+    def test_empty_details_omitted(self):
+        """14 的 Details 为空串时不应产生空的 details 键。"""
+        event = sysmon.event_from_dict(_flat(
+            14, Image=r'C:\Windows\reg.exe',
+            TargetObject=self.REG_TARGET, Details=''))
+        self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+        self.assertNotIn('details', event.target)
+
+    def test_event_ids_12_13_14_share_registry_write_type(self):
+        """12/13/14 三个 EventID 必须映射到同一个 registry_write 事件类型。"""
+        for event_id in (12, 13, 14):
+            event = sysmon.event_from_dict(_flat(
+                event_id, Image=r'C:\Windows\reg.exe',
+                TargetObject=self.REG_TARGET))
+            self.assertEqual(sysmon.EVENT_ID_MAP[event_id],
+                             models.EVENT_REGISTRY_WRITE)
+            self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+            self.assertEqual(event.os, 'windows')
+            self.assertEqual(event.raw_source, 'sysmon')
+
+    def test_raw_id_holds_event_record_id_not_event_id(self):
+        """raw_id 语义：Event.raw_id 来自 Sysmon EventRecordID，EventID 不单独落字段。"""
+        event = sysmon.event_from_dict(_flat(
+            12, Image=r'C:\Windows\reg.exe', TargetObject=self.REG_TARGET))
+        self.assertEqual(event.raw_id, '100')          # _flat 的 EventRecordID
+        self.assertNotEqual(event.raw_id, '12')        # 不是 EventID
+        self.assertFalse(hasattr(event, 'event_id'))
+        payload = event.to_dict()
+        self.assertEqual(payload['raw_id'], '100')
+        self.assertNotIn('event_id', payload)
+
+    def test_raw_id_empty_when_record_id_missing(self):
+        """无 EventRecordID 时 raw_id 为空串，不得拿 EventID 顶替。"""
+        event = sysmon.event_from_dict({
+            'EventID': 12, 'TargetObject': self.REG_TARGET})
+        self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+        self.assertEqual(event.raw_id, '')
+        self.assertEqual(event.target['path'], self.REG_TARGET)
+
+    def test_xml_event_12_maps_registry_write(self):
+        """XML 输入同样走 12→registry_write，path 取自 TargetObject。"""
+        xml = _xml_event(12, TargetObject=self.REG_TARGET,
+                         Image=r'C:\Windows\reg.exe', EventType='CreateKey')
+        event = sysmon.parse_xml(xml)
+        self.assertIsNotNone(event)
+        self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+        self.assertEqual(event.target['path'], self.REG_TARGET)
+        self.assertEqual(event.target['event_type'], 'CreateKey')
+        self.assertNotIn('details', event.target)
+
+    def test_xml_event_14_details_and_record_id(self):
+        """XML 输入 14 带 Details：details 保留原文，raw_id 来自 EventRecordID。"""
+        xml = _xml_event(14, record_id='901', TargetObject=self.REG_TARGET,
+                         Details=r'C:\Users\u\evil.exe')
+        event = sysmon.parse_xml(xml)
+        self.assertIsNotNone(event)
+        self.assertEqual(event.event_type, models.EVENT_REGISTRY_WRITE)
+        self.assertEqual(event.target['path'], self.REG_TARGET)
+        self.assertEqual(event.target['details'], r'C:\Users\u\evil.exe')
+        self.assertEqual(event.raw_id, '901')
 
 
 if __name__ == '__main__':

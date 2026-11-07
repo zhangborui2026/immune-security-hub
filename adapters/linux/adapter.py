@@ -1,4 +1,4 @@
-"""Linux 平台适配器（P1，Tier 1 目标）。
+﻿"""Linux 平台适配器（P1，Tier 1 目标）。
 
 职责边界（与 ``docs/跨平台改造方案.md`` 的 Adapter 契约一致）：
 
@@ -57,6 +57,52 @@ _WHITELIST_NOTE = (
     'computer/immune-tolerance.json（core.policy 可直接读取同一结构）。'
 )
 _DRY_RUN_NOTE = '干跑：未执行任何命令；systemctl 需要 root，请由运维确认后手动执行。'
+
+
+
+def journal_export_to_audit_lines(text: str) -> List[str]:
+    """把 ``journalctl -o export -t audit`` 的输出重建成 auditd 原始记录行。
+
+    journald 把每条 audit 记录拆成字段：``_AUDIT_TYPE_NAME``（SYSCALL/EXECVE/PATH...）、
+    ``_AUDIT_ID``（同一事件的多条记录共享）、``__REALTIME_TIMESTAMP``（微秒）、``MESSAGE``（记录体）。
+    重建格式与 ``/var/log/audit/audit.log`` 一致：
+        type=<TYPE> msg=audit(<秒>.<微秒>:<id>): <body>
+    这样 ``auditd.parse_events()`` 无需改动即可解析（2026-11-07 真机修复：
+    旧实现直接返回 short 格式行，parse_line 全部返回 None → 回退解析 0 条）。
+    """
+    records: List[Dict[str, str]] = []
+    cur: Dict[str, str] = {}
+    for raw in (text or '').splitlines():
+        if not raw.strip():
+            if cur:
+                records.append(cur)
+                cur = {}
+            continue
+        key, sep, value = raw.partition('=')
+        if sep:
+            cur[key] = value
+    if cur:
+        records.append(cur)
+
+    lines: List[str] = []
+    for rec in records:
+        tname = (rec.get('_AUDIT_TYPE_NAME') or '').strip()
+        message = rec.get('MESSAGE') or ''
+        if not tname:
+            continue
+        # MESSAGE 形如 "SYSCALL arch=c000003e ..."：去掉开头的类型名，只留字段体
+        body = message
+        if body.startswith(tname):
+            body = body[len(tname):].lstrip(' :')
+        ts_us = rec.get('__REALTIME_TIMESTAMP') or '0'
+        try:
+            us = int(ts_us)
+            ts = '%d.%06d' % (us // 1000000, us % 1000000)
+        except (TypeError, ValueError):
+            ts = '0.000000'
+        serial = (rec.get('_AUDIT_ID') or rec.get('_AUDIT_SERIAL') or '0').strip() or '0'
+        lines.append('type=%s msg=audit(%s:%s): %s' % (tname, ts, serial, body))
+    return lines
 
 
 class LinuxAdapter:
@@ -130,7 +176,10 @@ class LinuxAdapter:
         journalctl = shutil.which('journalctl')
         if not journalctl:
             return []
-        args = [journalctl, '-q', '--no-pager', '-t', 'audit',
+        # 关键：必须用 -o export 拿结构化字段，再重建成 auditd 原始行。
+        # 默认 short 输出带 "Nov 07 11:00:00 host audit: " 前缀，auditd.parse_line() 无法识别；
+        # journald 的 _AUDIT_TYPE_NAME / _AUDIT_ID / __REALTIME_TIMESTAMP 足以重建原始记录。
+        args = [journalctl, '-q', '--no-pager', '-o', 'export', '-t', 'audit',
                 '-n', str(int(limit or self.journal_limit))]
         if since:
             args.extend(['--since', str(since)])
@@ -143,7 +192,10 @@ class LinuxAdapter:
         if proc.returncode != 0 and not (proc.stdout or '').strip():
             self.last_error = 'journalctl 退出码 %s' % proc.returncode
             return []
-        return (proc.stdout or '').splitlines()
+        lines = journal_export_to_audit_lines(proc.stdout or '')
+        if not lines:
+            self.last_error = self.last_error or '未找到 journald 中的 audit 记录'
+        return lines
 
     # ------------------------------------------------------------ 执行（干跑）
     def act(self, action: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:

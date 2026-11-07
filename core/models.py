@@ -138,6 +138,11 @@ class Alert:
         return cls(**{k: v for k, v in d.items() if k in known})
 
 
+def _tol_norm(value: Any) -> str:
+    """白名单条目归一化（与 policy._norm_name 同语义）。"""
+    return (value or '').strip().lower()
+
+
 class Tolerance:
     """免疫耐受清单（与 computer/immune-tolerance.json 结构兼容）。"""
 
@@ -168,6 +173,11 @@ class Tolerance:
         self.path_prefixes = sorted(set(self.path_prefixes))
         self.cmdline_patterns = sorted(set(self.cmdline_patterns))
         self.process_names = sorted(set(self.process_names))
+        # 预计算的规范化集合：白名单加载后视为不可变，避免每次判定都重建集合
+        self._process_norm = frozenset(_tol_norm(x) for x in self.process_names)
+        self._forbidden_norm = frozenset(_tol_norm(x) for x in self.forbidden_targets)
+        self._hard_paths_lower = tuple((x or '').lower() for x in self.hard_paths if x)
+        self._path_prefixes_lower = tuple((x or '').lower() for x in self.path_prefixes if x)
 
     @property
     def degraded(self) -> bool:

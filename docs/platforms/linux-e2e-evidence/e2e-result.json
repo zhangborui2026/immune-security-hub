@@ -1,0 +1,127 @@
+{
+  "ok": true,
+  "sample": "/tmp/aegis-e2e-out/sample-events.log",
+  "sample_lines": 15,
+  "events": 2,
+  "event_types": {
+    "network_connect": 1,
+    "process_create": 1
+  },
+  "trigger_events": 1,
+  "trigger_syscalls": [
+    "322"
+  ],
+  "auditctl_self_events": 1,
+  "alerts": 1,
+  "alert_rules": {
+    "R3": 1
+  },
+  "r3_total": 1,
+  "r3_trigger_hit": 1,
+  "r3_trigger_cmdline": "/bin/sh -c 'curl -s --connect-timeout 1 --max-time 1 http://127.0.0.1:1/x.sh | sh'",
+  "adapter_last_error": "",
+  "unit": "aegis-e2e.service",
+  "state_before": "inactive",
+  "state_after": "inactive",
+  "act": {
+    "action": "restart_service",
+    "dry_run": true,
+    "commands": [
+      "systemctl restart aegis-e2e.service"
+    ],
+    "note": "干跑：未执行任何命令；systemctl 需要 root，请由运维确认后手动执行。"
+  },
+  "receipt": {
+    "file": "/tmp/aegis-e2e-out/receipts.jsonl",
+    "line": "{\"cap_version\":\"1.0\",\"receipt_id\":\"cap-20261107-0001\",\"ts\":\"2026-11-07T11:59:35+08:00\",\"actor\":\"aegis-ops\",\"agent\":\"deepseek-dsh\",\"action_class\":\"AC-3\",\"command\":\"systemctl restart aegis-e2e.service\",\"decision\":\"Allow\",\"risk\":{\"reversibility\":\"high\",\"blast_radius\":\"host\",\"precedent\":\"none\"},\"rollback\":\"systemctl stop aegis-e2e.service; rm -f /etc/systemd/system/aegis-e2e.service; systemctl daemon-reload\",\"outcome\":\"aborted\",\"evidence\":\"linux-e2e: sample=sample-events.log lines=15 events=2 types=network_connect:1,process_create:1 alerts=1 rules=R3:1 R3_trigger=1 trigger_syscall=322 dry_run=true commands=[systemctl restart aegis-e2e.service] state=inactive->inactive\",\"prev_hash\":\"sha256:0000000000000000000000000000000000000000000000000000000000000000\",\"hash\":\"sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5\"}",
+    "hash": "sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5",
+    "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "verify": {
+      "ok": true,
+      "total": 1,
+      "failures": []
+    }
+  },
+  "tampered": {
+    "file": "/tmp/aegis-e2e-out/receipts.tampered.jsonl",
+    "verify": {
+      "ok": false,
+      "total": 1,
+      "failures": [
+        {
+          "index": 1,
+          "reason": "hash mismatch",
+          "expected": "sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5",
+          "calculated": "sha256:12c21b3cbfebcc094edc3e2fd6ce2b44cad81f1aead14acf9c00cbf273fa9b08"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "event_count_gt_0",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "R3_alert_present",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "R3_trigger_cmdline",
+      "ok": true,
+      "detail": "/bin/sh -c 'curl -s --connect-timeout 1 --max-time 1 http://127.0.0.1:1/x.sh | sh'"
+    },
+    {
+      "name": "trigger_process_create",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "trigger_syscall_322",
+      "ok": true,
+      "detail": "syscalls=322"
+    },
+    {
+      "name": "adapter_no_error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dry_run_true",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "commands_non_empty",
+      "ok": true,
+      "detail": "['systemctl restart aegis-e2e.service']"
+    },
+    {
+      "name": "state_unchanged",
+      "ok": true,
+      "detail": "inactive -> inactive"
+    },
+    {
+      "name": "state_inactive",
+      "ok": true,
+      "detail": "inactive -> inactive"
+    },
+    {
+      "name": "receipt_chain_ok",
+      "ok": true,
+      "detail": "{'ok': True, 'total': 1, 'failures': []}"
+    },
+    {
+      "name": "receipt_prev_hash_link",
+      "ok": true,
+      "detail": "sha256:0000000000000000000000000000000000000000000000000000000000000000 (expected sha256:0000000000000000000000000000000000000000000000000000000000000000)"
+    },
+    {
+      "name": "tamper_detected",
+      "ok": true,
+      "detail": "{'ok': False, 'total': 1, 'failures': [{'index': 1, 'reason': 'hash mismatch', 'expected': 'sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5', 'calculated': 'sha256:12c21b3cbfebcc094edc3e2fd6ce2b44cad81f1aead14acf9c00cbf273fa9b08'}]}"
+    }
+  ]
+}

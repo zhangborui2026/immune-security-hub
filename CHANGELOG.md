@@ -11,6 +11,24 @@
 - **取消 P4 鸿蒙适配器**：无真机可验证、需求薄、维护成本不对称；实验代码归档到 `D:\Aegis-Archive`，
   跨平台矩阵固定为 Windows/Linux/macOS/Android/FreeBSD。理由与重新评估条件见 `docs/决策记录-不做鸿蒙.md`。
 ### 测试
+- **P1 补测**：EID 12/14 注册表边界、journalctl 回退单测、Sysmon 完整性"系统二进制回退"静态契约；
+  新增 9 项 Pester + 14 项 Python（含 10 项性能回归），总数 552 → **585**。
+
+### 验证
+- **Linux 端到端（E2E）真机 PASS**：真实 auditd 事件 → 规则 R3 → 干跑动作（inactive→inactive）→
+  AI-CAP 回执链校验 → 篡改检测；`tools/e2e_linux.sh` + 证据 `docs/platforms/linux-e2e-evidence/`。
+
+### 修复
+- **journalctl 回退修复**：旧实现返回 short 格式行，`auditd.parse_line()` 全部失败 → 回退恒为 0 条。
+  改用 `journalctl -o export` 重建原始 audit 行；真机验证 1000 事件 / 12 条 R3（默认上限）。
+
+### 性能
+- **AI-CAP 回执链 O(n²) → 摊还 O(1)**：`core/receipts.last_hash()` 改为尾部倒序扫描；
+  逐条追加 3000 条从 **14.37 s → 0.09 s**。
+- **白名单大名单查询**：`Tolerance` 加载时预计算规范化集合（`_process_norm` 等），`policy` 直接查；
+  10k 条 × 10k 次 `is_tolerated` 从 **25.40 s → < 0.01 s**。语义不变（大小写/前缀/fail-closed 全保留）。
+
+### 测试
 - **P0 测试硬化**：`Add-ImmuneTolerance` 增加 `-Root/-NoGit/-NoReload` 与进程名校验、Git 提交收敛到白名单文件；
   `Uninstall-Aegis` 预览无副作用真跑验证 + 静态顺序契约；`console.py` HTTP 冒烟（8 项）。
   新增 **12 项 Pester + 8 项 Python**，总数 532 → **552**。

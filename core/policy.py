@@ -52,14 +52,14 @@ def is_tolerated(tol: Tolerance, process_name: str = '', path: str = '',
                  command_line: str = '') -> bool:
     """命中任意一条白名单规则即视为"自己人"。大小写不敏感。"""
     name = _norm_name(process_name)
-    if name and name in {_norm_name(n) for n in tol.process_names}:
+    if name and name in tol._process_norm:
         return True
 
     if path:
         p = path.lower()
-        if any(h and p == h.lower() for h in tol.hard_paths):
+        if any(p == h for h in tol._hard_paths_lower):
             return True
-        if any(pre and p.startswith(pre.lower()) for pre in tol.path_prefixes):
+        if any(p.startswith(pre) for pre in tol._path_prefixes_lower):
             return True
 
     if command_line:
@@ -83,7 +83,7 @@ def is_forbidden(tol: Tolerance, process_name: str = '', path: str = '') -> bool
         stem = name[:-4] if name.endswith('.exe') else name
         if stem in _SYSTEM_CRITICAL:
             return True
-        if name in {_norm_name(f) for f in tol.forbidden_targets}:
+        if name in tol._forbidden_norm:
             return True
     if path:
         base = os.path.basename(path.replace('\\', '/')).lower()

@@ -89,7 +89,7 @@ Restart=no
 | 真执行 | `executed=true`，`ok=true`，`before=inactive` → `after=active`，退出码 0 |
 | 安全门槛 | 无 `--confirm EXECUTE` 时**拒绝执行**（单测覆盖） |
 | unit 校验 | 非法字符 / 系统关键单元 / `systemd-*` 前缀一律拒绝 |
-| journalctl 回退 | 无文件参数时自动回退：**解析出 1,365 条事件**，`last_error` 为空 |
+| journalctl 回退 | 无文件参数时自动回退：**解析出 1000 条事件（-o export 重建，默认上限；见下方修复说明）**，`last_error` 为空 |
 | Linux 上整套测试 | `Ran 186 tests … OK (skipped=12)` |
 
 ## 自愈的安全设计（为什么敢真跑）
@@ -101,3 +101,25 @@ Restart=no
 | unit 白名单 | 正则 `^[A-Za-z0-9][A-Za-z0-9._@:-]{0,63}$`；拒绝 `ssh/dbus/systemd-*` 等 |
 | 无 shell | 参数数组 + `shell=False` + 超时（10s） |
 | 可回执 | 每次返回结构化 `HealResult`（unit/before/after/commands/ok），可写进 AI-CAP |
+
+### journalctl 回退修复（2026-11-07，真机实测）
+
+**旧实现是坏的**：`journalctl -t audit` 默认 short 格式带 `Nov 07 11:00:00 host audit: ` 前缀，
+`auditd.parse_line()` 的行首正则（要求 `type=` / `msg=audit(...)`）全部匹配失败 → **回退解析 0 条**。
+（早先文档里"1,365 条"来自 audit.log/ausearch 路径，不是 journalctl。）
+
+**修复**：改用 `journalctl -o export -t audit` 的结构化字段重建 auditd 原始行：
+
+```
+_AUDIT_TYPE_NAME=SYSCALL / _AUDIT_ID / __REALTIME_TIMESTAMP / MESSAGE
+  → type=SYSCALL msg=audit(<秒>.<微秒>:<id>): <body>
+```
+
+**真机验证**（Ubuntu 22.04，journald 中 50 条 audit 记录）：
+
+| 项 | 结果 |
+| :--- | :--- |
+| 重建行数 | 40 行（`-n 40`） |
+| 强制走 journalctl 回退（log_path 指向不存在文件） | **1000 事件**（默认上限）/ `other 733` + `process_create 267` |
+| 规则命中 | **12 条 R3**（回环 curl 等） |
+| 对照 audit.log/ausearch | 4334 事件（同一时间窗，日志全量） |

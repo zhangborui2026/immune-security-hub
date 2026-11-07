@@ -332,3 +332,21 @@ python3 -m core.cli heal --unit nginx.service --execute --confirm EXECUTE
 
 **真机验证**：Ubuntu 22.04 上自建 `aegis-demo.service` → 停掉 → 干跑（状态不变）→ 真执行（
 inactive → active），详见 [linux-verification.md](linux-verification.md) A-2 节。
+
+## journalctl 回退（`-o export` + 重建）
+
+`auditd` 未运行或日志不可读时，适配器回退到 journald。**必须用 `-o export`**：
+
+```bash
+journalctl -q --no-pager -o export -t audit -n 200
+```
+
+journald 的 audit 记录是字段块（`_AUDIT_TYPE_NAME` / `_AUDIT_ID` / `__REALTIME_TIMESTAMP` / `MESSAGE`），
+适配器用 `journal_export_to_audit_lines()` 重建成与 `/var/log/audit/audit.log` 相同的行：
+
+```
+type=SYSCALL msg=audit(1794023718.078216:1304309): arch=... syscall=59 ...
+```
+
+原因：`journalctl -t audit` 的默认 short 格式带 `Nov 07 11:00:00 host audit: ` 前缀，
+`auditd.parse_line()` 无法识别（修复前回退恒为 0 条）。真机验证：默认上限 1000 条事件、267 process_create、12 条 R3。

@@ -10,6 +10,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -391,3 +392,92 @@ class TestPolicyFailClosed(unittest.TestCase):
         self.assertEqual(tol.status, 'ok')
         self.assertFalse(tol.degraded)
         policy.require_healthy(tol)  # 不抛异常即通过
+
+
+# ---------------------------------------------------------------- 性能（P1 硬化）
+class TestReceiptsPerformance(unittest.TestCase):
+    """AI-CAP 回执链的性能与篡改定位（P1 硬化）。
+
+    优化前：3000 条逐条追加 14.4s（last_hash 每次全量扫描 → O(n²)）；
+    优化后：< 1s。这里用宽松阈值（3s）防 CI 抖动，同时锁住"不会退回 O(n²)"。
+    """
+
+    def test_chain_5000_append_fast(self):
+        lines = []
+        t0 = time.time()
+        for i in range(5000):
+            lines.append(receipts.append_receipt(
+                lines, {'seq': i, 'ts': '2026-11-07T00:00:00Z', 'action': 'test'}))
+        elapsed = time.time() - t0
+        self.assertEqual(len(lines), 5000)
+        self.assertLess(elapsed, 3.0, '5000 条追加耗时 %.2fs，疑似退回 O(n²)' % elapsed)
+        res = receipts.verify_chain(lines)
+        self.assertTrue(res['ok'])
+        self.assertEqual(res['total'], 5000)
+
+    def test_verify_chain_detects_tamper_and_locates_index(self):
+        lines = [receipts.append_receipt(
+            [], {'seq': i, 'action': 'test'}) for i in range(20)]
+        lines[10] = lines[10].replace('"test"', '"tampered"')
+        res = receipts.verify_chain(lines)
+        self.assertFalse(res['ok'])
+        reasons = [f['reason'] for f in res['failures']]
+        self.assertIn('hash mismatch', reasons)
+        self.assertIn('broken chain', reasons)
+        idxs = [f['index'] for f in res['failures']]
+        self.assertIn(11, idxs)  # 1-based 行号 = 第 11 行
+
+    def test_empty_chain_and_last_hash(self):
+        self.assertEqual(receipts.last_hash([]), receipts.ZERO_HASH)
+        self.assertEqual(receipts.last_hash(['', '   ']), receipts.ZERO_HASH)
+
+    def test_last_hash_skips_garbage_and_blank(self):
+        good = receipts.append_receipt([], {'seq': 1, 'action': 'x'})
+        lines = ['not json', '', good, '   ', '{bad json']
+        h = json.loads(good)['hash']
+        self.assertEqual(receipts.last_hash(lines), h)
+
+    def test_genesis_prev_hash(self):
+        first = receipts.append_receipt([], {'seq': 0})
+        self.assertEqual(json.loads(first)['prev_hash'], receipts.ZERO_HASH)
+
+
+class TestPolicyPerformance(unittest.TestCase):
+    """大名单加载/查询性能（P1 硬化）。
+
+    优化前：10k 名单 × 10k 次查询 = 25.4s（每次查询重建集合）；
+    优化后：< 0.1s（Tolerance 加载时预计算 frozenset）。
+    """
+
+    def _tol(self, n=10000):
+        names = ['proc%05d' % i for i in range(n)]
+        return policy.Tolerance({'version': 2, 'categories': {'c': {
+            'processNames': names, 'hardPaths': ['C:\\Windows\\System32\\x.exe'],
+            'pathPrefixes': ['C:\\Program Files\\Tool\\'],
+            'cmdlinePatterns': []}}})
+
+    def test_large_tolerance_query_fast(self):
+        tol = self._tol()
+        self.assertEqual(len(tol.process_names), 10000)
+        t0 = time.time()
+        hits = sum(1 for i in range(10000) if policy.is_tolerated(tol, process_name='proc%05d' % i))
+        elapsed = time.time() - t0
+        self.assertEqual(hits, 10000)
+        self.assertLess(elapsed, 2.0, '大名单查询耗时 %.2fs，疑似每次重建集合' % elapsed)
+
+    def test_precomputed_sets_match_raw_lists(self):
+        tol = self._tol(100)
+        self.assertEqual(len(tol._process_norm), len(set(x.lower() for x in tol.process_names)))
+        self.assertEqual(len(tol._path_prefixes_lower), len(tol.path_prefixes))
+        self.assertEqual(len(tol._hard_paths_lower), len(tol.hard_paths))
+
+    def test_precomputed_semantics_case_insensitive(self):
+        tol = self._tol(3)
+        self.assertTrue(policy.is_tolerated(tol, process_name='PROC00000'))
+        self.assertTrue(policy.is_tolerated(tol, path='C:\\Program Files\\Tool\\bin\\a.exe'))
+        self.assertTrue(policy.is_tolerated(tol, path='C:\\WINDOWS\\SYSTEM32\\X.EXE'))
+
+    def test_forbidden_still_true_with_large_list(self):
+        tol = self._tol(1000)
+        self.assertTrue(policy.is_forbidden(tol, process_name='lsass'))
+        self.assertTrue(policy.is_forbidden(tol, process_name='definitely-not-forbidden') is False)

@@ -1,0 +1,15 @@
+----
+time->Sat Nov  7 11:59:31 2026
+type=PROCTITLE msg=audit(1794023971.854:1315754): proctitle=617564697463746C002D6100616C776179732C65786974002D4600617263683D623634002D53006578656376656174002D6B0061656769735F653265
+type=SOCKADDR msg=audit(1794023971.854:1315754): saddr=100000000000000000000000
+type=SYSCALL msg=audit(1794023971.854:1315754): arch=c000003e syscall=44 success=yes exit=1068 a0=4 a1=7fff3bf39ec0 a2=42c a3=0 items=0 ppid=1411524 pid=1411632 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2668 comm="auditctl" exe="/usr/sbin/auditctl" subj=unconfined key=(null)
+type=CONFIG_CHANGE msg=audit(1794023971.854:1315754): auid=0 ses=2668 subj=unconfined op=add_rule key="aegis_e2e" list=4 res=1
+----
+time->Sat Nov  7 11:59:32 2026
+type=PROCTITLE msg=audit(1794023972.230:1315777): proctitle=707974686F6E33002D
+type=PATH msg=audit(1794023972.230:1315777): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794023972.230:1315777): item=1 name="/bin/sh" inode=1048582 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794023972.230:1315777): item=0 name="/bin/sh" inode=1048582 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794023972.230:1315777): cwd="/root"
+type=EXECVE msg=audit(1794023972.230:1315777): argc=3 a0="/bin/sh" a1="-c" a2=6375726C202D73202D2D636F6E6E6563742D74696D656F75742031202D2D6D61782D74696D65203120687474703A2F2F3132372E302E302E313A312F782E7368207C207368
+type=SYSCALL msg=audit(1794023972.230:1315777): arch=c000003e syscall=322 success=yes exit=0 a0=ffffffffffffff9c a1=7f60be86dd60 a2=7f60be79f090 a3=7f60be836690 items=3 ppid=1411524 pid=1411653 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2668 comm="sh" exe="/usr/bin/dash" subj=unconfined key="aegis_e2e"

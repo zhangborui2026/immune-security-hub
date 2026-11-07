@@ -1,4 +1,4 @@
-"""AI-CAP 回执哈希链（与 tools/AI-CAP-Receipt.ps1 算法一致）。
+﻿"""AI-CAP 回执哈希链（与 tools/AI-CAP-Receipt.ps1 算法一致）。
 
 规范化规则：
   · 取回执对象除 hash 外的全部字段
@@ -42,16 +42,23 @@ def receipt_hash(receipt: Dict[str, Any]) -> str:
 
 
 def last_hash(lines: Iterable[str]) -> str:
-    prev = ZERO_HASH
-    for line in lines:
-        line = (line or '').strip()
+    """返回链上最后一条有效回执的 hash（空链返回 ZERO_HASH）。
+
+    优化（2026-11-07）：从尾部倒序扫描，正常只看 1 行，
+    把逐条 append 的复杂度从 O(n²) 降为摊还 O(1)。
+    """
+    items = lines if isinstance(lines, list) else list(lines)
+    for i in range(len(items) - 1, -1, -1):
+        line = (items[i] or '').strip()
         if not line:
             continue
         try:
-            prev = json.loads(line).get('hash') or prev
+            got = json.loads(line).get('hash')
         except Exception:
             continue
-    return prev
+        if got:
+            return got
+    return ZERO_HASH
 
 
 def verify_chain(lines: Iterable[str]) -> Dict[str, Any]:
