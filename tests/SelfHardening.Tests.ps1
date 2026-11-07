@@ -93,3 +93,41 @@ Describe '自身加固文档' {
         $t | Should Match 'RestrictSendingNTLMTraffic'
     }
 }
+
+Describe 'Fix-OpsAccess：UAC 后写权限修复工具' {
+    $fix = Join-Path (Split-Path -Parent $here) 'computer\Fix-OpsAccess.ps1'
+
+    It '脚本存在且可解析；声明关键参数' {
+        (Test-Path -LiteralPath $fix) | Should Be $true
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($fix, [ref]$null, [ref]$null)
+        $names = @($ast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
+        foreach ($n in 'Check', 'Elevate', 'ElevateDSH', 'GrantCurrentUser', 'UndoGrant', 'CreateShortcut', 'Apply') {
+            $names -contains $n | Should Be $true
+        }
+    }
+
+    It '默认只诊断（不修改 ACL）' {
+        $before = (Get-Acl -LiteralPath 'C:\Ops').Sddl
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $fix 2>&1 | Out-Null
+        $after = (Get-Acl -LiteralPath 'C:\Ops').Sddl
+        $after | Should Be $before
+    }
+
+    It 'GrantCurrentUser 不加 -Apply 时只预览' {
+        $before = (Get-Acl -LiteralPath 'C:\Ops').Sddl
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $fix -GrantCurrentUser 2>&1 | Out-Null
+        $after = (Get-Acl -LiteralPath 'C:\Ops').Sddl
+        $after | Should Be $before
+    }
+}
+
+Describe '重启后检查清单文档' {
+    It '存在 docs/重启后检查清单.md 且覆盖 UAC 与 C:\Ops 写权限' {
+        $doc = Join-Path (Split-Path -Parent $here) 'docs\重启后检查清单.md'
+        (Test-Path -LiteralPath $doc) | Should Be $true
+        $t = Get-Content -LiteralPath $doc -Raw -Encoding UTF8
+        $t | Should Match 'Medium'
+        $t | Should Match 'C:\\Ops'
+        $t | Should Match 'Fix-OpsAccess'
+    }
+}
