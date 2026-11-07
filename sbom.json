@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "a3280f9e0fd131fdb920071857cda1680a48628d",
-    "generated_at":  "2026-11-07T22:54:01+08:00",
+    "commit":  "e82e76b3d1e1adfb7e760cde4edbc36b2e1c8776",
+    "generated_at":  "2026-11-07T22:55:38+08:00",
     "algorithm":  "SHA256",
-    "file_count":  254,
+    "file_count":  252,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1848,
-                      "sha256":  "E1677039F3F056D87D979092ED59B9830B34DCBD0CA14A5E99A52937B7788FF7"
+                      "size":  1856,
+                      "sha256":  "466343434BB65E05F9081710542FACCB8A3AB47510098B65C7B3100C23704C47"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -76,11 +76,6 @@
                       "path":  "Aegis-Immune-项目介绍.html",
                       "size":  38436,
                       "sha256":  "F9324DFD58F9596F10C1975C9882026C7D94A99A9DC85A20121BFDECB71DA640"
-                  },
-                  {
-                      "path":  "Aegis-Immune-项目介绍.pptx",
-                      "size":  927208,
-                      "sha256":  "4B94CF1B288D3DC6D1F6E05CFC3D41197586A91FE7D641A8D3D65D36E0744117"
                   },
                   {
                       "path":  "CHANGELOG.md",
@@ -1096,11 +1091,6 @@
                       "path":  "server/server_audit/scripts/weekly_audit.py",
                       "size":  21108,
                       "sha256":  "1AAB13CDC9F35FE5125C06424404202BF6B6AE433374B147911EDA4EC33540F5"
-                  },
-                  {
-                      "path":  "server/攻击日报/攻击日报汇总.docx",
-                      "size":  12568,
-                      "sha256":  "231C7B3B9D0F359C1A5222A9750AFDF85A47E665A9295E5F82A3C48B759AD795"
                   },
                   {
                       "path":  "server/攻击日报/攻击日报汇总.json",
