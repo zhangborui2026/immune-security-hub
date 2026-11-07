@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -28,6 +28,7 @@
 - [常用操作](#常用操作)
 - [核心能力](#核心能力)
 - [和别的方案比](#和别的方案比)
+- [效果展示](#效果展示)
 - [架构](#架构)
 - [组件清单](#组件清单)
 - [平台支持](#平台支持)
@@ -150,6 +151,28 @@ computer\Deep-Cleaner.ps1 -Execute
 
 ---
 
+## 效果展示
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/console.png" alt="控制台总览"></td>
+<td width="50%"><img src="docs/images/console-r16-alert.png" alt="R16 IFEO 劫持告警"></td>
+</tr>
+<tr>
+<td align="center"><sub><b>控制台总览</b>：CPU/内存/磁盘、守护进程、计划任务、白名单计数、最近事件、进程与自愈操作</sub></td>
+<td align="center"><sub><b>检测效果</b>：真实 IFEO 劫持（sethc.exe Debugger）被 R16 命中，ATT&CK T1547.001</sub></td>
+</tr>
+</table>
+
+<p align="center">
+  <img src="docs/images/console-noise-zero.png" width="820" alt="降噪效果：2000 事件 → 0 告警">
+</p>
+
+<p align="center"><sub><b>降噪效果</b>：20 分钟窗口 2,000 条事件 → 0 条告警（白名单压制 1,505 条）——同一台机器、同一条命令，修复白名单加载前后对比</sub></p>
+
+> 截图均为本机真实运行；告警与压制数字可在 `C:\Logs\Sysmon-Alerts.jsonl` 与 `docs/benchmark.md` 复核。
+
+
 ## 架构
 
 ```
@@ -175,6 +198,13 @@ computer\Deep-Cleaner.ps1 -Execute
 - 详细设计见 [ARCHITECTURE](docs/ARCHITECTURE.md) 与 [设计蓝图](免疫型安全防御体系设计蓝图.md)
 
 ---
+
+<p align="center">
+  <img src="docs/images/immune-network.png" width="760" alt="神经-内分泌-免疫 调节网络与工程映射">
+</p>
+
+<p align="center"><sub>设计理念：把「神经—内分泌—免疫」的全局协同映射为 WatchdogSvc · Guardian/FIM · 免疫耐受 JSON+Git</sub></p>
+
 
 ## 组件清单
 
