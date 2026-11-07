@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "609dd4884147662f86cec6c8369bd85a7fd036a3",
-    "generated_at":  "2026-11-07T23:23:52+08:00",
+    "commit":  "0350dab1a9dc428882311b907d1dd82c1a06e9b3",
+    "generated_at":  "2026-11-07T23:26:57+08:00",
     "algorithm":  "SHA256",
-    "file_count":  252,
+    "file_count":  256,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -328,6 +328,11 @@
                       "sha256":  "D1C4835A3D55F1A426DA2CD0C6A28BD41E092B7383C7581C0011CD0527225162"
                   },
                   {
+                      "path":  "computer/Harden-Self.ps1",
+                      "size":  13354,
+                      "sha256":  "D3F909ADE5FC7DA0D461D988B576D15B688ADD1CA98FE5BAD153F55166EBAD13"
+                  },
+                  {
                       "path":  "computer/Load-Immunity.ps1",
                       "size":  3383,
                       "sha256":  "36D0F5BC452F77C54E24367B598A780E35CD05CF26E8BE13DC8CDC76AFFB3018"
@@ -386,6 +391,11 @@
                       "path":  "computer/Test-AegisBaseline.ps1",
                       "size":  7199,
                       "sha256":  "CFD4D45017B67CA213A618669F35676236CA2E362DB57650A66FF7E756DAA9BF"
+                  },
+                  {
+                      "path":  "computer/Test-SelfHardening.ps1",
+                      "size":  9911,
+                      "sha256":  "89658E3B399F631E8F241583D80B4C865B36AA07B151E194B9502A520EDB70B6"
                   },
                   {
                       "path":  "computer/Uninstall-Aegis.ps1",
@@ -499,8 +509,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  16550,
-                      "sha256":  "B7652E9DD026D67F559A092CA5DBBAB92689F91CCD494B9192124F73F55EB0BD"
+                      "size":  16565,
+                      "sha256":  "8C8615B0E5D42DBB8FEDABE94AC5B6698DB6E5AE96C167495D133B904F495BDA"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -933,6 +943,11 @@
                       "sha256":  "B6E6800825336D7928C91656090A36D00B3EBA83C8C2029A15E52435B2CDD42B"
                   },
                   {
+                      "path":  "docs/自身加固基线.md",
+                      "size":  5348,
+                      "sha256":  "3AC064CC411D70FA298932BD65A233AF0ECD534D049662618F9EAD4787EEC305"
+                  },
+                  {
                       "path":  "docs/跨平台改造方案.md",
                       "size":  10459,
                       "sha256":  "4E54716511558B48EF2E751120B416E40E35A29604F9E12D7A62A39D993E75F1"
@@ -1131,6 +1146,11 @@
                       "path":  "tests/Run-Tests.ps1",
                       "size":  2055,
                       "sha256":  "2FB16CD20CB6EC44D7EF303E4913904F5481FBC6AA61098196A72EDB8FDFFD62"
+                  },
+                  {
+                      "path":  "tests/SelfHardening.Tests.ps1",
+                      "size":  4564,
+                      "sha256":  "0C5A0A9ED826BC37ADE3534619D6046FCB39B3C2DA2D50F563CC921EE69FAC43"
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",

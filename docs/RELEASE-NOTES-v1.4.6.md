@@ -266,7 +266,7 @@ macOS/Android/FreeBSD **未真机验证**（适配器与离线测试已就绪）
 | `computer\Harden-Self.ps1` | 按项修复；默认干跑，`-Apply` 才执行；ACL/注册表/配置先备份；改完自检，失败尝试回滚 |
 
 **当天修复**：`C:\Ops` 从 Everyone:F 收紧为「管理员/SYSTEM 全控 + Users 只读执行」；
-SMB 强制签名；NTLM 出站限制=1；移除 `G:\` 与 `C:\Ops` 的 Defender 排除（移除后 `-SelfTest` 16/16 仍通过）；
+SMB 强制签名；NTLM 出站限制=1；移除 `G:\` 整盘排除；保留最小例外 `C:\Ops\computer`（Pester/CI 需要，AMSI 会拦截）；
 AweSun/Redis/Baidu/SysCleanPro/Tomcat 服务二进制 ACL 收紧；账户锁定策略 10 次/15 分钟。
 **待用户决定**：UAC 启用（需注销/重启）、BitLocker（需 TPM/恢复密钥）。
 
