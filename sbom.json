@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "435baca146b5a8114c0b54cf76003ebdd94e851c",
-    "generated_at":  "2026-11-08T02:00:45+08:00",
+    "commit":  "308ebe53be9b6482edb895ce9f7ce939eed9aa50",
+    "generated_at":  "2026-11-08T02:02:34+08:00",
     "algorithm":  "SHA256",
-    "file_count":  271,
+    "file_count":  278,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -903,6 +903,26 @@
                       "sha256":  "47D36EA4715506311727ACC7057CF41839EBAE7A7E3ED3BC1ACB2266171BC022"
                   },
                   {
+                      "path":  "docs/video-src/build-video.ps1",
+                      "size":  7660,
+                      "sha256":  "8C039E319B404D7FA15D93FDC4EE20ADE2729B07A630C450ABE708F2AD6B9A07"
+                  },
+                  {
+                      "path":  "docs/video-src/gen-scenes.py",
+                      "size":  25411,
+                      "sha256":  "4D23CD41E3E9D0C477BB9BF700E129CB426CC33CD378FCE610338A393B28C2DA"
+                  },
+                  {
+                      "path":  "docs/video-src/img-r16-table.png",
+                      "size":  362442,
+                      "sha256":  "07D5D7012F1AABD21F1ED462F1EBB17CB85BA8DD1F25EB87DF69953E4EA6A583"
+                  },
+                  {
+                      "path":  "docs/video-src/narration-v1.json",
+                      "size":  3979,
+                      "sha256":  "9E1EA5A417F488D51886B4F8C222F61A6EDB2FEB78A368C8C66426E4D9EE1726"
+                  },
+                  {
                       "path":  "docs/video-src/narration.md",
                       "size":  415,
                       "sha256":  "83C64A078F6E8B88CE67F5B21B46C29788273A42E6AEC97D6A8A466407662D6E"
@@ -916,6 +936,11 @@
                       "path":  "docs/video-src/s10.html",
                       "size":  6857,
                       "sha256":  "8B8FFEFBF4C62C5C0204A0CAFE98939E4C3D1D314CA3D06896B699D8393F3FA6"
+                  },
+                  {
+                      "path":  "docs/video-src/s11.html",
+                      "size":  7188,
+                      "sha256":  "65A35675BE9E03BDE7E99BF295E980151E6376FA2D2CD3F0309821C041C6EBF1"
                   },
                   {
                       "path":  "docs/video-src/s12.html",
@@ -971,6 +996,16 @@
                       "path":  "docs/video-src/s9.html",
                       "size":  7193,
                       "sha256":  "C6F4DAEA471FAB9316658F952F9771B91097D52DF9F4A20454B741D282FF569C"
+                  },
+                  {
+                      "path":  "docs/video-src/介绍视频-v1-旁白.md",
+                      "size":  6956,
+                      "sha256":  "93E69AA3E53C080DF97A3B9A3594A6D5B68CD4577156A9936D457CE7AE184943"
+                  },
+                  {
+                      "path":  "docs/video-src/介绍视频-v1-构建.md",
+                      "size":  9477,
+                      "sha256":  "42210653C59F2EF0493A279F4FA3B08EBB96561945E2044BF339DF1E02F35529"
                   },
                   {
                       "path":  "docs/使用指南.md",
