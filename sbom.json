@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "0350dab1a9dc428882311b907d1dd82c1a06e9b3",
-    "generated_at":  "2026-11-07T23:26:57+08:00",
+    "commit":  "490b476105d18e88dba4cb79498c6cd3b90b0b7d",
+    "generated_at":  "2026-11-07T23:31:26+08:00",
     "algorithm":  "SHA256",
     "file_count":  256,
     "excluded":  [
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  24659,
-                      "sha256":  "F0F2545493509B8DE08F69A422914FC238FCFB1934C852A4F1EB47062A3483B0"
+                      "size":  24685,
+                      "sha256":  "B997A45C347DAE3D81C4EBCE3366A024EE609006AFC20F6F0E1FCE7D43BA63C4"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  20504,
-                      "sha256":  "B9E057DACE02C12AAA2AA45813E24D47697E40BA4DEA649FC8AC751F9A0224FE"
+                      "sha256":  "96D3A25609AA98675A336BE718C75F42654F15C598A2D1683AB65F89AE600DC0"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -509,8 +509,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  16565,
-                      "sha256":  "8C8615B0E5D42DBB8FEDABE94AC5B6698DB6E5AE96C167495D133B904F495BDA"
+                      "size":  16604,
+                      "sha256":  "17707967FC673B00774B32B4E46913B36C5834266F4B203D4E37577DEF8EBE87"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -944,8 +944,8 @@
                   },
                   {
                       "path":  "docs/自身加固基线.md",
-                      "size":  5348,
-                      "sha256":  "3AC064CC411D70FA298932BD65A233AF0ECD534D049662618F9EAD4787EEC305"
+                      "size":  5419,
+                      "sha256":  "0B38D82C438AF487D872E8EF783D542B26E1C36BA446D876E2E15F5BDFB7433D"
                   },
                   {
                       "path":  "docs/跨平台改造方案.md",

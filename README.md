@@ -380,7 +380,7 @@ server/      主机侧部署脚本（可选）
 | 3 | **不承诺对抗 root/管理员**：Sysmon / auditd 可被管理员停用；只保证可审计、可回滚 |
 | 4 | **加白不误杀**：加白需人工执行，每次变更都有 Git 记录，可撤销 |
 | 5 | **AI 协作边界**：危险操作必须人工确认，见 [AI 协作安全边界](docs/AI-协作安全边界.md) |
-| 6 | **自身加固基线（8/10 通过）**：`computer\Test-SelfHardening.ps1` 只读审计 10 项（UAC/ACL/SMB 签名/NTLM/Defender 排除/服务二进制/账户策略/BitLocker…）；`computer\Harden-Self.ps1` 默认干跑、`-Apply` 才修；见 [自身加固基线](docs/自身加固基线.md) |
+| 6 | **自身加固基线（9/10 通过）**：`computer\Test-SelfHardening.ps1` 只读审计 10 项（UAC/ACL/SMB 签名/NTLM/Defender 排除/服务二进制/账户策略/BitLocker…）；`computer\Harden-Self.ps1` 默认干跑、`-Apply` 才修；见 [自身加固基线](docs/自身加固基线.md) |
 
 ---
 

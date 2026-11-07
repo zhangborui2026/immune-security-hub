@@ -268,9 +268,9 @@ macOS/Android/FreeBSD **未真机验证**（适配器与离线测试已就绪）
 **当天修复**：`C:\Ops` 从 Everyone:F 收紧为「管理员/SYSTEM 全控 + Users 只读执行」；
 SMB 强制签名；NTLM 出站限制=1；移除 `G:\` 整盘排除；保留最小例外 `C:\Ops\computer`（Pester/CI 需要，AMSI 会拦截）；
 AweSun/Redis/Baidu/SysCleanPro/Tomcat 服务二进制 ACL 收紧；账户锁定策略 10 次/15 分钟。
-**待用户决定**：UAC 启用（需注销/重启）、BitLocker（需 TPM/恢复密钥）。
+**UAC 已启用**（2026-11-07 23:30 写入注册表，重启后生效）；**BitLocker 待用户决定**（需 TPM/恢复密钥）。
 
-审计结果：**8/10 通过**；新增 9 项 Pester 契约测试。
+审计结果：**9/10 通过**；新增 9 项 Pester 契约测试。
 
 ## 15. 通用版材料（赛事已结束，去赛事化）
 
