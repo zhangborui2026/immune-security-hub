@@ -1,4 +1,4 @@
-# 演示视频旁白稿（v14）
+﻿# 演示视频旁白稿（v14）
 
 > 音色 zh-CN-XiaoxiaoNeural，语速 -3%，后处理 highpass=f=90,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=160。
 > 早期场景（s1–s12）的旁白原文未单独留存，可按对应 HTML 的场景文案重录；s13–s16 与片尾为最近定稿原文。
@@ -17,7 +17,7 @@
 
 ## s9b · DeepSeek 致谢
 
-感谢各位评委的聆听。感谢 DeepSeek，在架构设计、脚本生成和 Git 编排里一路协作。
+感谢观看。感谢 DeepSeek，在架构设计、脚本生成和 Git 编排里一路协作。
 
 ## s15c · 实名鸣谢（片尾）
 

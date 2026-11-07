@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "12c3a03f4007cb2f7f97d8ba76c09774c604cd21",
-    "generated_at":  "2026-11-07T14:21:08+08:00",
+    "commit":  "bed9bef3b28fe24271566ef21dc216d4580bccea",
+    "generated_at":  "2026-11-07T14:33:22+08:00",
     "algorithm":  "SHA256",
-    "file_count":  272,
+    "file_count":  268,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1679,
-                      "sha256":  "6B252B96A23B17A09D5D6DFFC00EA2C3E9682071215F685B49B38A0EAFBFE69F"
+                      "size":  1750,
+                      "sha256":  "3AE639940D61E6DE74A65E1C5B52648EA65C82C2B822D45E0235C2BB7758F740"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -73,24 +73,9 @@
                       "sha256":  "164376CC60BFFD580256E986AFF1381A9C7B2227A35487BE7166317AC2F97972"
                   },
                   {
-                      "path":  "Aegis-Immune-作品介绍.html",
-                      "size":  38433,
-                      "sha256":  "8A1040E2115BA8E00FA7D3D4B6ED023F0AEFA1B9267627823CC3497321A6A8A7"
-                  },
-                  {
-                      "path":  "Aegis-Immune-作品介绍.md",
-                      "size":  6795,
-                      "sha256":  "C83A614ADC6711121C125A290DE1EB619CCE7B7C936C4F316B0E2F14C653D5ED"
-                  },
-                  {
-                      "path":  "Aegis-Immune-答辩演示.pptx",
-                      "size":  927275,
-                      "sha256":  "B8B74DC09BE1CF7C9FEB3DBC4E29238FC5C69367489EA1384971C3FCD3AB4466"
-                  },
-                  {
                       "path":  "CHANGELOG.md",
-                      "size":  23904,
-                      "sha256":  "C1876A151800F23B8A438707C4D2B6354AC0368FEB8E6F2A092DE210FB1A77FC"
+                      "size":  24252,
+                      "sha256":  "8D5E917F24C972F7FA45AEA4AE18ECC6C5ECD768A8A268BDD46F975086CC7357"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -139,13 +124,13 @@
                   },
                   {
                       "path":  "README.en.md",
-                      "size":  5413,
-                      "sha256":  "329D38A3F7833E2C062001636827E8F0D038DCCCED34E2F34252708348BE8876"
+                      "size":  5407,
+                      "sha256":  "5467F093BB0EF4855CBF6A489CA6657F77B5399016B047A082CCF0B90BA9B0B2"
                   },
                   {
                       "path":  "README.md",
-                      "size":  37661,
-                      "sha256":  "7DB94C47EA28071C2A5917F61E60AABE04674BC94AA9D36681481391C595DB7C"
+                      "size":  37687,
+                      "sha256":  "815DFEF1D686908B19436924ABF501CA102AB45649891298F06277698045DD02"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -494,8 +479,8 @@
                   },
                   {
                       "path":  "docs/ARCHITECTURE.md",
-                      "size":  6222,
-                      "sha256":  "DE67E3421281F08B06AE8E89A868E1FD6EF10D56493EEB3AAA9A549A5B7BF3D5"
+                      "size":  6225,
+                      "sha256":  "F3E6A3E771864F8AB7472B92CA532F4E9573E1E5BF995391DA6AF55D217C61B5"
                   },
                   {
                       "path":  "docs/RELEASE-CHECKLIST-v1.4.6.md",
@@ -519,8 +504,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  14145,
-                      "sha256":  "9CBCFD1C236AAB9365DB875C96DB09721B76F106DF89CFDE97DD6C9945D2D99D"
+                      "size":  15449,
+                      "sha256":  "A8CF701D62269F72CF86CBFD579A7E0F0180D6B2097C3F9497ED387B5A883148"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -550,7 +535,7 @@
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
                       "size":  12687,
-                      "sha256":  "E4CEB2C8639CEA8B4DF0AA762EDC509C07FA649A413DDB6324E82798BB8E1E3F"
+                      "sha256":  "D6CC360408EF77687A44C0771179972727017BD47D7516E022319034F7C79DD2"
                   },
                   {
                       "path":  "docs/benchmark.md",
@@ -894,8 +879,8 @@
                   },
                   {
                       "path":  "docs/video-src/narration.md",
-                      "size":  3422,
-                      "sha256":  "F8A25B0217FB17CC28EF8AB105EFB4FFB96A56DA5551FCF2A96AF8C560886F5F"
+                      "size":  3410,
+                      "sha256":  "8783167B58BED7EF02E45E31473F38AB51769CB6449F53408AD0C85FF56638F6"
                   },
                   {
                       "path":  "docs/video-src/s1.html",
@@ -980,7 +965,7 @@
                   {
                       "path":  "docs/使用指南.md",
                       "size":  16447,
-                      "sha256":  "2BE52F1332AF405D8FFFF58E53CA4407C6C5589460CD194A76F9DBB8290F54D0"
+                      "sha256":  "A24346DF7D6AA5AABF904913D9D8FD7C69F961724A597128E953978979D7EA4D"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
@@ -1004,8 +989,8 @@
                   },
                   {
                       "path":  "docs/扩展规则.md",
-                      "size":  3322,
-                      "sha256":  "4A85B23611EE8CD2F450B52C43A93108D3992F61639AAF776203BDC5ABD24C70"
+                      "size":  3331,
+                      "sha256":  "AEE9E67F66DE68169C0EAF207697D601A23412DB681009532DC5CEBCAFE6B081"
                   },
                   {
                       "path":  "docs/最终测试硬化清单.md",
@@ -1023,19 +1008,14 @@
                       "sha256":  "B6E6800825336D7928C91656090A36D00B3EBA83C8C2029A15E52435B2CDD42B"
                   },
                   {
-                      "path":  "docs/赛道拆解-20个入围项目.md",
-                      "size":  5966,
-                      "sha256":  "4CD58AF25ED078DFC0BED38715A68518246D862730BB183764507A52A79DAADA"
-                  },
-                  {
                       "path":  "docs/跨平台改造方案.md",
                       "size":  10459,
                       "sha256":  "4E54716511558B48EF2E751120B416E40E35A29604F9E12D7A62A39D993E75F1"
                   },
                   {
                       "path":  "driver/README.md",
-                      "size":  5796,
-                      "sha256":  "C0F56D52F6A248E4C6F3CC7BC708138209EFC46E1BDAD4D96FB5E1FD62F6B4D5"
+                      "size":  5799,
+                      "sha256":  "8137969839E012E4E96541C9EFD6A86E52948E7496BB85451ACEEE4E8ABE044A"
                   },
                   {
                       "path":  "driver/build.ps1",
@@ -1294,8 +1274,8 @@
                   },
                   {
                       "path":  "tools/Build-Release.ps1",
-                      "size":  7599,
-                      "sha256":  "B8CB8B52ACD9477D1EA84314A16785A5E092051ADAAC2E3A3C6C28FAEAA4534C"
+                      "size":  7672,
+                      "sha256":  "E1C5860C999E8A07A76A0A23CF425733A78E787C63F5D2C4FDA177F35E3C734E"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",
@@ -1354,8 +1334,8 @@
                   },
                   {
                       "path":  "web/README.md",
-                      "size":  5837,
-                      "sha256":  "D98BAFD8A927E4DB96196973C677858029107B9E2811D3766E5AD777D8C99F76"
+                      "size":  5840,
+                      "sha256":  "D2B6EFA14DC6B84BB68C6C325E51DC708698C236FF5D1FD074594A5096D44B9E"
                   },
                   {
                       "path":  "web/assets/aegis-icon.svg",
@@ -1384,8 +1364,8 @@
                   },
                   {
                       "path":  "免疫型安全防御体系设计蓝图.md",
-                      "size":  18205,
-                      "sha256":  "5686BB96D66600C1BFB68225BF32B4CA1BEBB6977B5A9A57AC5199D3D64C1FBA"
+                      "size":  18211,
+                      "sha256":  "BF903B2EE2592DE49B4AB135E42227B26992A6C26C444F5EE5C4ECC148ED3CA2"
                   },
                   {
                       "path":  "免疫型安全防御体系设计蓝图.pdf",

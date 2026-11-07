@@ -89,3 +89,6 @@ INSTALL-REPORT.md
 
 # 给用户的打包产物（不入库）
 dist/
+
+# 视频风格参考（NOBOOK 范例，不入库）
+docs/video-refs/

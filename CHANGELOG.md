@@ -10,6 +10,10 @@
 ### 决策
 - **取消 P4 鸿蒙适配器**：无真机可验证、需求薄、维护成本不对称；实验代码归档到 `D:\Aegis-Archive`，
   跨平台矩阵固定为 Windows/Linux/macOS/Android/FreeBSD。理由与重新评估条件见 `docs/决策记录-不做鸿蒙.md`。
+### 文档
+- **通用版材料**：作品介绍/答辩 PPT → 项目介绍 PDF/PPT（去赛事语境，源在 `docs/项目介绍-通用版.md` + `docs/ppt/build_deck_general.py`）；
+  `docs/赛道拆解…` → `docs/开源项目拆解-20个项目.md`；新增使用指南视频方案（NOBOOK 风格）。旧材料归档 `D:\Aegis-Archive`。
+
 ### 验证
 - **平台验证任务包**：`dist/Aegis-平台验证任务包-v2.zip`（Mac 必做 + Android/FreeBSD 可选），
   含跨平台只读采集脚本 `tools/verify_android.sh`、`tools/verify_freebsd.sh`。

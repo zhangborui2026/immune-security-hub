@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deploy-All.ps1   # 部�
 C:\Ops\web\启动控制台.bat                                                  # 打开 Web 控制台
 ```
 
-想看效果不必装：**作品介绍 PDF**（17 页）· **答辩 PPT**（17 页）· **演示视频 v16**（7 分 06 秒）· **v1.4.5 发布包**。
+想看效果不必装：**项目介绍 PDF**（通用版）· **项目介绍 PPT**（17 页）· **演示视频**（待重制为通用版）· **v1.4.5 发布包**。
 
 
 
@@ -76,17 +76,17 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 > 上面没有一个数字是"声称"——每条都对应一条可执行的命令、一个可打开的文件，或一张来自真实运行时的截图。
 
-## 🎯 赛道定位与评测维度对照
+## 🎯 定位与能力对照
 
 
 **定位**：本项目不是"一组个人脚本"，而是**安全基础设施层**——把"免疫耐受"抽象为统一配置标准（`immune-tolerance.json` + `Load-Immunity.ps1`），把"调度与自愈"抽象为常驻服务（`WatchdogSvc`），并提供统一控制面（Web 控制台）。任何终端防护方案都可以复用这套**标准 + 中枢**，而不必重写白名单逻辑。
 
-| 评分维度（权重） | 本项目证据 | 位置 |
+| 能力维度 | 本项目证据 | 位置 |
 | :--- | :--- | :--- |
-| **技术创新** 30% | 免疫耐受一等公民、Git 即免疫记忆、游击战四阶段、服务级自愈、双沙箱物理隔离 | 作品介绍 第 3、5 章 |
-| **场景落地** 30% | Windows 11 本机 + 阿里云 ECS 真实运行；一键部署（9 文件 + 8 任务）；控制台实时可查 | 第 7、8、10 章 |
-| **开源治理** 20% | Apache-2.0 + CONTRIBUTING / SECURITY / GOVERNANCE / 行为准则 + Issue & PR 模板 + 语义化版本 v1.4.4 + CHANGELOG | 仓库根目录 |
-| **长期发展** 20% | 三步可验证路线：v1.4.5（已发布，含一键安装）→ 策略库与一键体检 → **跨平台分级适配**（[方案](docs/跨平台改造方案.md)） | 第 12 章 |
+| **技术创新** | 免疫耐受一等公民、Git 即免疫记忆、游击战四阶段、服务级自愈、双沙箱物理隔离 | 项目介绍 第 3、5 章 |
+| **场景落地** | Windows 11 本机 + 阿里云 ECS 真实运行；一键部署（9 文件 + 8 任务）；控制台实时可查 | 第 7、8、10 章 |
+| **开源治理** | Apache-2.0 + CONTRIBUTING / SECURITY / GOVERNANCE / 行为准则 + Issue & PR 模板 + 语义化版本 v1.4.4 + CHANGELOG | 仓库根目录 |
+| **长期发展** | 三步可验证路线：v1.4.5（已发布，含一键安装）→ 策略库与一键体检 → **跨平台分级适配**（[方案](docs/跨平台改造方案.md)） | 第 12 章 |
 
 > 说明：以上对照为项目自述，证据均可在仓库中直接验证（脚本、日志、截图、Git 历史）。
 
@@ -247,7 +247,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 
 
 - [**扩展规则指南：3 步加一条检测规则**](./docs/扩展规则.md)
-- [**两个大赛 20 个入围项目拆解 → 本项目的改造清单**](./docs/赛道拆解-20个入围项目.md)　—— 共性规律、已落地改动、待办清单
+- [**开源项目拆解（20 个）→ 本项目的改造清单**](./docs/开源项目拆解-20个项目.md)　—— 共性规律、已落地改动、待办清单（历史分析）
 - [**AGENTS.md：给 AI 智能体的安装与操作说明书**](./AGENTS.md)　—— 任何智能体可据此独立完成部署与验收
 - [**Android 适配说明（Tier 3，ADB 旁路）**](./docs/platforms/android.md)
 - [**Windows 端到端（E2E）真机验证：真实 Sysmon→规则→干跑→AI-CAP 回执**](./docs/platforms/windows-e2e.md)
@@ -462,7 +462,7 @@ tests\Run-Tests.ps1 -Detailed
 | :--- | :--- | :--- |
 | 视频场景源（16 个 HTML） | ✅ | `docs/video-src/s*.html` |
 | 视频旁白稿 + 构建手册 | ✅ | `docs/video-src/narration.md` / `build-notes.md` |
-| 作品介绍源（HTML/MD） | ✅ | 仓库根目录 |
+| 项目介绍源（MD，见 docs/项目介绍-通用版.md） | ✅ | 仓库根目录 |
 | 视频成片 / 片段 / 渲染图 / TTS 音频 | ❌ | 本地 `docs/video/`（可再生） |
 | PDF / PPTX 成品 | ❌ | 随发布包分发（可重建） |
 
@@ -573,7 +573,7 @@ tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
 | **测试体系** | 16 项内置自测 + **118 项 Pester**（规则 35 + 单元 27 + 加固回归 12 + 生产纯函数 44） · `docs/TESTING.md`（含规则↔用例映射与未覆盖清单） |
 | **CI 流水线** | `.github/workflows/ci.yml`（GitHub Actions）· `.workflow/ci.yml`（Gitee Go）· **本地 CI 执行器** `tools/Run-Local-CI.ps1`，报告见 [docs/ci/ci-report-latest.md](docs/ci/ci-report-latest.md) |
 | **静态检查** | `PSScriptAnalyzerSettings.psd1` · 全脚本语法门禁 |
-| **源与成品分离** | 视频/PDF **源文件入库**（`docs/video-src/`、`作品介绍.html/.md`），成品（mp4/pdf/pptx）不入库——可从源一键重建，避免"删了就没了" |
+| **源与成品分离** | 视频/PDF **源文件入库**（`docs/video-src/`、`docs/项目介绍-通用版.md`），成品（mp4/pdf/pptx）不入库——可从源一键重建，避免"删了就没了" |
 | **供应链完整性** | `sbom.json`（130 文件 SHA-256）· `tools/New-Sbom.ps1 -Mode Verify` |
 | **架构与流程** | `docs/ARCHITECTURE.md` · `docs/RELEASE-PROCESS.md`（10 步发布清单）· `docs/ROADMAP.md` |
 | **规范** | `.editorconfig`（PS1 强制 BOM）· `.gitattributes`（换行/二进制策略） |
@@ -588,7 +588,7 @@ tools\New-Sbom.ps1 -Mode Verify   # 校验：任何篡改/缺失即非零退出
 
 ![视频片尾鸣谢卡](docs/images/video-thanks-card.png)
 
-> 上图为演示视频 v16 片尾的鸣谢卡（5:18–5:45）。文字版见 `README`、`作品介绍 PDF` 与 `答辩 PPT` 结语页。
+> 上图为演示视频片尾的鸣谢卡（5:18–5:45）。文字版见 `README`、`项目介绍 PDF` 与 `项目介绍 PPT` 结语页。
 
 ## 📄 License
 

@@ -6,7 +6,7 @@
     步骤：
       1) 从 CHANGELOG 读取版本号
       2) 用 git archive 导出该提交的源码树（不含 .git）
-      3) 追加：使用指南 PDF、作品介绍 PDF、设计蓝图 PDF、PRR PDF、答辩 PPT
+      3) 追加：使用指南 PDF（比赛材料不入包：项目介绍/设计蓝图/PRR/PPT）
       4) 追加：发行说明、SHA256SUMS、MANIFEST
       5) 打 zip，输出大小与 SHA256
     不修改仓库内容，只写 _releases/。
@@ -71,6 +71,7 @@ Write-Host ('        源码文件数：' + (@(Get-ChildItem $stage -Recurse -Fil
 
 # ---------- 排除：竞赛/评审材料（git archive 会把已入库的它们带进来）----------
 $excludeFromPackage = @(
+    'Aegis-Immune-项目介绍.pdf', 'Aegis-Immune-项目介绍.pptx',
     'Aegis-Immune-作品介绍.pdf', 'Aegis-Immune-作品介绍.html', 'Aegis-Immune-作品介绍.md',
     'Aegis-Immune-答辩演示.pptx',
     '免疫型安全防御体系设计蓝图.pdf', '免疫型安全防御体系设计蓝图.docx',
@@ -93,10 +94,10 @@ $docs = @(
 # 竞赛/评审材料：不面向最终用户，默认不打进发布包（需要时加 -IncludeContestDocs）
 if ($IncludeContestDocs) {
     $docs += @(
-        @{ Source = (Join-Path $root 'Aegis-Immune-作品介绍.pdf');       Target = 'Aegis-Immune-作品介绍.pdf' },
+        @{ Source = (Join-Path $root 'Aegis-Immune-项目介绍.pdf');       Target = 'Aegis-Immune-项目介绍.pdf' },
         @{ Source = (Join-Path $root '免疫型安全防御体系设计蓝图.pdf');  Target = '免疫型安全防御体系设计蓝图.pdf' },
         @{ Source = (Join-Path $root 'Production-Readiness-Review.pdf'); Target = 'Production-Readiness-Review.pdf' },
-        @{ Source = (Join-Path $root 'Aegis-Immune-答辩演示.pptx');      Target = 'Aegis-Immune-答辩演示.pptx' },
+        @{ Source = (Join-Path $root 'Aegis-Immune-项目介绍.pptx');      Target = 'Aegis-Immune-项目介绍.pptx' },
         @{ Source = (Join-Path $root 'docs\赛道拆解-20个入围项目.md');   Target = 'docs\赛道拆解-20个入围项目.md' }
     )
 }

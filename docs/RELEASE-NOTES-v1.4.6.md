@@ -252,3 +252,20 @@ macOS/Android/FreeBSD **未真机验证**（适配器与离线测试已就绪）
 | 下一版（v1.4.7） | 收录 macOS/Android 真机验证结果 |
 
 > 因此 **v1.4.6 的 macOS/Android 平台状态如实标注为"未验证（结果待周五处理）"**，不提前写"已验证"。
+
+---
+
+## 15. 通用版材料（赛事已结束，去赛事化）
+
+| 旧（赛事期） | 新（通用版） |
+| :--- | :--- |
+| `Aegis-Immune-作品介绍.pdf`（17 页） | **`Aegis-Immune-项目介绍.pdf`**（`docs/项目介绍-通用版.md` 生成） |
+| `Aegis-Immune-答辩演示.pptx` | **`Aegis-Immune-项目介绍.pptx`**（`docs/ppt/build_deck_general.py` 生成） |
+| `Aegis-Immune-演示视频-v16.mp4`（7:06，答辩版） | 保留为历史；**通用版使用指南视频**方案见 `docs/video-src/使用指南视频-方案.md`（借鉴 NOBOOK 风格，8–9 分钟） |
+| `docs/赛道拆解-20个入围项目.md` | 重命名为 `docs/开源项目拆解-20个项目.md`（去赛事命名，内容保留） |
+| `docs/Aegis-Immune-演示视频脚本.md` | 归档到 `D:\Aegis-Archive\20261107\contest-assets\` |
+
+- 旧赛事材料**未删除**，归档在 `D:\Aegis-Archive\20261107\contest-assets\`（可随时取回）。
+- 面向用户的文档（README / 使用指南 / 架构 / 平台文档）已去掉"大赛/评审/答辩/赛道"等赛事语境；
+  **历史发布说明（v1.4.0–v1.4.5）与 CHANGELOG 保留原文**（历史记录不改写）。
+- 发布包排除清单同步更新：项目介绍 PDF/PPT 不入包（与旧规则一致：用户只需要《使用指南》）。

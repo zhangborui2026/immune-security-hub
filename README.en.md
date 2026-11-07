@@ -1,4 +1,4 @@
-# Aegis-Immune
+﻿# Aegis-Immune
 
 **Dual-Sandbox Immune Security Hub (ISH)** — a personal, verifiable, self-healing security baseline for Windows.
 
@@ -85,7 +85,7 @@ C:\Ops\web\启动控制台.bat                                                  
 - [Production Readiness Review](Production-Readiness-Review.md) — boundaries and gaps, stated plainly
 - [Red team: how I can be broken](docs/Threat-Model-APT-红队推演.md) — 5 attack paths
 - [AI action governance (AI-CAP)](docs/AI-CAP-v1.0.md) — 7 action classes, hash-chained receipts
-- [Competitive teardown of 20 finalist projects](docs/赛道拆解-20个入围项目.md) — what we learned and changed
+- [Teardown of 20 open-source projects](docs/开源项目拆解-20个项目.md) — what we learned and changed
 
 ## License
 
