@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "b7f2437d04ea6e87f705f4b5565655766e3e8efe",
-    "generated_at":  "2026-11-07T12:00:47+08:00",
+    "commit":  "d7b23da2666fb78eb2615afaf12eabc704754804",
+    "generated_at":  "2026-11-07T12:03:52+08:00",
     "algorithm":  "SHA256",
-    "file_count":  246,
+    "file_count":  260,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -683,6 +683,71 @@
                       "sha256":  "F2943652AE7D9E75E00E7F2E8C9144DC3B11D522FAF9A85A78359759404DD9A7"
                   },
                   {
+                      "path":  "docs/platforms/linux-e2e-evidence/auditctl-after.txt",
+                      "size":  55,
+                      "sha256":  "A2C761E63964A5CBDB14BBC97F14C038EEBB031BD755D5C8724BFDC873DBAF59"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/auditctl-before.txt",
+                      "size":  55,
+                      "sha256":  "A2C761E63964A5CBDB14BBC97F14C038EEBB031BD755D5C8724BFDC873DBAF59"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/e2e-result.json",
+                      "size":  4278,
+                      "sha256":  "F51339EEDD0BDECDCFE706CB0DDF557F9657750022B34153836F85C26B7238B5"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/e2e_verify.py",
+                      "size":  11498,
+                      "sha256":  "C71564FA817EF2447F8275A63ADC3B4595B00B018D6F8E24F790D7C5588B352D"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/key-conflict-check.txt",
+                      "size":  1261,
+                      "sha256":  "C2F015559E90D5587C6F19BA133E856834E62993F1E4B18664F3529F74584356"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/manifest.txt",
+                      "size":  2046,
+                      "sha256":  "0F17A28C9A69EE757344CB9107975B02F762495A28B9BA2E601FDD388BFAE1E2"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/post-run-check.txt",
+                      "size":  1339,
+                      "sha256":  "5F3018CF16B2A339628D0CC6A0745013FBEA590FDC5C28A73BA8E4E99326EB26"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/receipts.jsonl",
+                      "size":  842,
+                      "sha256":  "1704C16E05252F2FFF9A9FB39036C249DD547967D121F07549F4BF79D64766AC"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/receipts.tampered.jsonl",
+                      "size":  854,
+                      "sha256":  "D99EEB8805579A5F333FA8FB48603A59EE98658FF1AFB25E40DD179CB4F6D851"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/rule-add.txt",
+                      "size":  0,
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/sample-events-excerpt.txt",
+                      "size":  2074,
+                      "sha256":  "52F34BDEFEF4F21DA12E8DCCB077FE8A96828DEE506A12FCB50FEFFCFB2DFF72"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e-evidence/summary.txt",
+                      "size":  4269,
+                      "sha256":  "BA08A357E5469788EF6C7DC320534673FD8BCD887645D3F76CC35FE8897D1EDD"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-e2e.md",
+                      "size":  16452,
+                      "sha256":  "2BEEA58999AB3B83411931DD970CD8979C660AE74272DBD97932E9DB64B709DD"
+                  },
+                  {
                       "path":  "docs/platforms/linux-soak-24h.md",
                       "size":  8462,
                       "sha256":  "1716D30B5308B7DF53402C044AC20B9B67D424C8C9CBBA3BD6D4332BD28A62A0"
@@ -1086,6 +1151,11 @@
                       "path":  "tests/Immunity.Tests.ps1",
                       "size":  7916,
                       "sha256":  "F84250B6AE9A032AD87EBC57CC362CF57844FEC682920326E9A609DA62AFA125"
+                  },
+                  {
+                      "path":  "tests/Integrity.Tests.ps1",
+                      "size":  5080,
+                      "sha256":  "4A5DB176A38E0AC8A0ABE5692647409F73DC7D675A82D5A33E76351D9AB74F8D"
                   },
                   {
                       "path":  "tests/Production.Tests.ps1",

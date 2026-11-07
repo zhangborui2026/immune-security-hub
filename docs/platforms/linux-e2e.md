@@ -1,6 +1,6 @@
-﻿# Linux 端到端（E2E）真机验证
+# Linux 端到端（E2E）真机验证
 
-> 2026-11-07 11:58（Asia/Shanghai）在阿里云 ECS 真机上完成：Ubuntu 22.04.5 LTS /
+> 2026-11-07 11:59（Asia/Shanghai）在阿里云 ECS 真机上完成：Ubuntu 22.04.5 LTS /
 > kernel 5.15.0-164 / x86_64 / auditd 3.0.7 / Python 3.10.12。
 >
 > 目标：把 Linux 链路最后两环补上，形成 **auditd 采集 → core 规则命中 → 干跑动作
@@ -51,7 +51,7 @@
 
 | 环节 | 实测结果 |
 | :--- | :--- |
-| 运行时间 | 2026-11-07T11:58:59+08:00 → 11:59:05+08:00（约 6 秒） |
+| 运行时间 | 2026-11-07T11:59:31+08:00 → 11:59:36+08:00（约 5 秒） |
 | 主机 / 系统 | `iZbp1f6lvwq2ousunwqpmdZ` / Ubuntu 22.04.5 LTS / kernel 5.15.0-164 / x86_64 |
 | 审计规则 | `-a always,exit -F arch=b64 -S execveat -k aegis_e2e`（运行前 aegis_e2e 规则数 0） |
 | 触发命令 | `execveat(322)` → `/bin/sh -c 'curl -s --connect-timeout 1 --max-time 1 http://127.0.0.1:1/x.sh \| sh'`，退出码 0 |
@@ -61,12 +61,12 @@
 | R3 命中命令行 | `/bin/sh -c 'curl -s --connect-timeout 1 --max-time 1 http://127.0.0.1:1/x.sh \| sh'` |
 | 干跑动作 | `action=restart_service`，`dry_run=True`，`commands=["systemctl restart aegis-e2e.service"]` |
 | 状态前后 | `systemctl is-active aegis-e2e.service`：**inactive → inactive**（Python 紧贴 `act()` 与 bash 全程各测一次，均未变） |
-| 回执哈希 | `sha256:a68657b0b424ccf97b40c2602727e79fb1b672d0bfbffe55d6b6ed25cd544ccd` |
+| 回执哈希 | `sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5` |
 | 回执前链 | `sha256:000…000`（首条，genesis） |
 | 链校验 | `ok=True`，`total=1`，`failures=[]`；`python3 -m core.cli verify-receipts` 退出码 **0** |
-| 篡改检测 | 副本改 `outcome`/`evidence` 后：`ok=False`，1 处 `hash mismatch`；CLI 退出码 **1**；重算哈希 `sha256:155cc576242fd3bafc9798e7bc91a802fe9ed12d00295f18ebb490364c45a317845` |
+| 篡改检测 | 副本改 `outcome`/`evidence` 后：`ok=False`，1 处 `hash mismatch`；CLI 退出码 **1**；重算哈希 `sha256:12c21b3cbfebcc094edc3e2fd6ce2b44cad81f1aead14acf9c00cbf273fa9b08` |
 | 清理 | `aegis_e2e` 残留规则 **0**；临时 unit 文件/列表均无；`auditctl -l` 只剩 `aegis_soak` |
-| soak 影响 | 规则 **1 → 1**；PID **123808** 仍存活（含子进程 123888/123889）；CSV 仍在推进（11:59:05 样本 37,500s 附近） |
+| soak 影响 | 规则 **1 → 1**；PID **123808** 仍存活（含子进程 123888/123889）；CSV 仍在推进（11:59:37 样本 38,370s） |
 | auditd | 运行前后均 **active**，`enabled 1`，`lost 0` / `backlog 0` |
 
 对应证据：[summary.txt](linux-e2e-evidence/summary.txt) ·
@@ -158,7 +158,7 @@ outcome/evidence` 等），关键字段：
 {
   "cap_version": "1.0",
   "receipt_id": "cap-20261107-0001",
-  "ts": "2026-11-07T11:59:05+08:00",
+  "ts": "2026-11-07T11:59:35+08:00",
   "actor": "aegis-ops",
   "agent": "deepseek-dsh",
   "action_class": "AC-3",
@@ -169,7 +169,7 @@ outcome/evidence` 等），关键字段：
   "outcome": "aborted",
   "evidence": "linux-e2e: sample=sample-events.log lines=15 events=2 types=network_connect:1,process_create:1 alerts=1 rules=R3:1 R3_trigger=1 trigger_syscall=322 dry_run=true commands=[systemctl restart aegis-e2e.service] state=inactive->inactive",
   "prev_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
-  "hash": "sha256:a68657b0b424ccf97b40c2602727e79fb1b672d0bfbffe55d6b6ed25cd544ccd"
+  "hash": "sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5"
 }
 ```
 
@@ -184,8 +184,8 @@ outcome/evidence` 等），关键字段：
 ```text
 ✗ 校验失败：1 条回执，1 处问题
   #1 hash mismatch
-expected   = sha256:a68657b0b424ccf97b40c2602727e79fb1b672d0bfbffe55d6b6ed25cd544ccd
-calculated = sha256:155cc576242fd3bafc9798e7bc91a802fe9ed12d00295f18ebb490364c45a317845
+expected   = sha256:f5c2a2c16b26035331280f7872874630e2732d397ad941a620fc939d314fa7c5
+calculated = sha256:12c21b3cbfebcc094edc3e2fd6ce2b44cad81f1aead14acf9c00cbf273fa9b08
 ```
 
 CLI 退出码 1，`core.receipts.verify_chain` 返回 `ok=False`。
@@ -213,7 +213,7 @@ active
 123808 bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24
 ```
 
-`ausearch -k aegis_e2e` 在清理后仍能检索到 4 条历史 SYSCALL 记录，那是运行期间
+`ausearch -k aegis_e2e` 在清理后仍能检索到 8 条历史 SYSCALL 记录，那是运行期间
 `auditctl` 加规则产生的 `CONFIG_CHANGE` 事件（审计日志只追加、不删除），不代表规则
 仍存在；权威判据是 `auditctl -l` 的规则计数为 0。
 

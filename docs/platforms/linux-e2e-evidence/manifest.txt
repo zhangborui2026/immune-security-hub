@@ -1,20 +1,28 @@
 # Linux E2E evidence manifest
 
-generated_at = 2026-11-07T11:59:39+0800
+generated_at = 2026-11-07T12:01:47.4295296+08:00
 source_host  = iZbp1f6lvwq2ousunwqpmdZ (Ubuntu 22.04.5 LTS, x86_64)
-source_dir   = /tmp/aegis-e2e-out2
-script       = tools/e2e_linux.sh
+source_dir   = /tmp/aegis-e2e-out
+run_window   = 2026-11-07T11:59:31+08:00 .. 2026-11-07T11:59:36+08:00
+script       = tools/e2e_linux.sh  sha256:70fbb7facce7e087838098bb7d6233d01457e7bb1a9a1e5c905395c8de0f7199
 
-All files are raw text artifacts produced by the real-machine run (2026-11-07 11:58:59 → 11:59:05 +08:00).
+All files are raw text artifacts produced by the real-machine run, copied from the server.
+key-conflict-check.txt is a supplementary diagnostic captured on the same host.
 
-name                            bytes  sha256
-auditctl-after.txt                 55  sha256:a2c761e63964a5cbdb14bbc97f14c038eebb031bd755d5c8724bfdc873dbaf59
-auditctl-before.txt                55  sha256:a2c761e63964a5cbdb14bbc97f14c038eebb031bd755d5c8724bfdc873dbaf59
-e2e-result.json                  4281  sha256:30ed957382dfa2607711787369d49aeea039acbe49c95f72f0427e06cfa037cf
-e2e_verify.py                   11443  sha256:ce1cbe7bd03ab797601e3c08dc587d050941e91bb54e934bd514c87889dc163a
-receipts.jsonl                    842  sha256:9ea46c5fa9d4c13c21e08652de5eeba9ced8f82d02f5af7a28becd14841ea658
-receipts.tampered.jsonl           854  sha256:9eb4169629ac8be2d7072adcba75f448f9d810f1abcbaedf032e478777652920
-rule-add.txt                        0  sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
-sample-events-excerpt.txt        2074  sha256:360aceed9cc31cb3a7323cbcadc599874d131a48b5c54a0ea82538d6fd7f4269
-sample-events.log                2074  sha256:360aceed9cc31cb3a7323cbcadc599874d131a48b5c54a0ea82538d6fd7f4269
-summary.txt                      4273  sha256:6c360ea0ee2ff6f9db58516ab21dda438767e7f70589d4ee12c30c8c6bfea80e
+name                          bytes  sha256
+auditctl-after.txt                55  sha256:a2c761e63964a5cbdb14bbc97f14c038eebb031bd755d5c8724bfdc873dbaf59
+auditctl-before.txt               55  sha256:a2c761e63964a5cbdb14bbc97f14c038eebb031bd755d5c8724bfdc873dbaf59
+e2e_verify.py                  11498  sha256:c71564fa817ef2447f8275a63adc3b4595b00b018d6f8e24f790d7c5588b352d
+e2e-result.json                 4278  sha256:f51339eedd0bdecdcfe706cb0ddf557f9657750022b34153836f85c26b7238b5
+key-conflict-check.txt          1261  sha256:c2f015559e90d5587c6f19ba133e856834e62993f1e4b18664f3529f74584356
+post-run-check.txt              1339  sha256:5f3018cf16b2a339628d0cc6a0745013fbea590fdc5c28a73ba8e4e99326eb26
+receipts.jsonl                   842  sha256:1704c16e05252f2fff9a9fb39036c249dd547967d121f07549f4bf79d64766ac
+receipts.tampered.jsonl          854  sha256:d99eeb8805579a5f333fa8fb48603a59ee98658ff1afb25e40dd179cb4f6d851
+rule-add.txt                       0  sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+run.log                         6295  sha256:347bd80e31dacf0a96fe3008bc06826e40a91b1fe71c475fb884bf153417a083
+sample-events.log               2074  sha256:52f34bdefef4f21da12e8dccb077fe8a96828dee506a12fcb50feffcfb2dff72
+sample-events-excerpt.txt       2074  sha256:52f34bdefef4f21da12e8dccb077fe8a96828dee506a12fcb50feffcfb2dff72
+summary.txt                     4269  sha256:ba08a357e5469788ef6c7dc320534673fd8bcd887645d3f76cc35fe8897d1edd
+
+total_bytes = 34894
+total_kib   = 34.1
