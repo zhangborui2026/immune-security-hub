@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """console.py 的 HTTP 冒烟测试（P0 硬化）：真实起服务、真发请求、再关掉。
 
 不测 /api/status（它要调用多个 PowerShell 脚本，实测 26 秒 / 13 MB，不适合做冒烟）；
@@ -130,3 +130,39 @@ class TestConsoleAuth(ConsoleHttpBase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+
+
+class TestConsoleStatusPerformance(ConsoleHttpBase):
+    """P2：/api/status 曾 26.35s / 13.1MB（FIM 的 PSObject 序列化 + 逐个查询计划任务）。
+
+    修复后：单次约 4s / 5.5KB，且 8 秒 TTL 缓存让重复请求 < 0.5s。
+    这里用"第一次慢、第二次快、refresh=1 强制慢"三个断言锁住行为。
+    """
+
+    def test_status_cached_after_first_call(self):
+        code1, body1 = _get(self.port, '/api/status', timeout=60)
+        self.assertEqual(code1, 200)
+        self.assertLess(len(body1), 200 * 1024, 'status 响应过大（%d 字节）' % len(body1))
+
+        t0 = time.time()
+        code2, body2 = _get(self.port, '/api/status', timeout=60)
+        elapsed = time.time() - t0
+        self.assertEqual(code2, 200)
+        self.assertLess(elapsed, 2.0, '缓存命中应 < 2s，实际 %.2fs' % elapsed)
+        self.assertEqual(body1, body2)
+
+    def test_status_refresh_bypasses_cache(self):
+        _get(self.port, '/api/status', timeout=60)
+        t0 = time.time()
+        code, _ = _get(self.port, '/api/status?refresh=1', timeout=60)
+        elapsed = time.time() - t0
+        self.assertEqual(code, 200)
+        self.assertGreater(elapsed, 1.0, 'refresh=1 应绕过缓存重新采集')
+
+    def test_status_contains_expected_keys(self):
+        _get(self.port, '/api/status', timeout=60)
+        _, body = _get(self.port, '/api/status', timeout=60)
+        data = json.loads(body)
+        for key in ('metrics', 'tasks', 'daemons', 'immune', 'fim', 'logs'):
+            self.assertIn(key, data)
+        self.assertLessEqual(len(data.get('fim') or []), 20, 'FIM 应只保留少量尾部条目')

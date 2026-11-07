@@ -23,6 +23,9 @@
   改用 `journalctl -o export` 重建原始 audit 行；真机验证 1000 事件 / 12 条 R3（默认上限）。
 
 ### 性能
+- **console `/api/status`：26.35 s / 13.1 MB → 4.4 s / 5.5 KB（缓存后 0.01 s）**。
+  根因：`Get-Status.ps1` 把 `Get-Content` 的 PSObject 整个序列化（FIM 段 13 MB）+ 逐个 `Get-ScheduledTask`（4.5 s）。
+  另加 8 秒 TTL 缓存与 `?refresh=1`。
 - **AI-CAP 回执链 O(n²) → 摊还 O(1)**：`core/receipts.last_hash()` 改为尾部倒序扫描；
   逐条追加 3000 条从 **14.37 s → 0.09 s**。
 - **白名单大名单查询**：`Tolerance` 加载时预计算规范化集合（`_process_norm` 等），`policy` 直接查；

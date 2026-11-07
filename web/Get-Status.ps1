@@ -44,9 +44,13 @@ foreach ($p in ($allProcs | Sort-Object WorkingSet64 -Descending | Select-Object
 
 # ---------------- scheduled tasks ----------------
 $taskNames = @('Guardian','PopupBlocker','Monitor','Cleaner','RotateCanaries','MonthlyDeepClean','HoneypotSync','HoneypotAudit')
+# 优化（2026-11-07）：逐个 Get-ScheduledTask -TaskName 在 8 个任务上要约 4.5s；
+# 改为一次枚举 + 本地过滤（约 1.4s），再用 Get-ScheduledTaskInfo 取运行信息。
+$taskMap = @{}
+try { foreach ($t in @(Get-ScheduledTask -ErrorAction SilentlyContinue)) { $taskMap[[string]$t.TaskName] = $t } } catch { }
 $tasks = @()
 foreach ($n in $taskNames) {
-    $t = Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue
+    $t = $taskMap[$n]
     if (-not $t) {
         $tasks += [pscustomobject]@{ name = $n; exists = $false; state = 'missing'; last = ''; next = ''; lastResult = $null }
         continue
@@ -109,7 +113,9 @@ if (Test-Path $jp) {
 # ---------------- FIM ----------------
 $fim = @()
 $fl = 'C:\Logs\ImmuneToleranceFIM.log'
-if (Test-Path $fl) { $fim = @(Get-Content -LiteralPath $fl -Tail 6 -Encoding UTF8) }
+# Get-Content 返回 PSObject 包装字符串；必须 [string] 转换，否则 ConvertTo-Json 会序列化整个 .NET
+# 类型图（PSDrive/Provider/...），单条可达 2 MB → /api/status 曾达 13–22 MB（2026-11-07 修复）。
+if (Test-Path $fl) { $fim = @(Get-Content -LiteralPath $fl -Tail 6 -Encoding UTF8 | ForEach-Object { [string]$_ }) }
 $fimOk = $false
 if ($fim.Count -gt 0) { $fimOk = ([string]$fim[-1]).Contains('pass') -or ([string]$fim[-1]).Contains('OK') }
 

@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "d7b23da2666fb78eb2615afaf12eabc704754804",
-    "generated_at":  "2026-11-07T12:03:52+08:00",
+    "commit":  "013cdbb7226e1349b1c705a30fea388867849a5b",
+    "generated_at":  "2026-11-07T12:12:00+08:00",
     "algorithm":  "SHA256",
     "file_count":  260,
     "excluded":  [
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  23103,
-                      "sha256":  "172833AB0C99F90E3E9D6C39CAD0FE9B68AF710E05A79FEEDA6B3C6DD67C0B37"
+                      "size":  23376,
+                      "sha256":  "69A9E24AD0A4308EC7A5664BDAF3EF9C7A2E87F5B53012DF2E9107FEC585DFCA"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  36934,
-                      "sha256":  "E6268BD107121654E434D23462B80CE9D954C864483AD46B5D2B4C10EC6AF50D"
+                      "size":  36935,
+                      "sha256":  "C2376BCC1FAE6A2136F0DFD1EE4256784BEB2C2CE6BFF89A238E0178B59832E2"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -534,8 +534,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10770,
-                      "sha256":  "B911E0E4D7C92CC4D26DE521E99B5C7B43491A81F1B0E5CD77F0488A5B6173C3"
+                      "size":  10774,
+                      "sha256":  "2B63CE7C0058558AEFF3F0C8FDAE32FD0ECC9364D62CC2EEE1A1183CF5D09C9A"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -825,7 +825,7 @@
                   {
                       "path":  "docs/platforms/parity.md",
                       "size":  4938,
-                      "sha256":  "7C66C6F72F0FBC65A2DA231A5F7BC9E015A381880E23051850A6690E2B91C6B6"
+                      "sha256":  "3377783BFE6821997FF6718C120A74E4B92C44CE7B732137E03B841ECCD967B1"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
@@ -959,8 +959,8 @@
                   },
                   {
                       "path":  "docs/最终测试硬化清单.md",
-                      "size":  9432,
-                      "sha256":  "B2987D0F0F3D956D0D3993623B1DE49ECAB087194F81A2C756FF8B2AD10831EA"
+                      "size":  10545,
+                      "sha256":  "FA5BFD56A55B890D5D739FABBA2A9F7AACDAB6CA5F6CF5505185EA2045328F01"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-回复.md",
@@ -1219,8 +1219,8 @@
                   },
                   {
                       "path":  "tests/test_console_http.py",
-                      "size":  4280,
-                      "sha256":  "9867C29C26EA048E803766B5B096230AABAA28F6236092EDFD1DEDFACAD062E6"
+                      "size":  5933,
+                      "sha256":  "EA7D14E5CA41C3049604EA70BFBBFAF1203C96FD8F2BD3A3502F930A010A8190"
                   },
                   {
                       "path":  "tests/test_core.py",
@@ -1289,8 +1289,8 @@
                   },
                   {
                       "path":  "web/Get-Status.ps1",
-                      "size":  7843,
-                      "sha256":  "6D0CDD680D232027DE2616DE11DBF32412253E5D247F50DF9E187AB3B2EDD4E1"
+                      "size":  8398,
+                      "sha256":  "3874EC2D2AFEADF80B78F435F65990BB5B21379408590A78F9434D7A88D74172"
                   },
                   {
                       "path":  "web/README.md",
@@ -1309,8 +1309,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  40032,
-                      "sha256":  "CA692AF7F95619F69FD9916E38157BA62F4F19F165BE679C008CD8B652954EA3"
+                      "size":  41466,
+                      "sha256":  "6E8D28A4A3FDBF82F43CEEF86BA5429B5D70B7F3860E563E380C81410D25B91C"
                   },
                   {
                       "path":  "web/启动控制台.bat",

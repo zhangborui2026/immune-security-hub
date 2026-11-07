@@ -94,7 +94,16 @@ def run_ps(args, timeout=240):
 
 
 # ---------------- data ----------------
-def get_status():
+#: /api/status 的短 TTL 缓存：Get-Status.ps1 单次约 4 秒（已从 26 秒优化），
+#: 前端轮询/多标签页不应每次都重启 PowerShell（2026-11-07 性能优化）。
+STATUS_CACHE = {'ts': 0.0, 'data': None}
+STATUS_TTL = 8.0
+
+
+def get_status(force: bool = False):
+    now = time.time()
+    if (not force) and STATUS_CACHE['data'] is not None and (now - STATUS_CACHE['ts']) < STATUS_TTL:
+        return STATUS_CACHE['data']
     out_file = os.path.join(DATA_DIR, '_status.json')
     script = os.path.join(HERE, 'Get-Status.ps1')
     if not os.path.isfile(script):
@@ -104,7 +113,10 @@ def get_status():
         return {'error': 'status failed', 'detail': out[-2000:], 'opsRoot': OPS, 'opsFound': os.path.isdir(OPS)}
     try:
         with open(out_file, 'r', encoding='utf-8') as f:
-            return json.load(f)
+            data = json.load(f)
+        STATUS_CACHE['ts'] = time.time()
+        STATUS_CACHE['data'] = data
+        return data
     except Exception as e:
         return {'error': 'status parse failed', 'detail': str(e)}
 
@@ -750,7 +762,8 @@ class Handler(BaseHTTPRequestHandler):
             ctype = 'image/svg+xml' if name.endswith('.svg') else 'application/octet-stream'
             return self._file(asset_path(name), ctype)
         if path == '/api/status':
-            return self._send(200, json.dumps(get_status(), ensure_ascii=False))
+            force = (qs.get('refresh') or [''])[0] == '1'
+            return self._send(200, json.dumps(get_status(force=force), ensure_ascii=False))
         if path == '/api/metrics':
             return self._send(200, json.dumps(get_metrics(), ensure_ascii=False))
         if path == '/api/processes':
