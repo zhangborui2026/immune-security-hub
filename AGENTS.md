@@ -97,6 +97,9 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | 跨平台检测（标准事件） | `python -m core.cli detect --events ev.jsonl`（退出码 2 = 有告警） |
 | 回执链校验（跨实现） | `python -m core.cli verify-receipts --file docs\AI-CAP-receipts.jsonl` |
 | 本地 CI | `tools\Run-Local-CI.ps1` |
+| 自动查杀决策（只读） | `computer\Auto-Respond.ps1 -DecideOnly -SimulateAlerts <file>` |
+| 查看待确认处置 | `computer\Confirm-Quarantine.ps1 -List` |
+| 读自动查杀日志 | `Get-Content C:\Logs\AutoRespond.jsonl -Tail 20` |
 
 ### 4.2 需要用户确认后执行（会改系统状态）
 
@@ -107,6 +110,9 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | 重启守护进程 | 控制台按钮 / `WatchdogSvc -Restart` | 会短暂中断监控 |
 | 金丝雀轮换 | `computer\Rotate-Canaries.ps1 -Root D:\ -Count 6` | 会在目标盘生成诱饵文件 |
 | 应急响应（演练） | `computer\Guerrilla-Response.ps1 -Phase Retreat -Target <进程> -WhatIf` | **先演练** |
+| 自动查杀：冻结现场 | `computer\Auto-Respond.ps1 -Apply -ContainOnly` | 会挂起进程树；需用户同意 |
+| 自动查杀：执行查杀 | `computer\Confirm-Quarantine.ps1 -Approve <id>` | 隔离文件+杀进程；必须用户确认 |
+| 开启自动查杀 | 写 `computer\auto-respond.local.json`（enabled=true）+ 注册计划任务 | 先向用户说明流程与风险 |
 
 ### 4.3 禁止由智能体自行执行（必须人类明确同意）
 
@@ -118,6 +124,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `Deep-Cleaner.ps1 -Execute` | 会真删文件 |
 | 修改 `SYSTEM`/`SECURITY` 注册表、`bcdedit`、`netsh` 全局策略 | 可能影响启动与联网 |
 | 卸载/停用 Sysmon | 会让检测失明 |
+| `Auto-Respond.ps1 -Apply -AutoKill` | 跳过人工确认直接杀，违反"先询问"设计 |
+| 对系统关键进程（lsass/csrss/winlogon/services/svchost）执行任何处置 | 会造成系统不稳定 |
 
 > 判定原则：**只读随意；改系统先预览；不可逆必须先问人。**
 
@@ -161,6 +169,10 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `computer/Load-Immunity.ps1` | 白名单加载库（可 dot-source） |
 | `computer/Add-ImmuneTolerance.ps1` | 白名单生命周期（预览/加白/撤销） |
 | `computer/Guerrilla-Response.ps1` | 应急响应（四阶段） |
+| `computer/Auto-Respond.ps1` | 自动查杀控制端：挂起进程树→取证→写待确认（默认干跑） |
+| `computer/Confirm-Quarantine.ps1` | 处置确认端：弹窗/列表/批准/拒绝 |
+| `computer/auto-respond.json` | 自动查杀配置（仓库默认 enabled=false） |
+| `computer/auto-respond.local.json` | 本机覆盖（不入库；enabled=true 表示本机启用） |
 | `computer/Uninstall-Aegis.ps1` | 卸载（默认预览） |
 | `web/console.py` | Web 控制台（标准库） |
 | `tools/Demo-Aegis.ps1` | 只读演示 |
@@ -172,11 +184,35 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `adapters/android/` | ADB 旁路 → 标准事件（Tier 3，未在真机验证） |
 | `adapters/macos/` | OpenBSM → 标准事件（Tier 2 只读，未在真机验证） |
 | `adapters/linux/` | auditd → 标准事件（解析已离线验证，真实采集待 Ubuntu） |
-| `tests/` | 301 项自动化测试（118 Pester + 183 Python） |
-| `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP |
+| `tests/` | 619 项自动化测试（170 Pester + 449 Python） |
+| `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP / 自动查杀-游击战模式 |
 | `C:\Logs\` | 运行日志与告警（jsonl） |
 
 ---
+
+## 6.5 自动查杀（游击战模式）操作要点
+
+**设计约束（不可违反）**：先控制 → 报告并询问人 → 同意后才查杀。禁止跳过询问直接杀。
+
+| 问题 | 答案 |
+| :--- | :--- |
+| 默认开吗？ | 仓库默认 `enabled=false`；本机启用看 `computer\auto-respond.local.json` |
+| 哪些规则会"可查杀"？ | R16（注册表自启/IFEO 劫持）、R19（进程篡改） |
+| 哪些规则只冻结？ | R2（编码命令）、R3（下载执行）——误报率高，只挂起包围 |
+| 处置前会留证据吗？ | 会：`C:\Ops\quarantine\auto\evidence_*\processes.csv` + `net-tcp.csv` |
+| 文件去哪了？ | 隔离区 `C:\Ops\quarantine\auto\`，带 SHA256；可人工搬回 |
+| 怎么查看待处理？ | `computer\Confirm-Quarantine.ps1 -List` |
+| 怎么人工确认？ | `-Interactive`（弹窗）/ `-Approve <id>`（批准）/ `-Deny <id>`（保持冻结） |
+| 日志在哪？ | `C:\Logs\AutoRespond.jsonl`（冻结/查杀/拒绝全记录） |
+| 自动化任务？ | `AegisAutoRespond`（Interactive+Highest，每 20 分钟；保证弹窗能显示） |
+
+**智能体安全规则**：
+
+1. 不要自己 `-Apply` 去挂起/杀用户进程——先说明"将冻结哪个进程/影响是什么"，等用户同意；
+2. 不要把 `auto-respond.json` 改成 `enabled=true` 后提交（仓库默认必须关闭；本机启用用 local 文件）；
+3. 测试决策用 `-DecideOnly -SimulateAlerts`（不碰真实进程）；
+4. 用户问"为什么杀我程序"时，先读 `AutoRespond.jsonl` 与隔离区，再回答，不要猜；
+5. 隔离文件默认**保留**（可恢复），不要自动删除隔离区。
 
 ## 7. 冲突处置：机器上已装 360 或其他安全套件
 
@@ -199,6 +235,6 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 
 ## 9. 一句话给智能体
 
-> 这个项目已经自证过：**143 项测试、CI 6/6、SBOM 全一致**。
+> 这个项目已经自证过：**619 项测试、CI 6/6、SBOM 全一致**。
 > 你要做的不是"帮它变好"，而是**如实安装、如实验证、如实汇报**；
 > 遇到不确定的破坏性操作，停下来问人。

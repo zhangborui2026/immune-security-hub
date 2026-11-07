@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "b57ed943f7d62b60529f14d6399e3e12fe43a0ca",
-    "generated_at":  "2026-11-08T00:32:48+08:00",
+    "commit":  "2007119d315383dbe500d506ca968f893981f342",
+    "generated_at":  "2026-11-08T00:46:26+08:00",
     "algorithm":  "SHA256",
-    "file_count":  262,
+    "file_count":  263,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -69,8 +69,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  10403,
-                      "sha256":  "164376CC60BFFD580256E986AFF1381A9C7B2227A35487BE7166317AC2F97972"
+                      "size":  13326,
+                      "sha256":  "EDFFCD17153B1A274BA7FBE81644F6681255BB7321258B3215C6E0114E6FE96F"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -301,6 +301,11 @@
                       "path":  "computer/Confine-ThirdParty.ps1",
                       "size":  8553,
                       "sha256":  "E59F4F1878169A0A4EB64B26892C33EB0D24DC901A848846FC1170D0BEF99F18"
+                  },
+                  {
+                      "path":  "computer/Confirm-Quarantine.ps1",
+                      "size":  7114,
+                      "sha256":  "2D9DBFBB117B715BA80EEF1EA03F4F405C3A60DDCBE594F496D7C71772AA7028"
                   },
                   {
                       "path":  "computer/Deep-Cleaner.ps1",
@@ -929,8 +934,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  15347,
-                      "sha256":  "089BEA1CA305C2722E58B2DC4113E7E7A6E1E6963438B9F8DD1BB6450243915A"
+                      "size":  16845,
+                      "sha256":  "07E1106F754CE317ED901420939EDF0F5BD3EA50A62BD93C09A0A810152B8428"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
