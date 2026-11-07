@@ -260,6 +260,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - [**v1.4.6 发布说明（草稿）**](./docs/RELEASE-NOTES-v1.4.6.md)　—— P2 性能、P3 端到端、596 项测试、鸿蒙名额清理
 - [**v1.4.6 发布检查单**](./docs/RELEASE-CHECKLIST-v1.4.6.md)　—— 照命令敲即可发布
 - [**Android 真机验证：10 分钟、你自己的手机**](./docs/platforms/android-verification.md)　—— 脚本 `tools/Verify-Android.ps1`，只读、自动脱敏
+- [**平台验证：请朋友代跑（macOS 必做 + Android 模拟器可选）**](./docs/平台验证-请朋友代跑.md)　—— 一次性任务包，附可直接转发的说明
 - [**最终测试硬化清单（功能冻结后执行）**](./docs/最终测试硬化清单.md)　—— 按模块列"已覆盖/待补/不测及理由"，含 E2E 与验收门槛
 - [**Aegis-Immune 使用指南**](./docs/使用指南.md)　—— 面向使用者：安装三步、九大功能（解决什么/怎么用/看到什么）、场景路径、10 个常见问题
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
