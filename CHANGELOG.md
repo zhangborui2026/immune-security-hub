@@ -10,6 +10,10 @@
 ### 决策
 - **取消 P4 鸿蒙适配器**：无真机可验证、需求薄、维护成本不对称；实验代码归档到 `D:\Aegis-Archive`，
   跨平台矩阵固定为 Windows/Linux/macOS/Android/FreeBSD。理由与重新评估条件见 `docs/决策记录-不做鸿蒙.md`。
+### 验证
+- **平台验证任务包**：`dist/Aegis-平台验证任务包-v2.zip`（Mac 必做 + Android/FreeBSD 可选），
+  含跨平台只读采集脚本 `tools/verify_android.sh`、`tools/verify_freebsd.sh`。
+
 ### 测试
 - **P1 补测**：EID 12/14 注册表边界、journalctl 回退单测、Sysmon 完整性"系统二进制回退"静态契约；
   新增 9 项 Pester + 14 项 Python（含 10 项性能回归），总数 552 → **585**。
