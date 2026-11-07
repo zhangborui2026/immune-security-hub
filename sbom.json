@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "028b7654b01647045b2b36e86ecadf8d1141c1e2",
-    "generated_at":  "2026-11-07T12:36:39+08:00",
+    "commit":  "fc9e50e439e031cc8a57611cfb812d5bad2d645a",
+    "generated_at":  "2026-11-07T12:47:11+08:00",
     "algorithm":  "SHA256",
     "file_count":  271,
     "excluded":  [
@@ -829,8 +829,8 @@
                   },
                   {
                       "path":  "docs/platforms/macos-verification.md",
-                      "size":  3550,
-                      "sha256":  "EA6A35624EA9C80415D88794A29A27CA05F6FCEDF1A55CBC9E0E2C8698D8F84A"
+                      "size":  4420,
+                      "sha256":  "237B171780DB7E75BC137AD9B541A3289C8EF68E48FB3B51C76FAAAED0C31785"
                   },
                   {
                       "path":  "docs/platforms/macos.md",

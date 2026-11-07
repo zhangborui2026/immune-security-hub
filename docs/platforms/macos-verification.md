@@ -1,4 +1,4 @@
-# macOS 真机验证：2 分钟、任何人都能跑
+﻿# macOS 真机验证：2 分钟、任何人都能跑
 
 > **不需要项目作者本人操作。** 任何一台 Mac（Intel / Apple Silicon 都行）跑一条命令，
 > 把两个小文件发回来即可；我们用它跑离线解析，把"未验证"变成"已验证"。
@@ -85,3 +85,21 @@ RESULT: PASS — 已采到真实 BSM 样本
 
 > 不是"他必须亲自跑"，而是"**任何一台 Mac 跑 2 分钟**"。
 > 没有 Mac 就明说"未验证"——**写着未验证，比假装验证过安全**。
+
+---
+
+## 7. 排期（2026-11-07 确认）
+
+朋友有一台 Mac，但**在公司、今天放假**，约定 **2026-11-09（周一）** 代为运行。
+可直接转发给对方的三行版：
+
+```text
+有空时跑一下（2 分钟，只读采集，需一次 sudo 密码）：
+git clone --depth 1 https://gitee.com/zhangborui_2026/immune-security-hub.git && cd immune-security-hub
+bash tools/Verify-MacOS.sh --sanitize
+跑完把 /tmp/aegis-bsm-<时间>/summary.txt 和 sample.txt 发回即可。不改系统、不联网、不上传。
+```
+
+- 收到样本前：macOS 一律标「**未真机验证**」，v1.4.6 说明里也如实写"周一补验"。
+- 收到样本后：用 `adapters/macos` 离线解析 → 修正字段 → 脱敏样本入库为 fixture →
+  把 `docs/platforms/macos.md` 改为「已验证（macOS 版本/机型/digest）」→ 写进 v1.4.7 说明。
