@@ -31,6 +31,11 @@ table {
   width: 100%; border-collapse: collapse; margin: 8pt 0 12pt 0;
   font-size: 9pt; page-break-inside: avoid;
 }
+
+img { max-width: 100%; height: auto; }
+.figure { text-align: center; page-break-inside: avoid; margin: 10pt 0 6pt 0; }
+.figure img { max-width: 100%; height: auto; }
+.cap { font-size: 9pt; color: #6B5B4A; margin-top: 3pt; line-height: 1.5; }
 th, td { border: 0.6pt solid #D8CBB8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 th { background: #EFE7DB; font-weight: 600; }
 tr:nth-child(even) td { background: #FFFDF9; }
