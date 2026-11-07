@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -11,11 +11,36 @@
 <p align="center">
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
   <a href="#"><img src="https://img.shields.io/badge/Tests-596%20passed-brightgreen" alt="596 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v1.4.5</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS/Android/FreeBSD 分级适配</p>
+<p align="center"><strong>当前 v1.4.5</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+
+---
+
+## 目录
+
+- [一句话](#一句话)
+- [它是什么，不是什么](#它是什么不是什么)
+- [3 步跑起来](#3-步跑起来)
+- [常用操作](#常用操作)
+- [核心能力](#核心能力)
+- [和别的方案比](#和别的方案比)
+- [架构](#架构)
+- [组件清单](#组件清单)
+- [平台支持](#平台支持)
+- [可核验证据](#可核验证据)
+- [Benchmark](#benchmark)
+- [控制台](#控制台)
+- [测试](#测试)
+- [工程化与治理](#工程化与治理)
+- [文档导航](#文档导航)
+- [目录结构](#目录结构)
+- [安全边界](#安全边界)
+- [FAQ](#faq)
+- [贡献 / 致谢 / License](#贡献--致谢--license)
 
 ---
 
@@ -24,7 +49,15 @@
 > **把人体免疫系统，装进你的电脑。**
 > 分层防御、特异性识别、免疫自稳、免疫记忆——且**绝不"免疫失调"**（宁可漏报，不可误杀）。
 
-**它不是什么**：不是杀毒引擎、不做云查杀、不承诺对抗 root 级对手、**不自动处置**（默认只告警，动作需显式确认）。
+## 它是什么，不是什么
+
+| | 内容 |
+| :--- | :--- |
+| **是** | 个人/小团队可自托管、可审计、可回滚的**终端安全体系**：检测 + 降噪 + 自愈 + 蓝队加固 + 控制台 |
+| **是** | 开源（Apache-2.0）、单机可跑、不依赖云、白名单与规则变更都走 Git |
+| **不是** | 杀毒引擎 / 云查杀 / EDR 替代品 |
+| **不是** | "绝对防御"：不承诺对抗 root/管理员级对手（Sysmon/auditd 可被管理员停用） |
+| **不是** | 自动处置工具：**默认只告警**，杀进程/隔离/断网都是干跑，需人工确认 |
 
 ---
 
@@ -35,44 +68,154 @@
 git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops
 powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1
 
-# 2) 只读演示（不改系统）
+# 2) 只读演示（不改系统，展示检测/降噪/自愈/白名单）
 powershell -ExecutionPolicy Bypass -File C:\Ops\tools\Demo-Aegis.ps1
 
 # 3) 控制台
-python C:\Ops\web\console.py --no-open      # 浏览器打开 http://127.0.0.1:8808
+python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:8808
 ```
 
-- 只部署不验收：`computer\Deploy-All.ps1`
-- 卸载：`computer\Uninstall-Aegis.ps1`（**默认预览**，加 `-Confirm` 才执行）
+| 需求 | 命令 |
+| :--- | :--- |
+| 只部署不验收 | `computer\Deploy-All.ps1` |
+| 卸载（默认预览） | `computer\Uninstall-Aegis.ps1`（加 `-Confirm` 才执行） |
+| 重新部署 | 再跑 `Deploy-All.ps1`（幂等，覆盖注册） |
+
+**环境要求**：Windows 10/11 + PowerShell 5.1（主功能不需要 Python/Node；跨平台内核需 Python 3.10+）。
+
+---
+
+## 常用操作
+
+```powershell
+# 白名单：预览 / 新增 / 回滚（自动 Git 提交 + 热生效）
+computer\Add-ImmuneTolerance.ps1 windbg -Preview
+computer\Add-ImmuneTolerance.ps1 windbg
+computer\Add-ImmuneTolerance.ps1 windbg -Undo
+
+# 规则自测（16 个合成事件，不需要 Sysmon）
+computer\Sysmon-Collector.ps1 -SelfTest
+
+# 单次检测（只读，输出 JSONL 告警）
+computer\Sysmon-Collector.ps1 -Once -Minutes 15
+
+# 只读回放（对导出的 Sysmon XML 跑规则，用于双跑对比）
+computer\Sysmon-Collector.ps1 -ReplayXml events.xml
+
+# 完整性校验 / 基线重建
+computer\Verify-SysmonIntegrity.ps1
+computer\Verify-SysmonIntegrity.ps1 -Init
+
+# 安全深度清理（默认预览，-Execute 才删除）
+computer\Deep-Cleaner.ps1 -ScanLargeFiles
+computer\Deep-Cleaner.ps1 -Execute
+```
 
 ---
 
 ## 核心能力
 
+| 🧬 免疫概念 | 🛡️ 工程实现 |
+| :--- | :--- |
+| 三道防线 | 边界拦截 → 通用查杀 → 精准防御 |
+| 免疫耐受 | `immune-tolerance.json` 统一白名单 + 生命周期工具 |
+| 免疫自稳 | `Watchdog` 守护进程 / `WatchdogSvc` 服务，死即拉起 |
+| 免疫监视 | `Monitor` + 服务器脚本审计 + FIM 完整性校验 |
+| 免疫记忆 | Git 版本控制白名单与规则 |
+| 防免疫失调 | 默认仅告警、限定目录、人工确认、动作干跑 |
+
 | 能力 | 说明 |
 | :--- | :--- |
-| **行为检测** | Sysmon 驱动 19 条规则（R1–R19，23 项 ATT&CK）：进程派生、编码命令、下载执行、持久化、敏感落盘、非常规端口、注入、lsass 访问… |
-| **降噪** | 统一白名单 `immune-tolerance.json` + 上下文白名单（开发目录/工具链）；**默认只告警** |
-| **自愈** | `WatchdogSvc` 服务级自愈；Linux systemd 自愈（真机验证 inactive→active） |
-| **蓝队加固** | SRP 拒绝安装、第三方组件软禁、FIM 完整性校验、启动项审计 |
-| **可回滚** | 白名单每次变更走 Git（免疫记忆）；动作全部先干跑；卸载可预览 |
-| **跨平台** | 1 个内核（`core/`）+ N 个适配器；统一事件/告警 Schema |
-| **控制台** | 本地 Web：状态/告警/白名单/日志/一键体检（`/api/status` 4.4s，缓存 0.01s） |
+| **行为检测** | Sysmon 事件驱动 19 条规则（R1–R19，23 项 ATT&CK）：进程派生、编码命令、下载执行、持久化、敏感落盘、非常规端口、注入、lsass 访问、进程篡改… |
+| **降噪** | 统一白名单 + 上下文白名单（开发目录/工具链）；默认只告警，不误杀 |
+| **自愈** | Windows 服务级自愈；Linux systemd 自愈（真机验证 inactive→active） |
+| **蓝队加固** | SRP 拒绝安装、第三方组件软禁、启动项审计、FIM |
+| **可回滚** | 白名单变更走 Git；动作全部先干跑；卸载可预览 |
+| **跨平台** | 1 个内核（`core/`）+ N 个适配器；统一 `aegis-event/v1` / `aegis-alert/v1` |
+| **控制台** | 本地 Web：状态/告警/白名单/日志/一键体检 |
+| **AI 协作** | AI-CAP 回执哈希链：每次动作可审计、可追溯 |
+
+---
+
+## 和别的方案比
+
+| | 商业 EDR | 360 类全家桶 | 纯脚本方案 | **Aegis-Immune** |
+| :--- | :--- | :--- | :--- | :--- |
+| 费用 | 按端点年费 | 免费但带广告与捆绑 | 免费 | **免费，Apache-2.0** |
+| 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
+| 部署 | Agent 下发 | 安装器 + 多个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
+| 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **596 测试 · CI 6/6 · SBOM · 回执链** |
+| 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ---
 
 ## 架构
 
 ```
-控制面：Web 控制台（127.0.0.1:8808） + CLI（core/cli.py，Python 标准库）
-   │ 标准事件 aegis-event/v1 · 告警 aegis-alert/v1
-core/：models · policy · rules · receipts（AI-CAP 哈希链）· store
-   │ 适配器契约：collect() / act(干跑) / verify()
-Windows(Sysmon,T1) · Linux(auditd,T1) · macOS(OpenBSM,T2) · Android(ADB,T3) · FreeBSD(audit(4),T2)
+┌──────────────────────────────────────────────────────────────┐
+│  控制面：Web 控制台（127.0.0.1:8808） + CLI（core/cli.py）    │
+└────────────────┬─────────────────────────────────────────────┘
+                 │ 标准事件 aegis-event/v1 · 告警 aegis-alert/v1
+┌────────────────▼─────────────────────────────────────────────┐
+│  core/（纯 Python 标准库，跨平台）                             │
+│  models · policy · rules · receipts（AI-CAP 哈希链）· store  │
+└────────────────┬─────────────────────────────────────────────┘
+                 │ 适配器契约：collect() / act(干跑) / verify()
+      ┌──────────┼──────────┬───────────┬──────────┬──────────┐
+      ▼          ▼          ▼           ▼          ▼
+   Windows     Linux      macOS       Android    FreeBSD
+   Sysmon      auditd     OpenBSM     ADB 旁路   audit(4)
+   Tier 1      Tier 1     Tier 2      Tier 3     Tier 2
 ```
 
-- 动作层一律**干跑**：返回命令清单，不执行；真实处置需人工确认。
-- 详细设计见 [ARCHITECTURE](docs/ARCHITECTURE.md) 与 [设计蓝图](免疫型安全防御体系设计蓝图.md)。
+- **采集**：Sysmon（EID 1/3/8/10/11/12/13/14/22）；auditd（`ausearch`，数字 syscall 映射）；OpenBSM；ADB；audit(4)
+- **规则**：跨平台子集 R1/R2/R3/R6/R16（与 PowerShell 规则双跑一致），Windows 侧另有 R4/R5/R7–R19
+- **动作**：全部**干跑**（返回命令清单），真实执行需人工确认
+- 详细设计见 [ARCHITECTURE](docs/ARCHITECTURE.md) 与 [设计蓝图](免疫型安全防御体系设计蓝图.md)
+
+---
+
+## 组件清单
+
+**Windows 核心组件（`computer/`）**
+
+| 组件 | 作用 |
+| :--- | :--- |
+| `Guardian.ps1` | 流氓进程查杀（白名单感知） |
+| `PopupBlocker.ps1` | 弹窗拦截 |
+| `Monitor.ps1` | 健康监控 |
+| `Cleaner.ps1` / `Deep-Cleaner.ps1` | 定期清理 / 安全深度清理（预览 + 白名单） |
+| `Watchdog.ps1` / `WatchdogService.ps1` | 进程级 / 服务级自愈 |
+| `Deploy-All.ps1` | 一键部署 / 重装恢复（幂等） |
+| `immune-tolerance.json` | 免疫耐受白名单（统一格式） |
+| `Load-Immunity.ps1` | 白名单公共读取模块 |
+| `Add-ImmuneTolerance.ps1` | 白名单生命周期（预览/新增/回滚/热生效/校验） |
+| `Verify-ImmuneTolerance.ps1` | JSON 完整性监控（FIM，篡改告警并恢复） |
+| `Scan-PromptInjection.ps1` | 提示词注入扫描（喂 AI 前先查） |
+| `Guerrilla-Response.ps1` | 游击战响应（干跑优先，可逆阶段才动手） |
+| `Deny-360Install.ps1` | SRP 拒绝第三方安全软件安装（可撤销） |
+| `Sysmon-Collector.ps1` | 事件驱动检测器（19 规则 / 16 自测 / `-ReplayXml`） |
+
+**跨平台（`core/` + `adapters/` + `tools/`）**
+
+- `core/`：模型 / 策略 / 规则 / 回执（AI-CAP）/ 存储 / CLI
+- `adapters/`：Windows（Sysmon）· Linux（auditd + 自愈）· macOS（OpenBSM）· Android（ADB 旁路）· FreeBSD（audit(4)）
+- `tools/`：本地 CI · SBOM · 发布 · 演示 · 双跑对比 · 压测 · 平台验证
+
+---
+
+## 平台支持
+
+| 平台 | 等级 | 采集 | 状态 |
+| :--- | :--- | :--- | :--- |
+| Windows 11 | Tier 1 | Sysmon | ✅ 真机验证（双跑差异 0 + E2E） |
+| Linux（Ubuntu 22.04） | Tier 1 | auditd + systemd 自愈 | ✅ 真机验证（采集/规则/自愈/压测/E2E） |
+| macOS | Tier 2 | OpenBSM | 🟡 适配器就绪，未真机验证 |
+| Android | Tier 3 | ADB 旁路 | 🟡 适配器就绪，未真机验证 |
+| FreeBSD | Tier 2 | audit(4) | 🟡 适配器就绪，未真机验证 |
+
+> 分级定义见 [跨平台改造方案](docs/跨平台改造方案.md)；**未验证会明确标注**。
 
 ---
 
@@ -90,33 +233,91 @@ Windows(Sysmon,T1) · Linux(auditd,T1) · macOS(OpenBSM,T2) · Android(ADB,T3) �
 | 性能 | `/api/status` 26.35s/13.1MB → **4.4s/5.5KB**；回执链追加 3000 条 14.37s → **0.09s** | [benchmark](docs/benchmark.md) |
 | 安全修复 | 白名单 **fail-open → fail-closed**（关键进程不再依赖白名单） | `core/policy.py`、下方安全边界 |
 
-> 未真机验证的平台会明确标注"未验证"——**不写"已验证"**。
+---
+
+## Benchmark
+
+| 窗口 | 采集事件 | 命中告警 | 白名单压制 | 统计耗时 | 墙钟耗时 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5 分钟 | 681 | **0** | 343 | 8.4 s | 10.0 s |
+| 15 分钟 | 2000（触顶） | **0** | 1,213 | 22.4 s | 25.0 s |
+| 30 分钟 | 2000（触顶） | **0** | 1,205 | 22.4 s | 25.4 s |
+
+- 吞吐 ≈ **85–89 事件/秒**；Sysmon 内存 **19.1 MB**；单次 CPU 占空比 ≈ **1.2%**（PRR 目标 < 3% 达标）
+- **诚实说明**：15/30 分钟窗口停在 2000 条 —— 是采集上限截断，不是处理不过来；改进项见 [benchmark.md](docs/benchmark.md)
+- 回归阈值：回执 5000 条追加 < 3s、名单 10k×10k 查询 < 2s（单测锁死）
 
 ---
 
-## 平台支持
+## 控制台
 
-| 平台 | 等级 | 采集 | 状态 |
-| :--- | :--- | :--- | :--- |
-| Windows 11 | Tier 1 | Sysmon | ✅ 真机验证（双跑 + E2E） |
-| Linux（Ubuntu 22.04） | Tier 1 | auditd + systemd 自愈 | ✅ 真机验证（采集/规则/自愈/压测/E2E） |
-| macOS | Tier 2 | OpenBSM | 🟡 适配器就绪，未真机验证 |
-| Android | Tier 3 | ADB 旁路 | 🟡 适配器就绪，未真机验证 |
-| FreeBSD | Tier 2 | audit(4) | 🟡 适配器就绪，未真机验证 |
+```powershell
+python C:\Ops\web\console.py --no-open                    # 默认 127.0.0.1:8808
+python C:\Ops\web\console.py --port 9000 --token <token>  # 自定义端口 + 鉴权
+```
+
+| 端点 | 说明 |
+| :--- | :--- |
+| `GET /` | 单页控制台 |
+| `GET /api/status` | 全量状态（约 4.4s / 5.5KB；8 秒 TTL 缓存，`?refresh=1` 强制重采） |
+| `GET /api/metrics` | CPU/内存/磁盘/进程数 |
+| `GET /api/alerts?limit=N` | 告警列表 |
+| `GET /api/tolerance` | 白名单结构 |
+| `GET /api/logs?name=&lines=` | 日志尾部 |
+| `POST /api/action` | 受控动作（需 token） |
 
 ---
 
-## 文档
+## 测试
+
+```powershell
+computer\Sysmon-Collector.ps1 -SelfTest               # 16 项内置自测（无需 Sysmon）
+tests\Run-Tests.ps1 -Detailed                         # Pester 147
+python -m unittest discover -s tests -p "test_*.py"   # Python 449
+tools\Run-Local-CI.ps1                                # 总闸 6 步
+```
+
+| 套件 | 用例数 | 状态 |
+| :--- | ---: | :--- |
+| 内置 `-SelfTest` | 16 | ✅ |
+| Pester（规则 35 / 单元 27 / 加固 12 / 生产纯函数 44 / P0 硬化 12 / 完整性 9 / Deploy 8） | 147 | ✅ |
+| Python：core（模型/策略/规则/回执/存储） | 62 | ✅ |
+| Python：CLI | 12 | ✅ |
+| Python：console + HTTP 冒烟 | 33 | ✅ |
+| Python：Windows 适配器 | 50 | ✅ |
+| Python：Linux 适配器 + 自愈 | 84 | ✅ |
+| Python：macOS / Android / FreeBSD 适配器 | 45 + 74 + 72 | ✅ |
+| **合计** | **596** | ✅ CI 6/6 |
+
+> CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
+
+---
+
+## 工程化与治理
+
+| 项 | 做法 |
+| :--- | :--- |
+| 版本 | 语义化版本 + annotated tag；`tools\Check-Version.ps1` 校验 CHANGELOG ↔ tag ↔ SBOM ↔ README |
+| 发布 | `tools\Build-Release.ps1`：`git archive` + 瘦身 + MANIFEST/SHA256；二进制成品只放 Releases 附件 |
+| 供应链 | `sbom.json`（`tools\New-Sbom.ps1` 生成，含文件哈希） |
+| CI | 本地 6 步总闸（`tools\Run-Local-CI.ps1`） |
+| 源与成品分离 | 源（HTML/MD/脚本）入库；PDF/PPTX/MP4/ZIP 不入库，可一键重建 |
+| 治理文件 | LICENSE / NOTICE / CONTRIBUTING / GOVERNANCE / SECURITY / 行为准则 / Issue & PR 模板 |
+| AI 协作 | [AI 协作安全边界](docs/AI-协作安全边界.md) + [AI-CAP 回执标准](docs/AI-CAP-v1.0.md) |
+
+---
+
+## 文档导航
 
 | 想了解 | 文档 |
 | :--- | :--- |
-| 怎么用（安装 / 功能 / FAQ） | [使用指南](docs/使用指南.md)（PDF 在「Releases」附件） |
-| 项目是什么（图文 18 页） | 项目介绍 PDF（见 Releases 附件） · 源：[HTML](Aegis-Immune-项目介绍.html) |
+| 怎么用（安装 / 九大功能 / FAQ） | [使用指南](docs/使用指南.md) |
+| 项目是什么（图文 18 页） | [项目介绍 HTML 源](Aegis-Immune-项目介绍.html)（PDF 见 Releases 附件） |
 | 架构 / 设计取舍 | [ARCHITECTURE](docs/ARCHITECTURE.md) · [设计蓝图](免疫型安全防御体系设计蓝图.md) |
-| 规则与扩展 | [规则说明](docs/Sysmon-事件驱动采集与规则.md) · [3 步加一条规则](docs/扩展规则.md) |
-| 跨平台路线 | [跨平台改造方案](docs/跨平台改造方案.md) · [平台状态](docs/platforms/parity.md) |
-| 测试与质量 | [TESTING](docs/TESTING.md) · 真机验证记录在 `docs/platforms/` |
-| 安全边界 / AI 协作 | [AI 协作安全边界](docs/AI-协作安全边界.md) · [AI-CAP 回执标准](docs/AI-CAP-v1.0.md) |
+| 检测规则与扩展 | [规则说明](docs/Sysmon-事件驱动采集与规则.md) · [3 步加一条规则](docs/扩展规则.md) |
+| 跨平台 | [改造方案](docs/跨平台改造方案.md) · [平台状态](docs/platforms/parity.md) |
+| 测试与质量 | [TESTING](docs/TESTING.md) · [benchmark](docs/benchmark.md) |
+| 安全边界 / AI 协作 | [AI 协作安全边界](docs/AI-协作安全边界.md) · [AI-CAP](docs/AI-CAP-v1.0.md) |
 | 详细能力与工程故事 | [项目详解](docs/项目详解.md) |
 | 路线图 | [ROADMAP](docs/ROADMAP.md) |
 | AI Agent 操作手册 | [AGENTS.md](AGENTS.md) |
@@ -134,20 +335,9 @@ tools/       构建与运维（CI / SBOM / 发布 / 演示 / 双跑对比 / 压�
 tests/       596 项测试 + 真机样本 fixture
 docs/        文档（使用 / 架构 / 平台 / 测试 / 发布记录）
 schemas/     JSON Schema（aegis-event/v1、aegis-alert/v1）
+assets/      Logo 与文档图片
 server/      主机侧部署脚本（可选）
 ```
-
----
-
-## 测试与 CI
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tests\Run-Tests.ps1      # Pester 147
-python -m unittest discover -s tests -p "test_*.py"              # Python 449
-powershell -ExecutionPolicy Bypass -File tools\Run-Local-CI.ps1  # 总闸 6 步
-```
-
-CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 
 ---
 
@@ -155,25 +345,41 @@ CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 
 | # | 边界 |
 | :--- | :--- |
-| 1 | **默认只告警**：杀进程/隔离/断网都是干跑，需显式确认 |
-| 2 | **白名单 fail-closed**：白名单缺失/损坏时关键进程仍是禁区；`require_healthy()` 拒绝动作 |
-| 3 | **不承诺对抗 root/管理员**：Sysmon/auditd 可被管理员停用；只保证可审计、可回滚 |
-| 4 | **加白不误杀**：人工加白 + Git 记录 + 可撤销 |
-| 5 | AI 协作遵守 [AI 协作安全边界](docs/AI-协作安全边界.md)（危险操作必须人工确认） |
+| 1 | **默认只告警**：杀进程 / 隔离 / 断网都是干跑，需显式确认 |
+| 2 | **白名单 fail-closed**：白名单缺失/损坏时，关键进程（lsass/csrss/winlogon/wininit/services）**仍是禁区**；动作路径被 `require_healthy()` 拒绝 |
+| 3 | **不承诺对抗 root/管理员**：Sysmon / auditd 可被管理员停用；只保证可审计、可回滚 |
+| 4 | **加白不误杀**：加白需人工执行，每次变更都有 Git 记录，可撤销 |
+| 5 | **AI 协作边界**：危险操作必须人工确认，见 [AI 协作安全边界](docs/AI-协作安全边界.md) |
 
 ---
 
-## 贡献
+## FAQ
 
-- 提交前必须 `tools\Run-Local-CI.ps1` 6 步全绿；规则/契约变更需附测试。
-- 见 [CONTRIBUTING](CONTRIBUTING.md) · [GOVERNANCE](GOVERNANCE.md) · [SECURITY](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md)。
+**Q1：它会误杀我的软件吗？**
+默认只告警不处置；白名单需人工添加，且可 `-Undo` 回滚。真要处置也需显式确认。
 
-## 致谢
+**Q2：和 360/火绒能共存吗？**
+可以，但建议二选一——本项目带 SRP 拒绝安装规则（`Deny-360Install.ps1`，可撤销），避免两套内核驱动/服务打架。
+
+**Q3：需要联网吗？**
+主功能完全本地；不云查杀、不上传文件。
+
+**Q4：为什么默认不自动杀？**
+"宁可漏报，不可误杀"是设计约束：安全工具最坏的结果不是漏一次，而是把正常文件/进程干掉。
+
+**Q5：卸载干净吗？**
+`Uninstall-Aegis.ps1` 默认预览，`-Confirm` 才执行；会备份计划任务、注销服务、清自启、撤销 SRP；文件默认保留（`-RemoveFiles` 才删）。
+
+---
+
+## 贡献 / 致谢 / License
+
+**贡献**：提交前跑 `tools\Run-Local-CI.ps1`（6 步全绿）；规则/契约变更请附测试。见 [CONTRIBUTING](CONTRIBUTING.md)、[GOVERNANCE](GOVERNANCE.md)、[SECURITY](SECURITY.md)、[行为准则](CODE_OF_CONDUCT.md)。
+
+**致谢**：
 
 - **雪豹（陈卓）**：一句"单元测试呢"让测试从 62 项涨到 300+，并抓出 R16 IFEO 正则盲区；"白皮书"命名纠正与 Star 支持。
 - **蒋平**（1993·吉大机械，TrueFellow/IAAP）：安全理念与工程规范的启发。
 - 第三方复现反馈者：指出白名单 fail-open，当天修复并补 7 项回归测试。
 
-## License
-
-Apache License 2.0，见 [LICENSE](LICENSE) / [NOTICE](NOTICE)。
+**License**：Apache License 2.0，见 [LICENSE](LICENSE) / [NOTICE](NOTICE)。
