@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -8,26 +8,32 @@
 * { box-sizing: border-box; }
 body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 10.5pt; line-height: 1.8; color: #2d3748; margin: 0; }
 .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; border-top: 10px solid #C17A45; border-bottom: 10px solid #C17A45; padding: 20mm 10mm; page-break-after: always; }
-.cover-logo { width: 120px; height: 120px; margin-bottom: 10px; }\n.cover .brand { font-size: 15pt; letter-spacing: 2px; color: #C17A45; font-weight: 700; }
-.cover h1 { font-size: 38pt; color: #1F2933; margin: 18px 0 6px; letter-spacing: 1px; }
-.cover .sub { font-size: 20pt; color: #4A5568; margin: 0 0 30px; }
+.cover-logo { width: 110px; height: 110px; margin-bottom: 10px; }
+.cover .brand { font-size: 15pt; letter-spacing: 2px; color: #C17A45; font-weight: 700; }
+.cover h1 { font-size: 36pt; color: #1F2933; margin: 18px 0 6px; letter-spacing: 1px; }
+.cover .sub { font-size: 19pt; color: #4A5568; margin: 0 0 30px; }
 .cover .meta { font-size: 11pt; color: #718096; line-height: 2.2; }
 .cover .meta b { color: #2d3748; }
-h2 { font-size: 16pt; color: #1F2933; border-left: 6px solid #C17A45; padding-left: 12px; margin: 30px 0 12px; page-break-after: avoid; }
+h2 { font-size: 16pt; color: #1F2933; border-left: 6px solid #C17A45; padding-left: 12px; margin: 28px 0 12px; page-break-after: avoid; }
 h2 .num { color: #C17A45; margin-right: 6px; }
+h3 { font-size: 12pt; color: #8A4B22; margin: 16px 0 6px; page-break-after: avoid; }
 p { margin: 8px 0; text-align: justify; }
 .intro { background: #F8F2EA; border-left: 4px solid #C17A45; padding: 10px 16px; margin: 14px 0; border-radius: 0 6px 6px 0; }
-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 9.6pt; page-break-inside: avoid; }
-th { background: #1F2933; color: #fff; border: 1px solid #1F2933; padding: 8px 10px; text-align: left; font-weight: 600; }
-td { border: 1px solid #cbd5e0; padding: 7px 10px; vertical-align: top; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9.6pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #1F2933; color: #fff; border: 1px solid #1F2933; padding: 7px 9px; text-align: left; font-weight: 600; }
+td { border: 1px solid #cbd5e0; padding: 6px 9px; vertical-align: top; }
 tr:nth-child(even) td { background: #F3EDE4; }
 td:first-child { font-weight: 600; color: #1F2933; }
-.diagram { text-align: center; margin: 16px 0; page-break-inside: avoid; }
-.diagram svg { max-width: 100%; height: auto; }
-.footer-note { text-align: center; color: #a0aec0; font-size: 9pt; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+.figure { text-align: center; margin: 14px 0 10px; page-break-inside: avoid; }
+.figure img { max-width: 100%; height: auto; border: 1px solid #D8CBB8; border-radius: 8px; }
+.cap { color: #6B5B4A; font-size: 9pt; margin-top: 4px; }
 ul { margin: 8px 0; padding-left: 24px; }
 li { margin: 4px 0; }
 strong { color: #1F2933; }
+code { background: #EFE7DB; padding: 1px 4px; border-radius: 3px; font-family: Consolas, monospace; font-size: 9.2pt; }
+.footer-note { text-align: center; color: #a0aec0; font-size: 9pt; margin-top: 28px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+.kv { font-size: 9.8pt; }
 </style>
 </head>
 <body>
@@ -39,254 +45,136 @@ strong { color: #1F2933; }
   <div class="sub">项目介绍 · Project Introduction</div>
   <div class="meta">
     <div><b>版本</b>　v1.4.6</div>
-    <div><b>日期</b>　2026-11-07</div>
+    <div><b>日期</b>　2026-11-08</div>
     <div><b>许可证</b>　Apache License 2.0</div>
     <div><b>仓库</b>　gitee.com/zhangborui_2026/immune-security-hub</div>
+    <div><b>验证</b>　619 项测试全绿 · CI 6/6 · Linux 24 小时压测实测</div>
   </div>
 </div>
 
 <h2><span class="num">一</span>项目概述</h2>
-<p>Aegis-Immune（原名"免疫安全中枢"，ISH）是一套部署在个人电脑与云服务器上的终端安全体系。它并不试图成为"又一个杀毒软件"，而是把人体免疫系统的分层防御、特异性识别、自愈与记忆，工程化为一组可审计、可回滚、可热更新的组件。</p>
-<div class="intro"><strong>核心主张：</strong>安全不是一层铁壁，而是一个能自我调节的生态系统。它承认自己会误判、会失败、会被攻破，因此把"可恢复""可追溯""可学习"放在"绝对防御"之前。</div>
+<p>Aegis-Immune（双沙箱免疫安全中枢，ISH）是一套装在个人电脑与云服务器上的<strong>免疫型终端安全体系</strong>。它不试图成为"又一个杀毒软件"，而是把人体免疫系统的分层防御、特异性识别、自愈与记忆，工程化成一组<strong>可检测、可自愈、可回滚、可审计</strong>的组件。</p>
+<div class="intro"><strong>核心主张：</strong>安全不是一层铁壁，而是一个能自我调节的生态系统。它承认自己会误判、会失败、会被攻破，因此把"可恢复""可追溯""可学习"放在"绝对防御"之前——<strong>宁可漏报，不可误杀</strong>。</div>
 
-<p><strong>方向定位。</strong>Aegis-Immune 不是"一组个人脚本"，而是<strong>安全基础设施层</strong>：它把"免疫耐受"抽象为统一配置标准（<code>immune-tolerance.json</code> + <code>Load-Immunity.ps1</code>），把"调度与自愈"抽象为常驻服务（<code>WatchdogSvc</code>），并提供统一控制面（Web 控制台）。任何终端防护方案都可以复用这套<strong>标准 + 中枢</strong>，而不必重写白名单逻辑。</p>
 <table>
-<tr><th style="width:22%">评分维度</th><th style="width:12%">权重</th><th>本项目证据</th></tr>
-<tr><td>技术创新</td><td>30%</td><td>免疫耐受一等公民、Git 即免疫记忆、游击战四阶段、服务级自愈、双沙箱物理隔离</td></tr>
-<tr><td>场景落地</td><td>30%</td><td>Windows 11 本机 + 阿里云 ECS 真实运行；一键部署（9 文件 + 8 任务）；控制台实时可查</td></tr>
-<tr><td>开源治理</td><td>20%</td><td>Apache-2.0 + CONTRIBUTING / SECURITY / GOVERNANCE / 行为准则 + Issue &amp; PR 模板 + 语义化版本 + CHANGELOG</td></tr>
-<tr><td>长期发展</td><td>20%</td><td>三步可验证路线：v1.4.6（已发布）→ 策略库与一键体检 → 跨平台与团队版</td></tr>
+<tr><th style="width:22%">能力维度</th><th>本项目的做法</th></tr>
+<tr><td>分层防御</td><td>双沙箱（本地 + 云主机）物理隔离；边界拦截 → 通用查杀 → 精准防御</td></tr>
+<tr><td>特异性识别</td><td>Sysmon / auditd 事件驱动，19 条规则覆盖 23 项 ATT&CK 技术</td></tr>
+<tr><td>免疫耐受</td><td>统一白名单 <code>immune-tolerance.json</code> + 生命周期工具（预览 / 加白 / 撤销 / 热生效）</td></tr>
+<tr><td>免疫记忆</td><td>白名单与规则变更全部走 Git，可追溯、可回滚</td></tr>
+<tr><td>免疫自稳</td><td>Watchdog / WatchdogSvc 服务级自愈；Linux systemd 自愈</td></tr>
+<tr><td>防免疫失调</td><td>默认只告警；动作全部"干跑"；查杀必须人工确认</td></tr>
 </table>
-<p style="color:#6B7785;font-size:12px">说明：以上为项目自述，证据均可在仓库中直接验证（脚本、日志、截图、Git 历史）。</p>
-<h2><span class="num">二</span>项目背景</h2>
-<p>个人电脑与云服务器已经成为每个人的"数字资产中心"：代码、财务凭证、学术资料、密钥凭据都在其中。但个人用户面对的威胁正在快速升级——从早期的流氓软件与弹窗广告，到今天的定向勒索、APT 级持久化、供应链投毒与 AI 提示词注入。</p>
-<p>与此同时，商业安全软件存在明显的结构性矛盾：</p>
-<ul>
-<li><strong>功能过重</strong>：完整 EDR 动辄数百 MB、常驻多个驱动与服务，个人机器难以承受；</li>
-<li><strong>误杀代价高</strong>：白名单不透明，用户无法回答"为什么这个进程被杀"；</li>
-<li><strong>不可回滚</strong>：一次误判可能直接损坏开发环境或用户数据；</li>
-<li><strong>广告与捆绑</strong>：部分"安全软件"本身就是最大的骚扰源。</li>
-</ul>
-<p>本项目源自作者在真实设备上的一次"数字卫生"需求：既要一台干净的 Windows 工作站，又要一台云端蜜罐；既不想被商业软件绑架，又不想在安全上裸奔。于是有了 <strong>Aegis-Immune</strong>——一套由个人完全掌控、可审计、可回滚的免疫型安全体系。</p>
-<h2><span class="num">三</span>设计理念：把免疫系统装进电脑</h2>
-<p>人体免疫系统由三道防线、多种免疫细胞与活性物质构成，具备免疫防御、免疫自稳、免疫监视三大功能，并通过免疫记忆获得特异性抵抗力。Aegis-Immune 沿用了这一套隐喻：</p>
-<table>
-<tr><th style="width:32%">免疫系统</th><th>工程实现</th></tr>
-<tr><td>第一道防线（皮肤黏膜）</td><td>边界拦截：PopupBlocker、防火墙</td></tr>
-<tr><td>第二道防线（非特异性）</td><td>通用查杀：Guardian 黑名单、Cleaner</td></tr>
-<tr><td>第三道防线（特异性免疫）</td><td>精准防御：gdrive-immunity、net-radar、蜜罐</td></tr>
-<tr><td>免疫自稳</td><td>Watchdog 守护进程，死亡即拉起</td></tr>
-<tr><td>免疫监视</td><td>Monitor 健康监控 + 服务器脚本审计</td></tr>
-<tr><td>免疫耐受</td><td>immune-tolerance.json 统一白名单</td></tr>
-<tr><td>免疫记忆</td><td>Git 版本控制 + 日志审计</td></tr>
-<tr><td>注册表持久化监测</td><td>R16：Run / Winlogon / Explorer\Run / IFEO Debugger 写入即告警（T1547.001）</td></tr>
-</table>
-<p>更重要的是，本项目把"免疫失调"（过敏、自身免疫病、免疫风暴）也作为设计约束：<strong>宁可漏报、不可误杀</strong>；默认只告警、限定目录、人工确认。</p>
-<p><strong>全局协同：三个系统的相互调节。</strong>免疫系统不是孤立工作的——它由神经系统的快速感知、内分泌系统的长效调度共同调节，三者通过"信息分子"彼此连接，构成一个能自我调节、自我恢复的稳态网络。Aegis-Immune 对这一结构的工程映射如下：神经系统 → WatchdogSvc（心跳巡检与进程自愈）；内分泌系统 → 免疫耐受 JSON + Git（长效策略下发与免疫记忆）；免疫系统 → Guardian / 认知欺骗诱饵 / FIM（一线识别与清除）；信息分子 → PowerShell API、事件日志、Git 提交与心跳回执。</p>
-<img src="docs/images/immune-network.png" style="width:100%;border:1px solid #D8CBB8;border-radius:8px;margin:12px 0 6px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:14px">图：神经—内分泌—免疫调节网络及其工程映射（生物系统的三层调节，对应 Aegis-Immune 的感知、调度与清除）</p>
 
-<h2><span class="num">四</span>双沙箱架构</h2>
-<p>Aegis-Immune 由两个完全独立的沙箱组成：本地 computer 沙箱负责实时行为拦截、流氓进程查杀、健康监控与自愈；云端 server 沙箱负责蜜罐诱捕、日报分析与服务器脚本审计。两者<strong>物理隔离、各干各的</strong>，仅通过 WireGuard 内网单向传输日志。</p>
-<div class="diagram">
-<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg">
-  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#4A5568"/></marker></defs>
-  <rect x="20" y="20" width="300" height="150" rx="12" fill="#F8F2EA" stroke="#C17A45" stroke-width="2"/>
-  <text x="170" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#1F2933">computer 沙箱</text>
-  <text x="170" y="72" text-anchor="middle" font-size="12" fill="#4A5568">本地 PC</text>
-  <text x="170" y="102" text-anchor="middle" font-size="12" fill="#2d3748">Guardian · PopupBlocker</text>
-  <text x="170" y="124" text-anchor="middle" font-size="12" fill="#2d3748">Monitor · Cleaner</text>
-  <text x="170" y="146" text-anchor="middle" font-size="12" fill="#2d3748">WatchdogSvc · gdrive-immunity</text>
-  <rect x="440" y="20" width="300" height="150" rx="12" fill="#faf5ff" stroke="#805ad5" stroke-width="2"/>
-  <text x="590" y="52" text-anchor="middle" font-size="17" font-weight="bold" fill="#44337a">server 沙箱</text>
-  <text x="590" y="72" text-anchor="middle" font-size="12" fill="#4A5568">阿里云 ECS</text>
-  <text x="590" y="102" text-anchor="middle" font-size="12" fill="#2d3748">OpenCanary 蜜罐</text>
-  <text x="590" y="124" text-anchor="middle" font-size="12" fill="#2d3748">日报分析</text>
-  <text x="590" y="146" text-anchor="middle" font-size="12" fill="#2d3748">源码审计</text>
-  <line x1="320" y1="95" x2="440" y2="95" stroke="#4A5568" stroke-width="2" marker-end="url(#arrow)"/>
-  <rect x="280" y="200" width="200" height="40" rx="8" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1"/>
-  <text x="380" y="225" text-anchor="middle" font-size="12" fill="#2d3748">WireGuard 内网 · 单向传输日志</text>
-  <line x1="170" y1="170" x2="170" y2="220" stroke="#a0aec0" stroke-width="1.5"/>
-  <line x1="170" y1="220" x2="280" y2="220" stroke="#a0aec0" stroke-width="1.5"/>
-  <line x1="590" y1="170" x2="590" y2="245" stroke="#a0aec0" stroke-width="1.5"/>
-  <line x1="590" y1="245" x2="480" y2="245" stroke="#a0aec0" stroke-width="1.5"/>
-</svg>
-</div>
-<p>这种设计的价值在于：<strong>服务器失陷，本地照常防御；本地失陷，服务器蜜罐照常运行</strong>。任何一侧的单点失败都不会导致整个体系崩溃。</p>
+<h2><span class="num">二</span>它解决什么问题</h2>
+<p>个人开发者、独立创作者与小团队，长期处在"裸奔"和"装个免费杀软"之间。三件事最痛：</p>
+<table>
+<tr><th style="width:26%">痛点</th><th>现有方案的缺口</th><th style="width:30%">Aegis-Immune 的回答</th></tr>
+<tr><td>太吵：误报淹没真信号</td><td>开发目录天天"可疑"，告警等于噪音</td><td>免疫耐受白名单 + 上下文降噪：实测 2,000 事件 → <strong>0 告警</strong>（压制 1,505 条）</td></tr>
+<tr><td>黑盒：看不见、不可审计</td><td>商业 EDR 报告不透明，个人买不起</td><td>本地控制台 + 结构化日志 + 测试/CI/SBOM/回执链，全部可复现</td></tr>
+<tr><td>不可逆：删了回不来</td><td>一键清理/查杀常常"宁可错杀"</td><td>默认只告警；文件隔离保留 SHA256；白名单走 Git 可回滚；卸载先预览</td></tr>
+</table>
+
+<h2><span class="num">三</span>设计灵感：照抄生物免疫的调节结构</h2>
+<div class="figure"><img src="docs/images/immune-network.png" alt="神经-内分泌-免疫调节网络与工程映射"><div class="cap">图 1　「神经—内分泌—免疫」的全局协同 → WatchdogSvc / Guardian+FIM / 免疫耐受 JSON+Git 的工程映射</div></div>
+<p>这不是修辞比喻，而是结构同构：<strong>神经系统</strong>（毫秒级感知与反应）对应事件采集与心跳巡检；<strong>免疫系统</strong>（特异性识别与一线清除）对应规则引擎与动作层；<strong>内分泌系统</strong>（长效策略与全局下发）对应白名单标准与 Git 记忆。三者相互约束，才形成"可自我调节、可自我恢复"的稳态。</p>
+
+<h2><span class="num">四</span>架构：1 个内核 + N 个适配器</h2>
+<table>
+<tr><th style="width:22%">层</th><th>内容</th></tr>
+<tr><td>控制面</td><td>本地 Web 控制台（127.0.0.1:8808） + CLI（<code>core/cli.py</code>，仅标准库）</td></tr>
+<tr><td>内核 <code>core/</code></td><td>models · policy · rules · receipts（AI-CAP 哈希链）· store；跨平台、零第三方依赖</td></tr>
+<tr><td>适配器 <code>adapters/</code></td><td>Windows（Sysmon）· Linux（auditd + systemd 自愈）· macOS（OpenBSM）· Android（ADB 旁路）· FreeBSD（audit(4)）</td></tr>
+<tr><td>动作层</td><td>全部<strong>干跑</strong>：返回命令清单，不执行；真实处置需人工确认</td></tr>
+<tr><td>标准</td><td><code>aegis-event/v1</code>、<code>aegis-alert/v1</code> JSON Schema；AI-CAP 回执哈希链</td></tr>
+</table>
+<p>统一事件与告警格式，让"检测逻辑"和"平台差异"解耦：Windows 与 Linux 各用一套采集，但规则命中与回执链完全一致。Windows 侧做过 3,000 条真实事件的<strong>双跑对比</strong>（PowerShell 规则 vs Python core），R1/R2/R3/R6/R16 命中差异 <strong>0</strong>。</p>
 
 <h2><span class="num">五</span>核心能力</h2>
-<p>体系由 12 个核心组件构成，覆盖查杀、清理、自愈、白名单、完整性监控、诱饵与反制：</p>
 <table>
-<tr><th style="width:22%">能力</th><th style="width:26%">组件</th><th>说明</th></tr>
-<tr><td>流氓进程查杀</td><td>Guardian</td><td>黑名单 + 路径/签名交叉验证</td></tr>
-<tr><td>弹窗拦截</td><td>PopupBlocker</td><td>拦截诱导/广告弹窗</td></tr>
-<tr><td>健康监控</td><td>Monitor</td><td>CPU/内存/磁盘采样与告警</td></tr>
-<tr><td>深度清理</td><td>Deep-Cleaner</td><td>白名单 + 预览/执行 + 大文件扫描</td></tr>
-<tr><td>自愈</td><td>WatchdogSvc</td><td>服务级看门狗，进程死亡即拉起</td></tr>
-<tr><td>统一白名单</td><td>immune-tolerance.json</td><td>集中式免疫耐受清单</td></tr>
-<tr><td>白名单生命周期</td><td>Add-ImmuneTolerance</td><td>预览/新增/回滚/热生效</td></tr>
-<tr><td>完整性监控</td><td>Verify-ImmuneTolerance</td><td>JSON 篡改即告警并自动恢复</td></tr>
-<tr><td>动态诱饵</td><td>Rotate-Canaries</td><td>每小时随机改名金丝雀</td></tr>
-<tr><td>注入防护</td><td>Scan-PromptInjection</td><td>外部内容喂 AI 前先扫描</td></tr>
-<tr><td>游击战响应</td><td>Guerrilla-Response</td><td>退/扰/打/追四阶段</td></tr>
+<tr><th style="width:22%">能力</th><th>说明</th></tr>
+<tr><td>行为检测</td><td>Sysmon 事件驱动 19 条规则：进程派生、编码命令、下载执行、持久化、敏感落盘、非常规端口、注入、lsass 访问、进程篡改…</td></tr>
+<tr><td>免疫耐受</td><td>统一白名单 + 生命周期工具（预览 / 加白 / 撤销 / 热生效）；白名单变更走 Git</td></tr>
+<tr><td>降噪</td><td>路径白名单 + 速率限制：同一父进程 5 分钟超 10 次 → 静默并汇总</td></tr>
+<tr><td>守护自愈</td><td>4 个守护进程 + 1 个服务；进程被杀约 10–30 秒自动恢复</td></tr>
+<tr><td>蓝队加固</td><td>SRP 拒绝安装、第三方组件软禁、FIM 完整性校验、启动项审计</td></tr>
+<tr><td>控制台</td><td>状态 / 告警 / 进程 / 白名单 / 日志 / 一键体检；<code>/api/status</code> 4.4 s、缓存 0.01 s</td></tr>
+<tr><td>跨平台</td><td>Windows ✅ / Linux ✅（真机）；macOS、Android、FreeBSD 适配器就绪（未真机验证）</td></tr>
+<tr><td>AI 协作</td><td>AI-CAP 回执：每个动作可审计、可追溯；危险操作必须人工确认</td></tr>
 </table>
 
-<h2><span class="num">六</span>蓝队加固</h2>
-<p>针对红队可能采取的五条攻击路径，Aegis-Immune 设计了相应的加固措施：</p>
+<h3>5.1 自动查杀（游击战模式，可选）</h3>
+<p>对确定的病毒/木马，只提醒不够；但"发现即蛮力 taskkill"又会误杀、破坏现场。本项目的流程是<strong>先控制 → 报告并询问人 → 同意后查杀</strong>：</p>
 <table>
-<tr><th style="width:38%">攻击路径</th><th>加固措施</th></tr>
-<tr><td>篡改免疫耐受 JSON</td><td>FIM 完整性监控：与 Git HEAD 比对，篡改即告警并自动恢复</td></tr>
-<tr><td>定向勒索避开金丝雀</td><td>动态诱饵：每小时随机改名金丝雀，实时路径写入 canaries.json</td></tr>
-<tr><td>Prompt 注入</td><td>注入扫描器：外部内容喂 AI 前先扫可疑指令</td></tr>
-<tr><td>杀 Watchdog / 计划任务</td><td>服务级 WatchdogSvc（NSSM 包装）+ 被守护的守护者</td></tr>
-<tr><td>电源/休眠</td><td>Guardian 开机自启 + 服务级 Watchdog 兜底</td></tr>
+<tr><th style="width:24%">阶段</th><th>动作</th></tr>
+<tr><td>① 先控制</td><td>展开整棵进程树 → 全部挂起（现场冻结）→ 导出进程/网络取证快照</td></tr>
+<tr><td>② 报告并询问</td><td>弹窗：「发现可疑程序（已冻结），是否立即查杀？」是 / 否（保持冻结）/ 稍后</td></tr>
+<tr><td>③ 同意后查杀</td><td>隔离文件（SHA256 可恢复）→ <code>taskkill /T /F</code> → 写响应日志</td></tr>
+</table>
+<p>护栏：只处理 high 级；系统关键进程、本项目组件、白名单、<code>C:\Windows</code> 永不处理；每小时最多 3 个；仓库默认关闭（本机用 <code>auto-respond.local.json</code> 启用）。R16/R19 可查杀，R2/R3 只冻结不杀。</p>
+
+<h2><span class="num">六</span>自身加固：安全工具先管好自己</h2>
+<p>2026-11-07 对本机做了一次授权只读渗透测试，发现"防护软件自身"的薄弱点（可写目录 + SYSTEM 任务 = 提权链、UAC 关闭、服务二进制可写、SMB 未签名、Defender 排除整盘）。报告不公开（含具体路径与凭据位置），但把高危项转成了可重复执行的产品能力：</p>
+<table>
+<tr><th style="width:34%">工具</th><th>作用</th></tr>
+<tr><td><code>computer\Test-SelfHardening.ps1</code></td><td>只读审计 10 项：UAC / <code>C:\Ops</code> ACL / SMB 签名 / SMBv1 / NTLM / Defender 排除 / 服务二进制 ACL / Print Spooler / 账户锁定 / BitLocker</td></tr>
+<tr><td><code>computer\Harden-Self.ps1</code></td><td>按项修复：默认干跑，<code>-Apply</code> 才执行；先备份、改完自检、失败回滚</td></tr>
+</table>
+<p>本机实测 <strong>9 / 10 通过</strong>：ACL 收紧、SMB 强制签名、NTLM 限制、移除整盘排除、服务二进制 ACL、账户锁定策略均已完成；UAC 已启用（需重启生效）；BitLocker 待用户决定。</p>
+
+<h2><span class="num">七</span>界面与效果（真实截图）</h2>
+<div class="figure"><img src="docs/images/console-guide.png" alt="控制台总览"><div class="cap">图 2　控制台总览：状态卡（守护进程 4/4、任务 8/8、服务 Running、白名单 86）、趋势、最近事件</div></div>
+<div class="figure"><img src="docs/images/console-r16-guide.png" alt="R16 IFEO 劫持告警"><div class="cap">图 3　检测效果：真实 IFEO 劫持（sethc.exe Debugger）被 R16 命中，ATT&CK T1547.001</div></div>
+<div class="figure"><img src="docs/images/console-noise-guide.png" alt="降噪效果 2000 事件到 0 告警"><div class="cap">图 4　降噪效果：20 分钟窗口 2,000 条事件 → 0 条告警（白名单压制 1,505 条）</div></div>
+
+<h2><span class="num">八</span>可核验证据（每一格都能点开验证）</h2>（每一格都能点开验证）</h2>
+<table>
+<tr><th style="width:30%">验证</th><th>结果</th></tr>
+<tr><td>自动化测试</td><td><strong>619 项全绿</strong>（Pester 170 + Python 449）+ 内置自检 16 项</td></tr>
+<tr><td>本地 CI</td><td><strong>6 / 6 通过</strong>（语法 / 自测 / Pester / Python / SBOM / 版本一致性）</td></tr>
+<tr><td>Windows 双跑</td><td>3,000 条真实 Sysmon 事件，PS 规则 vs Python core：R1/R2/R3/R6/R16 命中差异 <strong>0</strong></td></tr>
+<tr><td>Windows E2E</td><td>真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出</td></tr>
+<tr><td>Linux E2E</td><td>真实 auditd 事件 → R3 → 干跑 → 回执链 → 篡改检出</td></tr>
+<tr><td>Linux 24 小时压测</td><td><strong>2,862,111 事件 / 33.13 事件/s；lost=0（2,881 个采样点全 0）；auditd CPU 均值 0.51%；无中断</strong></td></tr>
+<tr><td>性能</td><td><code>/api/status</code> 26.35 s / 13.1 MB → <strong>4.4 s / 5.5 KB</strong>（缓存 0.01 s）；回执链追加 3,000 条 14.37 s → <strong>0.09 s</strong></td></tr>
+<tr><td>安全修复</td><td>白名单加载 <strong>fail-open → fail-closed</strong>（关键进程不再依赖白名单）</td></tr>
 </table>
 
-<h2><span class="num">七</span>游击战响应</h2>
-<p>面对 APT 级黑客与内核级勒索软件，Aegis-Immune 拒绝打阵地战，而是贯彻"敌进我退，敌驻我扰，敌疲我打，敌退我追"的十六字诀。这既是战术，也是哲学：不与对手在它擅长的战场硬拼，只拼"持久、可恢复、可追溯"。</p>
+<h2><span class="num">九</span>平台支持（如实标注）</h2>
 <table>
-<tr><th style="width:22%">阶段</th><th>战术动作</th></tr>
-<tr><td>敌进我退</td><td>NtSuspendProcess 挂起（不硬杀）+ netsh 阻断全部出站，让木马变成瞎子</td></tr>
-<tr><td>敌驻我扰</td><td>在 Temp/AppData 撒几十个同名 0 字节/乱码文件，破坏其自动更新与持久化</td></tr>
-<tr><td>敌疲我打</td><td>挂起断网后，独占锁 + SHA256 + 移入隔离区，原路径留不可执行占位符</td></tr>
-<tr><td>敌退我追</td><td>内存 Dump + 哈希入黑名单 + 证据包经 WinSCP 上传云端蜜罐溯源</td></tr>
+<tr><th style="width:20%">平台</th><th style="width:12%">等级</th><th style="width:26%">采集</th><th>状态</th></tr>
+<tr><td>Windows 11</td><td>Tier 1</td><td>Sysmon</td><td>✅ 真机验证（双跑差异 0 + E2E）</td></tr>
+<tr><td>Linux（Ubuntu 22.04）</td><td>Tier 1</td><td>auditd + systemd 自愈</td><td>✅ 真机验证（采集 / 规则 / 自愈 / 24h 压测 / E2E）</td></tr>
+<tr><td>macOS</td><td>Tier 2</td><td>OpenBSM</td><td>🟡 适配器就绪，未真机验证</td></tr>
+<tr><td>Android</td><td>Tier 3</td><td>ADB 旁路</td><td>🟡 适配器就绪，未真机验证</td></tr>
+<tr><td>FreeBSD</td><td>Tier 2</td><td>audit(4)</td><td>🟡 适配器就绪，未真机验证</td></tr>
 </table>
+<p>未验证的平台明确标注"未真机验证"，不写"已验证"；这也是项目可信度的一部分。</p>
 
-<p><strong>战术加固（红队复盘后）。</strong>以攻击者视角复盘后，四个战术动作均已加固：</p>
+<h2><span class="num">十</span>快速开始</h2>
 <table>
-<tr><th style="width:20%">战术</th><th style="width:34%">红队指出的弱点</th><th>已实施的改进</th></tr>
-<tr><td>敌进我退</td><td>多进程守护会互相重启，只挂起主进程无效</td><td><strong>挂起整棵进程树</strong>（按父进程递归展开，实测单根可展开 49 个进程）</td></tr>
-<tr><td>敌驻我扰</td><td>大量写入零字节文件会增加 SSD 与文件系统负担</td><td><strong>稀疏文件</strong>（逻辑 8–64 MB、物理近 0）+ <strong>按剩余空间动态调整数量</strong></td></tr>
-<tr><td>敌退我追</td><td>内核 Hook 可能篡改 <code>MiniDumpWriteDump</code> 的输出</td><td>优先调用<strong>微软签名的 procdump</strong>，失败回落自实现并在日志标注风险</td></tr>
-<tr><td>断网</td><td><code>netsh</code> 按程序规则可被高权限恶意软件改回</td><td>可切换「<strong>阻止全部出站</strong>」策略，并提供 <code>-Phase RestoreNetwork</code> 一键复位与审计日志</td></tr>
+<tr><th style="width:22%">步骤</th><th>命令</th></tr>
+<tr><td>① 拿到程序</td><td><code>git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops</code></td></tr>
+<tr><td>② 一键安装</td><td><code>powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1</code></td></tr>
+<tr><td>③ 打开控制台</td><td><code>C:\Ops\web\启动控制台.bat</code> → 浏览器打开 <code>http://127.0.0.1:8808</code></td></tr>
 </table>
-<p style="color:#6B7785;font-size:12px">仍未解决（诚实记录）：WFP 内核级过滤需驱动（阶段三）；「全部阻止出站」可被管理员改回；进程树挂起与挂起动作之间存在竞态，需驱动回调才能原子化。</p>
-<h2><span class="num">八</span>应用场景</h2>
-<p>Aegis-Immune 面向三类真实用户与场景：</p>
-<table>
-<tr><th style="width:22%">场景</th><th style="width:26%">用户</th><th>方案</th></tr>
-<tr><td>个人主力机防护</td><td>开发者 / 科研人员 / 隐私敏感用户</td><td>Guardian + PopupBlocker + Monitor + WatchdogSvc，本地零依赖运行，误杀可回滚</td></tr>
-<tr><td>便携工作环境</td><td>需要随身携带开发环境的人</td><td>gdrive-immunity 动态诱饵 + RotateCanaries，G 盘随插随用</td></tr>
-<tr><td>云端诱捕与溯源</td><td>有公网服务器的个人 / 小团队</td><td>阿里云 ECS 上的 OpenCanary 蜜罐 + 单向 WireGuard 日志回传</td></tr>
-</table>
-<p>典型流程：装机 → <code>Deploy-All.ps1</code> 一键部署（9 个文件 + 7 个任务）→ 误杀用 <code>Add-ImmuneTolerance.ps1</code> 加白 → 每月自动深度清理 → 遭遇攻击用 <code>Guerrilla-Response.ps1</code> 挂起、断网、隔离、取证。</p>
-<div class="intro"><strong>真实部署验证</strong>：已在作者的 Windows 11 本机与阿里云 ECS（10.66.66.1）上完整运行，WatchdogSvc 服务、RotateCanaries 与 MonthlyDeepClean 计划任务均已实际注册并通过实测。</div>
+<p>装完检查 4 个数字：守护进程 4/4、计划任务 8/8、Sysmon64 Running、免疫耐受 40 条以上。日常只需 3 个动作：看告警、加白（先预览）、跑一次自检。</p>
 
-<h2><span class="num">九</span>创新点</h2>
-<table>
-<tr><th style="width:26%">创新点</th><th>说明</th></tr>
-<tr><td>免疫耐受作为一等公民</td><td>白名单不再是散落各脚本的硬编码，而是唯一的 JSON 清单，由公共模块统一读取；任何"加白"都走同一条生命线（预览 → 提交 → 热生效）。</td></tr>
-<tr><td>Git 即免疫记忆</td><td>以 Git HEAD 作白名单的"已知良好态"，FIM 发现未授权改动即告警并从 Git 自动还原——把版本控制变成免疫系统的记忆机制。</td></tr>
-<tr><td>游击战响应</td><td>不打阵地战：NtSuspendProcess 挂起而非硬杀、netsh 断网、认知欺骗诱饵、独占锁隔离、内存 Dump 取证。"退/扰/打/追"四阶段在同类个人级 EDR 中少见。</td></tr>
-<tr><td>服务级自愈</td><td>Watchdog 从计划任务升级为 Windows 服务（NSSM），不依赖 Task Scheduler；Guardian 反过来守护 Watchdog，形成双向看护。</td></tr>
-<tr><td>双沙箱物理隔离</td><td>本地与云端两套系统互不依赖，仅通过单向日志连接，单点失败不扩散。</td></tr>
-</table>
-<h2><span class="num">十</span>控制与调度中心</h2>
-<p>除了命令行，本项目提供一套本地 Web 控制台：把分散在计划任务、服务、白名单、日志里的状态收敛到一个页面。日常巡检不必再凭记忆敲命令，现场演示也能一条路径讲清楚。</p>
-<img src="docs/images/console.png" style="width:100%;border:1px solid #D8CBB8;border-radius:8px;margin:14px 0 6px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:18px">图：控制台实时界面（本机真实运行数据——8 项计划任务、4 个守护进程、86 条免疫耐受条目）</p>
-<table>
-<tr><th style="width:20%">模块</th><th>能力</th></tr>
-<tr><td>实时资源</td><td>CPU / 内存 / C 盘占用与历史趋势曲线，3 秒采样</td></tr>
-<tr><td>进程管理</td><td>全量搜索、PID 与完整路径、一键结束；系统关键进程由服务端拒绝</td></tr>
-<tr><td>事件流</td><td>聚合强杀、自愈、篡改、游击、清理等关键日志，按时间倒序</td></tr>
-<tr><td>计划任务</td><td>8 项任务状态、上次/下次运行、LastResult，逐项启停</td></tr>
-<tr><td>服务与守护进程</td><td>WatchdogSvc 启停重启；Guardian / PopupBlocker / Monitor 在线状态与重启</td></tr>
-<tr><td>免疫耐受</td><td>加白（写 JSON + git commit + 热生效）、预览、回滚</td></tr>
-<tr><td>日志与报告</td><td>6 份日志关键字过滤；一键导出 Markdown 巡检报告</td></tr>
-</table>
-<img src="docs/images/console-preview.png" style="width:100%;border:1px solid #D8CBB8;border-radius:8px;margin:16px 0 6px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:18px">图：免疫耐受"加白"的预览交互——先列变更前后差异，确认前不写盘、不提交、不重启</p>
-<p><strong>工程取舍。</strong>控制台用 Python 标准库（<code>http.server</code>）实现，零第三方依赖，插到任何装了 Python 的 Windows 即可运行；状态采集交给 PowerShell，复用系统原生数据源，不引入 psutil 之类的外部包。<strong>可移植性是刻意设计</strong>：代码可放在移动硬盘上，通过 <code>--ops-root</code> 或环境变量探测防御系统根目录；目标机未部署时自动降级为只读视图并显式提示"未连接"，而不是抛错白屏。绑定地址默认仅 <code>127.0.0.1</code>，开放到局域网必须显式指定 <code>--host</code> 与访问令牌，所有控制动作走服务端白名单校验。</p>
-<h2><span class="num">十一</span>工程实践</h2>
-<p>Aegis-Immune 在工程上坚持三条原则：<strong>统一配置、可审计、可回滚</strong>。</p>
+<h2><span class="num">十一</span>边界与路线（先说清做不到什么）</h2>
 <ul>
-<li><strong>统一配置</strong>：所有白名单集中在 immune-tolerance.json，由 Load-Immunity.ps1 公共模块读取，不再散落各脚本。</li>
-<li><strong>可审计</strong>：C:\Ops\computer\ 已全面 Git 化，每次白名单变更都可追溯。</li>
-<li><strong>可回滚</strong>：Add-ImmuneTolerance 提供 -Undo，任何误加都可一键撤销。</li>
-<li><strong>一键恢复</strong>：Deploy-All.ps1 支持重装恢复（9 个文件 + 7 个计划任务 + NSSM 自动下载）。</li>
+<li><strong>不是杀毒引擎</strong>：没有病毒库，只看行为；对白加黑/合法签名的恶意程序可能放过（也因此减少误杀）。</li>
+<li><strong>不承诺对抗 root/管理员级对手</strong>：Sysmon/auditd 可被管理员停用；本项目只保证可审计、可回滚。</li>
+<li><strong>默认不自动处置</strong>：查杀必须人工确认；文件隔离保留 SHA256 可恢复。</li>
+<li><strong>下一步</strong>：日志留存（24h 压测显示 40 MiB 仅可回看约 15 分钟）→ 可配置留存/外送；策略库与一键体检；跨平台真机验证（macOS/FreeBSD 由朋友代跑）。</li>
 </ul>
 
-<p><strong>真实开发与运行现场。</strong>系统在 Windows 11 本机 7×24 运行：左屏为智能体协作开发环境，右屏为控制与调度中心的实时界面，任务管理器同步可见 CPU / 内存 / 磁盘占用。控制台与防御系统同机部署，默认仅监听本机回环地址。</p>
-<img src="docs/images/dual-screen.png" style="width:100%;border:1px solid #D8CBB8;border-radius:8px;margin:12px 0 6px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:14px">图：开发与运行实况——左：协作开发环境；右：控制台实时监控（8 项计划任务、4 个守护进程、86 条免疫耐受条目）</p>
-<p><strong>上下文降噪：让告警"报得准"。</strong>检测的价值不在于数量。R5（敏感目录落盘）在开发机上曾 10 分钟内产生 51 条告警、误报率约 89%——真告警被噪声淹没，等于没有防护。于是引入两级降噪：</p>
-<table>
-<tr><th style="width:22%">机制</th><th>规则</th></tr>
-<tr><td>路径白名单</td><td><code>%TEMP%</code> / <code>%TMP%</code> / <code>C:\Windows\Temp</code> / <code>INetCache</code> / <code>Packages</code> / <code>Downloads</code> / <code>C:\Ops\tools</code> 等开发高噪声目录直接放行</td></tr>
-<tr><td>速率限制</td><td>同一父进程或同一目标目录，5 分钟内命中超过 10 次即转入静默，只保留一条低危汇总（附「速率抑制 N 条」统计）</td></tr>
-<tr><td>零容忍保留</td><td><code>\Startup\</code>、<code>\Tasks\</code> 落盘仍逐条告警——降噪不削弱关键检测面</td></tr>
-</table>
-<p><strong>实测对比（同机 20 分钟窗口）</strong>：Sysmon FileCreate 事件 1,373 条，其中写入 <code>D:\Temp\</code> 的 <strong>1,150 条</strong>被白名单放行——对应告警由 <strong>51 条 / 10 分钟降至 0 条</strong>；同期写入 Startup/Tasks 的 2 条仍全部告警。速率限制另经受控验证：同目录连续落盘 15 次，仅输出 10 条 + 1 条"已进入静默模式"汇总。</p>
-<p><strong>工程化的一次真实翻车：测试抓出一个"永远匹配不上"的规则。</strong>补齐单元测试时，一条用例红了——R16 的 IFEO 劫持正则多了一个转义括号（<code>\\(Image File Execution Options\\)</code>，应为 <code>\\Image File Execution Options\\</code>），导致 <code>IFEO\&lt;程序&gt;\Debugger</code> 这条持久化手法的检测<strong>一直是失效的</strong>。规则写了、测试没写，等于没写。</p>
-<p><strong>补测方式：源码提取法。</strong>为了不惊动已交卷的生产代码，测试不 dot-source 执行脚本，而是从源码文本中截取函数定义、在测试作用域内运行：<strong>不执行生产脚本、不加测试接缝、生产代码零改动</strong>。因为代码一个字节没变，<strong>行为等价是构造性保证，而非抽样验证</strong>。</p>
-<p><strong>一个主动放弃。</strong><code>Wallpaper-Guard</code> 每 2 分钟运行、依赖系统状态；为它补测试只能换来约 +2% 覆盖率，却要动一台已交卷机器上的常驻脚本。<strong>权衡后明确不做，并写进《测试说明》的"诚实清单"</strong>——这比刷到 100% 更有说服力。</p>
-<div class="intro" style="margin-top:10px"><strong>结果</strong>：测试 53 → <strong>143 项全绿</strong>（Pester 118 + Python 25）；生产代码改动 <strong>0 个文件</strong>；抓出真实规则盲区 <strong>1 处</strong>。感谢群内同学「雪豹（陈卓）」的一句"单元测试呢"——它补齐了工程化的最后一块拼图。</div>
-<p><strong>实测证据（2026-11-07 12:06）。</strong>作者在自己的机器上真实执行了一次 IFEO 劫持：<code>reg add "...\Image File Execution Options\sethc.exe" /v Debugger /d cmd.exe</code>。Windows Defender 先弹出「发现威胁」（第一层防御）；同时 Sysmon 采集到 EventID 13，Aegis 的 R16 规则命中并落 HIGH 告警。两者独立取证，互为印证。</p>
-<img src="docs/images/console-r16-alert.png" style="width:96%;display:block;margin:12px auto 4px;border:1px solid #D8CBB8;border-radius:8px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：Web 控制台「事件驱动告警」原始截图（12:06:04 / 12:06:17 两条 R16 命中；上方四条 R2 为修复白名单加载前的自我噪声）</p>
-<p><strong>噪声清零（同一台机器、同一条命令，修复前后对比）。</strong>修复白名单加载后，一次 20 分钟窗口的检测：采集 2,000 条事件、命中 0 条告警、免疫压制 1,505 条自我噪声——即"误报清零"，而真实攻击（IFEO 写入）仍被独立捕获。</p>
-<img src="docs/images/console-noise-zero.png" style="width:92%;display:block;margin:12px auto 4px;border:1px solid #D8CBB8;border-radius:8px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：降噪效果与控制台告警同一时刻取证（左：告警原文；本图：噪声清零统计）</p>
-<div class="intro" style="margin-top:8px"><strong>这次实测还暴露了一个真实缺陷</strong>：Sysmon 原先只采集 <code>\CurrentVersion\Run</code>，未采集 <code>Image File Execution Options</code>，导致 R16 的 IFEO 分支形同死代码。已补充采集项并复测通过——同时修复了免疫白名单的加载方式（此前用 <code>&amp;</code> 调用函数库不返回值，白名单实际从未生效），修复后单次检测压制 1,396 条自我噪声、0 误报。</div>
-<p><strong>三次追问，三次返工（同一个同学）。</strong>这不是 bug 故事，是<strong>认知校准</strong>故事：① 他问"<strong>单元测试呢</strong>"→ 补 33 个用例、共 62 项测试（收尾阶段扩展到 143 项），并抓出 R16 IFEO 正则永不匹配；② 他问"<strong>你知道一般什么资格才能发白皮书吗</strong>"→ 承认命名越界，补《命名说明》；③ 他说"<strong>你那个最多算愿景</strong>"→ 承认文体错位，文档正名为《设计蓝图（Vision &amp; Roadmap）》。三次追问分别对应<strong>代码正确性 → 行业惯例 → 文档自律</strong>——技术缺陷能靠测试自查，而"名不副实"只有别人点破才看得见。</p>
-<h2><span class="num">十一之一</span>自我校准：领先在哪，不领先在哪</h2>
-<p>有朋友评价这个项目"是领先的"。我们把它拆开看——<strong>只在交叉点上成立，整体并不领先</strong>。</p>
-<p><strong>真正领先的：</strong>① 免疫耐受一等公民（统一 JSON 清单 + 生命周期工具）；② Git 即免疫记忆（可追溯、可回滚）；③ 实弹取证而非架构图（真实执行 IFEO 劫持 → Defender 报毒 → Sysmon EventID 13 → R16 命中 → <code>reg query</code> 验证清除）；④ 可核验台账（62 项测试 / CI 5-5 / SBOM 130 文件 / AI-CAP 回执哈希链）。</p>
-<p><strong>明确不领先的：</strong>内核深度——无 EDR 驱动，minifilter 仅到工程骨架（未编译）；学术规范——无预印本、无第三方时间戳、无大样本统计；生产就绪——TRL 4–5，三条结构性上限已写入 PRR。</p>
-<div class="intro" style="margin-top:10px"><strong>"意识"证据</strong>：红队推演 5 条攻击路径 · PRR 三条结构性上限 · 143 项测试抓出"永不匹配"的真 Bug · 三次追问三次返工（单测 → 白皮书 → 愿景）。<br><strong>结论：赢不了"最强"，但很难输给一个"知道自己弱在哪"的人。</strong></div>
-<p><strong>源与成品分离（可重建原则）。</strong>本项目曾遇到一次真实事故：另一个项目的两个补丁脚本被误删、且从未入库，无法恢复。由此确立规则——<strong>源入库，成品不入库</strong>：视频 16 个场景 HTML、旁白稿与构建手册（<code>docs/video-src/</code>）、项目介绍源（HTML/MD）全部入库；而渲染图、TTS 音频、片段与成片留在本地，随时可按 <code>build-notes.md</code> 一键重建。判断标准只有一句：<strong>"删了能不能再生？"</strong></p>
-<h2><span class="num">十二</span>红队推演：我可以被打穿的地方</h2>
-<p>安全体系的可信度，不取决于"写了多少规则"，而取决于<strong>是否知道自己会在哪里漏</strong>。本节以<strong>定向 APT 攻击者</strong>的视角对 Aegis-Immune 自我建模，逐条推演攻击路径、给出加固与残余风险。完整版见仓库 <code>docs/Threat-Model-APT-红队推演.md</code>。</p>
-<img src="docs/images/redteam-paths.png" style="width:100%;border:1px solid #D8CBB8;border-radius:8px;margin:12px 0 6px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：5 条攻击路径与加固状态（脚本小子会绕道，定向 APT 会攻击"检测链的上游"）</p>
-<table>
-<tr><th style="width:20%">攻击路径</th><th style="width:32%">关键破绽（诚实承认）</th><th>已落地的加固</th></tr>
-<tr><td>① 致盲 Sysmon</td><td>采集器只读日志，<strong>不验证 Sysmon 自身配置是否被篡改</strong></td><td><code>Verify-SysmonIntegrity.ps1</code>：比对配置/二进制哈希、服务与驱动状态、事件通道是否被禁用；计划任务每 30 分钟</td></tr>
-<tr><td>② 绕过 R1–R15</td><td>规则依赖<strong>命令行文本</strong>；改用 <code>Add-Type</code> 内存执行则全部失效</td><td>规则扩至 15 条 / 21 项技术；但行为链引擎与内存扫描<strong>仍是缺口</strong></td></tr>
-<tr><td>③ 欺骗 FIM</td><td>FIM 定时执行存在<strong>真空期</strong>；过度信任 <code>.git</code>；注册表持久化无规则</td><td><strong>R16 注册表自启规则</strong>（Run/RunOnce、Winlogon Shell/Userinit/Notify、Explorer\Run、IFEO Debugger）+ R8 防御削弱检测；FIM 间隔待缩短</td></tr>
-<tr><td>④ 躲避金丝雀</td><td>仅改文件名的金丝雀可被"大小/时间/文件头"聚类识别</td><td><code>Rotate-Canaries.ps1</code> 重写：随机文件名、<strong>大小 1–10MB</strong>、<strong>文件头 Magic</strong>、随机修改时间，内容高熵不可压缩</td></tr>
-<tr><td>⑤ 反向利用信任链</td><td><strong>最大风险</strong>：向 AI 投放隐藏提示词，诱导其执行破坏性命令</td><td><code>docs/AI-协作安全边界.md</code>：7 类破坏性操作必须人工二次确认</td></tr>
-</table>
-<p><strong>明确未做的三项（不假装不存在）</strong>：内核隔离 HVCI 未启用（实测 <code>VirtualizationBasedSecurityStatus = 0</code>，需重启与硬件支持）；内存执行检测需 ETW/AMSI 事件；供应链完整性（依赖锁定 / SBOM）。以上均进入路线图。注册表自启检测已由 <strong>R16</strong> 补齐（第五项）。</p>
-<p style="text-align:center;color:#6B7785;font-size:12px;margin:6px 0 0">下面这张不是截图装饰，而是加固跑通后的真实输出——"检测源完整性 PASS"与"金丝雀已随机化轮换"。</p>
-<img src="docs/images/redteam-terminal.png" style="width:86%;display:block;margin:12px auto 4px;border:1px solid #D8CBB8;border-radius:8px">
-<p style="text-align:center;color:#6B7785;font-size:12px;margin-bottom:16px">图：Sysmon 完整性校验 PASS + 金丝雀轮换（真实命令输出）</p>
-<p><strong>可验证性：16 项自测 + 118 项 Pester + 25 项 Python 单元测试（合计 143）。</strong>安全工具最忌讳"看起来能跑"。本项目把检测逻辑拆成纯函数，并用 Pester 建立回归测试，覆盖规则命中与不命中、白名单压制、上下文降噪与速率限制：</p>
-<p><strong>收尾阶段（比赛结束后）</strong>：又做了三轮纯加固——① 用 AST 从源码提取函数，补齐白名单匹配、进程判定、受保护路径、回执哈希链等 44 项生产纯函数测试；② 新增 25 项 Python 单元测试覆盖控制台（含<b>路径穿越防护</b>，并据此修复了 <code>asset_path</code> 的 3 行漏洞）；③ 本地 CI 从 5 步扩到 6 步。测试总数 <b>62 → 143</b>，生产代码仅改 3 行。</p>
-<table>
-<tr><th style="width:26%">测试套件</th><th style="width:12%">用例</th><th>覆盖内容</th></tr>
-<tr><td>内置自测 <code>-SelfTest</code></td><td>16</td><td>12 个合成事件，无需 Sysmon 即可验证规则逻辑</td></tr>
-<tr><td>Pester 套件 <code>tests\</code></td><td>62</td><td>R1–R16 正反样例、免疫耐受压制、R5 上下文白名单、速率限制静默</td></tr>
-</table>
-<p><strong>测试直接暴露了一个真实设计缺陷</strong>：R5 白名单原用"当前用户绝对路径"，换用户或换机即失效；已改为<strong>路径模式匹配</strong>（<code>\AppData\Local\Temp\</code>、<code>\Windows\Temp\</code>、<code>\Downloads\</code> 等），对所有用户生效。这就是可测试性的价值——它比人更早发现假设是错的。</p>
-<div class="intro" style="margin-top:10px"><strong>实测结果</strong>：内置自测 12/12 通过；Pester 23/23 通过；真机 10 分钟窗口采集 2,000 条事件、<strong>0 条告警</strong>（降噪持续有效）。</div>
-<h2><span class="num">十三</span>版本演进</h2>
-<table>
-<tr><th style="width:18%">版本</th><th>关键能力</th></tr>
-<tr><td>v1.4.6</td><td>阶段三 M1（R17–R19 注入检测）+ 驱动工程骨架 + SBOM + 工程化补齐（CI/架构/测试文档）+ 单元测试 62 项（后扩展至 143）</td></tr>
-<tr><td>v1.3.6</td><td>R16 注册表自启规则（T1547.001）+ Pester 23 项测试；R5 白名单改为路径模式；规则 16 条 / 22 项 ATT&amp;CK 技术</td></tr>
-<tr><td>v1.0</td><td>双沙箱架构 + 免疫耐受 JSON + Git 基线</td></tr>
-<tr><td>v1.1.0</td><td>动态诱饵 + 服务级 Watchdog + Deep-Cleaner + FIM + 注入扫描</td></tr>
-<tr><td>v1.2.0</td><td>游击战响应引擎 + 定时轮换与深度清理 + Deploy-All NSSM 自动下载</td></tr>
-</table>
+<h2><span class="num">十二</span>开源治理与许可</h2>
+<p>Apache License 2.0；仓库包含 LICENSE / NOTICE / CONTRIBUTING / GOVERNANCE / SECURITY / 行为准则与 Issue &amp; PR 模板。发布遵循语义化版本与"新版本新 tag"纪律（v1.4.5 = <code>02be4d6</code> 不移动）；二进制成品只放 Releases，仓库只存源码与文档源。</p>
 
-<h2><span class="num">十四</span>结语</h2>
-<p>Aegis-Immune 的目标不是"永不被攻破"，而是"永远能从攻破中恢复"。它把免疫系统的智慧——分层、特异、自愈、记忆——变成了一套可审计、可回滚、可热更新的工程实践。在这个意义上，它不是一套软件，而是一种安全观。</p>
-<div class="footer-note">本项目采用 Apache License 2.0 开源许可证 · Aegis-Immune v1.4.6</div>
-
-<h2><span class="num">十五</span>致谢</h2>
-<p>特别感谢群内同学<strong>「雪豹（陈卓）」</strong>——他做了三件事，一件比一件值钱：<strong>①</strong> 在项目即将收尾时问了一句"单元测试呢"，让本项目追加第一批 62 项自动化测试（收尾阶段扩展到 143 项），并抓出一个"永远匹配不上"的规则盲区（详见第十一章）；<strong>②</strong> 两次追问「白皮书」问题——先指出命名越界（行业白皮书需机构/联盟资质），再点破文体错位（"你那个最多算愿景"），促使文档补充《命名说明》并正名为《设计蓝图（Vision & Roadmap）》；<strong>③</strong> 为本仓库点了 Star。</p>
-<p>也感谢所有在开发过程中提出质疑与建议的同学——<strong>别人随口一问，往往是你最不愿承认的盲区；这些意见比赞美更有价值。</strong></p>
-
-<p>也感谢 <strong>「蒋平」</strong>（1993 年生，吉林大学机械专业）——TrueFellow 与 IAAP「执意对齐检测协议」的作者。本项目在定位阶段参考了他的问题域（AI 信任链），并因此明确了自身坐标：<strong>他管"方向是否被带偏"（认知层），本项目管"动作是否越权"（执行层）</strong>。两者的边界已在 <code>docs/AI-CAP-v1.0.md</code> 第 1 节中显式声明——参考其问题域，未使用其协议条款。感谢他与「雪豹（陈卓）」为本仓库点星。</p>
-<div style="background:#1F2933;color:#F3EDE4;border-radius:10px;padding:22px 26px;margin:16px 0">
-<p style="margin:0 0 12px 0;font-size:15px;line-height:1.9"><strong style="color:#C17A45">特别致谢：杭州深度求索人工智能基础技术研究有限公司。</strong></p>
-<p style="margin:0 0 10px 0;font-size:14px;line-height:1.9">本项目 Aegis-Immune 在 <strong style="color:#F3EDE4">架构设计</strong>、<strong style="color:#F3EDE4">底层逻辑映射</strong>、<strong style="color:#F3EDE4">PowerShell 脚本生成</strong> 以及 <strong style="color:#F3EDE4">Git 工作流编排</strong> 中，深度使用了 <strong style="color:#F3EDE4">DeepSeek 模型</strong> 与 <strong style="color:#F3EDE4">DeepSeek Harness（DSH）</strong> 智能体。</p>
-<p style="margin:0;font-size:14px;line-height:1.9">它不仅是代码生成器，更是本项目的<strong style="color:#C17A45">联合架构师</strong>。</p>
+<div class="footer-note">
+Aegis-Immune · 双沙箱免疫安全中枢 · Apache-2.0 · v1.4.6（2026-11-08）<br>
+仓库：gitee.com/zhangborui_2026/immune-security-hub　·　使用指南 / 设计蓝图 / 红队推演 / AI-CAP 标准见仓库 docs/
 </div>
-
-<p style="font-size:12px;color:#6B7785">说明：本项目对人类与 AI 协作的边界保持透明——架构决策、取舍判断与最终责任由作者承担；AI 在需求拆解、方案穷举、代码生成、文档撰写与工程编排上提供了深度协作。</p>
 
 </body>
 </html>

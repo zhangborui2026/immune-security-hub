@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-619%20passed-brightgreen" alt="596 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-619%20passed-brightgreen" alt="619 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -135,7 +135,7 @@ computer\Deep-Cleaner.ps1 -Execute
 | **跨平台** | 1 个内核（`core/`）+ N 个适配器；统一 `aegis-event/v1` / `aegis-alert/v1` |
 | **控制台** | 本地 Web：状态/告警/白名单/日志/一键体检 |
 | **AI 协作** | AI-CAP 回执哈希链：每次动作可审计、可追溯 |
-| **自动查杀（可选）** | 游击战四阶段：挂起整棵树 → 取证快照 → 隔离文件 → 终结；R16/R19 歼灭，R2/R3 只包围；默认关闭 |
+| **自动查杀（可选）** | 游击战三步：先控制（挂起进程树+取证）→ 弹窗询问（是/否/稍后）→ 同意后查杀（隔离+SHA256+终结）；R16/R19 可查杀，R2/R3 只冻结；系统进程/白名单/`C:\Windows` 不碰；默认关闭 |
 
 ---
 
@@ -344,7 +344,7 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | 想了解 | 文档 |
 | :--- | :--- |
 | 怎么用（安装 / 九大功能 / FAQ） | [使用指南](docs/使用指南.md) |
-| 项目是什么（图文 18 页） | [项目介绍 HTML 源](Aegis-Immune-项目介绍.html)（PDF 见 Releases 附件） |
+| 项目是什么（图文 8 页 / PPT 15 页） | [项目介绍 HTML 源](Aegis-Immune-项目介绍.html)（PDF/PPTX 见 Releases 附件） |
 | 架构 / 设计取舍 | [ARCHITECTURE](docs/ARCHITECTURE.md) · [设计蓝图](免疫型安全防御体系设计蓝图.md) |
 | 检测规则与扩展 | [规则说明](docs/Sysmon-事件驱动采集与规则.md) · [3 步加一条规则](docs/扩展规则.md) |
 | 跨平台 | [改造方案](docs/跨平台改造方案.md) · [平台状态](docs/platforms/parity.md) |
@@ -364,7 +364,7 @@ adapters/    平台适配器（windows / linux / macos / android / freebsd）
 computer/    Windows 组件（检测器 / 守护 / 自愈 / 加固 / 卸载 / 白名单）
 web/         本地控制台（console.py + Get-Status.ps1）
 tools/       构建与运维（CI / SBOM / 发布 / 演示 / 双跑对比 / 压测 / 平台验证）
-tests/       596 项测试 + 真机样本 fixture
+tests/       619 项测试 + 真机样本 fixture
 docs/        文档（使用 / 架构 / 平台 / 测试 / 发布记录）
 schemas/     JSON Schema（aegis-event/v1、aegis-alert/v1）
 assets/      Logo 与文档图片
