@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "bed9bef3b28fe24271566ef21dc216d4580bccea",
-    "generated_at":  "2026-11-07T14:33:22+08:00",
+    "commit":  "8a3816446791285f40c1fe4f886f3002b7ae0475",
+    "generated_at":  "2026-11-07T21:39:49+08:00",
     "algorithm":  "SHA256",
-    "file_count":  268,
+    "file_count":  274,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -73,6 +73,16 @@
                       "sha256":  "164376CC60BFFD580256E986AFF1381A9C7B2227A35487BE7166317AC2F97972"
                   },
                   {
+                      "path":  "Aegis-Immune-项目介绍.pdf",
+                      "size":  2359073,
+                      "sha256":  "054C75CE34596B4D9F7E7D96775CA77FD161ACC596C910BE855695ED3010DBF7"
+                  },
+                  {
+                      "path":  "Aegis-Immune-项目介绍.pptx",
+                      "size":  927208,
+                      "sha256":  "4B94CF1B288D3DC6D1F6E05CFC3D41197586A91FE7D641A8D3D65D36E0744117"
+                  },
+                  {
                       "path":  "CHANGELOG.md",
                       "size":  24252,
                       "sha256":  "8D5E917F24C972F7FA45AEA4AE18ECC6C5ECD768A8A268BDD46F975086CC7357"
@@ -129,8 +139,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  37687,
-                      "sha256":  "815DFEF1D686908B19436924ABF501CA102AB45649891298F06277698045DD02"
+                      "size":  37750,
+                      "sha256":  "D2698D3FA0EB9E157E846D34084DB1938BC63ECCC49077C8805A56BC96C2819E"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -873,6 +883,11 @@
                       "sha256":  "490B524B251B55D98FB21A3EF6E937B2D9A82F68A886B8A12B3D97D862503E96"
                   },
                   {
+                      "path":  "docs/ppt/build_deck_general.py",
+                      "size":  33607,
+                      "sha256":  "75B5EBFE4CEBC07989BF843290E06BD6D7FBE27D393FB70EB02842981D1B0F57"
+                  },
+                  {
                       "path":  "docs/video-src/build-notes.md",
                       "size":  3836,
                       "sha256":  "D51207D6E18B22FA15C6063C18D25CB80D5492D35C4FD4BEC9C1127C89B78C4E"
@@ -958,6 +973,11 @@
                       "sha256":  "7DE29D1B73130F67A92127C2EE4397A46428500EE51949C64068BF2783F819C7"
                   },
                   {
+                      "path":  "docs/video-src/使用指南视频-方案.md",
+                      "size":  4201,
+                      "sha256":  "EEB964762554F287780536C6181B3EEA87C327FB0DF813917B5E86EA18B9DBB5"
+                  },
+                  {
                       "path":  "docs/事件复盘-360-回归.md",
                       "size":  5534,
                       "sha256":  "5772B2CFB21920971C9F7DF57F13FBE784D2335E019EE552D93D23DB4F70E12B"
@@ -988,6 +1008,11 @@
                       "sha256":  "A3DED984EC4059034B495D20F74F9F7DE46E7428DA304D19F548C59A4A64472E"
                   },
                   {
+                      "path":  "docs/开源项目拆解-20个项目.md",
+                      "size":  5978,
+                      "sha256":  "E34E6CAED6280E7ED2B4AEE80DFCA219FE5E14FBE8637699F774B207107070D5"
+                  },
+                  {
                       "path":  "docs/扩展规则.md",
                       "size":  3331,
                       "sha256":  "AEE9E67F66DE68169C0EAF207697D601A23412DB681009532DC5CEBCAFE6B081"
@@ -1011,6 +1036,11 @@
                       "path":  "docs/跨平台改造方案.md",
                       "size":  10459,
                       "sha256":  "4E54716511558B48EF2E751120B416E40E35A29604F9E12D7A62A39D993E75F1"
+                  },
+                  {
+                      "path":  "docs/项目介绍-通用版.md",
+                      "size":  6900,
+                      "sha256":  "5AC344ECBAA502FC92C32F9E7193692E215FDEA1DE8860C797880CD85AB8F0B8"
                   },
                   {
                       "path":  "driver/README.md",

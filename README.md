@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deploy-All.ps1   # 部�
 C:\Ops\web\启动控制台.bat                                                  # 打开 Web 控制台
 ```
 
-想看效果不必装：**项目介绍 PDF**（通用版）· **项目介绍 PPT**（17 页）· **演示视频**（待重制为通用版）· **v1.4.5 发布包**。
+想看效果不必装：**项目介绍 PDF**（18 页，图文版）· **项目介绍 PPT**（17 页）· **演示视频**（待重制为通用版）· **v1.4.5 发布包**。
 
 
 
@@ -462,7 +462,7 @@ tests\Run-Tests.ps1 -Detailed
 | :--- | :--- | :--- |
 | 视频场景源（16 个 HTML） | ✅ | `docs/video-src/s*.html` |
 | 视频旁白稿 + 构建手册 | ✅ | `docs/video-src/narration.md` / `build-notes.md` |
-| 项目介绍源（MD，见 docs/项目介绍-通用版.md） | ✅ | 仓库根目录 |
+| 项目介绍源（图文 HTML：`Aegis-Immune-项目介绍.html`；纯文本：`docs/项目介绍-通用版.md`） | ✅ | 仓库根目录 |
 | 视频成片 / 片段 / 渲染图 / TTS 音频 | ❌ | 本地 `docs/video/`（可再生） |
 | PDF / PPTX 成品 | ❌ | 随发布包分发（可重建） |
 
