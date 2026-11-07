@@ -103,3 +103,44 @@ bash tools/Verify-MacOS.sh --sanitize
 - 收到样本前：macOS 一律标「**未真机验证**」，v1.4.6 说明里也如实写"周一补验"。
 - 收到样本后：用 `adapters/macos` 离线解析 → 修正字段 → 脱敏样本入库为 fixture →
   把 `docs/platforms/macos.md` 改为「已验证（macOS 版本/机型/digest）」→ 写进 v1.4.7 说明。
+
+---
+
+## 8. 给朋友的【一次性完整版】（可直接整段转发）
+
+> 背景：用户 **周日 16:00 起离线**，且周一至周五晚上也不在线，所以这一版要**一次做完、无需追问**。
+
+```text
+【Aegis-Immune macOS 验证 · 2 分钟 · 只读】
+1) 打开终端执行：
+   git clone --depth 1 https://gitee.com/zhangborui_2026/immune-security-hub.git
+   cd immune-security-hub
+   bash tools/Verify-MacOS.sh --sanitize
+   （会要一次 sudo 密码；只读 BSM 日志，不改系统、不联网、不上传）
+
+2) 跑完会显示 /tmp/aegis-bsm-<时间>/，请把其中两个文件发回：
+   summary.txt  和  sample.txt
+   （脚本已自动把用户名/主机名替换成 USER 占位符）
+
+3) 报错不用排查，把终端最后 20 行发回即可：
+   · 缺 praudit     → xcode-select --install 后重跑
+   · audit -s 失败  → 再跑一次；仍失败就只发 summary.txt（说明是公司管控机）
+   · 权限被拒       → sudo bash tools/Verify-MacOS.sh --sanitize
+
+4) 不想 clone 整个仓库：只下载 tools/Verify-MacOS.sh 一个文件，bash 它即可（脚本自包含）。
+```
+
+### 对方只做这 4 步就够；我这边收到后一次完成：
+
+| 步骤 | 我做什么 |
+| :--- | :--- |
+| 1 | 用 `adapters/macos` 离线解析真实 `sample.txt`，记录事件数/命令行重建率 |
+| 2 | 与 `praudit -l` 字段对照，修正字段位置/时间戳/argv |
+| 3 | 脱敏样本入库为 fixture（`tests/fixtures/macos-bsm-sample.txt`） |
+| 4 | 更新 `docs/platforms/macos.md`：从「未真机验证」改为「已验证（版本/机型/digest）」 |
+| 5 | 写进 `v1.4.7` 发布说明（v1.4.6 已按"周一补验"如实标注） |
+
+### 若朋友时间紧/无法完成
+
+- 只要发回 `summary.txt`（哪怕 `RESULT: FAIL`）也算有效信息：能证明"这台机器受管控、audit 不可用"，我们会把它写进限制清单，而不是假装验证过。
+- 没有样本就保持「未真机验证」——**不伪造**。
