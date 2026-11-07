@@ -1,0 +1,17 @@
+# 清理时间 2026-11-08T01:20:10+08:00
+# 运行前没有其他审计规则 → 用 auditctl -D 恢复空规则集（保留 auditd）
+No rules
+# auditctl -l（清理后）
+No rules
+# auditctl -s（清理后）
+enabled 1
+failure 1
+pid 85344
+rate_limit 0
+backlog_limit 8192
+lost 0
+backlog 0
+backlog_wait_time 60000
+backlog_wait_time_actual 0
+loginuid_immutable 0 unlocked
+# systemctl is-active auditd: active

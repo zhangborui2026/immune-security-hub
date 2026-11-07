@@ -1,122 +1,179 @@
-# Linux 采集压测（auditd soak）：24 小时长稳 —— 进行中
+# Linux 采集压测（auditd soak）：24 小时长稳
 
-> **状态：正在运行中，24h 结果尚未产生。**
-> 本文是 **2026-11-07 01:20 启动时写入的「当前状态版」**。24h 跑满后执行 `powershell -File tools\Collect-Soak24h.ps1`，
-> 脚本会拉取证据、生成结果版并**覆盖本文件**（运行起止、时长、事件数/速率、lost、backlog 峰值、日志增长与轮转、CPU/内存、是否异常中断、复现命令全部自动填入）。
+> 数据来源：阿里云 ECS `root@10.66.66.1`（WireGuard 内网）· 主机 `iZbp1f6lvwq2ousunwqpmdZ`
+> 采集时间：2026-11-08 01:21:55 +08:00（从服务器实时拉取）
+> 采集脚本：`tools/Collect-Soak24h.ps1` → 证据目录 `docs/platforms/linux-soak-24h-evidence/`
 >
-> 参考：10 分钟样本见 [`linux-soak.md`](linux-soak.md)（结论口径「10 分钟 ≠ 24 小时」同样适用于本文）。
+> **判定：正常完成**
 
-## 1. 本次压测（启动记录）
+## 1. 结论摘要
+
+- **运行窗口**：2026-11-07T01:20:04+08:00 → 2026-11-08T01:20:10+08:00，实际 1 天 0 小时 0 分（目标 86,400 s，覆盖率 100.0%）
+- **事件**：2,862,111 条带 key 事件，平均 **33.13 事件/s**；30 s 区间峰值 2,319 条（≈77.3 事件/s）
+- **丢事件**：`lost` 最大 **0**，`backlog` 峰值 **16**（上限 8,192）
+- **日志**：增长 **3,917.02 MiB**（47,538 B/s），轮转 **490** 次
+- **开销**：整机 CPU 均值 17.97%（峰值 54.00%），auditd 进程 CPU 均值 0.51%（峰值 1.20%），auditd RSS 峰值 2,316 kB
+- **判定**：正常完成，无异常中断
+
+## 2. 运行概况
 
 | 项 | 值 |
 | :--- | :--- |
-| 服务器 | 阿里云 ECS `root@10.66.66.1`（WireGuard 内网），Ubuntu 22.04.5 LTS / kernel `5.15.0-164-generic` / auditd 3.0.7 |
-| 启动时间（服务器本地 +08:00） | **2026-11-07 01:20:04**（压测基准/首个采样点 01:20:07） |
-| 目标时长 | 1440 分钟 = 86,400 秒 = 24 小时 |
-| 预计结束（服务器本地） | **2026-11-08 01:20 前后（±1 分钟）**；summary 的 `run_end` 预计 01:20:1x |
-| 进程 PID | **123808**（`bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24`；驱动器/采样器为其 bash 子 shell） |
-| 触发规则 | `always,exit -F arch=b64 -S execve -F key=aegis_soak` |
-| 产物目录 | `/tmp/soak24/`；运行日志 `/tmp/soak24-run.log` |
-| 采样间隔 | 30 秒 → 预计约 2,881 个采样点 |
-| 脚本版本 | 仓库 `tools/soak_linux.sh` 原样上传（未改内容），服务器端 sha256 `4d3e51bfec46b1e9757647c8116b57dfc707ba04f88b06d746e223f05c70e031` |
+| 启动（run_start） | 2026-11-07T01:20:04+08:00 |
+| 结束（run_end） | 2026-11-08T01:20:10+08:00 |
+| 目标时长 | 86,400 s（1,440 分钟） |
+| 实际时长 | 1 天 0 小时 0 分（86,400 s） |
+| 时长覆盖率 | 100.0% |
+| 采样点 | 2,881 个（CSV 数据行 2,881 行）；期望 2,881 个 |
+| 采样间隔 | 30 s |
+| 审计规则 | `execve`（key = `aegis_soak`） |
+| 驱动器轮次 | 701,563 轮（期望 execve 2,806,252） |
+| 结束时 auditd 状态 | active |
+| 清理后残留 key 规则 | 0 |
+| 是否异常中断 | 否（正常跑满并正常退出） |
 
-启动命令（本次实际执行，服务器侧）：
+> 口径说明：`summary.txt` 是 `tools/soak_linux.sh` 的自动产物；其中固定文案「这是 N 分钟样本，不是 24h 长稳测试」是脚本为 10 分钟场景写的提示。本次以 `minutes_arg = 1,440`、`duration_target_s = 86,400` 为准判断样本时长。
+
+## 3. 事件与队列
+
+| 指标 | 值 |
+| :--- | :--- |
+| 带 key 事件总数（SYSCALL 计数，滚动已补偿） | 2,862,111 |
+| 事件速率（总量 / 实际时长） | 33.13 事件/s |
+| 区间均值速率 | 33.13 事件/s |
+| 30 s 区间峰值 | 2,319 条（≈77.3 事件/s） |
+| 驱动器期望 execve | 2,806,252 |
+| 实测 / 期望偏差 | 1.99%（采样器与系统其它 execve 造成） |
+| `lost` 最大值 | 0 |
+| `lost > 0` 的采样点 | 0 / 2,881 |
+| `backlog` 峰值 | 16 |
+| `backlog_limit` | 8,192 |
+
+## 4. 日志增长与轮转
+
+| 指标 | 值 |
+| :--- | :--- |
+| 日志增长总量 | 4,107,294,106 B = 3,917.02 MiB |
+| 平均写入速率 | 47,538 B/s（≈ 163.21 MiB/小时） |
+| 每事件日志成本 | 1,435 B / 9.0 行 |
+| 日志轮转次数 | 490 次（约每 2.9 分钟一次） |
+| 轮转补偿 | 每次轮转用 `audit.log.1` 补齐缺口（详见 `run.log`） |
+| auditd 保留窗口 | `max_log_file=8` × `num_logs=5` = 5 × 8 MiB = 40.00 MiB |
+| 按本次速率可回看 | ≈ 14 分 42 秒（按本次 47,538 B/s 速率） |
+
+> 说明：`log_bytes_total` 是规则生效后 audit.log 的净增长（滚动已补偿），不含历史日志；因此它反映 24h 的日志体量，而磁盘占用受 `num_logs × max_log_file` 限流。
+
+## 5. 资源开销
+
+| 指标 | 值 |
+| :--- | :--- |
+| 整机 CPU 均值 / 峰值 | 17.97% / 54.00%（2880 / 2881 个有效区间） |
+| auditd 进程 CPU 均值 / 峰值 | 0.51% / 1.20% |
+| auditd RSS 峰值 | 2,316 kB |
+| 可用内存最低 | 570,552 kB |
+| load1 峰值 | 2.36 |
+| 采集时根分区可用 | 26G |
+
+> 整机 CPU 包含压测驱动器与采样器自身开销；auditd 的开销只看独立列，两者不要混用。
+
+## 6. 是否异常中断（判定细节）
+
+未发现异常中断。判定依据：
+- `summary.txt` 完整，`duration_actual_s` = 86,400 s，达到目标 86,400 s；
+- `run.log` 末尾出现 `SOAK_OK`，脚本正常退出；
+- 结束时 auditd = active，`auditctl -l` 无 `aegis_soak` 残留规则（残留 = 0）；
+- `lost` 最大 0，`backlog` 峰值 16 / 上限 8,192。
+
+## 7. 环境与配置
+
+| 项 | 值 |
+| :--- | :--- |
+| 服务器 / 主机 | `root@10.66.66.1` · `iZbp1f6lvwq2ousunwqpmdZ` |
+| OS / 内核 | Ubuntu 22.04.5 LTS / `5.15.0-164-generic`（x86_64） |
+| CPU / 内存 | 2 vCPU（Intel(R) Xeon(R) Platinum）/ MemTotal 1,647,532 kB ≈ 1.57 GiB |
+| auditd | auditctl version 3.0.7；采集时状态 active；运行前 enabled=1 |
+| 产物目录 | `/tmp/soak24`（运行日志 `/tmp/soak24-run.log`） |
+| 采样参数 | 间隔 30 s；驱动 sleep 0.1 s；每轮 4 次 execve |
+
+`/etc/audit/auditd.conf` 关键项（来自 `env.txt` 快照）：
+
+| 配置项 | 值 |
+| :--- | :--- |
+| `max_log_file` | 8 MiB |
+| `num_logs` | 5 |
+| `max_log_file_action` | ROTATE |
+| `flush` | INCREMENTAL_ASYNC |
+| `freq` | 50 |
+| `q_depth` | 1200 |
+| `overflow_action` | SYSLOG |
+
+> 本次压测未修改 `/etc` 下任何配置、未安装软件；审计规则由脚本 trap 在结束时清理，auditd 保持运行。
+
+## 8. 与 10 分钟样本对比
+
+| 指标 | 10 分钟样本 | 24h 样本 |
+| :--- | :--- | :--- |
+| 样本时长 | 10 分钟 | 1,440 分钟 |
+| 采样点 | 21 | 2,881 |
+| 带 key 事件总数 | 19,913 | 2,862,111 |
+| 事件速率（事件/s） | 33.19 | 33.13 |
+| lost 最大 | 0 | 0 |
+| backlog 峰值 / 上限 | 0 / 8,192 | 16 / 8,192 |
+| 日志增长（MiB） | 27.00 | 3,917.02 |
+| 日志轮转次数 | 4 | 490 |
+| 每事件日志字节 | 1,422 | 1,435 |
+| auditd CPU 均值（%） | 0.50 | 0.51 |
+| auditd RSS 峰值（kB） | 1,576 | 2,316 |
+| 整机 CPU 均值（%） | 17.86 | 17.97 |
+
+> 仅作量级对照：10 分钟样本见 `docs/platforms/linux-soak.md`。24h 数字受采样点数量、日志轮转次数与系统其它活动影响，不要求两者严格一致。
+
+## 9. 复现命令
+
+服务器侧（bash；在仓库根目录 Windows 侧先 scp 上传脚本）：
 
 ```bash
-scp tools/soak_linux.sh root@10.66.66.1:/tmp/
-ssh root@10.66.66.1 'nohup setsid bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24 > /tmp/soak24-run.log 2>&1 &'
-```
-
-> `setsid` 让压测进程彻底脱离 SSH 会话（断开客户端不影响）；普通 `nohup ... &` 亦等效。
-
-## 2. 启动前后核对（已完成）
-
-- **启动前**：无残留 soak 进程；`auditctl -l` = `No rules`；`auditd` active；`auditctl -s` 的 `enabled=1`、`lost=0`、`backlog=0`。
-- **上传校验**：服务器 `/tmp/soak_linux.sh` 与仓库文件 sha256 一致（见上表），确认「未修改脚本」。
-- **启动后约 100 秒核对（2026-11-07T01:21:44）**：
-  - 进程存在：PID 123808（`ps -eo pid,etime,args`）；
-  - `/tmp/soak24` 已生成 `env.txt`、`auditctl-before.txt`、`rules-added.txt`、`soak.csv`、`.drive_count`；`soak.csv` 5 行（表头 + 4 个采样点）；
-  - `run.log` 有采样行（t=0/30/60/90 s），且已记录 1 次日志轮转补偿（`audit.log.1=8388818B，补偿事件 216 条`）；
-  - `auditctl -l` 出现 `-a always,exit -F arch=b64 -S execve -F key=aegis_soak`；
-  - `auditd` 仍 active，`lost=0`、`backlog=0`。
-- **采集中快照（2026-11-07T01:31:07）**：t=660 s，累计带 key 事件 27,948 条、日志净增长 40.37 MB（已补偿轮转 5 次）、`lost=0`、`backlog=0`、auditd active，根分区剩余 26G。
-
-## 3. 明天收数（唯一需要执行的命令）
-
-```powershell
-cd C:\Ops
-powershell -ExecutionPolicy Bypass -File tools\Collect-Soak24h.ps1
-```
-
-脚本行为：
-
-1. `ssh` 预检服务器可达（WireGuard + root 免密）并读取运行态；
-2. **结果未就绪**（`/tmp/soak24/summary.txt` 不存在）时：只打印进度（进程 / 采样点 / 预计结束），**不覆盖本文、不创建证据目录**，退出码 0；
-3. **结果就绪**时：把 `/tmp/soak24/{summary.txt, soak.csv, env.txt}` 与 `/tmp/soak24-run.log` 拉到
-   `docs/platforms/linux-soak-24h-evidence/`（若存在，额外拉 `rules-added.txt`、`auditctl-before.txt`、`auditctl-after.txt`、`sample-events.txt`），
-   解析 summary + CSV，判定是否异常中断，并生成/更新 `docs/platforms/linux-soak-24h.md`；
-4. 只想看进度：`powershell -ExecutionPolicy Bypass -File tools\Collect-Soak24h.ps1 -Status`（只读，不改任何文件）。
-
-异常判定规则（脚本自动执行）：实际时长 ≥ 目标 98%、结束时 `auditd=active`、清理后无 `aegis_soak` 残留、`lost` 为 0、采样点数量 ≥ 期望 98%、
-`run.log` 出现 `SOAK_OK`、`run.log` 无 `ERROR:` 行、有日志增长但轮转数为 0（补偿异常）等。任一不满足会在结果版第 6 节列出，并给出排查命令。
-
-## 4. 结果判读口径（预置，避免误读）
-
-- **`summary.txt` 的固定文案**：脚本原本为 10 分钟场景编写，其中「这是 N 分钟样本，不是 24h 长稳测试」是固定提示；
-  本次以 `minutes_arg=1440`、`duration_target_s=86400` 为准，Collect 脚本也会在结果版中注明。
-- **事件数 = 带 key 的 SYSCALL 数**（execve 规则下每条事件 1 条 SYSCALL），已按日志滚动补偿；
-  实测会比「驱动器期望 execve」多，多出部分来自采样器自身、SSH 登录（PAM motd 会执行大量小命令）以及系统其它进程。
-- **整机 CPU 包含驱动/采样器/其它服务**，auditd 的开销只看独立列，两者不可混用。
-- **`lost`/`backlog` 是 30 s 瞬时采样**；`lost` 是内核累计值，只能说明采样时刻的状态。
-- **日志体量 ≠ 磁盘占用**：`log_bytes_total` 是 24h 写入总量；`/var/log/audit` 受 `num_logs × max_log_file = 5 × 8 MiB = 40 MiB` 限流，磁盘不会随运行时长线性增长。
-
-## 5. 预期量级（用于明天判断结果是否「离谱」，不是结论）
-
-| 指标 | 预期 |
-| :--- | :--- |
-| 带 key 事件数 | 约 250 万 – 450 万（按 30–50 事件/s 外推；启动初期因频繁 SSH 检查偏高，24h 平均值会回落） |
-| 日志写入总量 | 约 4 – 6 GB（按 47–70 KB/s 外推）；磁盘仅保留 40 MiB 滚动窗口 |
-| 日志轮转 | 数百次（本机 8 MiB ROTATE，约每 2–3 分钟一次） |
-| auditd CPU / RSS | CPU 约 0.5%–1%，RSS 约 1.5 MB 量级；整机 CPU 15%–30%（含驱动、采样器、其它服务） |
-| `lost` / `backlog` | 期望全程 0（10 分钟样本与当前快照均为 0） |
-| 采样点 | 约 2,881 个 |
-
-> 环境补充：服务器上还有既有的 OpenCanary 蜜罐（`/opt/opencanary`）与阿里云监控进程在运行，它们自身的活动也会被 execve 规则记录，属于「系统其它活动」的一部分。
-
-## 6. 收数前注意事项（重要）
-
-- **不要 kill PID 123808**：脚本的 EXIT trap 会清理审计规则且不写 `summary.txt`，会毁掉本次结果（届时只能从 CSV/run.log 分析到中断时刻）。
-- **不要手动 `auditctl -D`**：会删掉 `aegis_soak` 规则，事件立即停采。
-- **不要重启服务器**：`/tmp` 会被清空，24h 结果丢失；`/tmp` 在正常运行下 24h 内不会被 tmp 清理策略回收。
-- **不要同时再跑一次 soak**：同一个 `key=aegis_soak` 会污染统计。
-- 服务器 `/etc` 未做任何修改、未安装软件；规则由脚本结束时自行清理，auditd 保持 active。
-
-## 7. 相关文件
-
-| 路径 | 说明 |
-| :--- | :--- |
-| `tools/soak_linux.sh` | 压测脚本（已入库，本次**未修改**） |
-| `tools/Collect-Soak24h.ps1` | 收数/生成文档脚本（本次新增；支持 `-Status` 只看进度、`-FromLocal` 离线重算文档） |
-| `docs/platforms/linux-soak.md` | 10 分钟样本（对照用） |
-| `docs/platforms/linux-soak-24h.md` | 本文件：当前状态版；收数后被结果版覆盖 |
-| `docs/platforms/linux-soak-24h-evidence/` | 证据目录（收数时创建，存放 summary/soak.csv/env.txt/run.log 等） |
-
-## 8. 复现命令（相同环境）
-
-```bash
-# 1) 上传脚本（仓库根目录，Windows 侧）
+# 1) 上传脚本
 scp tools/soak_linux.sh root@10.66.66.1:/tmp/
 
-# 2) 后台启动 24h（服务器侧；断开 SSH 不影响）
+# 2) 后台启动 24h（nohup + setsid，断开 SSH 不影响；脚本自己负责加/清规则）
 ssh root@10.66.66.1 'nohup setsid bash /tmp/soak_linux.sh --minutes 1440 --out /tmp/soak24 > /tmp/soak24-run.log 2>&1 &'
 
-# 3) 确认在跑
+# 3) 确认在跑（进程 / 采样 / 规则 / auditd）
 ssh root@10.66.66.1 'ps -eo pid,etime,args | grep soak_linux; ls -la /tmp/soak24; tail -3 /tmp/soak24-run.log; auditctl -l; systemctl is-active auditd'
 ```
 
+Windows 侧（24h 之后收数，仓库根目录）：
+
 ```powershell
-# 4) 24h 后收数（Windows 仓库根目录）
+# 收数 + 生成/更新本文
 powershell -ExecutionPolicy Bypass -File tools\Collect-Soak24h.ps1
+
+# 只看服务器进度（不拉文件、不改文档）
+powershell -ExecutionPolicy Bypass -File tools\Collect-Soak24h.ps1 -Status
 ```
 
-> Windows 侧注意：PowerShell 内联复杂 ssh 命令的引号会被破坏，请把多行操作写成 `.sh` 文件 `scp` 上去再 `bash /tmp/x.sh`（`Collect-Soak24h.ps1` 内部只发单行只读命令，已按此规避）。
+## 10. 证据文件（`docs/platforms/linux-soak-24h-evidence/`）
+
+| 文件 | 大小 | 内容 |
+| :--- | :--- | :--- |
+| `auditctl-after.txt` | 0.4 KiB | 结束后规则状态（证明已清理） |
+| `auditctl-before.txt` | 0.0 KiB | 运行前 auditctl -l（证明无历史残留规则） |
+| `env.txt` | 2.2 KiB | 运行环境快照（OS/内核/CPU/内存/auditd.conf/运行前规则） |
+| `rules-added.txt` | 0.2 KiB | 临时审计规则添加/清理记录 |
+| `run.log` | 524.4 KiB | 运行过程日志（每个采样点、每次轮转补偿、SOAK_OK） |
+| `sample-events.txt` | 8.2 KiB | 带 aegis_soak key 的事件片段（≤60 行，未导出整份 audit.log） |
+| `soak.csv` | 471.7 KiB | 每 30 s 原始采样（本文推导数字的来源） |
+| `summary.txt` | 2.1 KiB | 脚本生成的汇总指标（本文数字主要来源） |
+
+## 11. 已知限制（不要过度解读）
+
+1. **24h 是单场景压测**：只压了 `execve` 一个 syscall，驱动是 echo/ls/回环 curl 的固定节奏；没有真实业务负载、网络/文件密集 I/O、多进程并发，也不代表生产环境不同内核/`auditd.conf` 下的表现。
+2. **`lost`/`backlog` 是 30 s 瞬时采样**：可能漏掉短时尖峰；`lost` 是内核侧累计计数，我们只读采样时刻的值。
+3. **整机 CPU 不能当作 auditd 开销**：17.97% 里包含压测驱动器与采样器自身；auditd 单独只占 0.51%，两个数字要分开看。
+4. **采样本身也产生事件**：实测事件数比驱动器期望多 1.99%，其中一部分是 `ausearch`/`wc`/`date`/`sleep` 等采样命令自己的 `execve`。
+5. **轮转补偿的边界**：实现假设一个采样间隔内最多发生一次轮转；本次约每 2.9 分钟一次，远大于 30 s 采样间隔，成立。
+6. **`summary.txt` 的固定文案**：脚本原本为 10 分钟场景编写，其中「不是 24h 长稳测试」一行只是固定提示；本次样本时长以 `minutes_arg`/`duration_target_s` 为准。
+7. **未验证**：日志外发（syslog/SIEM）链路、journald 回退、多规则叠加（execve+connect+文件 watch）的长时间表现。
+8. **环境局限**：单机 2 vCPU / 1.5 GiB / ext4 / auditd 3.0.7 / kernel 5.15；且 `/tmp` 若遇服务器重启会被清空，24h 结果依赖服务器不重启。
+9. **root 权限**：全程 root 操作；本项目不承诺对抗 root 级对手，压测只说明采集链路的稳定性与代价。

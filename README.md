@@ -260,7 +260,8 @@ computer\Deep-Cleaner.ps1 -Execute
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
 | Linux E2E | 真实 auditd 事件 → R3 → 干跑 → 回执链 → 篡改检出 | [记录](docs/platforms/linux-e2e.md) |
 | Linux 真机采集 | 4,359 行原始日志 → 494 事件 → 16 条 R3 | [记录](docs/platforms/linux-verification.md) |
-| Linux 压测 | 33 事件/s、**lost=0**、auditd CPU 0.5% | [记录](docs/platforms/linux-soak.md) |
+| Linux 压测（10 min） | 33 事件/s、**lost=0**、auditd CPU 0.5% | [记录](docs/platforms/linux-soak.md) |
+| Linux 压测（**24 h**） | **2,862,111 事件 / 33.13 事件/s、lost=0（2,881 点全 0）、auditd CPU 0.51%、无中断** | [记录](docs/platforms/linux-soak-24h.md) |
 | 性能 | `/api/status` 26.35s/13.1MB → **4.4s/5.5KB**；回执链追加 3000 条 14.37s → **0.09s** | [benchmark](docs/benchmark.md) |
 | 安全修复 | 白名单 **fail-open → fail-closed**（关键进程不再依赖白名单） | `core/policy.py`、下方安全边界 |
 

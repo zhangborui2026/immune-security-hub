@@ -1,0 +1,60 @@
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.703:2902548): proctitle=2F62696E2F6C73002D31002F746D70
+type=PATH msg=audit(1794071935.703:2902548): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.703:2902548): item=1 name="/bin/ls" inode=1057561 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.703:2902548): item=0 name="/bin/ls" inode=1057561 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794071935.703:2902548): cwd="/tmp"
+type=EXECVE msg=audit(1794071935.703:2902548): argc=3 a0="/bin/ls" a1="-1" a2="/tmp"
+type=SYSCALL msg=audit(1794071935.703:2902548): arch=c000003e syscall=59 success=yes exit=0 a0=55ae7d48f7c0 a1=55ae7d4975c0 a2=55ae7d464f20 a3=1b6 items=3 ppid=123888 pid=3011047 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2390 comm="ls" exe="/usr/bin/ls" subj=unconfined key="aegis_soak"
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.707:2902549): proctitle=2F7573722F62696E2F6375726C002D73002D6F002F6465762F6E756C6C002D2D6D61782D74696D65003100687474703A2F2F3132372E302E302E312F782E7368
+type=PATH msg=audit(1794071935.707:2902549): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.707:2902549): item=1 name="/usr/bin/curl" inode=1048616 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.707:2902549): item=0 name="/usr/bin/curl" inode=1048616 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794071935.707:2902549): cwd="/tmp"
+type=EXECVE msg=audit(1794071935.707:2902549): argc=7 a0="/usr/bin/curl" a1="-s" a2="-o" a3="/dev/null" a4="--max-time" a5="1" a6="http://127.0.0.1/x.sh"
+type=SYSCALL msg=audit(1794071935.707:2902549): arch=c000003e syscall=59 success=yes exit=0 a0=55ae7d48f8e0 a1=55ae7d4bce40 a2=55ae7d464f20 a3=1b6 items=3 ppid=123888 pid=3011048 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2390 comm="curl" exe="/usr/bin/curl" subj=unconfined key="aegis_soak"
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.719:2902550): proctitle=736C65657000302E31
+type=PATH msg=audit(1794071935.719:2902550): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.719:2902550): item=1 name="/usr/bin/sleep" inode=1057573 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.719:2902550): item=0 name="/usr/bin/sleep" inode=1057573 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794071935.719:2902550): cwd="/tmp"
+type=EXECVE msg=audit(1794071935.719:2902550): argc=2 a0="sleep" a1="0.1"
+type=SYSCALL msg=audit(1794071935.719:2902550): arch=c000003e syscall=59 success=yes exit=0 a0=55ae7d48fd90 a1=55ae7d4868a0 a2=55ae7d464f20 a3=1b6 items=3 ppid=123888 pid=3011049 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2390 comm="sleep" exe="/usr/bin/sleep" subj=unconfined key="aegis_soak"
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.823:2902551): proctitle=2F62696E2F6563686F0061656769732D736F616B2D7469636B20373030393735
+type=PATH msg=audit(1794071935.823:2902551): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.823:2902551): item=1 name="/bin/echo" inode=1050763 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.823:2902551): item=0 name="/bin/echo" inode=1050763 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794071935.823:2902551): cwd="/tmp"
+type=EXECVE msg=audit(1794071935.823:2902551): argc=2 a0="/bin/echo" a1=61656769732D736F616B2D7469636B20373030393735
+type=SYSCALL msg=audit(1794071935.823:2902551): arch=c000003e syscall=59 success=yes exit=0 a0=55ae7d4b9d80 a1=55ae7d4916a0 a2=55ae7d464f20 a3=1b6 items=3 ppid=123888 pid=3011050 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2390 comm="echo" exe="/usr/bin/echo" subj=unconfined key="aegis_soak"
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.823:2902552): proctitle=2F62696E2F6C73002D31002F746D70
+type=PATH msg=audit(1794071935.823:2902552): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.823:2902552): item=1 name="/bin/ls" inode=1057561 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.823:2902552): item=0 name="/bin/ls" inode=1057561 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794071935.823:2902552): cwd="/tmp"
+type=EXECVE msg=audit(1794071935.823:2902552): argc=3 a0="/bin/ls" a1="-1" a2="/tmp"
+type=SYSCALL msg=audit(1794071935.823:2902552): arch=c000003e syscall=59 success=yes exit=0 a0=55ae7d48f8e0 a1=55ae7d48f280 a2=55ae7d464f20 a3=1b6 items=3 ppid=123888 pid=3011051 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2390 comm="ls" exe="/usr/bin/ls" subj=unconfined key="aegis_soak"
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.827:2902553): proctitle=2F7573722F62696E2F6375726C002D73002D6F002F6465762F6E756C6C002D2D6D61782D74696D65003100687474703A2F2F3132372E302E302E312F782E7368
+type=PATH msg=audit(1794071935.827:2902553): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.827:2902553): item=1 name="/usr/bin/curl" inode=1048616 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.827:2902553): item=0 name="/usr/bin/curl" inode=1048616 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=CWD msg=audit(1794071935.827:2902553): cwd="/tmp"
+type=EXECVE msg=audit(1794071935.827:2902553): argc=7 a0="/usr/bin/curl" a1="-s" a2="-o" a3="/dev/null" a4="--max-time" a5="1" a6="http://127.0.0.1/x.sh"
+type=SYSCALL msg=audit(1794071935.827:2902553): arch=c000003e syscall=59 success=yes exit=0 a0=55ae7d48fba0 a1=55ae7d4bce40 a2=55ae7d464f20 a3=1b6 items=3 ppid=123888 pid=3011052 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2390 comm="curl" exe="/usr/bin/curl" subj=unconfined key="aegis_soak"
+----
+time->Sun Nov  8 01:18:55 2026
+type=PROCTITLE msg=audit(1794071935.839:2902554): proctitle=736C65657000302E31
+type=PATH msg=audit(1794071935.839:2902554): item=2 name="/lib64/ld-linux-x86-64.so.2" inode=1050868 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.839:2902554): item=1 name="/usr/bin/sleep" inode=1057573 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0
+type=PATH msg=audit(1794071935.839:2902554): item=0 name="/usr/bin/sleep" inode=1057573 dev=fc:03 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0

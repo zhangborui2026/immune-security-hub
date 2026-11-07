@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "916ddd4750f034ff953939b48a04981ac7128828",
-    "generated_at":  "2026-11-08T00:58:21+08:00",
+    "commit":  "dc82992703b9135ee4e24d6a37dbf83fe4787f85",
+    "generated_at":  "2026-11-08T01:22:26+08:00",
     "algorithm":  "SHA256",
     "file_count":  266,
     "excluded":  [
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  25592,
-                      "sha256":  "60863738735588E2D8311E84EB74BC1E13C7389C631D8359A478AF49E8EEF332"
+                      "size":  25983,
+                      "sha256":  "A4D81BA3CF20479D25D3773A8EDEA8A9C018E617A77D5275D3AFE03B2348C8CE"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  20671,
-                      "sha256":  "F77DBD52C22BA516F24C1990805A3A1FC6031431572DBD6400936C14439283B1"
+                      "size":  20859,
+                      "sha256":  "4213D074ED4A6D38004FDA08B0EBEF7010FA795DB886AD9D9076D8099335197F"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -529,8 +529,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  18468,
-                      "sha256":  "7A9DABD921A39AE0996E924B76986201515E9B04B71669A598665F53B4EF6B58"
+                      "size":  19103,
+                      "sha256":  "7B0EC9FED017145B0420E54EFCED788A25D9B8FD56AED9466E1FAD41EF0511AF"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -734,8 +734,8 @@
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h.md",
-                      "size":  8462,
-                      "sha256":  "1716D30B5308B7DF53402C044AC20B9B67D424C8C9CBBA3BD6D4332BD28A62A0"
+                      "size":  9085,
+                      "sha256":  "4D0F1925F168FA295D07149BFF0455C2E6A2D759149C123C9463760295C7F077"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
