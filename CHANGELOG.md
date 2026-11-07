@@ -14,9 +14,11 @@
 - **使用指南重写（通俗版）**：8 页带 3 张截图，结构改为"30 秒看懂 → 3 步安装 → 看懂控制台 → 日常 3 个动作 → 9 功能一句话 → 告警 3 步 → 12 问 → 术语表"。
 
 ### 安全
-- **自动查杀（游击战模式）**：新增 `computer\Auto-Respond.ps1` + `auto-respond.json`；只处理 level=high 且规则命中
-  R2/R3/R16/R19 的告警；R16/R19「挂起→取证→隔离→终结」，R2/R3 只挂起包围；护栏含系统关键进程/本项目组件/
-  白名单/Windows 目录/每小时 3 次限速；默认关闭、默认干跑；6 项契约测试。
+- **自动查杀（游击战 + 人工确认）**：新增 `computer\Auto-Respond.ps1`、`Confirm-Quarantine.ps1`、`auto-respond.json`。
+  流程：发现高危 → **先控制**（挂起整棵进程树 + 取证快照）→ **写待确认并弹窗询问**（是=立即查杀/否=保持冻结/取消=稍后）
+  → 同意后隔离文件（SHA256）+ `taskkill /T /F` + 响应日志。R2/R3 只冻结不杀；护栏含系统关键进程/本项目组件/
+  白名单/Windows 目录/每小时 3 次；仓库默认 `enabled=false`，本机用 `auto-respond.local.json` 启用（不入库）；
+  计划任务以交互式+最高权限运行以保证弹窗。10 项契约测试。
 
 - **自身加固基线**：新增 `computer\Test-SelfHardening.ps1`（只读审计 10 项）与 `computer\Harden-Self.ps1`
   （默认干跑、`-Apply` 才执行、先备份后修改、改完自检回滚）。已修复：`C:\Ops` ACL 收紧、SMB 强制签名、

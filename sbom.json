@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "b0d26a58fb65fcdb8e67b9a4e256d7c9aecd5a35",
-    "generated_at":  "2026-11-08T00:18:17+08:00",
+    "commit":  "b57ed943f7d62b60529f14d6399e3e12fe43a0ca",
+    "generated_at":  "2026-11-08T00:32:48+08:00",
     "algorithm":  "SHA256",
-    "file_count":  258,
+    "file_count":  262,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1856,
-                      "sha256":  "466343434BB65E05F9081710542FACCB8A3AB47510098B65C7B3100C23704C47"
+                      "size":  1888,
+                      "sha256":  "CC6A1B1BE859A603FC71E741BF2D59A1DA97CB747AA54C9D90A15B648682A5FE"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  25302,
-                      "sha256":  "37928CAA77665797A828F3062DF3F920CD8398575FEA24285788F613D6B78954"
+                      "size":  25592,
+                      "sha256":  "60863738735588E2D8311E84EB74BC1E13C7389C631D8359A478AF49E8EEF332"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  20671,
-                      "sha256":  "3515375407E69E07074D4D3D9CEA9285EF391EDBC2B75E881D532D33C8DD474F"
+                      "sha256":  "F77DBD52C22BA516F24C1990805A3A1FC6031431572DBD6400936C14439283B1"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -288,6 +288,11 @@
                       "sha256":  "2B31A482C1281F319FFCC34FDAE2E2FE98CDBA94AAB058847244901E1A093C35"
                   },
                   {
+                      "path":  "computer/Auto-Respond.ps1",
+                      "size":  16703,
+                      "sha256":  "E3DF7AF3CD3403B055E6DD03D7AFF9EBF70CD849F81132E65A2D17A9F966A69D"
+                  },
+                  {
                       "path":  "computer/Cleaner.ps1",
                       "size":  967,
                       "sha256":  "ABA18A8971FEE1763F7BF4DC4B95B96FEDFB9764D13BBE3586C33906DE82AFB6"
@@ -438,6 +443,11 @@
                       "sha256":  "B3DD62455FA313A1AF05C1F9DEACC07D11463763BD73F21137158A4F41150BCC"
                   },
                   {
+                      "path":  "computer/auto-respond.json",
+                      "size":  285,
+                      "sha256":  "DF5853718E92BDC763E27319EB378255A9FB6E8461D287178440594899D934B9"
+                  },
+                  {
                       "path":  "computer/immune-tolerance.json",
                       "size":  12420,
                       "sha256":  "39B2A015588414FF2E4AA82AF6AE0EF08ED15FC0B49FBC1D843BDF292D57C225"
@@ -514,8 +524,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  18009,
-                      "sha256":  "1D4EA9E4119A27E0944321650EC66DC5F1610A9407D698A1908EDBBD8910BD00"
+                      "size":  18415,
+                      "sha256":  "81102E7E28027DDF70C1992BF493C78A1892E2D49E7C5551ABC12CDA3141352A"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -919,8 +929,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  15146,
-                      "sha256":  "3CBA321055A4215C20F5FFFD748178DD010B3B4F065DB2F11EB26486C0EBF02C"
+                      "size":  15347,
+                      "sha256":  "089BEA1CA305C2722E58B2DC4113E7E7A6E1E6963438B9F8DD1BB6450243915A"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
@@ -946,6 +956,11 @@
                       "path":  "docs/第三方反馈-2026-11-07-处置.md",
                       "size":  4229,
                       "sha256":  "B6E6800825336D7928C91656090A36D00B3EBA83C8C2029A15E52435B2CDD42B"
+                  },
+                  {
+                      "path":  "docs/自动查杀-游击战模式.md",
+                      "size":  6266,
+                      "sha256":  "620F3FC950832722287C3F16E5B7D222D520528C7E7DDE201246807BC90A3988"
                   },
                   {
                       "path":  "docs/自身加固基线.md",
@@ -1126,6 +1141,11 @@
                       "path":  "server/攻击日报/攻击日报汇总.md",
                       "size":  3319,
                       "sha256":  "5AFC3A1F3882974D44577AE4C9629FD35FA0E27D39A38CB7E051C760B1AD5130"
+                  },
+                  {
+                      "path":  "tests/AutoRespond.Tests.ps1",
+                      "size":  6294,
+                      "sha256":  "ACB0A433FA2A0CDA7594A270056308BDE913746B6DDB2095CF53055C03E8A812"
                   },
                   {
                       "path":  "tests/Deploy-Contract.Tests.ps1",

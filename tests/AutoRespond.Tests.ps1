@@ -42,8 +42,15 @@ Describe 'Auto-Respond：自动查杀（游击战模式）' {
     }
 
     It 'enabled=false 时 -Apply 拒绝执行' {
-        $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -Apply 2>&1 | Out-String
-        $out | Should Match 'enabled=false'
+        # 用临时配置（临时目录没有 auto-respond.local.json），避免本机 local 覆盖影响测试
+        $tmpDir = Join-Path $env:TEMP ('arcfg-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+        New-Item -ItemType Directory -Path $tmpDir -Force | Out-Null
+        $cfgPath = Join-Path $tmpDir 'auto-respond.json'
+        '{ "enabled": false }' | Set-Content -LiteralPath $cfgPath -Encoding UTF8
+        try {
+            $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script -Apply -ConfigPath $cfgPath 2>&1 | Out-String
+            $out | Should Match 'enabled=false'
+        } finally { Remove-Item -LiteralPath $tmpDir -Recurse -Force -ErrorAction SilentlyContinue }
     }
 
     It '决策：系统关键进程 / 白名单 / 中危 均被跳过' {
@@ -76,5 +83,35 @@ Describe 'Auto-Respond：自动查杀（游击战模式）' {
         $text | Should Match "'lsass'"
         $text | Should Match 'OwnNames'
         $text | Should Match 'skipWindowsDir'
+    }
+}
+
+$confirm = Join-Path $root 'computer\Confirm-Quarantine.ps1'
+
+Describe 'Confirm-Quarantine：人工确认后查杀' {
+    It '脚本存在且可解析；声明交互/批准/拒绝参数' {
+        (Test-Path -LiteralPath $confirm) | Should Be $true
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($confirm, [ref]$null, [ref]$null)
+        $names = @($ast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
+        foreach ($n in 'Interactive', 'List', 'Approve', 'Deny', 'AllApprove') {
+            $names -contains $n | Should Be $true
+        }
+    }
+
+    It '列表模式在无待确认时输出提示' {
+        $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $confirm -List 2>&1 | Out-String
+        $out | Should Match '没有待确认|待确认处置项'
+    }
+
+    It 'Auto-Respond 支持"先控制后确认"（ContainOnly/Prompt/AutoKill 参数）' {
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($script, [ref]$null, [ref]$null)
+        $names = @($ast.ParamBlock.Parameters | ForEach-Object { $_.Name.VariablePath.UserPath })
+        foreach ($n in 'ContainOnly', 'Prompt', 'AutoKill') { $names -contains $n | Should Be $true }
+    }
+
+    It 'Auto-Respond 含 local 覆盖（本地启用、仓库默认关闭）' {
+        $text = Get-Content -LiteralPath $script -Raw -Encoding UTF8
+        $text | Should Match 'auto-respond\.local\.json'
+        $text | Should Match 'Get-Pending'
     }
 }

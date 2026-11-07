@@ -284,15 +284,19 @@ AweSun/Redis/Baidu/SysCleanPro/Tomcat 服务二进制 ACL 收紧；账户锁定�
 
 ## 14.7 自动查杀（游击战模式，可选）
 
-用户诉求：病毒/木马应当查杀，但不要"发现即蛮力 taskkill"。
+用户诉求：病毒/木马应当查杀，但必须"先控制 → 报告并征询人 → 同意后立即查杀"。
 
-| 级别 | 规则 | 动作 |
-| :--- | :--- | :--- |
-| 歼灭 | R16 注册表自启/IFEO 劫持、R19 进程篡改 | 挂起整棵进程树 → 取证快照 → 隔离文件（SHA256）→ taskkill /T /F |
-| 包围 | R2 编码命令、R3 下载执行 | 只挂起 + 取证，不杀，等人工确认 |
+| 阶段 | 动作 |
+| :--- | :--- |
+| ① 先控制 | 挂起整棵进程树（NtSuspendProcess）+ 导出进程/网络取证快照 |
+| ② 报告并询问 | 写 `C:\Logs\AutoRespond-pending.json`，弹窗：是=立即查杀 / 否=保持冻结 / 取消=稍后；非交互场景只写列表 |
+| ③ 同意后查杀 | 隔离文件（SHA256）→ `taskkill /T /F` → 写 `C:\Logs\AutoRespond.jsonl` |
 
-护栏：只处理 high、系统关键进程/本项目组件/白名单/`C:\Windows` 全部跳过、每小时最多 3 次、默认关闭、默认干跑。
-记录：`C:\Logs\AutoRespond.jsonl`；隔离区 `C:\Ops\quarantine\auto\`。新增 6 项契约测试（共 615 项）。
+- R16/R19（注册表劫持/进程篡改）可查杀；R2/R3（编码命令/下载执行）只冻结，不自动杀；
+- 护栏：只处理 high、系统关键进程/本项目组件/白名单/`C:\Windows` 跳过、每小时最多 3 次；
+- 仓库默认 `enabled=false`，本机 `auto-respond.local.json` 启用（不入库）；
+- 计划任务以 **Interactive + Highest** 运行，保证弹窗能出现；
+- 新增确认工具 `computer\Confirm-Quarantine.ps1`（-Interactive / -List / -Approve / -Deny）；10 项契约测试（共 619 项）。
 
 ## 15. 通用版材料（赛事已结束，去赛事化）
 
