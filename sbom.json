@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "9c1d37be69e3082fadb60196c4a0c345f1dbf829",
-    "generated_at":  "2026-11-07T12:29:18+08:00",
+    "commit":  "8c4f7f3a2a409afca35bc7a8059bc581851e8bc2",
+    "generated_at":  "2026-11-07T12:34:00+08:00",
     "algorithm":  "SHA256",
-    "file_count":  267,
+    "file_count":  269,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  37309,
-                      "sha256":  "F7EC1B42E66F0553D387A8879617EB8B77AD854958D3531A1A06D06A7F253CDF"
+                      "size":  37480,
+                      "sha256":  "2FE0F28205CE321EA196F0DA620EAD4F08F7078F47650631ACDB7E24D6C25FC2"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -498,6 +498,11 @@
                       "sha256":  "DE67E3421281F08B06AE8E89A868E1FD6EF10D56493EEB3AAA9A549A5B7BF3D5"
                   },
                   {
+                      "path":  "docs/RELEASE-CHECKLIST-v1.4.6.md",
+                      "size":  4601,
+                      "sha256":  "89261E40AE0BDED053D70C225AB92FE7831B3E1585482482937C7833855F55A2"
+                  },
+                  {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
                       "size":  2631,
                       "sha256":  "7C177C0879A58B60F3E9F9B1B36E939FE99390FE6E2EEFE94490067B5277B4DD"
@@ -511,6 +516,11 @@
                       "path":  "docs/RELEASE-NOTES-v1.4.5.md",
                       "size":  4548,
                       "sha256":  "34B5DBB53A9278F7CC82F1D6A06AAB6E7D73A068674E542BA93A12435B2C810B"
+                  },
+                  {
+                      "path":  "docs/RELEASE-NOTES-v1.4.6.md",
+                      "size":  13274,
+                      "sha256":  "FC1499DE0B7E7CD378E95A8FC2531829D3FB30CFCE79845369CA427DAD6E9364"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
