@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-596%20passed-brightgreen" alt="596 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-619%20passed-brightgreen" alt="596 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 

@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.5",
-    "commit":  "dc82992703b9135ee4e24d6a37dbf83fe4787f85",
-    "generated_at":  "2026-11-08T01:22:26+08:00",
+    "version":  "v1.4.6",
+    "commit":  "4d5d8ddddd3c83217e653ac51d2f8755a61e9e0f",
+    "generated_at":  "2026-11-08T01:30:47+08:00",
     "algorithm":  "SHA256",
-    "file_count":  266,
+    "file_count":  273,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  25983,
-                      "sha256":  "A4D81BA3CF20479D25D3773A8EDEA8A9C018E617A77D5275D3AFE03B2348C8CE"
+                      "size":  25993,
+                      "sha256":  "CAD5E80850BBD008CDC9536C7A9FA64C549C1856D5F354321BCAA9F0088063C9"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  20859,
-                      "sha256":  "4213D074ED4A6D38004FDA08B0EBEF7010FA795DB886AD9D9076D8099335197F"
+                      "sha256":  "BA8C68A79CB6EC33910DB88D0499D3A12E1690BCB66A93CE8339D79C2A53548C"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -731,6 +731,41 @@
                       "path":  "docs/platforms/linux-e2e.md",
                       "size":  16452,
                       "sha256":  "2BEEA58999AB3B83411931DD970CD8979C660AE74272DBD97932E9DB64B709DD"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/auditctl-after.txt",
+                      "size":  408,
+                      "sha256":  "1725FD8D4D49A894BE4DEEAADB8A72FDAC25069707AF424531913CD66F3BB5E4"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/auditctl-before.txt",
+                      "size":  9,
+                      "sha256":  "61501E69A61DBBC1A41605EA15C34807E6B1D3992BEE195DDE36A7EBDD95DD87"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/env.txt",
+                      "size":  2295,
+                      "sha256":  "0FB8332A4319823F7605DFCFBF3D04740495AD60E5F194D3B07604560B1693FF"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/rules-added.txt",
+                      "size":  232,
+                      "sha256":  "BBBCD96BB6FD1421501166DBB7A28236C2908A5DB3D2C7307CC1C5BF84FE6C3B"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/sample-events.txt",
+                      "size":  8383,
+                      "sha256":  "B139AAD1B606752C1A6CEF73BEEFA1C79BA9BF2B5FBBCFFA3171B6376711B6E6"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/soak.csv",
+                      "size":  483051,
+                      "sha256":  "686F1155A525286F02AA0F65DAF1664639C19AD3E1D253009C08118CDFF5179D"
+                  },
+                  {
+                      "path":  "docs/platforms/linux-soak-24h-evidence/summary.txt",
+                      "size":  2105,
+                      "sha256":  "9103AEDF23DC06B27D0D2B9909FB86E7831133424C004F358ECAC00471E5ADE2"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h.md",

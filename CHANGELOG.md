@@ -2,7 +2,7 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v1.4.6] - 2026-11-08
 
 - **FreeBSD 适配器（Tier 2，audit(4)/BSM）**：`adapters/freebsd/`——**复用 `adapters/macos/openbsm.py`**
   的 token 解析，只补 FreeBSD 短 header/subject/return 差异；72 项测试（含"同一 BSM 文本两侧解析一致"断言）；
@@ -16,7 +16,7 @@
   auditd CPU 均值 0.51%、RSS 峰值 2,316 kB；日志 3,917 MiB、轮转 490 次；结束 auditd active、key 规则残留 0。
 
 ### 文档
-- **使用指南重写（通俗版）**：8 页带 3 张截图，结构改为"30 秒看懂 → 3 步安装 → 看懂控制台 → 日常 3 个动作 → 9 功能一句话 → 告警 3 步 → 12 问 → 术语表"。
+- **使用指南重写（通俗版）**：10 页带 3 张截图，结构改为"30 秒看懂 → 3 步安装 → 看懂控制台 → 日常 3 个动作 → 9 功能一句话 → 告警 3 步 → 12 问 → 术语表"。
 
 ### 安全
 - **自动查杀（游击战 + 人工确认）**：新增 `computer\Auto-Respond.ps1`、`Confirm-Quarantine.ps1`、`auto-respond.json`。
