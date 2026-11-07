@@ -146,7 +146,7 @@ computer\Deep-Cleaner.ps1 -Execute
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 多个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **596 测试 · CI 6/6 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **605 测试 · CI 6/6 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ---
@@ -253,7 +253,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **596 项全绿**（Pester 147 + Python 449） | `tests/`、[TESTING](docs/TESTING.md) |
+| 自动化测试 | **605 项全绿**（Pester 156 + Python 449） | `tests/`、[TESTING](docs/TESTING.md) |
 | 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
@@ -310,14 +310,14 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | 套件 | 用例数 | 状态 |
 | :--- | ---: | :--- |
 | 内置 `-SelfTest` | 16 | ✅ |
-| Pester（规则 35 / 单元 27 / 加固 12 / 生产纯函数 44 / P0 硬化 12 / 完整性 9 / Deploy 8） | 147 | ✅ |
+| Pester（规则 35 / 单元 27 / 加固 12 / 生产纯函数 44 / P0 硬化 12 / 完整性 9 / Deploy 8 / 自身加固 9） | 156 | ✅ |
 | Python：core（模型/策略/规则/回执/存储） | 62 | ✅ |
 | Python：CLI | 12 | ✅ |
 | Python：console + HTTP 冒烟 | 33 | ✅ |
 | Python：Windows 适配器 | 50 | ✅ |
 | Python：Linux 适配器 + 自愈 | 84 | ✅ |
 | Python：macOS / Android / FreeBSD 适配器 | 45 + 74 + 72 | ✅ |
-| **合计** | **596** | ✅ CI 6/6 |
+| **合计** | **605** | ✅ CI 6/6 |
 
 > CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 
@@ -380,6 +380,7 @@ server/      主机侧部署脚本（可选）
 | 3 | **不承诺对抗 root/管理员**：Sysmon / auditd 可被管理员停用；只保证可审计、可回滚 |
 | 4 | **加白不误杀**：加白需人工执行，每次变更都有 Git 记录，可撤销 |
 | 5 | **AI 协作边界**：危险操作必须人工确认，见 [AI 协作安全边界](docs/AI-协作安全边界.md) |
+| 6 | **自身加固基线（8/10 通过）**：`computer\Test-SelfHardening.ps1` 只读审计 10 项（UAC/ACL/SMB 签名/NTLM/Defender 排除/服务二进制/账户策略/BitLocker…）；`computer\Harden-Self.ps1` 默认干跑、`-Apply` 才修；见 [自身加固基线](docs/自身加固基线.md) |
 
 ---
 

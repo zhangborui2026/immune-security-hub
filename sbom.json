@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "8bb085265175b4e1f1580e4e8e5e2bd3e75edd97",
-    "generated_at":  "2026-11-07T23:10:52+08:00",
+    "commit":  "609dd4884147662f86cec6c8369bd85a7fd036a3",
+    "generated_at":  "2026-11-07T23:23:52+08:00",
     "algorithm":  "SHA256",
     "file_count":  252,
     "excluded":  [
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  24252,
-                      "sha256":  "8D5E917F24C972F7FA45AEA4AE18ECC6C5ECD768A8A268BDD46F975086CC7357"
+                      "size":  24659,
+                      "sha256":  "F0F2545493509B8DE08F69A422914FC238FCFB1934C852A4F1EB47062A3483B0"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  20181,
-                      "sha256":  "BF61B5468F8B1E04BDBA89E02440960146E91587CA7EF32C3F30D288DA2B266D"
+                      "size":  20504,
+                      "sha256":  "B9E057DACE02C12AAA2AA45813E24D47697E40BA4DEA649FC8AC751F9A0224FE"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -499,8 +499,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  15449,
-                      "sha256":  "A8CF701D62269F72CF86CBFD579A7E0F0180D6B2097C3F9497ED387B5A883148"
+                      "size":  16550,
+                      "sha256":  "B7652E9DD026D67F559A092CA5DBBAB92689F91CCD494B9192124F73F55EB0BD"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -519,8 +519,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10910,
-                      "sha256":  "81DB1C785A639DEAEBCAA3AF3C214A95AFAA666844C0DDB2753CB25470EE2AA8"
+                      "size":  11046,
+                      "sha256":  "0106B6DCEEC5874C616CB419E7751B44CD5AE11F7404B2500A72E55A7853FC70"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -765,7 +765,7 @@
                   {
                       "path":  "docs/platforms/parity.md",
                       "size":  4938,
-                      "sha256":  "7E982FF6576EF7EAA3F1BFD7C4F88F094927254494921656E53CDE7969B65538"
+                      "sha256":  "509086C9ABA5FC73337FB0CD97A739C8F28704B02551C8BBC8E1C77F2E93AB44"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",

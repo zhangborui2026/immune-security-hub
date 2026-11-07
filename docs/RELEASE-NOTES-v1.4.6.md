@@ -255,6 +255,23 @@ macOS/Android/FreeBSD **未真机验证**（适配器与离线测试已就绪）
 
 ---
 
+## 14.5 自身加固基线（渗透测试报告落地）
+
+2026-11-07 对本机做了一次授权只读渗透测试，报告不公开（含具体提权路径/凭据位置），
+把其中高危项转成产品能力：
+
+| 工具 | 作用 |
+| :--- | :--- |
+| `computer\Test-SelfHardening.ps1` | 只读审计 10 项：UAC / `C:\Ops` ACL / SMB 签名 / SMB1 / NTLM / Defender 排除 / 服务二进制 ACL / Spooler / 账户锁定 / BitLocker |
+| `computer\Harden-Self.ps1` | 按项修复；默认干跑，`-Apply` 才执行；ACL/注册表/配置先备份；改完自检，失败尝试回滚 |
+
+**当天修复**：`C:\Ops` 从 Everyone:F 收紧为「管理员/SYSTEM 全控 + Users 只读执行」；
+SMB 强制签名；NTLM 出站限制=1；移除 `G:\` 与 `C:\Ops` 的 Defender 排除（移除后 `-SelfTest` 16/16 仍通过）；
+AweSun/Redis/Baidu/SysCleanPro/Tomcat 服务二进制 ACL 收紧；账户锁定策略 10 次/15 分钟。
+**待用户决定**：UAC 启用（需注销/重启）、BitLocker（需 TPM/恢复密钥）。
+
+审计结果：**8/10 通过**；新增 9 项 Pester 契约测试。
+
 ## 15. 通用版材料（赛事已结束，去赛事化）
 
 | 旧（赛事期） | 新（通用版） |
