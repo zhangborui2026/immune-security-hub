@@ -1,0 +1,26 @@
+# Linux audit key-conflict check
+checked_at = 2026-11-07T12:01:13+08:00
+purpose    = 证明：已有 -S execve -k aegis_soak 时，再加 -S execve -k aegis_keytest 收不到 execve
+
+## add second execve rule
+add_rc=0
+
+## auditctl -l (two execve rules)
+-a always,exit -F arch=b64 -S execve -F key=aegis_soak
+-a always,exit -F arch=b64 -S execve -F key=aegis_keytest
+
+## trigger /bin/echo aegis-keytest-marker
+aegis-keytest-marker
+
+## ausearch -k aegis_keytest (only auditctl's own CONFIG_CHANGE/sendto; no execve of echo)
+type=SYSCALL msg=audit(1794024073.883:1320434): arch=c000003e syscall=44 success=yes exit=1072 a0=4 a1=7fff469d5240 a2=430 a3=0 items=0 ppid=1416053 pid=1416055 auid=0 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=(none) ses=2685 comm="auditctl" exe="/usr/sbin/auditctl" subj=unconfined key=(null)
+type=CONFIG_CHANGE msg=audit(1794024073.883:1320434): auid=0 ses=2685 subj=unconfined op=add_rule key="aegis_keytest" list=4 res=1
+
+## SYSCALL records under new key (expect 1: auditctl netlink sendto syscall=44, not echo)
+1
+
+## the echo execve record actually recorded key (expect aegis_soak)
+key="aegis_soak"ARCH=x86_64
+
+## cleanup: auditctl -l (expect only aegis_soak)
+-a always,exit -F arch=b64 -S execve -F key=aegis_soak
