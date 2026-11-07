@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "f15fd015d76eae504bb44bd73f7da4554b22246d",
-    "generated_at":  "2026-11-07T23:37:19+08:00",
+    "commit":  "27def241ccd2fd26747b4d2d28876e05edca794c",
+    "generated_at":  "2026-11-08T00:08:39+08:00",
     "algorithm":  "SHA256",
-    "file_count":  256,
+    "file_count":  258,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -13,7 +13,7 @@
     "dependencies":  [
                          {
                              "name":  "PowerShell",
-                             "version":  "5.1.26100.9444",
+                             "version":  "5.1.26100.9711",
                              "license":  "MIT",
                              "scope":  "runtime"
                          },
@@ -311,6 +311,11 @@
                       "path":  "computer/Deploy-All.ps1",
                       "size":  45825,
                       "sha256":  "81C7CD436BF1C41C5FE85C063360D049FF631E6C8A0B453D09D320480BCA6D7B"
+                  },
+                  {
+                      "path":  "computer/Fix-OpsAccess.ps1",
+                      "size":  6295,
+                      "sha256":  "DCBDA8BFFB6F8718C787C25ACB475CF6F2B859117210F969B1D864A567221253"
                   },
                   {
                       "path":  "computer/Guardian.ps1",
@@ -914,8 +919,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  16447,
-                      "sha256":  "A24346DF7D6AA5AABF904913D9D8FD7C69F961724A597128E953978979D7EA4D"
+                      "size":  14718,
+                      "sha256":  "564B7AD2C4139D61C1A4E83C9E0B633C4870F8E22C4538DA5FDB89EAC005807C"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
@@ -951,6 +956,11 @@
                       "path":  "docs/跨平台改造方案.md",
                       "size":  10459,
                       "sha256":  "4E54716511558B48EF2E751120B416E40E35A29604F9E12D7A62A39D993E75F1"
+                  },
+                  {
+                      "path":  "docs/重启后检查清单.md",
+                      "size":  4043,
+                      "sha256":  "C2C9B920A0A89E6B197F7FAAB4479126D19904696471417689B71BED01DE6089"
                   },
                   {
                       "path":  "docs/项目介绍-通用版.md",
