@@ -1,0 +1,237 @@
+# v1.4.6 发布说明（草稿 · 待 24h 压测收数后发布）
+
+> 状态：**草稿**。24h soak 于 2026-11-08 01:20 结束后，用 `tools/Collect-Soak24h.ps1` 填入第 6 节数据，
+> 再按 `docs/RELEASE-CHECKLIST-v1.4.6.md` 打 tag 发布。
+> 基线：v1.4.5（tag `02be4d6`）；本版累计 **20 个提交、103 个文件、+13,022 / −178 行**。
+
+---
+
+## 0. 一句话
+
+**v1.4.6 不是"加功能"，而是把"能跑"变成"能证"**：修掉一个 fail-open 安全缺陷、修掉两个检测规则错误、
+把三个性能热点降到毫秒级，并在 Windows/Linux 两侧各跑通一条**真实事件 → 规则 → 干跑 → 回执 → 篡改检测**的端到端链路。
+
+---
+
+## 1. 版本定位：v1.4.6 与 v1.4.5 的区别
+
+| 维度 | v1.4.5（2026-11-07 前） | **v1.4.6（本版）** |
+| :--- | :--- | :--- |
+| 定位 | 一键安装 + AI 可操作 + 瘦身包 | **安全正确性 + 性能 + 可复现证据链** |
+| 白名单加载失败 | **fail-open**（`lsass` 从禁区消失） | **fail-closed**（关键进程不依赖白名单；`require_healthy()` 硬门槛） |
+| 检测规则 | R3 漏报 `curl -s http://…`；R16 漏 Sysmon 12/14 | 两侧统一修复；**双跑对比 3000 事件差异 0** |
+| journalctl 回退 | **实际恒 0 条**（short 格式解析失败） | `-o export` 重建；真机 **1000 事件 / 12 条 R3** |
+| console `/api/status` | **26.35 s / 13.1 MB** | **4.4 s / 5.5 KB**（缓存命中 0.01 s） |
+| 回执链追加 3000 条 | 14.37 s（O(n²)） | **0.09 s**（摊还 O(1)） |
+| 白名单 10k×10k 查询 | 25.40 s | **< 0.01 s** |
+| 端到端 | Linux 采集→规则；systemd 自愈 | **Windows + Linux 各一条完整 E2E（含回执与篡改检测）** |
+| 平台矩阵 | Windows / Linux | Windows / Linux / macOS(T2) / Android(T3) / FreeBSD(T2)；**鸿蒙取消**（ADR） |
+| 自动化测试 | 301 | **596**（Pester 147 + Python 449） |
+| 工作区体积 | 353 MB | **46.9 MB**（旧包/中间产物归档到 `D:\Aegis-Archive`） |
+
+---
+
+## 2. 安全修复（来自第三方复现反馈）
+
+2026-11-07，一位独立测试者 clone 仓库后指出：`core/policy.py` 的白名单加载是 **fail-open**——
+文件缺失/损坏时 `is_forbidden('lsass')` 返回 `False`。**这条成立，当天修复。**
+
+| 项 | 内容 |
+| :--- | :--- |
+| 根因 | 旧实现把"缺失"与"损坏"都静默当成"空白名单" |
+| 修复 | `Tolerance.status` = `ok / missing / error`；`is_forbidden()` 对系统关键进程（lsass/csrss/winlogon/wininit/services）**不再依赖白名单**，名字与路径双查 |
+| 动作门槛 | 新增 `policy.require_healthy()`：白名单降级即抛 `PolicyDegradedError`，供所有真实执行路径使用 |
+| 回归 | **7 项测试**（缺失/损坏时关键进程仍是禁区、路径判定、降级不放大信任…） |
+| 文档 | README 新增《安全边界：白名单 fail-closed》；逐条回复见 `docs/第三方反馈-2026-11-07-回复.md` |
+
+---
+
+## 3. 检测规则修复（双跑对比顺带挖出）
+
+为证明"抽核（PS 规则 → Python core）没有改变行为"，新增 **Windows 双跑对比**：同一批 3000 条真实 Sysmon 事件
+分别喂给 PowerShell 规则引擎与 Python core，逐规则比命中数。第一轮就暴露两处错误：
+
+| 问题 | 根因 | 修复 |
+| :--- | :--- | :--- |
+| **R3 漏报**：`curl -s --max-time 1 http://…` 不命中 | PS 正则只匹配 `curl\s+http` 紧邻形式 | 两侧统一为 `(curl\|wget)(\.exe)?\b.*\shttps?://` |
+| **R16 计数 2 vs 1** | Python 只把 Sysmon EventID 13 当注册表事件；12（键创建/删除）、14（重命名）同样是注册表修改 | 适配器映射 12/13/14 → `registry_write`，补 `target.path` |
+
+**结果**：R1/R2/R3/R6/R16 命中 **PS=10 / PY=10，差异 0**（事件 3000/3000）。
+工具：`tools/Compare-Adapters.ps1` + `Sysmon-Collector.ps1 -ReplayXml`（只读回放）。
+报告：`docs/platforms/windows-dualrun.md`。
+
+---
+
+## 4. P2 性能：三个热点，全部实测
+
+| 场景 | 修复前 | 修复后 | 提升 |
+| :--- | ---: | ---: | ---: |
+| console `/api/status`（首次） | **26.35 s / 13.1 MB** | **4.4 s / 5.5 KB** | ~6× / 2400× |
+| console `/api/status`（8s 缓存内） | 26.35 s | **0.01 s** | >2600× |
+| AI-CAP 回执逐条追加 3000 条 | 14.37 s（O(n²)） | **0.09 s** | ~160× |
+| 白名单 10k 条 × 10k 次查询 | 25.40 s（每次重建集合） | **< 0.01 s** | >2500× |
+
+### 根因（都不是"调参"，是 bug）
+
+1. **FIM 段把 PSObject 整个序列化**：`Get-Content -Tail 6` 返回 PSObject 包装字符串，
+   `ConvertTo-Json -Depth 6` 把 `PSDrive/Provider/ImplementingType` 等 .NET 类型图全写进去 —— **单条 2.2 MB、6 条 13 MB**。
+   修复：`| ForEach-Object { [string]$_ }`。
+2. **计划任务逐个查**：`Get-ScheduledTask -TaskName X` × 8 ≈ **4.56 s**。修复：一次枚举 + 本地过滤（1.4 s）。
+3. **回执链 `last_hash()` 每次全量扫描** → 逐条追加 O(n²)。修复：尾部倒序扫描（摊还 O(1)）。
+4. **白名单每次判定重建集合** → O(n) 每查。修复：`Tolerance` 加载时预计算 `frozenset`。
+
+`console.py` 另加 **8 秒 TTL 缓存** + `?refresh=1` 强制重采；`/api/status` 响应结构保持兼容。
+
+---
+
+## 5. P3 端到端验证：Windows 与 Linux 双 PASS
+
+### 5.1 Linux（Ubuntu 22.04.5 / auditd 3.0.7 真机）
+
+| 项 | 结果 |
+| :--- | :--- |
+| 真实样本 | `ausearch` 导出 15 行 → 2 个事件（process_create + network_connect） |
+| 规则 | **1 条 R3**（`curl … /x.sh \| sh`） |
+| 干跑动作 | `restart_service` → `commands` 非空、unit **inactive → inactive（未执行）** |
+| AI-CAP 回执 | `sha256:f5c2a2c1…`，`verify_chain ok=True total=1`；官方 CLI `verify-receipts` 退出码 0 |
+| 篡改检测 | 改 `outcome/evidence` → `hash mismatch`，CLI 退出码 1 |
+| 旁路影响 | 24h soak 规则 1→1、PID 存活；**全程未用 `auditctl -D`** |
+
+证据：`docs/platforms/linux-e2e.md` + `linux-e2e-evidence/`（13 文件，manifest 校验 0 mismatch）。
+
+### 5.2 Windows（本机 Win11 / Sysmon 真机）
+
+| 项 | 结果 |
+| :--- | :--- |
+| 真实事件 | 窗口 16 条 Sysmon 事件，其中 2 条为触发的 `curl.exe … http://127.0.0.1:1/x.sh` |
+| 规则 | **R3 × 2** |
+| 干跑动作 | `kill_process` → `taskkill /PID … /T /F`（**PID 仍存活**）；`quarantine_file` → `Move-Item`（未执行） |
+| AI-CAP 回执 | genesis `prev_hash=0`，`verify_chain ok=True` |
+| 篡改检测 | 副本 → `hash mismatch` ✅ |
+
+证据：`docs/platforms/windows-e2e.md` + `windows-e2e-evidence/`；脚本 `tools/e2e_windows.py`（12 项断言全 PASS）。
+
+---
+
+## 6. Linux 24 小时采集压测（发布前填入最终数据）
+
+> 压测：2026-11-07 01:20:04 启动，预计 2026-11-08 01:20 结束（PID 123808）。
+> 发布前执行 `powershell -File tools\Collect-Soak24h.ps1` 自动填表。
+
+| 指标 | 10 分钟样本（已归档） | **24 小时（待填）** |
+| :--- | ---: | ---: |
+| 事件速率 | 33.19 事件/s | 待填 |
+| lost / backlog | 0 / 0 | 待填 |
+| 日志增长 | 27.00 MiB / 10 min | 待填 |
+| auditd CPU | 0.50% | 待填 |
+| 结论 | 不丢事件；**短板是日志留存**（5×8 MiB 仅约 15 分钟历史） | 待填 |
+
+详见 `docs/platforms/linux-soak.md` / `linux-soak-24h.md`。
+
+---
+
+## 7. 测试：301 → **596 项**
+
+| 套件 | v1.4.5 | v1.4.6 | 新增内容 |
+| :--- | ---: | ---: | :--- |
+| Pester | 118 | **147** | +12 免疫耐受/卸载契约（P0）、+9 完整性回退（P1）、+8 Deploy 静态契约（P3） |
+| Python | 183 | **449** | core 规则/白名单/回执性能、Windows 12/14 边界、journalctl 回退、自愈、console HTTP 冒烟与 status 性能 |
+| 合计 | 301 | **596** | CI 6/6 全绿 |
+
+### 7.1 单元测试做了没？——做了，而且"单元测试 + 端到端"两层都有
+
+| 层次 | 覆盖 | 现状 |
+| :--- | :--- | :--- |
+| **单元/契约测试** | 596 项：core（模型/策略/规则/回执/存储）、CLI、四个适配器、web console、危险脚本安全契约、卸载器预览契约、完整性回退、Deploy 静态契约 | ✅ 全绿 |
+| **端到端（真机）** | Linux：auditd→规则→干跑→回执→篡改；Windows：Sysmon→规则→干跑→回执→篡改；Linux 自愈 inactive→active | ✅ 双 PASS |
+| **性能回归** | 5000 条回执追加 <3s、10k 名单查询 <2s、console status 首次/缓存断言 | ✅ 有阈值锁死 |
+| **双跑对比** | PS 规则 vs Python core，3000 真实事件，差异 0 | ✅ 已固化脚本 |
+
+**未覆盖（诚实清单，见 `docs/最终测试硬化清单.md`）**：
+macOS/Android/FreeBSD **未真机验证**（适配器与离线测试已就绪）；
+`Deploy-All` 真幂等需隔离环境；`Guerrilla-Response` 真实挂起/取证不测（不可逆）；
+内核驱动骨架无测试（未编译）。
+
+---
+
+## 8. 平台矩阵变化
+
+| 平台 | 状态 |
+| :--- | :--- |
+| Windows | Tier 1 ✅（双跑差异 0 + E2E PASS） |
+| Linux | Tier 1 ✅（采集/规则/自愈/10min soak/E2E PASS） |
+| macOS | Tier 2 🟡 适配器 + 2 分钟验证脚本（`tools/Verify-MacOS.sh`，任何 Mac 可跑），**未真机验证** |
+| Android | Tier 3 🟡 ADB 旁路适配器（74 项测试），**未真机验证** |
+| FreeBSD | Tier 2 🟡 audit(4)/BSM 适配器（复用 macOS 解析器，72 项测试），**未真机验证** |
+| 鸿蒙 | ⛔ **取消**（ADR：无真机、需求薄、维护成本不对称） |
+
+---
+
+## 9. 鸿蒙"死名额"清理逻辑（运维说明）
+
+> 背景：鸿蒙适配器的子智能体被取消后，其**成员槽位仍被占用**（DSH 当前**没有删除 spawn 型 teammate 的 API**，
+> `agent_teams_remove_member` 只对 AgentTeams 成员有效，对本会话不适用）。
+
+**已完成的清理**（写进仓库，可审计）：
+
+| 步骤 | 动作 | 位置 |
+| :--- | :--- | :--- |
+| 1 | 中断运行（状态 `inactive`，不再消耗模型） | `interrupt_agent harmony-adapter` |
+| 2 | 删除任务板条目（task-7） | 任务板 |
+| 3 | 实验代码归档（不删、不占仓库） | `D:\Aegis-Archive\20261107\harmony-experiment\`（`hdc.py` 40 KB / `adapter.py` 33 KB / `__init__.py`） |
+| 4 | 决策记录（含重新评估条件） | `docs/决策记录-不做鸿蒙.md` |
+| 5 | 不再向其发消息（避免"唤醒"重新占用） | 纪律 |
+
+**若需要真正释放名额**（二选一，只能在设置页/会话层操作）：
+
+1. 把「子智能体并行数量上限」从 **8 调高**（如 12）——推荐，不影响上下文；
+2. **重启会话**——名额清空，但会丢失当前会话记忆。
+
+**经验**：spawn 型 teammate 是"耐久"的，取消任务≠释放槽位；**8 个槽位要按"会长期占用"来规划**，
+团队名额满时改用 `subagent`（独立托管、不占团队名额，本版 3 个并行任务就是这么跑完的）。
+
+---
+
+## 10. 其它
+
+| 项 | 内容 |
+| :--- | :--- |
+| 仓库精简 | `C:\Ops` **353 MB → 46.9 MB**；旧发布包/中间产物归档 `D:\Aegis-Archive\20261107`（222.6 MB，可取回） |
+| 新增文档 | 开发者环境适配、开源安全专家项目调研、最终测试硬化清单、第三方反馈回复/处置、各平台 E2E 与压测记录 |
+| Sysmon 完整性 | 仓库不再带 `Sysmon64.exe` 后，校验脚本支持**回退到系统二进制**（并已重建基线） |
+| 安装器 | `Add-ImmuneTolerance` 新增 `-Root/-NoGit/-NoReload`（可测试性）与进程名校验；Git 提交收敛到白名单文件本身 |
+
+---
+
+## 11. 升级说明
+
+1. **无破坏性变更**：`/api/status` 响应结构不变（体积变小、新增可选 `?refresh=1`）；`Add-ImmuneTolerance` 新参数可选。
+2. **规则语义变化**（预期内）：R3 会更灵敏（`curl -s http://…` 现在会命中）；R16 现在覆盖 Sysmon 12/14。
+   若出现新告警，先看 `docs/扩展规则.md` 再决定是否加白。
+3. **白名单**：文件格式不变；若白名单缺失/损坏，现在会**明确进入降级状态**（关键进程仍是禁区，动作路径被拒绝）。
+4. 升级方式：`git pull` + 重新部署（或解压 v1.4.6 发布包覆盖）；console 需重启以启用缓存。
+
+---
+
+## 12. 已知限制（不隐藏）
+
+| 项 | 说明 |
+| :--- | :--- |
+| macOS/Android/FreeBSD | 适配器与离线测试就绪，**未在真机验证**；不承诺自动处置 |
+| Deploy-All 幂等 | 只有静态契约测试；真幂等需隔离环境连跑两次 |
+| 24h soak | 发布前填入；10 分钟样本显示"日志留存 ≈15 分钟"是运维短板 |
+| 真实恶意样本 | 未使用真实恶意样本验证；E2E 用受控无害命令触发 |
+| 对抗 root | 不承诺 | 
+
+---
+
+## 13. 发布后核对清单
+
+- [ ] `tools/Collect-Soak24h.ps1` 已收数并填入第 6 节
+- [ ] CHANGELOG 由 `[Unreleased]` 转为 `[v1.4.6] - 2026-11-08`
+- [ ] README「当前 v1.4.6」、SBOM 1.4.6、本文件同名
+- [ ] `tools/Check-Version.ps1` 通过（CHANGELOG ↔ tag ↔ SBOM ↔ README ↔ 本文件）
+- [ ] CI 6/6
+- [ ] 打 **新 tag `v1.4.6`**（**绝不移动 v1.4.5**）
+- [ ] `tools/Build-Release.ps1` 生成发布包 + SHA256
+- [ ] Gitee Release 标题：`[跨平台] v1.4.6 · 从"能跑"到"能证"：安全修复 + 性能 6× + 端到端双 PASS`

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "d29e031e3e296f89b00400ce999c4f1db6f84d3b",
-    "generated_at":  "2026-11-07T12:21:57+08:00",
+    "commit":  "9c1d37be69e3082fadb60196c4a0c345f1dbf829",
+    "generated_at":  "2026-11-07T12:29:18+08:00",
     "algorithm":  "SHA256",
-    "file_count":  260,
+    "file_count":  267,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  37065,
-                      "sha256":  "C09DF457159F2FF600BF4C7DFF0115877D3FEBC1A0D65C2A370D0975F64EA329"
+                      "size":  37309,
+                      "sha256":  "F7EC1B42E66F0553D387A8879617EB8B77AD854958D3531A1A06D06A7F253CDF"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -833,6 +833,36 @@
                       "sha256":  "2773E28CDE1DACEDBCCC3E20636A59EC1CD0669E92DDCB33C63959F9DE767A7F"
                   },
                   {
+                      "path":  "docs/platforms/windows-e2e-evidence/manifest.txt",
+                      "size":  578,
+                      "sha256":  "F27665288BC448B3BAB0BAD202170B8FCBA8A10C9A144F1671F53EFD473C26DE"
+                  },
+                  {
+                      "path":  "docs/platforms/windows-e2e-evidence/receipts.jsonl",
+                      "size":  688,
+                      "sha256":  "6F09B922A54C28154D2DD0179D9EB6C4339CD77C89FA077FC65664237663B397"
+                  },
+                  {
+                      "path":  "docs/platforms/windows-e2e-evidence/receipts.tampered.jsonl",
+                      "size":  684,
+                      "sha256":  "21F9384E47BC70564528A3DCDFF6D75AFE51479A59DDD98582A56B821A7C4C6E"
+                  },
+                  {
+                      "path":  "docs/platforms/windows-e2e-evidence/summary.json",
+                      "size":  2574,
+                      "sha256":  "33E07345FD4CB5FE91A874A6DF4F7BE0E240191CAD1BBD1933E61F22C8A571C7"
+                  },
+                  {
+                      "path":  "docs/platforms/windows-e2e-evidence/summary.txt",
+                      "size":  2011,
+                      "sha256":  "3374F932965AA30DDC8A4D53FCB6D16A2ADCAC0F42C6FACB8F13EDBF603CCE48"
+                  },
+                  {
+                      "path":  "docs/platforms/windows-e2e.md",
+                      "size":  3037,
+                      "sha256":  "2ABD670D718CBDB62703C54929C071DC41ABE9B1E24BF82E69B32E73AB52B374"
+                  },
+                  {
                       "path":  "docs/platforms/windows.md",
                       "size":  11809,
                       "sha256":  "E8DC049E5E054751C3594EEC6C289ADF6ECA11C78EBFA47DE0FFF1E65F6E9AEC"
@@ -1141,6 +1171,11 @@
                       "path":  "server/攻击日报/攻击日报汇总.md",
                       "size":  3319,
                       "sha256":  "5AFC3A1F3882974D44577AE4C9629FD35FA0E27D39A38CB7E051C760B1AD5130"
+                  },
+                  {
+                      "path":  "tests/Deploy-Contract.Tests.ps1",
+                      "size":  3129,
+                      "sha256":  "80B87E0B6E6AE0AEB8E490E7FF83634290AD919AFAF28011569D52355074B612"
                   },
                   {
                       "path":  "tests/Hardening.Tests.ps1",

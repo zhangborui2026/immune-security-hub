@@ -257,6 +257,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\computer\Deep-Cleaner.ps1 -Execu
 - [**开源"安全专家"项目调研（初筛 4 个方向）**](./docs/开源安全专家项目-调研.md)　—— 它们与我们的差异、可借鉴的 4 件事、不做的 3 件事
 - [**FreeBSD 适配说明（Tier 2，audit(4)/BSM，复用 macOS 解析器）**](./docs/platforms/freebsd.md)
 - [**macOS 真机验证：2 分钟、任何 Mac 都能跑**](./docs/platforms/macos-verification.md)　—— 脚本 `tools/Verify-MacOS.sh`，自动脱敏，不需要作者本人
+- [**v1.4.6 发布说明（草稿）**](./docs/RELEASE-NOTES-v1.4.6.md)　—— P2 性能、P3 端到端、596 项测试、鸿蒙名额清理
+- [**v1.4.6 发布检查单**](./docs/RELEASE-CHECKLIST-v1.4.6.md)　—— 照命令敲即可发布
 - [**最终测试硬化清单（功能冻结后执行）**](./docs/最终测试硬化清单.md)　—— 按模块列"已覆盖/待补/不测及理由"，含 E2E 与验收门槛
 - [**Aegis-Immune 使用指南**](./docs/使用指南.md)　—— 面向使用者：安装三步、九大功能（解决什么/怎么用/看到什么）、场景路径、10 个常见问题
 - [免疫安全中枢 · 项目介绍](./免疫安全中枢-项目介绍.md)
