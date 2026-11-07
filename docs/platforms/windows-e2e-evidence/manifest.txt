@@ -1,0 +1,7 @@
+# Windows E2E evidence manifest
+
+manifest.txt                    469  sha256:5b62c63de02e745c42e0afe34e199050db9bdcec2604cfe4d19b3fb0fa293356
+receipts.jsonl                  688  sha256:6f09b922a54c28154d2dd0179d9eb6c4339cd77c89fa077fc65664237663b397
+receipts.tampered.jsonl         684  sha256:21f9384e47bc70564528a3dcdff6d75afe51479a59ddd98582a56b821a7c4c6e
+summary.json                   2574  sha256:33e07345fd4cb5fe91a874a6df4f7be0e240191cad1bbd1933e61f22c8a571c7
+summary.txt                    2011  sha256:3374f932965aa30ddc8a4d53fcb6d16a2adcac0f42c6facb8f13edbf603cce48

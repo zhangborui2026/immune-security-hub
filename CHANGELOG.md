@@ -15,6 +15,9 @@
   新增 9 项 Pester + 14 项 Python（含 10 项性能回归），总数 552 → **585**。
 
 ### 验证
+- **Windows 端到端（E2E）真机 PASS**：真实 Sysmon → 2 条 R3 → 干跑 kill/quarantine（PID 未杀）→
+  AI-CAP 回执链校验 → 篡改检出；`tools/e2e_windows.py` + 证据。
+- **Deploy-All 静态幂等契约**：8 项 Pester（无参数/覆盖语义/不删 C:\Ops/确定性内容）。
 - **Linux 端到端（E2E）真机 PASS**：真实 auditd 事件 → 规则 R3 → 干跑动作（inactive→inactive）→
   AI-CAP 回执链校验 → 篡改检测；`tools/e2e_linux.sh` + 证据 `docs/platforms/linux-e2e-evidence/`。
 

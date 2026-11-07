@@ -162,6 +162,7 @@ $def = Get-FunctionDefText -Path $脚本 -Name 函数名   # 从源码文本中�
 | 生产纯函数 | `tests/Production.Tests.ps1` | 44 | 白名单匹配、进程判定、受保护路径、回执哈希、排除规则、注入扫描、安全契约 | 同上 |
 | Python 控制台 | `tests/test_console.py` | 25 | 控制台路径/解析/日志/资源防穿越/路由 | `python -m unittest discover -s tests` |
 | Python 内核 | `tests/test_core.py` | 41 | 跨平台模型/白名单/规则/回执链/存储 | 同上 |
+| Deploy 静态契约（P3） | `tests/Deploy-Contract.Tests.ps1` | 8 | 无参数/覆盖语义/不删 C:\Ops/确定性内容 | 同上 |
 | 完整性回退契约 | `tests/Integrity.Tests.ps1` | 9 | 系统二进制回退/参数/顺序契约 | 同上 |
 | 免疫耐受/卸载契约（P0） | `tests/Immunity.Tests.ps1` | 12 | 预览不写盘/幂等/撤销/参数校验/卸载预览无副作用 | 同上 |
 | console HTTP 冒烟（P0+P2） | `tests/test_console_http.py` | 11 | 起真服务：/、alerts、tolerance、logs、404、鉴权 | Windows |

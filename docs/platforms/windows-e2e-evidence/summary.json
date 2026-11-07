@@ -1,0 +1,82 @@
+{
+  "run_start": "2026-11-07T12:17:49",
+  "run_end": "2026-11-07T12:17:54",
+  "host": "PC-20220104SHNB",
+  "os": 10,
+  "channel": "Microsoft-Windows-Sysmon/Operational",
+  "trigger_cmd": "curl.exe -s --connect-timeout 1 --max-time 1 http://127.0.0.1:1/x.sh",
+  "events": 16,
+  "trigger_events": 2,
+  "alerts": 2,
+  "r3": 2,
+  "dry_run": true,
+  "commands": [
+    "taskkill /PID 20476 /T /F"
+  ],
+  "receipt_hash": "sha256:a39cd6e3a6fe4383b93be36ad1200e43e6995478ff9c8775d2c3d053646cfd84",
+  "chain_ok": true,
+  "tamper_detected": true,
+  "checks": [
+    {
+      "id": "adapter_available",
+      "pass": true,
+      "detail": "{\"adapter\": \"windows\", \"tier\": 1, \"os\": \"Windows\", \"ok\": true, \"source\": \"wevtutil:Microsoft-Windows-Sysmon/Operational\", \"source_exists\": false, \"channel\": \"Microsoft-Windows-Sysmon/Operational\", \"we"
+    },
+    {
+      "id": "trigger_rc",
+      "pass": true,
+      "detail": "curl 退出码 28（回环不可达属预期）"
+    },
+    {
+      "id": "event_collected",
+      "pass": true,
+      "detail": "窗口内事件数 16"
+    },
+    {
+      "id": "trigger_event",
+      "pass": true,
+      "detail": "命中触发命令的事件数 2"
+    },
+    {
+      "id": "r3_hit",
+      "pass": true,
+      "detail": "R3 告警数 2（全部告警 2）"
+    },
+    {
+      "id": "act_dry_run",
+      "pass": true,
+      "detail": "{\"action\": \"kill_process\", \"dry_run\": true, \"commands\": [\"taskkill /PID 20476 /T /F\"], \"requires_admin\": true, \"note\": \"终止进程及其子进程（干跑：未执行任何命令）\"}"
+    },
+    {
+      "id": "act_commands",
+      "pass": true,
+      "detail": "['taskkill /PID 20476 /T /F']"
+    },
+    {
+      "id": "state_unchanged",
+      "pass": true,
+      "detail": "PID 20476 存活=True（干跑未杀）"
+    },
+    {
+      "id": "act_quarantine_dry_run",
+      "pass": true,
+      "detail": "['powershell -NoProfile -Command \"Move-Item -LiteralPath \\'D:\\\\Temp\\\\aegis-e2e-demo.bin\\' -Destination \\'C:\\\\Ops\\\\quarantine\\' -Force\"']"
+    },
+    {
+      "id": "receipt_chain_ok",
+      "pass": true,
+      "detail": "total=1"
+    },
+    {
+      "id": "receipt_genesis",
+      "pass": true,
+      "detail": "sha256:0000000000000"
+    },
+    {
+      "id": "tamper_detected",
+      "pass": true,
+      "detail": "[{\"index\": 1, \"reason\": \"hash mismatch\", \"expected\": \"sha256:a39cd6e3a6fe4383b93be36ad1200e43e6995478ff9c8775d2c3d053646cfd84\", \"calculated\": \"sha256:3cbbca520922b60ff2c11c77b2b927a2654ba806c0edcc5f69"
+    }
+  ],
+  "verdict": "PASS"
+}

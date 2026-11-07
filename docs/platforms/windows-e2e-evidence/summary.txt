@@ -1,0 +1,32 @@
+# Aegis-Immune Windows E2E summary
+
+run_start          = 2026-11-07T12:17:49
+run_end            = 2026-11-07T12:17:54
+host               = PC-20220104SHNB
+channel            = Microsoft-Windows-Sysmon/Operational
+trigger_cmd        = curl.exe -s --connect-timeout 1 --max-time 1 http://127.0.0.1:1/x.sh
+events             = 16
+trigger_events     = 2
+alerts             = 2
+r3_alerts          = 2
+dry_run            = True
+commands           = ["taskkill /PID 20476 /T /F"]
+receipt_hash       = sha256:a39cd6e3a6fe4383b93be36ad1200e43e6995478ff9c8775d2c3d053646cfd84
+chain_ok           = True
+tamper_detected    = True
+
+# ---- 断言 ----
+PASS adapter_available          {"adapter": "windows", "tier": 1, "os": "Windows", "ok": true, "source": "wevtutil:Microsoft-Windows-Sysmon/Operational", "source_exists": false, "channel": "Microsoft-Windows-Sysmon/Operational", "we
+PASS trigger_rc                 curl 退出码 28（回环不可达属预期）
+PASS event_collected            窗口内事件数 16
+PASS trigger_event              命中触发命令的事件数 2
+PASS r3_hit                     R3 告警数 2（全部告警 2）
+PASS act_dry_run                {"action": "kill_process", "dry_run": true, "commands": ["taskkill /PID 20476 /T /F"], "requires_admin": true, "note": "终止进程及其子进程（干跑：未执行任何命令）"}
+PASS act_commands               ['taskkill /PID 20476 /T /F']
+PASS state_unchanged            PID 20476 存活=True（干跑未杀）
+PASS act_quarantine_dry_run     ['powershell -NoProfile -Command "Move-Item -LiteralPath \'D:\\Temp\\aegis-e2e-demo.bin\' -Destination \'C:\\Ops\\quarantine\' -Force"']
+PASS receipt_chain_ok           total=1
+PASS receipt_genesis            sha256:0000000000000
+PASS tamper_detected            [{"index": 1, "reason": "hash mismatch", "expected": "sha256:a39cd6e3a6fe4383b93be36ad1200e43e6995478ff9c8775d2c3d053646cfd84", "calculated": "sha256:3cbbca520922b60ff2c11c77b2b927a2654ba806c0edcc5f69
+
+VERDICT            = PASS

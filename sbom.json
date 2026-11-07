@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "013cdbb7226e1349b1c705a30fea388867849a5b",
-    "generated_at":  "2026-11-07T12:12:00+08:00",
+    "commit":  "d29e031e3e296f89b00400ce999c4f1db6f84d3b",
+    "generated_at":  "2026-11-07T12:21:57+08:00",
     "algorithm":  "SHA256",
     "file_count":  260,
     "excluded":  [
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  23376,
-                      "sha256":  "69A9E24AD0A4308EC7A5664BDAF3EF9C7A2E87F5B53012DF2E9107FEC585DFCA"
+                      "size":  23686,
+                      "sha256":  "54BF1E825B9740C172383EEA2FE9660BD8997642C928B8D98A98DA5DEB9F8278"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  36935,
-                      "sha256":  "C2376BCC1FAE6A2136F0DFD1EE4256784BEB2C2CE6BFF89A238E0178B59832E2"
+                      "size":  37065,
+                      "sha256":  "C09DF457159F2FF600BF4C7DFF0115877D3FEBC1A0D65C2A370D0975F64EA329"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -534,8 +534,8 @@
                   },
                   {
                       "path":  "docs/TESTING.md",
-                      "size":  10774,
-                      "sha256":  "2B63CE7C0058558AEFF3F0C8FDAE32FD0ECC9364D62CC2EEE1A1183CF5D09C9A"
+                      "size":  10910,
+                      "sha256":  "81DB1C785A639DEAEBCAA3AF3C214A95AFAA666844C0DDB2753CB25470EE2AA8"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -825,7 +825,7 @@
                   {
                       "path":  "docs/platforms/parity.md",
                       "size":  4938,
-                      "sha256":  "3377783BFE6821997FF6718C120A74E4B92C44CE7B732137E03B841ECCD967B1"
+                      "sha256":  "7E982FF6576EF7EAA3F1BFD7C4F88F094927254494921656E53CDE7969B65538"
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
@@ -959,8 +959,8 @@
                   },
                   {
                       "path":  "docs/最终测试硬化清单.md",
-                      "size":  10545,
-                      "sha256":  "FA5BFD56A55B890D5D739FABBA2A9F7AACDAB6CA5F6CF5505185EA2045328F01"
+                      "size":  11588,
+                      "sha256":  "DBE1F9C4769F6483F3957112B66D03AFED07C8AC3823CE7F0FFDC767168CE7FB"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-回复.md",
