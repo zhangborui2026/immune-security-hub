@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "8c4f7f3a2a409afca35bc7a8059bc581851e8bc2",
-    "generated_at":  "2026-11-07T12:34:00+08:00",
+    "commit":  "028b7654b01647045b2b36e86ecadf8d1141c1e2",
+    "generated_at":  "2026-11-07T12:36:39+08:00",
     "algorithm":  "SHA256",
-    "file_count":  269,
+    "file_count":  271,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -683,6 +683,11 @@
                       "sha256":  "72AE55C39B6D1CB6EBD6615EA55384703DB174436826D12D6845615DBC1332D0"
                   },
                   {
+                      "path":  "docs/platforms/android-verification.md",
+                      "size":  5837,
+                      "sha256":  "269107B4C48E3452DFBBF12950FA9912521FCA9EB52AEB40180D5291FA9D81A2"
+                  },
+                  {
                       "path":  "docs/platforms/android.md",
                       "size":  27641,
                       "sha256":  "EEA6577BAE9D9E7072B754C70D3704E0417115A6D0B91A0A6670E553A5199ABE"
@@ -1316,6 +1321,11 @@
                       "path":  "tools/Run-Local-CI.ps1",
                       "size":  9167,
                       "sha256":  "231C5FCD4A294FDEB006CBA4584269F5753195FB732931FED70191EFFD7BF8B4"
+                  },
+                  {
+                      "path":  "tools/Verify-Android.ps1",
+                      "size":  8862,
+                      "sha256":  "8546EC026203035D8EBD125C1A66A752BD6BD048A1D0883A37F309528D26A76E"
                   },
                   {
                       "path":  "tools/clean-360.ps1",

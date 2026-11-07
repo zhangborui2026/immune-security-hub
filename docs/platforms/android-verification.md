@@ -1,4 +1,4 @@
-# Android 真机验证：10 分钟、你自己的手机就行
+﻿# Android 真机验证：10 分钟、你自己的手机就行
 
 > **需要什么**：一台 **Android 手机**（不是 HarmonyOS NEXT）+ 一根数据线 + Windows 电脑。
 > **不需要**：root、刷机、安装任何 App、关闭任何安全软件。
@@ -115,3 +115,31 @@ device.txt
 | 跑脚本（采集 20 个应用） | 2–3 分钟 |
 | 发回结果 | 1 分钟 |
 | **合计** | **8–12 分钟** |
+
+## 6. 模拟器可以吗？（能，但有条件；不等于真机）
+
+**结论：ADB 层等价，能验证解析器；但不能替代真机验证的"ROM 差异"结论。**
+
+模拟器与手机走同一套 `adb`，所以 `pm/dumpsys/settings` 的输出格式能验证 `adapters/android` 的解析逻辑。
+差别在于模拟器是 AOSP 干净镜像，**没有厂商 ROM 的 installer 差异、预装应用、设备管理员策略**，
+所以验证后只能标注为「**模拟器验证（AOSP x86_64）**」，不能写成「真机验证」。
+
+### 跑模拟器需要什么
+
+| 条件 | 说明 |
+| :--- | :--- |
+| CPU 虚拟化（VT-x/AMD-V） | **必须在 BIOS 开启**；本机当前 `VirtualizationFirmwareEnabled=False`、`HypervisorPresent=False` → **现在跑不起来** |
+| Windows Hypervisor Platform | 或关闭 Hyper-V 用 HAXM；需管理员 + **重启** |
+| Java 17+ | `sdkmanager` 依赖 |
+| Android SDK cmdline-tools + system image | 约 **1.5–2 GB** 下载 |
+| 时间 | 首次约 **40–60 分钟**（含重启） |
+
+### 对比
+
+| 路线 | 耗时 | 结论强度 |
+| :--- | ---: | :--- |
+| **真机（你的 Android 手机）** | **8–12 分钟** | ✅ 真机已验证 |
+| 模拟器（需先开 BIOS 虚拟化 + 重启） | 40–60 分钟 | 🟡 模拟器已验证（AOSP，不含厂商 ROM） |
+| 群友/朋友手机跑一次 | 10 分钟（对方操作） | ✅ 真机已验证 |
+
+> 建议：**有 Android 手机就优先用手机**；没有手机、且愿意重启进 BIOS 开虚拟化，再走模拟器。
