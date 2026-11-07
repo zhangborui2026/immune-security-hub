@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "8a3816446791285f40c1fe4f886f3002b7ae0475",
-    "generated_at":  "2026-11-07T21:39:49+08:00",
+    "commit":  "ac228c8ad5bffd04fcc52252b1883006bea0c431",
+    "generated_at":  "2026-11-07T22:51:53+08:00",
     "algorithm":  "SHA256",
-    "file_count":  274,
+    "file_count":  256,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1750,
-                      "sha256":  "3AE639940D61E6DE74A65E1C5B52648EA65C82C2B822D45E0235C2BB7758F740"
+                      "size":  1848,
+                      "sha256":  "E1677039F3F056D87D979092ED59B9830B34DCBD0CA14A5E99A52937B7788FF7"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -71,6 +71,11 @@
                       "path":  "AGENTS.md",
                       "size":  10403,
                       "sha256":  "164376CC60BFFD580256E986AFF1381A9C7B2227A35487BE7166317AC2F97972"
+                  },
+                  {
+                      "path":  "Aegis-Immune-项目介绍.html",
+                      "size":  38436,
+                      "sha256":  "F9324DFD58F9596F10C1975C9882026C7D94A99A9DC85A20121BFDECB71DA640"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.pdf",
@@ -128,19 +133,14 @@
                       "sha256":  "E3E73CD700EA104FA88CCB2DEB12F763A598787322A8644E14B4224347FBDB35"
                   },
                   {
-                      "path":  "Production-Readiness-Review.pdf",
-                      "size":  844881,
-                      "sha256":  "54F8E2D55900AAA2FF75D826A8F4340320D7A25D8FAEB4B1CDE93E74A3B26C68"
-                  },
-                  {
                       "path":  "README.en.md",
                       "size":  5407,
                       "sha256":  "5467F093BB0EF4855CBF6A489CA6657F77B5399016B047A082CCF0B90BA9B0B2"
                   },
                   {
                       "path":  "README.md",
-                      "size":  37750,
-                      "sha256":  "D2698D3FA0EB9E157E846D34084DB1938BC63ECCC49077C8805A56BC96C2819E"
+                      "size":  8737,
+                      "sha256":  "42E580D24A14D50E2BA1B40F150AC45935DADE5119180C65816FB0AD660FED9C"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -493,11 +493,6 @@
                       "sha256":  "F3E6A3E771864F8AB7472B92CA532F4E9573E1E5BF995391DA6AF55D217C61B5"
                   },
                   {
-                      "path":  "docs/RELEASE-CHECKLIST-v1.4.6.md",
-                      "size":  4601,
-                      "sha256":  "89261E40AE0BDED053D70C225AB92FE7831B3E1585482482937C7833855F55A2"
-                  },
-                  {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
                       "size":  2631,
                       "sha256":  "7C177C0879A58B60F3E9F9B1B36E939FE99390FE6E2EEFE94490067B5277B4DD"
@@ -526,11 +521,6 @@
                       "path":  "docs/ROADMAP.md",
                       "size":  3594,
                       "sha256":  "54B86B00D6BB0E842A9C450D9C8260A8698D2E926C3E14ED04A1216ED51A882B"
-                  },
-                  {
-                      "path":  "docs/Stage3-Kernel-Roadmap.md",
-                      "size":  6411,
-                      "sha256":  "E532DFCB066D383AA57D74D041F34537080B14A798887BBF383391FDCC381722"
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
@@ -626,56 +616,6 @@
                       "path":  "docs/images/video-thanks-card.png",
                       "size":  79219,
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
-                  },
-                  {
-                      "path":  "docs/pe-360/00-BACKUP.bat",
-                      "size":  2121,
-                      "sha256":  "295330309139CF098D1A9DBCD170166103FA043EE0016E2ADB9B3DBA98812B40"
-                  },
-                  {
-                      "path":  "docs/pe-360/10-REMOVE-SERVICES.bat",
-                      "size":  1608,
-                      "sha256":  "A5E7A30ABCB7CC999A6C3375F299AB1E41AB1FAE0CDC26346EB033A9832E8BF6"
-                  },
-                  {
-                      "path":  "docs/pe-360/15-CHECK-FILTERS.bat",
-                      "size":  1644,
-                      "sha256":  "FE3842B3B768157A323894FD354D16A22AE943C6DB8B12A8996A7D8A04953120"
-                  },
-                  {
-                      "path":  "docs/pe-360/20-REMOVE-RUN.bat",
-                      "size":  1748,
-                      "sha256":  "B3E10D2CCF58C3F331EA97CB9657F5DF7E74E7DBE712CA83E3C446FCCFC40DAC"
-                  },
-                  {
-                      "path":  "docs/pe-360/25-REMOVE-UNINSTALL.bat",
-                      "size":  553,
-                      "sha256":  "87C2DAD5D08C16E20B7B81865E123BEDC5296085B93881DF924807B4C16C9150"
-                  },
-                  {
-                      "path":  "docs/pe-360/25-REMOVE-UNINSTALL.reg",
-                      "size":  4086,
-                      "sha256":  "5EDB9735A5A94DFD563053937981AB632CE100E45CB36F7ABBAA9F77734DC5DC"
-                  },
-                  {
-                      "path":  "docs/pe-360/30-REMOVE-TASKS.bat",
-                      "size":  642,
-                      "sha256":  "D55A4E0D921EE70CCB2C7FD0F0A09A85F9EAE859D2BCA20CE2F365A285868D26"
-                  },
-                  {
-                      "path":  "docs/pe-360/40-REMOVE-FILES.bat",
-                      "size":  1958,
-                      "sha256":  "7C5CD4E59605F004FC5C2382A0EC2E7C6CA18818C3864474D4579D9EAA575CC3"
-                  },
-                  {
-                      "path":  "docs/pe-360/99-VERIFY.bat",
-                      "size":  1170,
-                      "sha256":  "5A7B3D5A437E15022E3D17C93AD561D345969F1275925C7DCD614E00DE4A914A"
-                  },
-                  {
-                      "path":  "docs/pe-360/README-PE.md",
-                      "size":  5174,
-                      "sha256":  "72AE55C39B6D1CB6EBD6615EA55384703DB174436826D12D6845615DBC1332D0"
                   },
                   {
                       "path":  "docs/platforms/android-verification.md",
@@ -973,16 +913,6 @@
                       "sha256":  "7DE29D1B73130F67A92127C2EE4397A46428500EE51949C64068BF2783F819C7"
                   },
                   {
-                      "path":  "docs/video-src/使用指南视频-方案.md",
-                      "size":  4201,
-                      "sha256":  "EEB964762554F287780536C6181B3EEA87C327FB0DF813917B5E86EA18B9DBB5"
-                  },
-                  {
-                      "path":  "docs/事件复盘-360-回归.md",
-                      "size":  5534,
-                      "sha256":  "5772B2CFB21920971C9F7DF57F13FBE784D2335E019EE552D93D23DB4F70E12B"
-                  },
-                  {
                       "path":  "docs/使用指南.md",
                       "size":  16447,
                       "sha256":  "A24346DF7D6AA5AABF904913D9D8FD7C69F961724A597128E953978979D7EA4D"
@@ -993,19 +923,9 @@
                       "sha256":  "D0F8CC43C355CDCBBB78AA9DC8FD4DA316EC6C4A61A2B74A7341A727F49E84F3"
                   },
                   {
-                      "path":  "docs/平台验证-请朋友代跑.md",
-                      "size":  7412,
-                      "sha256":  "4F594FEEE08535046023F354540E31DD5D5839122DCC79E308178E40DEB37087"
-                  },
-                  {
                       "path":  "docs/开发者环境适配.md",
                       "size":  5274,
                       "sha256":  "1B2F7E6B125F946DA14F30C6AC71E03E8169EA3ACE52BB6E780B7D28172C49BB"
-                  },
-                  {
-                      "path":  "docs/开源安全专家项目-调研.md",
-                      "size":  4956,
-                      "sha256":  "A3DED984EC4059034B495D20F74F9F7DE46E7428DA304D19F548C59A4A64472E"
                   },
                   {
                       "path":  "docs/开源项目拆解-20个项目.md",
@@ -1016,16 +936,6 @@
                       "path":  "docs/扩展规则.md",
                       "size":  3331,
                       "sha256":  "AEE9E67F66DE68169C0EAF207697D601A23412DB681009532DC5CEBCAFE6B081"
-                  },
-                  {
-                      "path":  "docs/最终测试硬化清单.md",
-                      "size":  11588,
-                      "sha256":  "DBE1F9C4769F6483F3957112B66D03AFED07C8AC3823CE7F0FFDC767168CE7FB"
-                  },
-                  {
-                      "path":  "docs/第三方反馈-2026-11-07-回复.md",
-                      "size":  5416,
-                      "sha256":  "85989FFACB5142387A1B0FDEF0A2FD569B2D48043D360F748AD7F124667C4F15"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-处置.md",
