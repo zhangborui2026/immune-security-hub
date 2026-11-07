@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.5",
-    "commit":  "bbe6d0169cc133cea9fb44278f5c58fe20f632b2",
-    "generated_at":  "2026-11-08T00:54:00+08:00",
+    "commit":  "916ddd4750f034ff953939b48a04981ac7128828",
+    "generated_at":  "2026-11-08T00:58:21+08:00",
     "algorithm":  "SHA256",
-    "file_count":  263,
+    "file_count":  266,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -529,8 +529,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
-                      "size":  18415,
-                      "sha256":  "81102E7E28027DDF70C1992BF493C78A1892E2D49E7C5551ABC12CDA3141352A"
+                      "size":  18468,
+                      "sha256":  "7A9DABD921A39AE0996E924B76986201515E9B04B71669A598665F53B4EF6B58"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -564,13 +564,23 @@
                   },
                   {
                       "path":  "docs/build_pdf.py",
-                      "size":  3313,
-                      "sha256":  "BAC25A64B86C57DAB5C383E806F1826C953E0FEFC200BE569253EF04216DC535"
+                      "size":  3354,
+                      "sha256":  "D8D609153A8AA494B3680E56525885AB190F1E04D3CB59DA58C5DD6CD8DC136C"
                   },
                   {
                       "path":  "docs/images/console-crop.png",
                       "size":  112682,
                       "sha256":  "AB538291693B60623185C6E3E1498DC78F32B7F21859BCF1DDDEC490F8083DD8"
+                  },
+                  {
+                      "path":  "docs/images/console-guide.png",
+                      "size":  86010,
+                      "sha256":  "6E276F4FBEE25625FC52E063D3A5FCCC465843BDAA5F3CF4149A8107D8E90CC1"
+                  },
+                  {
+                      "path":  "docs/images/console-noise-guide.png",
+                      "size":  71971,
+                      "sha256":  "8F30359DF8561176D61522195AC91E9510EA35D34E22B0907E17F6B3CD06CE79"
                   },
                   {
                       "path":  "docs/images/console-noise-zero.png",
@@ -586,6 +596,11 @@
                       "path":  "docs/images/console-r16-alert.png",
                       "size":  419352,
                       "sha256":  "9683E7EE8B8CD9D5B82FE75E4E2D3BA14C1DF3A9DA5F8F836C0A3F09BF3329BC"
+                  },
+                  {
+                      "path":  "docs/images/console-r16-guide.png",
+                      "size":  57194,
+                      "sha256":  "BC01715AE07DC619E7D7EE985A5888FB72348410D88F903CBEBECE74E071ECD4"
                   },
                   {
                       "path":  "docs/images/console.png",

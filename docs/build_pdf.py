@@ -29,14 +29,15 @@ h4 { font-size: 11pt; color: #1F2933; margin: 10pt 0 4pt 0; }
 p { margin: 5pt 0; text-align: justify; }
 table {
   width: 100%; border-collapse: collapse; margin: 8pt 0 12pt 0;
-  font-size: 9pt; page-break-inside: avoid;
+  font-size: 9pt; page-break-inside: auto;
 }
 
 img { max-width: 100%; height: auto; }
 .figure { text-align: center; page-break-inside: avoid; margin: 10pt 0 6pt 0; }
 .figure img { max-width: 100%; height: auto; }
 .cap { font-size: 9pt; color: #6B5B4A; margin-top: 3pt; line-height: 1.5; }
-th, td { border: 0.6pt solid #D8CBB8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+tr, thead { page-break-inside: avoid; }
+  th, td { border: 0.6pt solid #D8CBB8; padding: 4pt 6pt; text-align: left; vertical-align: top; }
 th { background: #EFE7DB; font-weight: 600; }
 tr:nth-child(even) td { background: #FFFDF9; }
 code {
@@ -46,7 +47,7 @@ code {
 pre {
   background: #1F2933; color: #F3EDE4; padding: 8pt 10pt; border-radius: 4pt;
   font-family: Consolas, monospace; font-size: 8.5pt; line-height: 1.5;
-  white-space: pre-wrap; page-break-inside: avoid;
+  white-space: pre-wrap; page-break-inside: auto;
 }
 pre code { background: transparent; color: inherit; padding: 0; }
 blockquote {
