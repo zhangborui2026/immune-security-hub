@@ -333,7 +333,7 @@ if ($Apply -and -not $DecideOnly) {
         if ($Prompt -and [Environment]::UserInteractive) {
             Write-Host '  弹出确认窗口…' -ForegroundColor Cyan
             $confirm = Join-Path $OpsRoot 'computer\Confirm-Quarantine.ps1'
-            if (Test-Path -LiteralPath $confirm) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $confirm -Interactive }
+            if (Test-Path -LiteralPath $confirm) { Start-Process -FilePath 'powershell.exe' -WindowStyle Hidden -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',$confirm,'-Interactive') }
         } else {
             Write-Host '  请运行确认：powershell -File computer\Confirm-Quarantine.ps1 -Interactive（或 -List 查看）' -ForegroundColor Yellow
         }
