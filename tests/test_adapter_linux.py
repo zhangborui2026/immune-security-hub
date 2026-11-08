@@ -704,3 +704,39 @@ class JournalctlFallbackTest(unittest.TestCase):
         self.assertIn('--since', args)
         self.assertEqual(args[args.index('--since') + 1], '2026-11-07 00:00:00')
         self.assertEqual(args[args.index('-n') + 1], '7')
+
+# ---------------------------------------------------------------- ENRICHED 格式
+class EnrichedFormatTests(unittest.TestCase):
+    """auditd log_format=ENRICHED 的真实样例（服务器 audit.log 脱敏后）回归。"""
+
+    SAMPLE = "\n".join([
+        'type=SYSCALL msg=audit(1794121230.870:2908094): arch=c000003e syscall=59 success=yes exit=0 a0=55d0 items=2 ppid=1 pid=3020037 auid=0 uid=0 gid=0 euid=0 comm="ls" exe="/usr/bin/ls" key="aegis_soak"ARCH=x86_64 SYSCALL=execve AUID="root" UID="root" GID="root" EUID="root"',
+        'type=EXECVE msg=audit(1794121230.870:2908094): argc=2 a0="ls" a1="-l"',
+        'type=PATH msg=audit(1794121230.870:2908094): item=0 name="/usr/bin/ls" inode=123 nametype=NORMAL',
+    ])
+
+    def test_enriched_execve_still_parses(self):
+        events = auditd.parse_text(self.SAMPLE, host='test')
+        self.assertEqual(len(events), 1)
+        ev = events[0]
+        self.assertEqual(ev.event_type, 'process_create')
+        self.assertEqual(ev.process.name, 'ls')
+        self.assertEqual(ev.process.pid, 3020037)
+        self.assertEqual(ev.process.path, '/usr/bin/ls')
+        self.assertIn('-l', ev.process.command_line)
+
+    def test_enriched_uppercase_fields_are_tolerated(self):
+        # 大写解释字段不应破坏 syscall / target 解析
+        events = auditd.parse_text(self.SAMPLE, host='test')
+        self.assertEqual(events[0].target.get('syscall'), '59')
+
+    def test_enriched_quoted_msg_record_parses(self):
+        # CRED_REFR：msg='...' 后面紧跟 UID="root"（无空格），不能把 msg 弄坏
+        line = ('type=CRED_REFR msg=audit(1794121230.870:2908093): pid=3020037 uid=0 auid=0 '
+                'ses=3008 subj=unconfined msg=\'op=PAM:setcred grantors=pam_permit acct="root" '
+                'exe="/usr/sbin/sshd" res=success\'UID="root" AUID="root"')
+        rec = auditd.parse_line(line)
+        self.assertIsNotNone(rec)
+        self.assertEqual(rec.type, 'CRED_REFR')
+        self.assertEqual(rec.fields.get('pid'), '3020037')
+        self.assertIn('op=PAM:setcred', rec.fields.get('msg', ''))

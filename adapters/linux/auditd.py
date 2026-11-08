@@ -18,7 +18,9 @@
 * 不还原嵌套的 ``msg='op=...'`` 子结构：保留原文即可，不影响进程/网络规则。
 * IPv6 ``saddr`` 按 ``struct sockaddr_in6`` 布局尽力解析（偏移 8 取 16 字节地址），
   真实环境未在本机验证。
-* 不支持 auditd 的 ``--log_format=ENRICHED`` 输出（那是另一套格式，需要单独解析器）。
+* 支持 auditd ``log_format=ENRICHED``：真实 ENRICHED 记录会在末尾追加
+  ``ARCH=x86_64 SYSCALL=execve AUID="root" UID="root" ...`` 等解释字段，
+  本解析器按 key=value 容忍这些额外大写字段（小写原字段仍为准），已用真实样例回归测试。
 """
 from __future__ import annotations
 

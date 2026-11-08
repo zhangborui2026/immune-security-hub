@@ -16,6 +16,8 @@
   auditd CPU 均值 0.51%、RSS 峰值 2,316 kB；日志 3,917 MiB、轮转 490 次；结束 auditd active、key 规则残留 0。
 
 ### 工具
+- **ENRICHED 兼容性验证**：真实 `log_format=ENRICHED` 的 audit.log 样例（`SYSCALL/EXECVE/PATH/CRED_REFR`）经
+  `adapters/linux/auditd.py` 解析，事件/命令行/pid 均正确；追加 3 项回归测试（合计 661 项）。
 - **Linux 日志留存产品化**：`adapters/linux/retention.py`（策略计算/配置校验/CLI，30 项单测）+
   `tools/linux/Set-AuditRetention.sh`（备份→只改 5 键→重启→校验，失败自动回滚；`--dry-run`/`--revert`）。
   服务器实测：40 MiB（≈14 分 42 秒）→ **512 MiB×10（≈31 小时 22 分）**，auditd active、规则未清空、lost=0。

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "a064e5097571fd6d9973d0b4c1ebff59da5f6706",
-    "generated_at":  "2026-11-08T14:19:10+08:00",
+    "commit":  "28cca204e935cc3e958432a68cccd7799028d5a8",
+    "generated_at":  "2026-11-08T15:01:25+08:00",
     "algorithm":  "SHA256",
-    "file_count":  283,
+    "file_count":  286,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "7E9315C6FDFDC6B39ACF515DAD22C65F8C84337CA4A2230DCA847DA0CA907520"
+                      "sha256":  "254C7400EFCE2E72E2C076BC69FAD936C6BB5A88B729E94872E363EC7B343050"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  27448,
-                      "sha256":  "FB943C04E4B0564EF71511B39F9A614A1D529F79215F4DB760CF858FB5452700"
+                      "size":  27690,
+                      "sha256":  "58EEE4B13BB36E254C83FB1336DD20B233E3683DB98C27FB6BB6D066BD74E8C7"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  21436,
-                      "sha256":  "15E7923C1B88F5857DEDF5B7DE8E24661BB1E79D17DCE64631EB484877561070"
+                      "sha256":  "06908A5221DB4C179424EE877BDD8322F76045B7968DF86D9A869837905B380E"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -179,8 +179,13 @@
                   },
                   {
                       "path":  "adapters/linux/auditd.py",
-                      "size":  19302,
-                      "sha256":  "69E86888A18155C15D8D48C03B543D3912A604CC27C1C832526CEA4D7746157A"
+                      "size":  19479,
+                      "sha256":  "A12069CFCFC692B8ECC9640A2638A42D638470CCB1ED3D4FA9189EA082FD91D4"
+                  },
+                  {
+                      "path":  "adapters/linux/retention.py",
+                      "size":  18045,
+                      "sha256":  "6D049275E121C93D6F042A0643A19C4348E872F7AB88545879B8D57983247B70"
                   },
                   {
                       "path":  "adapters/linux/selfheal.py",
@@ -769,8 +774,8 @@
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h.md",
-                      "size":  14182,
-                      "sha256":  "6F9E4DDE14C3264499578425F53D04D52FAD03A669A604831AC9CEADDB836FE6"
+                      "size":  14267,
+                      "sha256":  "C1C50287609361182206E443C147A0416CF7EFC9BB34A5C9CC489E427565137C"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
@@ -1304,8 +1309,8 @@
                   },
                   {
                       "path":  "tests/test_adapter_linux.py",
-                      "size":  31881,
-                      "sha256":  "9C489530D0D10D546CF2A27BCE02B3378C677E3447F2FB4399CB8423A4691F00"
+                      "size":  33965,
+                      "sha256":  "750A7E604C5EAFEFDE75903268150BE72E5A7D57FED51407054C7F0C5A9F30B7"
                   },
                   {
                       "path":  "tests/test_adapter_macos.py",
@@ -1336,6 +1341,11 @@
                       "path":  "tests/test_core.py",
                       "size":  21706,
                       "sha256":  "3F3D087C89F2C902ADEE0A05BA834FE544129577E39046391371DF3961D992E5"
+                  },
+                  {
+                      "path":  "tests/test_linux_retention.py",
+                      "size":  13608,
+                      "sha256":  "3AA8B88BF79DA8004E5E39282F6C2E056B32AA1D9EAC527298500AA4A10F5F9A"
                   },
                   {
                       "path":  "tests/test_selfheal.py",
@@ -1406,6 +1416,11 @@
                       "path":  "tools/forensic-360-return.ps1",
                       "size":  6232,
                       "sha256":  "2857F320E6392AAA36228DFE980945BE34B2DA72BE91FA68CE95975C2615706A"
+                  },
+                  {
+                      "path":  "tools/linux/Set-AuditRetention.sh",
+                      "size":  12591,
+                      "sha256":  "4AEF2A84A223614D8591C18983F43348DDC5C25921D19923CA60ABCEB933ABFB"
                   },
                   {
                       "path":  "tools/scan-360.ps1",

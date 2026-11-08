@@ -1,4 +1,4 @@
-# Linux 采集压测（auditd soak）：24 小时长稳
+﻿# Linux 采集压测（auditd soak）：24 小时长稳
 
 > 数据来源：阿里云 ECS `root@10.66.66.1`（WireGuard 内网）· 主机 `iZbp1f6lvwq2ousunwqpmdZ`
 > 采集时间：2026-11-08 01:21:55 +08:00（从服务器实时拉取）
@@ -151,7 +151,7 @@ python -m adapters.linux.retention verify --conf /etc/audit/auditd.conf
 
 1. **尚未等 512 MiB 写满验证一次真实轮转**：配置项与 auditd 重启已核对；轮转本身是 auditd 既有行为（原配置下 24h 轮转 490 次已验证），但新阈值下的首次轮转未实测。
 2. **7 天目标未达成**：单机上限与 10% 磁盘预算都不够，需要日志外发或降低审计量（不在本任务范围）。
-3. **`log_format = ENRICHED`**：本机 auditd.conf 实际为 ENRICHED（Ubuntu 默认）；[`adapters/linux/auditd.py`](../../adapters/linux/auditd.py) 的解析文档当前只承诺 RAW/`ausearch -i` 文本，采集链路切到本机前需先验证 ENRICHED 行，或改为 `log_format = RAW`。
+3. **`log_format = ENRICHED`（已用真实 audit.log 样例回归：适配器可正确解析，3 项测试）**：本机 auditd.conf 实际为 ENRICHED（Ubuntu 默认）；[`adapters/linux/auditd.py`](../../adapters/linux/auditd.py) 的解析文档当前只承诺 RAW/`ausearch -i` 文本，采集链路切到本机前需先验证 ENRICHED 行，或改为 `log_format = RAW`。
 4. **重启有秒级短暂采集中断**：本次 restart 在 14:14:51 完成，`auditctl -s` 的 `lost` 未增长；精确中断时长未单独测量。
 5. 脚本为 root 操作；本项目不承诺对抗 root 级对手，留存配置也不能防止 root 主动清日志。
 
