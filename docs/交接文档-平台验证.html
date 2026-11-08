@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Aegis-Immune 平台验证 · 交接说明</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 15mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12pt; line-height: 1.9; color: #2d3748; margin: 0; }
+.cover { height: 262mm; display: flex; flex-direction: column; justify-content: center; border-top: 10px solid #C17A45; border-bottom: 10px solid #C17A45; padding: 24mm 12mm; page-break-after: always; }
+.cover .kicker { font-size: 13pt; letter-spacing: 3px; color: #C17A45; font-weight: 700; }
+.cover h1 { font-size: 34pt; color: #1F2933; margin: 18px 0 8px; line-height: 1.35; }
+.cover .sub { font-size: 16pt; color: #4A5568; margin: 6px 0 26px; }
+.cover .meta { font-size: 12pt; color: #718096; line-height: 2.0; }
+.cover .meta b { color: #2d3748; }
+h2 { font-size: 19pt; color: #1F2933; border-left: 7px solid #C17A45; padding-left: 12px; margin: 22px 0 12px; page-break-after: avoid; }
+h2 .num { color: #C17A45; margin-right: 8px; }
+h3 { font-size: 14pt; color: #8A4B22; margin: 16px 0 6px; page-break-after: avoid; }
+p { margin: 8px 0; }
+.step { background: #FFFDF9; border: 1.5px solid #D8CBB8; border-radius: 10px; padding: 12px 16px; margin: 12px 0; page-break-inside: avoid; }
+.step .n { display: inline-block; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: #C17A45; color: #fff; font-weight: 700; margin-right: 8px; }
+.step .t { font-size: 14.5pt; font-weight: 700; color: #1F2933; }
+.cmd { background: #1F2933; color: #F3EDE4; border-radius: 8px; padding: 10px 14px; font-family: Consolas, "Courier New", monospace; font-size: 11.5pt; margin: 8px 0; white-space: pre-wrap; word-break: break-all; }
+.note { background: #F8F2EA; border-left: 5px solid #C17A45; padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+.warn { background: #FDF3EC; border: 1.5px solid #E0A57F; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+.ok { background: #EEF6F2; border: 1.5px solid #7FB09A; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 11pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #1F2933; color: #fff; padding: 8px 10px; text-align: left; }
+td { border: 1px solid #cbd5e0; padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: #F3EDE4; }
+td:first-child { font-weight: 700; }
+ul, ol { margin: 8px 0; padding-left: 26px; }
+li { margin: 5px 0; }
+code { background: #EFE7DB; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5pt; }
+.check { font-size: 13pt; line-height: 2.2; }
+.footer { text-align: center; color: #a0aec0; font-size: 9.5pt; margin-top: 26px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+.big { font-size: 14pt; font-weight: 700; color: #1F2933; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">A E G I S · I M M U N E　交接说明</div>
+  <h1>请帮我跑一次<br>「平台验证」</h1>
+  <div class="sub">只读采集 · 约 2 分钟 · 不改你的电脑</div>
+  <div class="meta">
+    <div><b>任务</b>　在 Mac 上跑一个验证脚本，把结果文件发回</div>
+    <div><b>必做</b>　macOS（约 2 分钟）</div>
+    <div><b>可选</b>　Android / FreeBSD（没有环境就跳过）</div>
+    <div><b>版本</b>　Aegis-Immune v1.4.6 · 2026-11-08</div>
+    <div><b>联系人</b>　张博睿（周日 16:00 至周五 19:30 离线，电话只能我呼出）</div>
+  </div>
+</div>
+
+<h2><span class="num">一</span>先说清楚：你要做什么</h2>
+<p>我写了一个安全软件（Aegis-Immune），它在 Windows 和 Linux 上已经验证过。现在需要确认它在 <b>macOS</b> 上也能正确读取系统日志——<b>只需要你跑一个只读脚本，把生成的文件发我</b>，剩下所有分析我来做。</p>
+<div class="note"><b>你不需要：</b>看懂代码、安装软件、修改系统设置、注册账号、给我密码。<br><b>你只需要：</b>解压 → 打开「终端」→ 粘贴一行命令 → 输入一次开机密码 → 等它跑完 → 把生成的文件发我。</div>
+
+<table>
+<tr><th style="width:26%">平台</th><th style="width:16%">是否必做</th><th>说明</th></tr>
+<tr><td>macOS（苹果电脑）</td><td><b>必做</b></td><td>约 2 分钟，生成 <code>aegis-mac-verify.zip</code></td></tr>
+<tr><td>Android（安卓手机/模拟器）</td><td>可选</td><td>有 Android Studio 或 adb 才做；没有就跳过</td></tr>
+<tr><td>FreeBSD</td><td>可选</td><td>有 FreeBSD 电脑/虚拟机才做；没有就跳过</td></tr>
+</table>
+<p>就算只做 Mac 一项，也已经帮了大忙；Android/FreeBSD 完全不影响进度。</p>
+
+<h2><span class="num">二</span>Mac 验证：一步一步来（约 2 分钟）</h2>
+
+<div class="step">
+  <div><span class="n">1</span><span class="t">解压任务包</span></div>
+  <p>把我发给你的 <code>Aegis-平台验证任务包-v2.zip</code> 双击解压（解压后是一个文件夹，里面有 <code>开始-运行Mac验证.sh</code> 等文件）。</p>
+</div>
+
+<div class="step">
+  <div><span class="n">2</span><span class="t">打开「终端」</span></div>
+  <p>按 <code>Command + 空格</code>，输入 <b>终端</b>（或 Terminal），回车打开。会看到一个黑色/白色的命令行窗口——这是正常的。</p>
+</div>
+
+<div class="step">
+  <div><span class="n">3</span><span class="t">把命令粘进去，回车</span></div>
+  <p>在终端里依次输入下面两行（第一行是进入解压后的文件夹，把 <code>你的下载位置</code> 换成实际路径，例如 <code>~/Downloads/Aegis-平台验证任务包-v2</code>）：</p>
+  <div class="cmd">cd ~/Downloads/Aegis-平台验证任务包-v2
+bash 开始-运行Mac验证.sh</div>
+  <p>小技巧：输入 <code>cd </code>（cd 加一个空格）后，把文件夹直接拖进终端窗口，路径会自动填好，然后回车。</p>
+</div>
+
+<div class="step">
+  <div><span class="n">4</span><span class="t">输入一次开机密码</span></div>
+  <p>脚本会提示 <code>Password:</code>，输入你 Mac 的开机密码再回车。<b>输入时屏幕不显示任何字符（连星号都没有），这是正常的，不是卡住了。</b></p>
+  <div class="note">这个密码只用于读取系统审计日志（macOS 自带的只读日志），<b>不会被保存、不会联网</b>。脚本全程只读，不改任何系统设置。</div>
+</div>
+
+<div class="step">
+  <div><span class="n">5</span><span class="t">等它跑完（约 6–10 秒）</span></div>
+  <p>看到类似下面这样就是成功了：</p>
+  <div class="ok"><b>RESULT: PASS — 已采到真实 BSM 样本</b><br>已生成：<code>/Users/你/Downloads/Aegis-平台验证任务包-v2/aegis-mac-verify.zip</code></div>
+  <p>如果显示 <code>RESULT: FAIL</code> 也没关系——把终端<b>最后 20 行</b>复制发我即可。</p>
+</div>
+
+<div class="step">
+  <div><span class="n">6</span><span class="t">把生成的文件发我</span></div>
+  <p>解压出来的文件夹里会多一个 <code>aegis-mac-verify.zip</code>，<b>直接微信拖给我</b>就行。</p>
+  <p>如果 zip 发不出去，就打开里面的 <code>summary.txt</code>，把内容复制粘贴给我（文本也行）。</p>
+</div>
+
+<h2><span class="num">三</span>Android / FreeBSD（可选，没有就跳过）</h2>
+<h3>Android（有 Android Studio 或 adb 再做）</h3>
+<div class="cmd">cd ~/Downloads/Aegis-平台验证任务包-v2
+bash 开始-运行Android验证.sh</div>
+<p>需要先打开模拟器或插上开了「USB 调试」的手机。会生成 <code>aegis-android-verify.zip</code>，发我即可；没有环境就跳过。</p>
+
+<h3>FreeBSD（有 FreeBSD 电脑或虚拟机再做）</h3>
+<div class="cmd">sudo sh 开始-运行FreeBSD验证.sh</div>
+<p>会生成 <code>aegis-freebsd-verify.tgz</code>，发我即可；没有就跳过。</p>
+
+<h2><span class="num">四</span>安全承诺（请放心）</h2>
+<div class="ok">
+<b>这个脚本只做三件事：</b>
+<ol>
+  <li><b>看</b>：读 macOS 系统日志（audit/BSM）和系统版本；</li>
+  <li><b>统计</b>：数一数日志行数、进程启动次数；</li>
+  <li><b>打包</b>：把日志样本和一个说明文件压成 zip。</li>
+</ol>
+<b>它不做的事：</b>不安装软件、不改系统设置、不删文件、不联网上传、不读取你的照片/文档/聊天记录。<br>
+<b>隐私：</b>脚本已自动脱敏——你的用户名和电脑名会被替换成 <code>USER</code>，日志里不含个人文件路径。
+</div>
+
+<h2><span class="num">五</span>发回什么 & 发的时候说一句</h2>
+<table>
+<tr><th style="width:30%">做完了哪项</th><th>发回文件</th></tr>
+<tr><td>Mac</td><td><code>aegis-mac-verify.zip</code>（必做）</td></tr>
+<tr><td>Android</td><td><code>aegis-android-verify.zip</code>（可选）</td></tr>
+<tr><td>FreeBSD</td><td><code>aegis-freebsd-verify.tgz</code>（可选）</td></tr>
+</table>
+<p>微信发文件时，附一句就行：</p>
+<div class="note">「Mac 验证跑完了，zip 在附件。屏幕上显示 RESULT: PASS。」</div>
+
+<h2><span class="num">六</span>出问题了怎么办（不用自己排查）</h2>
+<table>
+<tr><th style="width:38%">你看到的提示</th><th>原因 / 怎么办</th></tr>
+<tr><td><code>command not found: praudit</code></td><td>Mac 缺命令行工具。在终端运行 <code>xcode-select --install</code>，装完再重跑。</td></tr>
+<tr><td><code>audit -s: Operation not permitted</code></td><td>公司/学校管控的电脑，正常。把 <code>summary.txt</code> 发我即可。</td></tr>
+<tr><td><code>cd: no such file or directory</code></td><td>文件夹路径不对。用「把文件夹拖进终端」的办法自动填路径。</td></tr>
+<tr><td>卡住不动超过 1 分钟</td><td>按 <code>Control + C</code> 停止，把终端最后 20 行复制发我。</td></tr>
+<tr><td>其他任何报错</td><td>不用查，<b>截图或复制最后 20 行发我</b>，我来看。</td></tr>
+</table>
+
+<h2><span class="num">七</span>关于仓库权限（不用给管理员）</h2>
+<p>我提过可以给你 Gitee 仓库权限。建议<b>只给「观察者」</b>（只读：能看代码和文档，不能改任何东西）——这样你完全不用担心误操作。</p>
+<ul>
+  <li>你要跑验证，<b>其实不需要仓库权限</b>，任务包已经包含全部脚本；</li>
+  <li>如果只是好奇想看看代码，观察者就够；</li>
+  <li><b>不要</b>给管理员/开发者权限——你不需要，也能避免误操作。</li>
+</ul>
+
+<h2><span class="num">八</span>我的时间安排</h2>
+<table>
+<tr><th style="width:34%">时间</th><th>状态</th></tr>
+<tr><td>周日晚 16:00 → 周五晚 19:30</td><td><b>我完全离线</b>（在学校）。这期间你把结果发我微信即可，我收不到；</td></tr>
+<tr><td>期间电话</td><td>宿舍有固定电话，但<b>只能我打出去</b>，你打不进来；我周日晚会先给你打一次；</td></tr>
+<tr><td>周五晚 19:30 之后</td><td>我上线处理你发回的结果，并把结果写进项目文档；</td></tr>
+<tr><td>急事</td><td>微信留言即可，我周五晚统一回复。</td></tr>
+</table>
+<p>不用赶时间，下周一之后跑也完全来得及。</p>
+
+<h2><span class="num">九</span>一页检查清单（做完打勾）</h2>
+<div class="check">
+☐ 1. 解压了任务包<br>
+☐ 2. 打开了「终端」<br>
+☐ 3. 运行了 <code>bash 开始-运行Mac验证.sh</code><br>
+☐ 4. 输入了一次开机密码<br>
+☐ 5. 看到 <code>RESULT: PASS</code>（或 FAIL 也行）<br>
+☐ 6. 把 <code>aegis-mac-verify.zip</code> 发我微信<br>
+☐ 7.（可选）Android / FreeBSD 结果也发了
+</div>
+
+<div class="footer">
+Aegis-Immune · 平台验证交接说明 · v1.4.6（2026-11-08）<br>
+谢谢你帮忙 —— 你的两分钟，会让这个项目多一个"真机验证"的平台。
+</div>
+
+</body>
+</html>
