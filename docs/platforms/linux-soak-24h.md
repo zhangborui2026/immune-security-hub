@@ -63,6 +63,98 @@
 
 > 说明：`log_bytes_total` 是规则生效后 audit.log 的净增长（滚动已补偿），不含历史日志；因此它反映 24h 的日志体量，而磁盘占用受 `num_logs × max_log_file` 限流。
 
+## 4.1 日志留存：从 14 分 42 秒到 31 小时（v1.4.6 修复）
+
+> 本节是 24h 压测暴露的**第 1 限制**及其产品化修复记录；2026-11-08 已在同一台服务器实际应用并验证。
+
+### 问题数字
+
+| 项 | 值 |
+| :--- | :--- |
+| 实测写入速率 | 47,538 B/s ≈ 163.21 MiB/小时 |
+| 原配置 | `max_log_file=8` × `num_logs=5` = 40 MiB |
+| 按速率可回看 | 40 MiB ÷ 47,538 B/s ≈ **14 分 42 秒** |
+| 24h 实际写入 | 3,917.02 MiB（轮转 490 次） |
+| 结论 | 出事复盘时，约 15 分钟前的历史已被轮转覆盖 |
+
+### 目标与硬约束
+
+- 目标：至少保留 7 天（168 小时）；
+- 单文件 64–1024 MiB，`num_logs` 3–20，总占用 ≤ 可用磁盘的 10%；
+- **诚实结论：本机 7 天目标单机不可达**。163.21 MiB/h × 168 h ≈ **26.8 GiB**，而：
+  - auditd 配置上限只有 1024 MiB × 20 = **20 GiB**（≈125.5 小时）；
+  - 根分区可用 26,315 MiB 的 10% 只有 **≈2.6 GiB**。
+  → 7 天留存必须靠**降低审计量**（缩小规则范围/减少 watch）或**日志外发**（syslog/SIEM/对象存储），不能只调本机参数。
+
+### 推荐配置与实际应用
+
+工具：[`adapters/linux/retention.py`](../../adapters/linux/retention.py)（纯 Python、只读计算；配套 [`tests/test_linux_retention.py`](../../tests/test_linux_retention.py) 30 项测试）：
+
+```bash
+python -m adapters.linux.retention plan --write-mbps 163 --disk-free-mb 26315
+python -m adapters.linux.retention verify --conf /etc/audit/auditd.conf
+```
+
+本机 `plan` 输出（严格按 10% 磁盘预算）：`max_log_file_mb=640`、`num_logs=4`（总 2,560 MiB，≈15.7 小时），并明确 `meets_min_hours=false`。
+
+产品默认配置（本次按任务要求实际应用）：**512 MiB × 10 = 5,120 MiB ≈ 5 GiB，按实测速率可回看 ≈31 小时 22 分钟**。
+（说明：5 GiB 占本机可用空间 26,315 MiB 的 ≈19.5%，高于 10% 策略预算；若严格按 10% 策略应使用 640×4。5 GiB 对 39.9 GiB 根分区仍是可控上限。）
+
+| 项 | 改前 | 改后 |
+| :--- | :--- | :--- |
+| `max_log_file` | 8 | **512** |
+| `num_logs` | 5 | **10** |
+| 总留存上限 | 40 MiB | **5,120 MiB** |
+| 可回看（47,538 B/s） | 14 分 42 秒 | **31 小时 22 分钟** |
+
+实际应用命令（2026-11-08 14:14:50，服务器 `root@10.66.66.1`）：
+
+```bash
+# 1) 上传脚本并干跑预览（不写文件；实测 conf sha256 未变化）
+scp tools/linux/Set-AuditRetention.sh root@10.66.66.1:/tmp/
+ssh root@10.66.66.1 'bash /tmp/Set-AuditRetention.sh --dry-run --max-mb 512 --num-logs 10'
+
+# 2) 真实应用（自动备份 → 只改 5 键 → 重启 auditd → 前后状态核对）
+ssh root@10.66.66.1 'bash /tmp/Set-AuditRetention.sh --max-mb 512 --num-logs 10'
+```
+
+脚本只会改这 5 个键：`max_log_file` / `num_logs` / `max_log_file_action=ROTATE` / `space_left_action=SYSLOG` / `admin_space_left_action=SUSPEND`；**不会**执行 `auditctl -D`（不清规则），**不会**重启整机。
+
+### 应用结果（实测）
+
+- 备份：`/var/backups/aegis-auditd.conf.20261108141450`（另有 `auditctl-s-before/after`、`auditctl-l-before/after` 快照）
+- 重启方式：`systemctl restart auditd` 成功；auditd **active / enabled**，PID 85344 → **3019054**（14:14:51 重新进入 active）
+- `auditctl -s`：`enabled 1`、`lost 0`、`backlog 0`
+- `auditctl -l`：改前/改后均为 `No rules`，规则未被清空
+- 配置复核：`max_log_file = 512`、`num_logs = 10`，动作项保持 `ROTATE / SYSLOG / SUSPEND`
+- 回滚路径已用 `--revert ... --dry-run` 校验（未真正回滚，保留新配置）
+
+### 回滚
+
+```bash
+ssh root@10.66.66.1 'bash /tmp/Set-AuditRetention.sh --revert /var/backups/aegis-auditd.conf.20261108141450'
+```
+
+### 验证方法（改后自检）
+
+```bash
+grep -E 'max_log_file|num_logs' /etc/audit/auditd.conf
+auditctl -s
+auditctl -l
+systemctl is-active auditd
+python -m adapters.linux.retention verify --conf /etc/audit/auditd.conf
+```
+
+`verify` 应报告 `total_mb=5120`、`retention_hours≈31.37`、`meets_min_hours=false`（7 天不可达原因见上）。
+
+### 已知风险 / 未验证
+
+1. **尚未等 512 MiB 写满验证一次真实轮转**：配置项与 auditd 重启已核对；轮转本身是 auditd 既有行为（原配置下 24h 轮转 490 次已验证），但新阈值下的首次轮转未实测。
+2. **7 天目标未达成**：单机上限与 10% 磁盘预算都不够，需要日志外发或降低审计量（不在本任务范围）。
+3. **`log_format = ENRICHED`**：本机 auditd.conf 实际为 ENRICHED（Ubuntu 默认）；[`adapters/linux/auditd.py`](../../adapters/linux/auditd.py) 的解析文档当前只承诺 RAW/`ausearch -i` 文本，采集链路切到本机前需先验证 ENRICHED 行，或改为 `log_format = RAW`。
+4. **重启有秒级短暂采集中断**：本次 restart 在 14:14:51 完成，`auditctl -s` 的 `lost` 未增长；精确中断时长未单独测量。
+5. 脚本为 root 操作；本项目不承诺对抗 root 级对手，留存配置也不能防止 root 主动清日志。
+
 ## 5. 资源开销
 
 | 指标 | 值 |

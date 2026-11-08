@@ -254,7 +254,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **628 项全绿**（Pester 179 + Python 449） | `tests/`、[TESTING](docs/TESTING.md) |
+| 自动化测试 | **658 项全绿**（Pester 179 + Python 479） | `tests/`、[TESTING](docs/TESTING.md) |
 | 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
@@ -262,6 +262,7 @@ computer\Deep-Cleaner.ps1 -Execute
 | Linux 真机采集 | 4,359 行原始日志 → 494 事件 → 16 条 R3 | [记录](docs/platforms/linux-verification.md) |
 | Linux 压测（10 min） | 33 事件/s、**lost=0**、auditd CPU 0.5% | [记录](docs/platforms/linux-soak.md) |
 | Linux 压测（**24 h**） | **2,862,111 事件 / 33.13 事件/s、lost=0（2,881 点全 0）、auditd CPU 0.51%、无中断** | [记录](docs/platforms/linux-soak-24h.md) |
+| Linux 日志留存 | 40 MiB ≈14 分 42 秒 → **512 MiB×10 ≈31 小时 22 分**（7 天需外发，已如实标注） | [方案](docs/platforms/linux-soak-24h.md) |
 | 性能 | `/api/status` 26.35s/13.1MB → **4.4s/5.5KB**；回执链追加 3000 条 14.37s → **0.09s** | [benchmark](docs/benchmark.md) |
 | 安全修复 | 白名单 **fail-open → fail-closed**（关键进程不再依赖白名单） | `core/policy.py`、下方安全边界 |
 
@@ -317,9 +318,9 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | Python：CLI | 12 | ✅ |
 | Python：console + HTTP 冒烟 | 33 | ✅ |
 | Python：Windows 适配器 | 50 | ✅ |
-| Python：Linux 适配器 + 自愈 | 84 | ✅ |
+| Python：Linux 适配器 + 自愈 + 留存策略 | 114 | ✅ |
 | Python：macOS / Android / FreeBSD 适配器 | 45 + 74 + 72 | ✅ |
-| **合计** | **628** | ✅ CI 6/6 |
+| **合计** | **658** | ✅ CI 6/6 |
 
 > CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 

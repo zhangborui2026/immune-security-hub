@@ -16,6 +16,10 @@
   auditd CPU 均值 0.51%、RSS 峰值 2,316 kB；日志 3,917 MiB、轮转 490 次；结束 auditd active、key 规则残留 0。
 
 ### 工具
+- **Linux 日志留存产品化**：`adapters/linux/retention.py`（策略计算/配置校验/CLI，30 项单测）+
+  `tools/linux/Set-AuditRetention.sh`（备份→只改 5 键→重启→校验，失败自动回滚；`--dry-run`/`--revert`）。
+  服务器实测：40 MiB（≈14 分 42 秒）→ **512 MiB×10（≈31 小时 22 分）**，auditd active、规则未清空、lost=0。
+  7 天目标单机不可达（需外发/降低审计量），已如实写入文档。
 - **一键发布 `tools\Release.ps1`**：版本对齐（CHANGELOG/README/SBOM）→ 提交 → annotated tag → CI 6/6 → 打包 →
   生成 Gitee Release 正文与 SHA256；安全闸：工作区不干净拒绝、tag 已存在拒绝、版本必须递增、必须有发布说明；
   `-DryRun` 预演、`-Push` 才推送。

@@ -34,6 +34,8 @@ desktop.ini
 # 第三方工具二进制（NSSM/Sysmon 等）不入库，但保留自研脚本
 tools/*
 !tools/*.ps1
+!tools/linux/
+!tools/linux/*.sh
 
 # 作品介绍（本地交付物，不入库）
 # 作品介绍：成品不入库，但保留 HTML/MD 源（可重建 PDF）

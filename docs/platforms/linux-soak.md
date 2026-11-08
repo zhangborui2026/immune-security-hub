@@ -101,6 +101,21 @@ sleep 0.1                                     # 1 次 execve
 - **auditd 本身很便宜**：进程 CPU ≈0.5%、RSS 稳定在 1.5 MB 量级，不是系统瓶颈。
 - **真正的问题在日志体量与留存窗口**：按 47 KB/s 外推约 **162 MiB/小时、3.8 GiB/天**；但当前配置只保留 `5 × 8 MiB = 40 MiB`，按此速率只够存 **≈889 秒（约 15 分钟）** 的历史。事件一多，"能回看多久"会立刻成为短板——这需要靠调大 `max_log_file`/`num_logs`，或把日志外发到 SIEM/对象存储来解决，而不是靠加 CPU。
 
+### 3.3 日志留存短板与产品化修复（v1.4.6）
+
+3.2 节提到"当前 40 MiB 配置只够 ≈15 分钟"——这是本次 10 分钟样本就已经能看出的**第 1 限制**，
+24h 压测进一步确认（轮转 490 次）。v1.4.6 已把它做成配置与工具，并在同一台服务器实际应用：
+
+- 问题数字：47,538 B/s 下，`max_log_file=8 × num_logs=5` = 40 MiB → 只能回看 **14 分 42 秒**；
+- 推荐/自检工具：`python -m adapters.linux.retention plan --write-mbps 163 --disk-free-mb 26315`
+  与 `verify --conf /etc/audit/auditd.conf`（`adapters/linux/retention.py`，纯只读计算，30 项单测）；
+- 应用脚本：[`tools/linux/Set-AuditRetention.sh`](../../tools/linux/Set-AuditRetention.sh)
+  （默认 `512 MiB × 10 ≈ 5 GiB`，可回看 **31 小时 22 分钟**；支持 `--dry-run` 预览与 `--revert <备份>` 回滚）；
+- 实际应用记录（改前/改后配置、备份路径、auditd 状态、回滚与验证命令）见
+  [`linux-soak-24h.md`](linux-soak-24h.md) 第 4.1 节；
+- **7 天仍不可达**：163.21 MiB/h × 168 h ≈ 26.8 GiB，超过 auditd 单机上限 20 GiB，
+  也超过本机 10% 磁盘预算（≈2.6 GiB）；7 天留存需日志外发或降低审计量。
+
 ## 4. 已知限制（不要过度解读）
 
 1. **10 分钟 ≠ 24 小时**：没覆盖内存泄漏长尾、日志轮转的长期累积、磁盘写满（`admin_space_left_action=SUSPEND`）、auditd 重启/OOM、跨天负载波动。本文只能说明"10 分钟量级稳定"。

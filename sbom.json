@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "7a34b91d6ef5d71b6feb8b2a6d7a955e050bc857",
-    "generated_at":  "2026-11-08T14:11:52+08:00",
+    "commit":  "a064e5097571fd6d9973d0b4c1ebff59da5f6706",
+    "generated_at":  "2026-11-08T14:19:10+08:00",
     "algorithm":  "SHA256",
-    "file_count":  280,
+    "file_count":  283,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1888,
-                      "sha256":  "CC6A1B1BE859A603FC71E741BF2D59A1DA97CB747AA54C9D90A15B648682A5FE"
+                      "size":  1920,
+                      "sha256":  "435C0B03B8E886F196A5D011D674B0C9B3F81E38BBDB2CDE81CE3AF1D9215074"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "AAF3900AC90FA92F77800CCD0AC06719C42BAB8B3722C9AF6A1C535F5A7432B3"
+                      "sha256":  "7E9315C6FDFDC6B39ACF515DAD22C65F8C84337CA4A2230DCA847DA0CA907520"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  26973,
-                      "sha256":  "431110CCB0C83ABB52BDE6093C78467530C8A8D7B25772A3020091E6AB1279D5"
+                      "size":  27448,
+                      "sha256":  "FB943C04E4B0564EF71511B39F9A614A1D529F79215F4DB760CF858FB5452700"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  21248,
-                      "sha256":  "3A25C1A1F74D646FBE2364AEE073027953F6124CE9BE6A8A553ACEC4219CFFE4"
+                      "size":  21436,
+                      "sha256":  "15E7923C1B88F5857DEDF5B7DE8E24661BB1E79D17DCE64631EB484877561070"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -539,8 +539,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  6600,
-                      "sha256":  "7E7CF3DDE05581C5692659FA9FFD93525648F3B8D09ABFA24587732A72A74999"
+                      "size":  6726,
+                      "sha256":  "1D6869BB6BBC6742B797660AD165D0556EA0AD2D170198E8499E2064019BE4AD"
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
@@ -769,8 +769,8 @@
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h.md",
-                      "size":  9085,
-                      "sha256":  "4D0F1925F168FA295D07149BFF0455C2E6A2D759149C123C9463760295C7F077"
+                      "size":  14182,
+                      "sha256":  "6F9E4DDE14C3264499578425F53D04D52FAD03A669A604831AC9CEADDB836FE6"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
@@ -819,8 +819,8 @@
                   },
                   {
                       "path":  "docs/platforms/linux-soak.md",
-                      "size":  10948,
-                      "sha256":  "40F5700FFB1C8E3E12A0F475CE669627F28425732AD67913FE4C34D00E6FCA44"
+                      "size":  12194,
+                      "sha256":  "A0E465315784F7821C95E3F70F74F20C9879EE72907B679B0D65A1B0A2A8D32A"
                   },
                   {
                       "path":  "docs/platforms/linux-verification.md",
@@ -1263,6 +1263,11 @@
                       "sha256":  "0215E0FBAE9FD08D0167198BA8B4446AE2499DFD080492BD4F289E9F7FDB21B3"
                   },
                   {
+                      "path":  "tests/ReleaseAndReport.Tests.ps1",
+                      "size":  4735,
+                      "sha256":  "B2DC9814F40F2BFE6CE2D927D8E8D4193A916A45259B2CB1E4B90A06473E2916"
+                  },
+                  {
                       "path":  "tests/Run-Tests.ps1",
                       "size":  2055,
                       "sha256":  "2FB16CD20CB6EC44D7EF303E4913904F5481FBC6AA61098196A72EDB8FDFFD62"
@@ -1371,6 +1376,16 @@
                       "path":  "tools/New-Sbom.ps1",
                       "size":  7536,
                       "sha256":  "B1F33008F9F574B70D06488222DADB72D0409960B31FBDDC89E2452C48273AF3"
+                  },
+                  {
+                      "path":  "tools/Release.ps1",
+                      "size":  11346,
+                      "sha256":  "BB9C323CB721F522AA30285297517F27DC44CDF583C13BC1A2910263535C149B"
+                  },
+                  {
+                      "path":  "tools/Report-AutoRespond.ps1",
+                      "size":  5991,
+                      "sha256":  "E46383AA294955B6AE4814A0FC4A5F4B337CA2322827E059E78512914B510226"
                   },
                   {
                       "path":  "tools/Run-Local-CI.ps1",

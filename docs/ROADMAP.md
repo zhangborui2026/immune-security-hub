@@ -64,7 +64,7 @@
 
 | 项 | 内容 | 原因 |
 | :--- | :--- | :--- |
-| **日志留存改进** | auditd 可配置留存（`max_log_file`/`num_logs`）+ 可选外送/轮转归档 | 24h 压测暴露第 1 限制：40 MiB 仅可回看 ≈15 分钟 |
+| **日志留存改进** | ✅ 已做：`adapters/linux/retention.py`（策略计算/配置校验）+ `tools/linux/Set-AuditRetention.sh`（备份/应用/回滚）；服务器 40 MiB≈14m42s → **5 GiB≈31h22m** | 24h 压测暴露第 1 限制；**7 天单机不可达，需外发**（已写明） |
 | 发布流程脚本化 | ✅ 已做：`tools\Release.ps1`（版本对齐→tag→CI→打包→Release 正文+SHA；安全闸） | 降低发版出错概率 |
 | 自动查杀可观测 | 控制台显示"待确认/已处置"，响应日志加汇总 | 让用户看得见系统在做什么 |
 | CI 增强 | 增加 `Test-SelfHardening` 只读审计的回归入口（不 gate 本机环境） | 自身加固不退化 |
