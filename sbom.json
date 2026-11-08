@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "5fad67ea89e84ed2119cc6fa2b700b0605727d7b",
-    "generated_at":  "2026-11-08T12:28:39+08:00",
+    "commit":  "6c35ddb377851ea8efe16f97cc293819da29236a",
+    "generated_at":  "2026-11-08T12:35:47+08:00",
     "algorithm":  "SHA256",
-    "file_count":  278,
+    "file_count":  279,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -1006,6 +1006,11 @@
                       "path":  "docs/video-src/介绍视频-v1-构建.md",
                       "size":  9477,
                       "sha256":  "42210653C59F2EF0493A279F4FA3B08EBB96561945E2044BF339DF1E02F35529"
+                  },
+                  {
+                      "path":  "docs/交接文档-平台验证.html",
+                      "size":  13173,
+                      "sha256":  "608CCBE55AC73AACBFCF13387E1DBED87AB5E495E3EC48075F19B4A68DAC8246"
                   },
                   {
                       "path":  "docs/使用指南.md",
