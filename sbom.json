@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "a84db13d0167a4c88da7e884871d243cc24dea6e",
-    "generated_at":  "2026-11-08T13:45:13+08:00",
+    "commit":  "6d059b59795ea52b8ce7b60b3c5c295cb869c797",
+    "generated_at":  "2026-11-08T13:46:34+08:00",
     "algorithm":  "SHA256",
     "file_count":  280,
     "excluded":  [
@@ -1014,8 +1014,8 @@
                   },
                   {
                       "path":  "docs/交接文档-离线代理.html",
-                      "size":  8188,
-                      "sha256":  "D43C48EB76CA0B4AA1A06EC09666CC664E2F18542088888171B64CA3DA0EB57E"
+                      "size":  8450,
+                      "sha256":  "BB492F54B0B9B2D10911058BD553F133625981930F79C809A830BFF71E12818B"
                   },
                   {
                       "path":  "docs/使用指南.md",
