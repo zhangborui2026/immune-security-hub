@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Aegis-Immune 离线代理 · 交接说明</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 15mm 15mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; font-size: 12pt; line-height: 1.9; color: #2d3748; margin: 0; }
+.cover { height: 262mm; display: flex; flex-direction: column; justify-content: center; border-top: 10px solid #C17A45; border-bottom: 10px solid #C17A45; padding: 24mm 12mm; page-break-after: always; }
+.cover .kicker { font-size: 13pt; letter-spacing: 3px; color: #C17A45; font-weight: 700; }
+.cover h1 { font-size: 34pt; color: #1F2933; margin: 18px 0 8px; line-height: 1.35; }
+.cover .sub { font-size: 16pt; color: #4A5568; margin: 6px 0 26px; }
+.cover .meta { font-size: 12pt; color: #718096; line-height: 2.0; }
+.cover .meta b { color: #2d3748; }
+h2 { font-size: 19pt; color: #1F2933; border-left: 7px solid #C17A45; padding-left: 12px; margin: 22px 0 12px; page-break-after: avoid; }
+h2 .num { color: #C17A45; margin-right: 8px; }
+h3 { font-size: 14pt; color: #8A4B22; margin: 16px 0 6px; page-break-after: avoid; }
+p { margin: 8px 0; }
+.note { background: #F8F2EA; border-left: 5px solid #C17A45; padding: 10px 14px; margin: 12px 0; border-radius: 0 8px 8px 0; }
+.warn { background: #FDF3EC; border: 1.5px solid #E0A57F; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+.ok { background: #EEF6F2; border: 1.5px solid #7FB09A; border-radius: 10px; padding: 12px 16px; margin: 12px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 11pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th { background: #1F2933; color: #fff; padding: 8px 10px; text-align: left; }
+td { border: 1px solid #cbd5e0; padding: 8px 10px; vertical-align: top; }
+tr:nth-child(even) td { background: #F3EDE4; }
+td:first-child { font-weight: 700; }
+ul, ol { margin: 8px 0; padding-left: 26px; }
+li { margin: 5px 0; }
+code { background: #EFE7DB; padding: 1px 5px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5pt; }
+.check { font-size: 13pt; line-height: 2.2; }
+.footer { text-align: center; color: #a0aec0; font-size: 9.5pt; margin-top: 26px; border-top: 1px solid #e2e8f0; padding-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">A E G I S · I M M U N E　离线代理交接</div>
+  <h1>我离线这段时间<br>帮我看一眼仓库</h1>
+  <div class="sub">你是「代理」，不是开发者——不需要改代码</div>
+  <div class="meta">
+    <div><b>角色</b>　离线期间项目代理（Gitee 开发者权限，已开分支保护）</div>
+    <div><b>要做</b>　每周 5–10 分钟：看 Issue / PR / 仓库动态，周五把清单发我</div>
+    <div><b>不要做</b>　推代码、合并 PR、改设置、动分支</div>
+    <div><b>时间</b>　周日 16:00 → 周五 19:30 我完全离线</div>
+    <div><b>版本</b>　Aegis-Immune v1.4.6 · 2026-11-08</div>
+  </div>
+</div>
+
+<h2><span class="num">一</span>你的角色：代理，不是「接手开发」</h2>
+<p>我周日晚到周五晚在学校，完全离线。这段时间如果有人给仓库提 Issue、发 PR、留言，需要有人<b>帮我看着</b>，并在周五晚把情况汇总给我。你不需要写代码、不需要做技术决定、不需要回复技术问题。</p>
+<div class="note"><b>一句话：</b>你只需要当"值班前台"——有人来就登记一下，周五交给我处理。</div>
+<p>另外：<b>平台验证（Mac 跑脚本）不是你的任务</b>，那是另一位朋友在做，别混淆；你不需要碰那件事。</p>
+
+<h2><span class="num">二</span>你的权限（Gitee「开发者」）与边界</h2>
+<table>
+<tr><th style="width:36%">开发者能做</th><th>开发者不能做</th></tr>
+<tr><td>看代码、clone、看 Issue/PR</td><td>改仓库设置 / 成员 / 可见性 / 删除仓库</td></tr>
+<tr><td>提 Issue、评论、提 PR</td><td>向 <code>main</code> 直接推送（已开保护，只有我能推）</td></tr>
+<tr><td>在<b>非保护分支</b>上折腾（不建议）</td><td>强制推送覆盖 <code>main</code>、删除 <code>main</code></td></tr>
+</table>
+<div class="ok"><b>你可以放心：</b>即使误点，也伤不到主分支——`main` 已开保护（禁止直接推送、禁止强推、禁止删除）。</div>
+
+<h2><span class="num">三</span>你要做的（每周 5–10 分钟）</h2>
+<div class="step-wrap">
+<p><b>① 看通知</b>：打开仓库首页，点右上角消息/通知，看有没有新 Issue、PR、评论。</p>
+<p><b>② 回一句模板</b>（如果对方在等）：</p>
+<div class="note" style="font-family:Consolas,monospace">收到，作者目前在学校离线（周五晚回来），我先记下，周五转告他处理。</div>
+<p><b>③ 登记清单</b>：把 Issue/PR 的<b>编号 + 标题 + 谁提的</b>记下来（截图或复制链接即可）。</p>
+<p><b>④ 周五晚发我</b>：微信发我一份清单，例如：</p>
+<div class="note" style="font-family:Consolas,monospace">本周仓库情况：
+- Issue #3「Windows 11 安装报错」（小明）—— 待处理
+- PR #4「补充 Linux 文档」（路人甲）—— 未合并
+- 无异常推送</div>
+</div>
+
+<h2><span class="num">四</span>三条红线（千万别做）</h2>
+<div class="warn">
+<b>1. 不要 push 代码到任何分支</b>（包括 main 和其他分支）——你不需要提交任何东西；<br>
+<b>2. 不要合并 PR、不要关闭 Issue</b>（除非对方是广告/垃圾信息，可以关并告诉我）；<br>
+<b>3. 不要删除分支、不要推 tag、不要改仓库设置</b>。
+</div>
+
+<h2><span class="num">五</span>万一误操作了（不用慌）</h2>
+<table>
+<tr><th style="width:34%">情况</th><th>怎么办</th></tr>
+<tr><td>不小心 push 了东西</td><td>立刻停手，微信告诉我分支名/提交号；我能用 <code>git revert</code> 恢复</td></tr>
+<tr><td>不小心合并了 PR</td><td>告诉我 PR 编号，我 revert 合并提交</td></tr>
+<tr><td>不小心删了分支</td><td>告诉我分支名，我用旧提交恢复</td></tr>
+<tr><td>有人恶意推送/破坏</td><td><b>不要自己动手</b>：截图 + 留证据，立即微信我；`main` 有保护，一般推不进来</td></tr>
+</table>
+<p>我本地 `C:\Ops` 有完整仓库和所有 tag，绝大多数情况都能恢复。</p>
+
+<h2><span class="num">六</span>我离线期间的联系方式</h2>
+<table>
+<tr><th style="width:34%">时间</th><th>状态</th></tr>
+<tr><td>周日晚 16:00 → 周五晚 19:30</td><td>完全离线（在学校）。微信留言我能看到但回复慢；<b>电话只能我打出去</b>，你打不进来</td></tr>
+<tr><td>约定</td><td>周日晚我会先给你打一次电话，确认交接；之后有急事发微信</td></tr>
+<tr><td>周五晚 19:30 之后</td><td>我上线，处理你汇总的清单</td></tr>
+</table>
+<p>没有急事就按"每周一次汇总"来，不用天天盯着。</p>
+
+<h2><span class="num">七</span>如果你想更安全（可选）</h2>
+<p>你其实<b>不需要「开发者」权限</b>——「观察者」就足够看 Issue/PR。如果哪天你觉得开发者权限压力大，告诉我（或直接在 Gitee 管理里改），我可以把你降成观察者，完全不影响你帮我值班。</p>
+
+<h2><span class="num">八</span>一页速查</h2>
+<div class="check">
+☐ 每周打开仓库一次，看 Issue / PR / 通知<br>
+☐ 有人提问 → 回模板「作者离线，周五转告」<br>
+☐ 记录编号 + 标题 + 提交人<br>
+☐ <b>不 push、不合并、不删分支、不推 tag、不改设置</b><br>
+☐ 周五晚把清单微信发我<br>
+☐ 出事先停手、截图、微信我
+</div>
+
+<div class="footer">
+Aegis-Immune · 离线代理交接说明 · v1.4.6（2026-11-08）<br>
+谢谢帮忙值班 —— 你每周 10 分钟，项目就不会"失联"。
+</div>
+
+</body>
+</html>
