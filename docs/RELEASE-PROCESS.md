@@ -1,4 +1,4 @@
-# 发布流程（Release Process）
+﻿# 发布流程（Release Process）
 
 > 目标：任何人按本文操作，都能产出**可验证、可追溯、可回滚**的发布物。
 
@@ -108,3 +108,20 @@ Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -Compression
 | v1.3.6 | R16 注册表自启 + Pester 23 项 |
 | v1.3.7 | 游击战战术按红队复盘加固 |
 | **v1.4.0** | **阶段三：注入检测（R17–R19）+ 驱动骨架 + SBOM** |
+
+---
+
+## 一键发布（v1.4.6 之后）
+
+```powershell
+# 预演（不修改任何文件）
+powershell -File tools\Release.ps1 -Version v1.4.7 -DryRun
+
+# 实际执行（本地：提交 + tag + CI + 打包 + Release 正文）
+powershell -File tools\Release.ps1 -Version v1.4.7
+
+# 确认后推送 main 与 tag
+powershell -File tools\Release.ps1 -Version v1.4.7 -Push
+```
+
+安全闸：工作区不干净拒绝、tag 已存在拒绝、版本必须大于最新 tag、必须先有 `docs/RELEASE-NOTES-vX.Y.Z.md`。

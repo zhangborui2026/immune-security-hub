@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "1868b631efe90316120a72158b592c98c416d578",
-    "generated_at":  "2026-11-08T13:59:20+08:00",
+    "commit":  "7a34b91d6ef5d71b6feb8b2a6d7a955e050bc857",
+    "generated_at":  "2026-11-08T14:11:52+08:00",
     "algorithm":  "SHA256",
     "file_count":  280,
     "excluded":  [
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "EDFFCD17153B1A274BA7FBE81644F6681255BB7321258B3215C6E0114E6FE96F"
+                      "sha256":  "AAF3900AC90FA92F77800CCD0AC06719C42BAB8B3722C9AF6A1C535F5A7432B3"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  26336,
-                      "sha256":  "C4D234BE16B93CAB0F4B9C088A9C0B21B018ADF8F705B15B8CDF94AFD11EE1BD"
+                      "size":  26973,
+                      "sha256":  "431110CCB0C83ABB52BDE6093C78467530C8A8D7B25772A3020091E6AB1279D5"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  21072,
-                      "sha256":  "1D8CA925E9215C926F3279D35C656FA60D7043AA55BA4193DDF7327BE7982B6E"
+                      "size":  21248,
+                      "sha256":  "3A25C1A1F74D646FBE2364AEE073027953F6124CE9BE6A8A553ACEC4219CFFE4"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -534,13 +534,13 @@
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
-                      "size":  3999,
-                      "sha256":  "366C187019594A9217C0BA4B08B6CDA0247F32C3A1BA334CA83722C7286B342D"
+                      "size":  4511,
+                      "sha256":  "99C41D820A01099C7F4893549EF06602E09146C8FB56B0BA2E2F91CBACA155EE"
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  6490,
-                      "sha256":  "893025D8A2F1DDB8079914A80C03BBA9C40AF5A2F9D80BA1596BEC0AED3070AB"
+                      "size":  6600,
+                      "sha256":  "7E7CF3DDE05581C5692659FA9FFD93525648F3B8D09ABFA24587732A72A74999"
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
