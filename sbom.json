@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "28cca204e935cc3e958432a68cccd7799028d5a8",
-    "generated_at":  "2026-11-08T15:01:25+08:00",
+    "commit":  "e195376f3dda42ef3833048fdd358c7c9dc502ae",
+    "generated_at":  "2026-11-08T15:03:03+08:00",
     "algorithm":  "SHA256",
     "file_count":  286,
     "excluded":  [
@@ -544,8 +544,8 @@
                   },
                   {
                       "path":  "docs/ROADMAP.md",
-                      "size":  6726,
-                      "sha256":  "1D6869BB6BBC6742B797660AD165D0556EA0AD2D170198E8499E2064019BE4AD"
+                      "size":  6810,
+                      "sha256":  "9C74A690AC78F9511633F7298C2071767183C84B42BC90BB7A0D7165CBF1E8AA"
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
