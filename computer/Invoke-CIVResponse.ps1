@@ -350,7 +350,7 @@ function Get-CIVPosture {
         'av-signature' = @{ cmd = { (Get-MpComputerStatus).AntivirusSignatureAge }; hint = '签名库年龄(天)' }
         'sensor'       = @{ cmd = { (Get-Service Sysmon64 -ErrorAction Stop).Status }; hint = 'Sysmon64 状态' }
         'firewall'     = @{ cmd = { (Get-NetFirewallProfile | Where-Object { -not $_.Enabled }).Count }; hint = '未启用的 profile 数' }
-        'audit'        = @{ cmd = { auditpol /get /subcategory:"Process Creation" | Out-String }; hint = '进程创建审计' }
+        'audit'        = @{ cmd = { $g = '{0CCE922B-69AE-11D9-BED3-505054503030}'; auditpol /get ('/subcategory:' + $g) | Out-String }; hint = '进程创建审计（GUID 查询）' }
         'log'          = @{ cmd = { (Get-WinEvent -ListLog Security -ErrorAction Stop).IsEnabled }; hint = 'Security 通道' }
         'recovery'     = @{ cmd = { (Get-ComputerRestorePoint -ErrorAction SilentlyContinue | Measure-Object).Count }; hint = '还原点数量' }
         'integrity'    = @{ cmd = { (git -C $OpsRoot status --porcelain 2>$null | Measure-Object).Count }; hint = '未提交改动数' }
@@ -368,7 +368,7 @@ function Get-CIVPosture {
                 'av-signature' { if ([string]$v -match '^\d+$') { $healthy = ([int]$v -le 7) } }
                 'sensor' { $healthy = ([string]$v -match '(?i)running') }
                 'firewall' { if ([string]$v -match '^\d+$') { $healthy = ([int]$v -eq 0) } }
-                'audit' { $healthy = ([string]$v -match '(?i)success') }
+                'audit' { $healthy = ([string]$v -match '(?i)Success') }
                 'log' { $healthy = ([string]$v -match '(?i)true') }
                 'recovery' { if ([string]$v -match '^\d+$') { $healthy = ([int]$v -gt 0) } }
                 'integrity' { if ([string]$v -match '^\d+$') { $healthy = ([int]$v -eq 0) } }

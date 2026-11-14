@@ -105,7 +105,14 @@ function Test-ImmuneSuppressed {
     }
     if ($cmd) {
         foreach ($pat in $Immune.cmdlinePatterns) {
-            if ($pat -and $cmd -match $pat) { return $true }
+            if (-not $pat) { continue }
+            # 兼容通配符写法（如 *app.asar*）：WildcardPattern 匹配，避免 -match 把 * 当正则量词报错
+            if ($pat -match '\*') {
+                $wp = New-Object System.Management.Automation.WildcardPattern($pat, [System.Management.Automation.WildcardOptions]::IgnoreCase)
+                if ($wp.IsMatch($cmd)) { return $true }
+            } elseif ($cmd -match $pat) {
+                return $true
+            }
         }
     }
     return $false

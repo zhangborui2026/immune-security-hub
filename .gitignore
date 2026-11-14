@@ -103,3 +103,9 @@ docs/pe-360/
 *.pptx
 *.docx
 computer/auto-respond.local.json
+
+# CIV 测试样本运行时密钥/标记/产物（不入库，按需生成）
+tests/civ/civ-key.dpapi
+tests/civ/civ-config.sig
+tests/civ/sandbox.marker
+tests/civ/artifacts/

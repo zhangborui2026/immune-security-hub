@@ -75,6 +75,21 @@ def _check_clean_git(text: str) -> Optional[bool]:
 
 
 #: asset_id → 探针定义。命令全部只读；``check`` 把 stdout 归约成健康/失效/未知。
+
+def _audit_ok(text: str):
+    """auditpol /get /category:* 输出中定位 Process Creation 的成功审计开关。"""
+    if not text or not text.strip():
+        return None
+    current = None
+    for line in text.splitlines():
+        if 'Process Creation' in line:
+            current = line
+            break
+    if current is None:
+        return None
+    return 'Success' in current
+
+
 PROBES: Dict[str, Dict[str, Any]] = {
     'av-realtime': {
         'command': _ps('(Get-MpPreference).DisableRealtimeMonitoring'),
@@ -98,8 +113,11 @@ PROBES: Dict[str, Dict[str, Any]] = {
         'hint': '三档 profile 是否全部开启',
     },
     'audit': {
-        'command': ['auditpol', '/get', '/subcategory:Process Creation'],
-        'check': lambda t: None if not t.strip() else ('success' in t.lower()),
+        # auditpol 不接受带空格的 /subcategory:Process Creation（会被拆成两个参数），
+        # 改用 /category:* 再在文本里定位 Process Creation 行
+        # 用「进程创建」子类的 GUID 查询，避免中文/英文系统上子类名不同、以及带空格参数被拆分
+        'command': ['auditpol', '/get', '/subcategory:" + GUID + "'],
+        'check': _audit_ok,
         'hint': '进程创建审计是否启用',
     },
     'log': {

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "ee0e70cf6bf569c38261ee7afc65c5cffd41ce55",
-    "generated_at":  "2026-11-14T21:10:31+08:00",
+    "commit":  "77c34b3646956db9d0b779cda3beb096ee2e9561",
+    "generated_at":  "2026-11-14T21:25:26+08:00",
     "algorithm":  "SHA256",
-    "file_count":  330,
+    "file_count":  337,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1944,
-                      "sha256":  "DB382D948D8A564D342AB65C9F59BA249D2116CFA158CAF8A87D5693CBAD13AE"
+                      "size":  2118,
+                      "sha256":  "0E653337880CC3C7CB7C8D247A7EC9DE06121E0780E00693CDA33402D191CDCF"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "F4B90B10D3F3A884AE0D807C796DF28B2FEE3CDCD39C2E2602956D3457C448B4"
+                      "sha256":  "4AE373F5C7FEC5A9E58DB23E9212ED26582F2F6FDAC99ECFBCE45AC4A88B4D43"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  31555,
-                      "sha256":  "2D3FDB1D1C2F513DFDE69187219944028221B870C113E1DCC30071CCA8E168A9"
+                      "size":  33597,
+                      "sha256":  "4660484A5CE035A1C9AFE201D191DF188CF6827A020DB8EFDFDA6493475F22F1"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  22512,
-                      "sha256":  "446246068B6C23E8E23D67DE36F788CCB8B947342855F858F29FCA4216D8EAFE"
+                      "sha256":  "E807D398D8D707C18733BB4A3040225364ACDF2FA929C574D062E2683A0C0DFC"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -216,6 +216,11 @@
                       "path":  "adapters/windows/adapter.py",
                       "size":  11797,
                       "sha256":  "864CBE4A736612164A9DF91F452DE8A71A90087A66E9DB9F721543A09B325058"
+                  },
+                  {
+                      "path":  "adapters/windows/civ.py",
+                      "size":  14822,
+                      "sha256":  "75569A3E2F9D0FE47916F4D8AF17D9290D4E8D866E4E0BAD366CE39878AE0FA6"
                   },
                   {
                       "path":  "adapters/windows/sysmon.py",
@@ -353,6 +358,11 @@
                       "sha256":  "D3F909ADE5FC7DA0D461D988B576D15B688ADD1CA98FE5BAD153F55166EBAD13"
                   },
                   {
+                      "path":  "computer/Invoke-CIVResponse.ps1",
+                      "size":  39447,
+                      "sha256":  "B53ADFEED91AE2E2BC559DE0709E2A73BF18C572F8FA5E3D6B68590AF45860AC"
+                  },
+                  {
                       "path":  "computer/Load-Immunity.ps1",
                       "size":  3383,
                       "sha256":  "36D0F5BC452F77C54E24367B598A780E35CD05CF26E8BE13DC8CDC76AFFB3018"
@@ -404,8 +414,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  39389,
-                      "sha256":  "AF5050751F7B28F31FE3E3909C7871F61A3AE13AFAC28D3ED9DEA7524F71E5E7"
+                      "size":  39820,
+                      "sha256":  "6A4ED345630E5A5E1648F9BAE8C53788D07C08E84CFCD16D19BECD3FE935C7DA"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -468,6 +478,11 @@
                       "sha256":  "B47B8F408B96DB2E9E45B0F94EFC089D5AB699C3EDF92348754677489B3D7C0E"
                   },
                   {
+                      "path":  "core/civ.py",
+                      "size":  35623,
+                      "sha256":  "584371D44380A7C4E4AD7E16C2D92BA422D0889FEBEA1B2ED33603FE6021EE39"
+                  },
+                  {
                       "path":  "core/cli.py",
                       "size":  4509,
                       "sha256":  "86662ED3471C3C0AC855E7D8E9CF9A745146055BD278826D151DB99DE642D311"
@@ -516,6 +531,11 @@
                       "path":  "docs/ARCHITECTURE.md",
                       "size":  6225,
                       "sha256":  "F3E6A3E771864F8AB7472B92CA532F4E9573E1E5BF995391DA6AF55D217C61B5"
+                  },
+                  {
+                      "path":  "docs/CIV-免疫缺陷病毒-诊断与根除.md",
+                      "size":  14615,
+                      "sha256":  "3DF1911ADF8AA615E6CE343EEB62CF078B3B4238CEE50D1752A660E8D7EBA60A"
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
@@ -1063,6 +1083,11 @@
                       "sha256":  "ABDAA5E29C6229EC7319EBEF9B94ECFF6EA0861526B71E36BAAE3FD515795942"
                   },
                   {
+                      "path":  "docs/服务器资料索引.md",
+                      "size":  4391,
+                      "sha256":  "4E83871A9996752F0138CA0B80EAF76B5024A9358320095C4357412224A3ECC8"
+                  },
+                  {
                       "path":  "docs/第三方反馈-2026-11-07-处置.md",
                       "size":  4229,
                       "sha256":  "B6E6800825336D7928C91656090A36D00B3EBA83C8C2029A15E52435B2CDD42B"
@@ -1393,6 +1418,11 @@
                       "sha256":  "ACB0A433FA2A0CDA7594A270056308BDE913746B6DDB2095CF53055C03E8A812"
                   },
                   {
+                      "path":  "tests/CIV.Tests.ps1",
+                      "size":  10512,
+                      "sha256":  "8ABAC85D301A9B181F7255BAFB075347608DC1C1B037B8D9CB4D41D7EC81AD73"
+                  },
+                  {
                       "path":  "tests/Deploy-Contract.Tests.ps1",
                       "size":  3129,
                       "sha256":  "80B87E0B6E6AE0AEB8E490E7FF83634290AD919AFAF28011569D52355074B612"
@@ -1471,6 +1501,11 @@
                       "path":  "tests/test_adapter_windows.py",
                       "size":  30788,
                       "sha256":  "1B672B2D1BF838678BD3398EB5B2E5DD32914753262C5ACA7642D69702BFC61D"
+                  },
+                  {
+                      "path":  "tests/test_civ.py",
+                      "size":  17921,
+                      "sha256":  "9161E3162091CB4BB195ABCCE77A2A2D2BC0BEC3FCEC8B0AC7AB227758E983A3"
                   },
                   {
                       "path":  "tests/test_cli.py",
