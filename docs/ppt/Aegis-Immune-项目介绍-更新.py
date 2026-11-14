@@ -20,6 +20,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 # ---------------------------------------------------------------- 品牌色
@@ -44,6 +45,7 @@ OUT = r'C:\Ops\Aegis-Immune-项目介绍.pptx'
 VERSION = 'v1.4.7'
 TAG = 'c82b125'
 TESTS = '853 项测试（Pester 249 + Python 604）'
+TOTAL_PAGES = 16
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)
@@ -147,7 +149,7 @@ def footer(slide, tag='Aegis-Immune · 双沙箱免疫安全中枢'):
     _rect(slide, 0.55, 7.04, 12.23, 0.012, LINE)
     add_text(slide, 0.55, 7.1, 8.0, 0.24, '%s · %s' % (tag, VERSION),
              size=9, color=DIM)
-    add_text(slide, 11.7, 7.1, 1.08, 0.24, '%02d / 15' % PAGE['n'],
+    add_text(slide, 11.7, 7.1, 1.08, 0.24, '%02d / %d' % (PAGE['n'], TOTAL_PAGES),
              size=9, color=ORANGE, align=PP_ALIGN.RIGHT)
 
 
@@ -174,6 +176,57 @@ def new_slide(kicker=None, main=None, sub='', with_footer=True):
 
 def notes(slide, text):
     slide.notes_slide.notes_text_frame.text = text
+
+
+def add_table(slide, x, y, width, col_widths, rows, row_heights=None,
+              header_fill=ORANGE, body_size=9.5, header_size=10.5):
+    """深色主题表格：No Style/No Grid + 手工单元格填色，避免默认白边/蓝底。"""
+    n_rows, n_cols = len(rows), len(col_widths)
+    heights = row_heights or [0.45] + [0.62] * (n_rows - 1)
+    shape = slide.shapes.add_table(n_rows, n_cols, Inches(x), Inches(y),
+                                   Inches(width), Inches(sum(heights)))
+    table = shape.table
+    table.first_row = True
+    table.horz_banding = False
+
+    # 把默认表格样式换成 "No Style, No Grid"，后面全部手工填色
+    tbl = shape._element.graphic.graphicData.find(qn('a:tbl'))
+    tbl_pr = tbl.tblPr
+    for child in list(tbl_pr):
+        if child.tag == qn('a:tableStyleId'):
+            tbl_pr.remove(child)
+    style = tbl_pr.makeelement(qn('a:tableStyleId'), {})
+    style.text = '{2D5ABB26-0587-4C30-8999-92F81FD0307C}'
+    tbl_pr.append(style)
+
+    for index, col_width in enumerate(col_widths):
+        table.columns[index].width = Inches(col_width)
+    for row_index in range(n_rows):
+        table.rows[row_index].height = Inches(heights[row_index])
+        for col_index in range(n_cols):
+            cell = table.cell(row_index, col_index)
+            cell.fill.solid()
+            if row_index == 0:
+                cell.fill.fore_color.rgb = header_fill
+            else:
+                cell.fill.fore_color.rgb = PANEL if row_index % 2 else PANEL2
+            cell.margin_left = Inches(0.09)
+            cell.margin_right = Inches(0.07)
+            cell.margin_top = Inches(0.03)
+            cell.margin_bottom = Inches(0.03)
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            frame = cell.text_frame
+            frame.word_wrap = True
+            paragraph = frame.paragraphs[0]
+            paragraph.alignment = PP_ALIGN.LEFT
+            paragraph.line_spacing = 1.15
+            run = paragraph.add_run()
+            run.text = str(rows[row_index][col_index])
+            run.font.name = FONT
+            run.font.size = Pt(header_size if row_index == 0 else body_size)
+            run.font.bold = (row_index == 0)
+            run.font.color.rgb = BG if row_index == 0 else TEXT
+    return shape
 
 
 def stat(slide, x, y, w, h, number, label, sub='', color=ORANGE):
@@ -677,7 +730,42 @@ add_text(s, 0.9, 5.3, 11.6, 1.4,
            {'size': 11.5, 'color': MUTED})],
          line_spacing=1.7)
 TITLES.append('结尾：安全不是永不被攻破')
+footer(s)
 notes(s, '结尾：一句话收束——不是绝对防御，而是可恢复、可审计、可回滚的安全观。')
+
+# ================================================================ S16 鸣谢
+s = new_slide('14 / 鸣谢', '鸣谢：感谢每一位让项目更好的人',
+              '排名不分先后；感谢贡献者、复现反馈者与基础设施支持')
+add_text(s, 0.55, 1.66, 4.85, 0.3, '项目贡献者', size=13, bold=True, color=ORANGE)
+contributor_rows = [
+    ['贡献者', '贡献'],
+    ['邓何子彦（子渊）', 'CIV 模块 PR #1'],
+    ['雪豹（陈卓）', '项目贡献者'],
+    ['蒋平', '项目贡献者'],
+    ['第三方复现反馈者', '独立复现与反馈'],
+]
+add_table(s, 0.55, 2.02, 4.85, [2.0, 2.85], contributor_rows,
+          row_heights=[0.42, 0.58, 0.58, 0.58, 0.58], body_size=10,
+          header_size=10.5)
+
+add_text(s, 5.72, 1.66, 7.1, 0.3, '特别鸣谢', size=13, bold=True, color=ORANGE)
+thanks_rows = [
+    ['单位', '支持'],
+    ['杭州深度求索人工智能基础技术研究有限公司（DeepSeek）', '大模型与开发支持'],
+    ['阿里巴巴集团控股有限公司（阿里云 ECS）', '云端沙箱 / 蜜罐运行环境'],
+    ['北京奥思研工智能科技有限公司（开源中国 OSCHINA / Gitee 码云）', '开源社区与代码托管'],
+    ['中国电信', '特别致谢'],
+]
+add_table(s, 5.72, 2.02, 7.06, [4.98, 2.08], thanks_rows,
+          row_heights=[0.42, 0.66, 0.66, 0.82, 0.56], body_size=9.5,
+          header_size=10.5)
+
+panel(s, 0.55, 5.98, 12.23, 0.72, PANEL2, LINE)
+add_text(s, 0.9, 6.1, 11.6, 0.48,
+         '排名不分先后；如有遗漏请联系项目维护者补正。本页仅表感谢，不代表任何单位对项目结论或安全效果的背书。',
+         size=10, color=DIM, line_spacing=1.3)
+TITLES.append('鸣谢：感谢每一位让项目更好的人')
+notes(s, '鸣谢页：项目贡献者与支持单位，排名不分先后；中国电信的具体支持事项未在素材中细化，按“特别致谢”列出。')
 
 # ---------------------------------------------------------------- 保存与自检
 prs.save(OUT)
