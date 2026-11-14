@@ -35,6 +35,7 @@ desktop.ini
 tools/*
 !tools/*.ps1
 !tools/*.py
+!tools/*.sh
 !tools/linux/
 !tools/linux/*.sh
 

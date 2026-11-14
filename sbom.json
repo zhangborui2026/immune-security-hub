@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "7ee61626deb2a7e469fe4324518a8d0a46308561",
-    "generated_at":  "2026-11-14T20:05:21+08:00",
+    "commit":  "c3ed55d16c8eef2beaef44bf04ef500e885a904a",
+    "generated_at":  "2026-11-14T20:06:15+08:00",
     "algorithm":  "SHA256",
-    "file_count":  303,
+    "file_count":  305,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  1932,
-                      "sha256":  "EDED12C561992997F5B646D8900AC36402017B12DF17B8B24252344A411A380C"
+                      "size":  1944,
+                      "sha256":  "DB382D948D8A564D342AB65C9F59BA249D2116CFA158CAF8A87D5693CBAD13AE"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -1443,6 +1443,11 @@
                       "sha256":  "0A89AE3E851722382C395117BD042C9D60B212BF46162AEF7447ACBE60EE3233"
                   },
                   {
+                      "path":  "tools/AttackMonthlyReport.py",
+                      "size":  16020,
+                      "sha256":  "362364D760B24A1809AD87CEDBB8A56F272D01C6AB9D7BD475D5D5EA97D4EE30"
+                  },
+                  {
                       "path":  "tools/Build-Release.ps1",
                       "size":  8778,
                       "sha256":  "F7669BAE0D79D5280134E36BC5CB6F18581B1286C3F26690E814298A85049AFF"
@@ -1461,6 +1466,11 @@
                       "path":  "tools/Compare-Adapters.ps1",
                       "size":  7928,
                       "sha256":  "63EFF9AD9AC873287BB9A60FF00D0AE820E6087EB99477CF98A769E5F649EB75"
+                  },
+                  {
+                      "path":  "tools/DailyReport.py",
+                      "size":  25085,
+                      "sha256":  "51DB2D588306F9C954427237BCB5B9039BA551E57FD44E93FC6441503BF2B0D2"
                   },
                   {
                       "path":  "tools/Demo-Aegis.ps1",
