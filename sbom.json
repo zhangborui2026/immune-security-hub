@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "88429d70547e2c9eb2bbbae5a1d625e48cfc4343",
-    "generated_at":  "2026-11-15T01:18:56+08:00",
+    "commit":  "78cf2b6f95144d6b7ecdbbe3e16134686d9850d5",
+    "generated_at":  "2026-11-15T01:19:59+08:00",
     "algorithm":  "SHA256",
-    "file_count":  357,
+    "file_count":  359,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -1438,6 +1438,16 @@
                       "sha256":  "93934BD78BB32F4034E8B931D57422F72A5471B7B96DABAA1FC3E21D453ABB2D"
                   },
                   {
+                      "path":  "server/攻击日报/2026-11-14/2026-11-14.json",
+                      "size":  2074,
+                      "sha256":  "0617B16DCA1A0C0394811FCF95C67C87FD20B5F62A316CDC0F77D3974F8BB93F"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-14/2026-11-14.md",
+                      "size":  1382,
+                      "sha256":  "8C49F929A958094FF4BA24236C0770FEECA3CFEA3A5060CFCFBC872557CA05FA"
+                  },
+                  {
                       "path":  "server/攻击日报/攻击日报汇总.json",
                       "size":  11225,
                       "sha256":  "EABF5C2837E79F047B133E1244DAB966784C5D6E8675CA06D46E3964B0FE191D"
@@ -1674,8 +1684,8 @@
                   },
                   {
                       "path":  "tools/Refresh-MonthlyReport.ps1",
-                      "size":  2765,
-                      "sha256":  "5159259C325985F68018E1A748DE014C0D72B6D49F66D627581A358091C2601B"
+                      "size":  3096,
+                      "sha256":  "2E24EEA0FF8C23668ECB9D553E59E382E944F9F2B5B054D39CFB39576D9F8E6C"
                   },
                   {
                       "path":  "tools/Release.ps1",

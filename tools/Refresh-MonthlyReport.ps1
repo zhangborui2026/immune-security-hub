@@ -39,10 +39,15 @@ Write-Log ('开始刷新月报：month={0}' -f $Month)
 try {
     $sync = Join-Path $RepoRoot 'server\scripts\sync_daily.ps1'
     if (Test-Path $sync) {
-        $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $sync 2>&1
-        $code = $LASTEXITCODE
-        foreach ($l in @($out)) { if ("$l".Trim()) { Write-Log ('[sync] ' + "$l".Trim()) } }
-        Write-Log ('同步完成，退出码={0}' -f $code)
+        # 开机/网络恢复期间 scp 可能短暂失败：最多重试 3 次（每次间隔 15 秒）
+        for ($attempt = 1; $attempt -le 3; $attempt++) {
+            $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $sync 2>&1
+            $code = $LASTEXITCODE
+            foreach ($l in @($out)) { if ("$l".Trim()) { Write-Log (('[sync] try{0} ' -f $attempt) + "$l".Trim()) } }
+            Write-Log ('同步尝试 {0}/3 完成，退出码={1}' -f $attempt, $code)
+            if ($code -eq 0) { break }
+            if ($attempt -lt 3) { Start-Sleep -Seconds 15 }
+        }
     } else {
         Write-Log ('[WARN] sync_daily.ps1 不存在：' + $sync) 'warn'
     }
