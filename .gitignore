@@ -36,6 +36,8 @@ tools/*
 !tools/*.ps1
 !tools/*.py
 !tools/*.sh
+!tools/VM-Validation/
+!tools/VM-Validation/*.ps1
 !tools/linux/
 !tools/linux/*.sh
 
