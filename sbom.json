@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "c82b125ae744c70cb649b13b0e1de5c018d9ba6d",
-    "generated_at":  "2026-11-14T20:34:03+08:00",
+    "commit":  "2426cb4a9af71f7bbb2baad30ca66459ee5bc161",
+    "generated_at":  "2026-11-14T20:36:31+08:00",
     "algorithm":  "SHA256",
     "file_count":  327,
     "excluded":  [
@@ -439,8 +439,8 @@
                   },
                   {
                       "path":  "computer/Watch-360Return.ps1",
-                      "size":  9091,
-                      "sha256":  "166F36C16A904BA5349B4345AF767D2A33215C5534DBC4F200B55DC9BE0E8BC8"
+                      "size":  10176,
+                      "sha256":  "FA4DA184F5BD4C18D39C5789473D419F5F94C1F526DA92A34EA363D886127E70"
                   },
                   {
                       "path":  "computer/Watchdog.ps1",
@@ -1054,8 +1054,8 @@
                   },
                   {
                       "path":  "docs/攻击日报-本机与服务器.md",
-                      "size":  4495,
-                      "sha256":  "0EFD1C2E97D29AC57D0D8AB496C3FC31E768DDF7360C8C24004913668C693C16"
+                      "size":  4642,
+                      "sha256":  "ABDAA5E29C6229EC7319EBEF9B94ECFF6EA0861526B71E36BAAE3FD515795942"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-处置.md",

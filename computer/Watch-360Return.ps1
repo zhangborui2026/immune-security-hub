@@ -114,15 +114,32 @@ $findings.tasks = @($tasks | ForEach-Object { $_.TaskPath + $_.TaskName })
 $total = 0
 foreach ($k in $findings.Keys) { $total += @($findings[$k]).Count }
 
+# ---------- 状态签名：仅"变化"才告警，避免同一静态组合每 15 分钟刷屏 ----------
+$signature = (($findings.Keys | Sort-Object | ForEach-Object {
+    $_ + '=' + ((@($findings[$_]) | Sort-Object) -join ',')
+}) -join ';')
+$prevState = $null
+if (Test-Path -LiteralPath $StateFile) {
+    try { $prevState = Get-Content -LiteralPath $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $prevState = $null }
+}
+$changed = (-not $prevState) -or ([string]$prevState.signature -ne $signature)
+$firstSeen = if ($changed -or -not $prevState.firstSeen) { (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss') } else { [string]$prevState.firstSeen }
+
 $state = [pscustomobject]@{
-    ts       = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss')
-    total    = $total
-    findings = $findings
+    ts        = (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss')
+    total     = $total
+    signature = $signature
+    firstSeen = $firstSeen
+    findings  = $findings
 }
 [System.IO.File]::WriteAllText($StateFile, ($state | ConvertTo-Json -Depth 5), (New-Object System.Text.UTF8Encoding($false)))
 
 if ($total -eq 0) {
     Write-SLog '360 未出现（全部标记为空）'
+    exit 0
+}
+if ($prevState -and -not $changed) {
+    Write-SLog ('360 状态未变化（同一组合 self-signature=' + $signature + '，不重复告警；首次=' + $firstSeen + '）') 'info'
     exit 0
 }
 
@@ -144,6 +161,8 @@ $alert = [pscustomobject]@{
     detail    = '360 组件回归：' + $summary
     pid       = ''
     parentPid = ''
+    attribution = 'sentinel：检测器不采集父进程/命令行，无法归因到具体安装器'
+    evidence    = ('signature=' + $signature + '; firstSeen=' + $firstSeen)
 }
 try { Add-Content -LiteralPath $AlertFile -Value ($alert | ConvertTo-Json -Compress) -Encoding UTF8 } catch { }
 
