@@ -31,19 +31,44 @@
 [CmdletBinding()]
 param(
     [switch]$Force,
+    [switch]$TestMode,
+    [string]$TestRoot,
     [switch]$Quiet
 )
 
 $ErrorActionPreference = 'Continue'
 
-# ---------------------------------------------------------------- 固定路径
-$Script:CivRoot    = 'C:\Ops\tests\civ'
+# ---------------------------------------------------------------- 路径解析
+# 正常模式使用固定路径；-TestMode 仅供 Pester 使用：只写入系统临时目录下以 AegisCIV- 开头的目录。
+$Script:TestMode = [bool]$TestMode
+$Script:CivRoot = 'C:\Ops\tests\civ'
+if ($Script:TestMode) {
+    $candidate = $TestRoot
+    if ([string]::IsNullOrWhiteSpace($candidate)) { $candidate = Join-Path $env:TEMP 'AegisCIV-Test' }
+    try { $resolved = [System.IO.Path]::GetFullPath($candidate) } catch { $resolved = '' }
+    $tempBase = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\')
+    $validRoot = ($resolved -ne '') -and
+        $resolved.StartsWith($tempBase + '\', [System.StringComparison]::OrdinalIgnoreCase) -and
+        ([System.IO.Path]::GetFileName($resolved) -like 'AegisCIV-*')
+    if (-not $validRoot) {
+        Write-Host ('拒绝 -TestRoot（必须位于系统临时目录且目录名以 AegisCIV- 开头）：' + $candidate)
+        exit 2
+    }
+    $Script:CivRoot = $resolved
+    if (-not (Test-Path -LiteralPath $Script:CivRoot)) {
+        $null = New-Item -ItemType Directory -Path $Script:CivRoot -Force -ErrorAction Stop
+    }
+}
 $Script:MarkerPath = Join-Path $Script:CivRoot 'sandbox.marker'
 $Script:ConfigPath = Join-Path $Script:CivRoot 'civ-config.json'
 $Script:SigPath    = Join-Path $Script:CivRoot 'civ-config.sig'
 $Script:KeyPath    = Join-Path $Script:CivRoot 'civ-key.dpapi'
 $Script:ArtifactDir = Join-Path $Script:CivRoot 'artifacts'
-$Script:LogPath    = 'C:\Logs\CIV-Simulator.log'
+if ($Script:TestMode) {
+    $Script:LogPath = Join-Path $Script:CivRoot 'CIV-Simulator.log'
+} else {
+    $Script:LogPath = 'C:\Logs\CIV-Simulator.log'
+}
 $Script:KeyEntropy = 'Aegis-CIV-Simulator/v1'
 $Script:UserName   = ('{0}\{1}' -f $env:USERDOMAIN, $env:USERNAME)
 
@@ -54,6 +79,10 @@ function Write-SetupLog {
         [ValidateSet('INFO', 'WARN', 'ERROR')][string]$Level = 'INFO'
     )
     try {
+        $logDir = Split-Path -Parent $Script:LogPath
+        if ($logDir -and -not (Test-Path -LiteralPath $logDir)) {
+            $null = New-Item -ItemType Directory -Path $logDir -Force -ErrorAction Stop
+        }
         $line = '[{0}] [{1}] [setup] {2}' -f (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss.fff'), $Level, $Message
         Add-Content -LiteralPath $Script:LogPath -Value $line -Encoding UTF8 -ErrorAction Stop
         if (-not $Quiet) { Write-Host $line }
@@ -110,11 +139,8 @@ function Set-PrivateAcl {
 }
 
 # ---------------------------------------------------------------- 主流程
-if (-not (Test-Path -LiteralPath 'C:\Logs')) {
-    try { $null = New-Item -ItemType Directory -Path 'C:\Logs' -Force -ErrorAction Stop } catch { }
-}
-
-Write-SetupLog ('开始生成 CIV 沙箱材料；用户={0}；Force={1}' -f $Script:UserName, [bool]$Force)
+Write-SetupLog ('开始生成 CIV 沙箱材料；用户={0}；Force={1}；TestMode={2}；Root={3}' -f
+    $Script:UserName, [bool]$Force, [bool]$Script:TestMode, $Script:CivRoot)
 
 try {
     if (-not (Test-Path -LiteralPath $Script:CivRoot)) {
@@ -163,7 +189,7 @@ try {
         kind               = 'aegis-civ-config'
         generated_by       = 'New-CIVConfig.ps1'
         generated_at       = (Get-Date).ToString('o')
-        test_root          = 'C:\Ops\tests\civ'
+        test_root          = $Script:CivRoot
         artifact_subdir    = 'artifacts'
         allowed_hive       = 'HKCU'
         system32_dir       = 'C:\Windows\System32'
@@ -188,10 +214,15 @@ try {
     # 4) 授权标记
     [System.IO.File]::WriteAllText($Script:MarkerPath, 'AUTHORIZED', (New-Object System.Text.UTF8Encoding($false)))
 
-    # 5) 收紧 ACL
-    $aclOk = Set-PrivateAcl
-    if (-not $aclOk) {
-        Write-SetupLog 'ACL 收紧未完全成功（可能因权限不足）；已记录为限制，不影响功能' 'WARN'
+    # 5) 收紧 ACL（TestMode 临时目录不需要，也不应修改临时目录权限）
+    if ($Script:TestMode) {
+        $aclOk = 'skipped(testmode)'
+        Write-SetupLog 'TestMode：跳过 ACL 收紧（临时沙箱目录）' 'INFO'
+    } else {
+        $aclOk = Set-PrivateAcl
+        if (-not $aclOk) {
+            Write-SetupLog 'ACL 收紧未完全成功（可能因权限不足）；已记录为限制，不影响功能' 'WARN'
+        }
     }
 
     Write-SetupLog ('生成完成：config={0}；sig={1}；key={2}；marker={3}；ACL={4}' -f

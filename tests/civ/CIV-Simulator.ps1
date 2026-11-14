@@ -46,8 +46,15 @@
 .PARAMETER Cleanup
     只执行清理（需要沙箱标记；不依赖配置签名，只删除白名单内的测试痕迹）。
 
+.PARAMETER TestMode
+    仅供 Pester 测试：沙箱材料（marker/config/key）放到 -TestRoot 指定的系统临时目录，
+    目录名必须以 AegisCIV- 开头；正常使用不要带此参数。
+
+.PARAMETER TestRoot
+    -TestMode 使用的临时沙箱根目录；必须位于系统临时目录下且目录名以 AegisCIV- 开头。
+
 .PARAMETER Quiet
-    不在控制台输出，只写日志 C:\Logs\CIV-Simulator.log。
+    不在控制台输出，只写日志（正常模式 C:\Logs\CIV-Simulator.log；TestMode 为该临时目录内日志）。
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File C:\Ops\tests\civ\CIV-Simulator.ps1 -Scenario T1218-regsvr32,T1059-powershell
@@ -61,19 +68,51 @@ param(
     [int]$MaxSeconds = 30,
     [int]$DwellSeconds = 0,
     [switch]$Cleanup,
+    [switch]$TestMode,
+    [string]$TestRoot,
     [switch]$Quiet
 )
 
 $ErrorActionPreference = 'Continue'
 
-# ---------------------------------------------------------------- 固定路径（护栏的一部分，不参数化）
-$Script:CivRoot       = 'C:\Ops\tests\civ'
+# ---------------------------------------------------------------- 路径解析（护栏的一部分）
+# 正常模式使用固定路径；-TestMode 仅供 Pester 使用：沙箱材料必须位于系统临时目录、
+# 且目录名以 AegisCIV- 开头，绝不写入仓库目录。
+$Script:TestMode = [bool]$TestMode
+$Script:CivRoot = 'C:\Ops\tests\civ'
+if ($Script:TestMode) {
+    $candidate = $TestRoot
+    if ([string]::IsNullOrWhiteSpace($candidate)) { $candidate = Join-Path $env:TEMP 'AegisCIV-Test' }
+    try { $resolved = [System.IO.Path]::GetFullPath($candidate) } catch { $resolved = '' }
+    $tempBase = [System.IO.Path]::GetFullPath([System.IO.Path]::GetTempPath()).TrimEnd('\')
+    $validRoot = ($resolved -ne '') -and
+        $resolved.StartsWith($tempBase + '\', [System.StringComparison]::OrdinalIgnoreCase) -and
+        ([System.IO.Path]::GetFileName($resolved) -like 'AegisCIV-*')
+    if (-not $validRoot) {
+        try {
+            if (-not (Test-Path -LiteralPath 'C:\Logs')) {
+                $null = New-Item -ItemType Directory -Path 'C:\Logs' -Force -ErrorAction Stop
+            }
+            $line = '[{0}] [SAFETY] 拒绝 -TestRoot（必须位于系统临时目录且目录名以 AegisCIV- 开头）：{1}' -f
+                (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss.fff'), $candidate
+            Add-Content -LiteralPath 'C:\Logs\CIV-Simulator.log' -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue
+        } catch { }
+        exit 2
+    }
+    $Script:CivRoot = $resolved
+    $Script:TestRoot = $resolved
+}
+
 $Script:MarkerPath    = Join-Path $Script:CivRoot 'sandbox.marker'
 $Script:ConfigPath    = Join-Path $Script:CivRoot 'civ-config.json'
 $Script:SigPath       = Join-Path $Script:CivRoot 'civ-config.sig'
 $Script:KeyPath       = Join-Path $Script:CivRoot 'civ-key.dpapi'
 $Script:ArtifactDir   = Join-Path $Script:CivRoot 'artifacts'
-$Script:LogPath       = 'C:\Logs\CIV-Simulator.log'
+if ($Script:TestMode) {
+    $Script:LogPath = Join-Path $Script:CivRoot 'CIV-Simulator.log'
+} else {
+    $Script:LogPath = 'C:\Logs\CIV-Simulator.log'
+}
 $Script:KeyEntropy    = 'Aegis-CIV-Simulator/v1'
 $Script:ExpectedMarker = 'AUTHORIZED'
 $Script:HkcTestRoot   = 'HKCU:\Software\AegisCIVTest'
@@ -95,8 +134,9 @@ function Write-CIVLog {
         [ValidateSet('INFO', 'WARN', 'ERROR', 'SAFETY', 'SCENARIO', 'CLEANUP')][string]$Level = 'INFO'
     )
     try {
-        if (-not (Test-Path -LiteralPath 'C:\Logs')) {
-            $null = New-Item -ItemType Directory -Path 'C:\Logs' -Force -ErrorAction Stop
+        $logDir = Split-Path -Parent $Script:LogPath
+        if ($logDir -and -not (Test-Path -LiteralPath $logDir)) {
+            $null = New-Item -ItemType Directory -Path $logDir -Force -ErrorAction Stop
         }
         $line = '[{0}] [{1}] {2}' -f (Get-Date).ToString('yyyy-MM-ddTHH:mm:ss.fff'), $Level, $Message
         Add-Content -LiteralPath $Script:LogPath -Value $line -Encoding UTF8 -ErrorAction Stop
@@ -435,8 +475,8 @@ $Script:MaxSeconds = $MaxSeconds
 $Script:Deadline = $Script:StartTime.AddSeconds($MaxSeconds)
 
 try {
-    Write-CIVLog ('CIV 模拟器启动；版本=1.0.0；PID={0}；用户={1}；MaxSeconds={2}；DwellSeconds={3}；Cleanup={4}' -f
-        $PID, ('{0}\{1}' -f $env:USERDOMAIN, $env:USERNAME), $MaxSeconds, $DwellSeconds, [bool]$Cleanup) 'INFO'
+    Write-CIVLog ('CIV 模拟器启动；版本=1.0.0；PID={0}；用户={1}；MaxSeconds={2}；DwellSeconds={3}；Cleanup={4}；TestMode={5}；Root={6}' -f
+        $PID, ('{0}\{1}' -f $env:USERDOMAIN, $env:USERNAME), $MaxSeconds, $DwellSeconds, [bool]$Cleanup, [bool]$Script:TestMode, $Script:CivRoot) 'INFO'
 
     # 护栏 1（第一优先，任何动作之前）
     $marker = Test-SandboxMarker

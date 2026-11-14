@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-783%20passed-brightgreen" alt="619 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-793%20passed-brightgreen" alt="619 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -264,7 +264,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **783 项全绿**（Pester 212 + Python 571） | `tests/`、[TESTING](docs/TESTING.md) |
+| 自动化测试 | **793 项全绿**（Pester 222 + Python 571） | `tests/`、[TESTING](docs/TESTING.md) |
 | 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
@@ -330,7 +330,7 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | Python：Windows 适配器 | 50 | ✅ |
 | Python：Linux 适配器 + 自愈 + 留存策略 | 117 | ✅ |
 | Python：macOS / Android / FreeBSD 适配器 | 45 + 74 + 72 | ✅ |
-| **合计** | **783** | ✅ CI 6/6 |
+| **合计** | **793** | ✅ CI 6/6 |
 
 > CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 

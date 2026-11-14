@@ -24,7 +24,7 @@ param(
     [string]$OutDir = 'C:\Logs\reports'
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Continue'  # 验证脚本：单条技术失败不中断，记录后继续
 $testTask = 'AegisCIVTest_T1053'
 $start = Get-Date
 $events = @()

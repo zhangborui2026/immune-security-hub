@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "77c34b3646956db9d0b779cda3beb096ee2e9561",
-    "generated_at":  "2026-11-14T21:25:26+08:00",
+    "commit":  "361c2b6fec0045db84a65cce951da16634fed10c",
+    "generated_at":  "2026-11-14T21:28:55+08:00",
     "algorithm":  "SHA256",
-    "file_count":  337,
+    "file_count":  342,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "4AE373F5C7FEC5A9E58DB23E9212ED26582F2F6FDAC99ECFBCE45AC4A88B4D43"
+                      "sha256":  "E79000484C1FB34DA5A4ADC30D95401EDFD7C0FC7A9EE41C02BA3C702E66B18F"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  22512,
-                      "sha256":  "E807D398D8D707C18733BB4A3040225364ACDF2FA929C574D062E2683A0C0DFC"
+                      "sha256":  "1E7DC5823813E765D5BCD76A769AB666556FF5D36031785885D67783BEE6AF64"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -536,6 +536,11 @@
                       "path":  "docs/CIV-免疫缺陷病毒-诊断与根除.md",
                       "size":  14615,
                       "sha256":  "3DF1911ADF8AA615E6CE343EEB62CF078B3B4238CEE50D1752A660E8D7EBA60A"
+                  },
+                  {
+                      "path":  "docs/CIV-测试样本说明.md",
+                      "size":  15554,
+                      "sha256":  "4F074408648B0E7334289F4F2AF254538ED819A5C013806D998FD1CD98CBD293"
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
@@ -1418,6 +1423,11 @@
                       "sha256":  "ACB0A433FA2A0CDA7594A270056308BDE913746B6DDB2095CF53055C03E8A812"
                   },
                   {
+                      "path":  "tests/CIV-Simulator.Tests.ps1",
+                      "size":  12232,
+                      "sha256":  "FAF9ACF19F0DFA63F83386DA34008DE9A3014A5F5977656407DA2478BD98101F"
+                  },
+                  {
                       "path":  "tests/CIV.Tests.ps1",
                       "size":  10512,
                       "sha256":  "8ABAC85D301A9B181F7255BAFB075347608DC1C1B037B8D9CB4D41D7EC81AD73"
@@ -1471,6 +1481,16 @@
                       "path":  "tests/Unit.Tests.ps1",
                       "size":  13532,
                       "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
+                  },
+                  {
+                      "path":  "tests/civ/CIV-Simulator.ps1",
+                      "size":  28240,
+                      "sha256":  "F63314FC4CFE2AA3CE69D52EE48D192766AD3B1458F64F4458A58537E21D0BE3"
+                  },
+                  {
+                      "path":  "tests/civ/New-CIVConfig.ps1",
+                      "size":  10242,
+                      "sha256":  "5806AD911A8C7BBB7C0D041746EFD8C2095E8AFB1FE57EBA38E97AC402A0D256"
                   },
                   {
                       "path":  "tests/fixtures/linux-audit-sample.log",
@@ -1616,6 +1636,11 @@
                       "path":  "tools/Run-Local-CI.ps1",
                       "size":  9167,
                       "sha256":  "231C5FCD4A294FDEB006CBA4584269F5753195FB732931FED70191EFFD7BF8B4"
+                  },
+                  {
+                      "path":  "tools/Test-AttackTechniques.ps1",
+                      "size":  5802,
+                      "sha256":  "C3A38203A1A948A935C2049556BA3AD13EF4E2303617EF5E4F6853C952FBCA2E"
                   },
                   {
                       "path":  "tools/Update-ThreatIntel.ps1",
