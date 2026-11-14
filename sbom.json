@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "5228f2937f0072da64a23f0ec2724cccbb91b6b5",
-    "generated_at":  "2026-11-14T22:24:58+08:00",
+    "commit":  "b678e60ce6a206fd225d8f1a5102ed797c235433",
+    "generated_at":  "2026-11-14T22:51:21+08:00",
     "algorithm":  "SHA256",
     "file_count":  354,
     "excluded":  [
@@ -359,8 +359,8 @@
                   },
                   {
                       "path":  "computer/Invoke-CIVResponse.ps1",
-                      "size":  57551,
-                      "sha256":  "57BD8FBA844F3D60D773C2AE46BC9C987F2F96412D65790475FFA1C464F742B6"
+                      "size":  57334,
+                      "sha256":  "F7F861E85154C5D3C29A8374AFB7ABD14CE40677D5656F44AAEE1DA5BB441388"
                   },
                   {
                       "path":  "computer/Load-Immunity.ps1",

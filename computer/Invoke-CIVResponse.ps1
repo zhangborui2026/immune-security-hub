@@ -461,6 +461,11 @@ function New-CIVPlan {
             [void]$blocked.Add([pscustomobject]@{ Target = $img; Hits = 0; Reason = '目标路径含可疑字符：拒绝自动处置（防命令注入），交人工研判' })
             continue
         }
+        # 系统关键二进制（powershell/cmd/regsvr32 等）绝不冻结：可能冻结自身/系统
+        if ($img -match '(?i)^[A-Z]:\\Windows\\(System32|SysWOW64|WinSxS)\\') {
+            [void]$blocked.Add([pscustomobject]@{ Target = $img; Hits = 0; Reason = '系统关键二进制：只诊断，不冻结/不自动处置（fail-open 到人工）' })
+            continue
+        }
         [void]$pacify.Add([pscustomobject]@{
                 Kind = 'pacify'; Ladder = '敌进我退'; Key = 'freeze:' + $img
                 AssetId = ''; StrainId = ''; Target = $img
@@ -756,8 +761,9 @@ function Get-CIVCommands {
                         ('& "{0}\computer\Verify-SysmonIntegrity.ps1"' -f $OpsRoot)) }
                 'firewall' { return @('Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True',
                         'netsh advfirewall set allprofiles firewallpolicy blockinbound,allowoutbound') }
-                'audit' { return @('auditpol /set /subcategory:"Process Creation" /success:enable',
-                        'auditpol /set /subcategory:"Logon" /success:enable /failure:enable') }
+                'audit' { return @(
+                        '$g = ''{0CCE922B-69AE-11D9-BED3-505054503030}''; auditpol /set (''/subcategory:'' + $g) /success:enable',
+                        '$g = ''{0CCE9215-69AE-11D9-BED3-505054503030}''; auditpol /set (''/subcategory:'' + $g) /success:enable /failure:enable') }
                 'log' { return @('wevtutil sl Security /e:true',
                         'wevtutil sl Microsoft-Windows-Sysmon/Operational /e:true',
                         'wevtutil sl Security /ms:1073741824') }
