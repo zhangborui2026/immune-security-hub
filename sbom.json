@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "68c78dc3fb55ae1cf171583080faef9f8f22d663",
-    "generated_at":  "2026-11-14T22:11:12+08:00",
+    "commit":  "5228f2937f0072da64a23f0ec2724cccbb91b6b5",
+    "generated_at":  "2026-11-14T22:24:58+08:00",
     "algorithm":  "SHA256",
-    "file_count":  352,
+    "file_count":  354,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "D99484A6EAB68563FD4637BE5D0E544EF47FB8513F51D8D12235D872DDB71BE8"
+                      "sha256":  "3A588F479A67331146406714971093170D52297E038E731F78038BC9A9F465EF"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  33597,
-                      "sha256":  "4660484A5CE035A1C9AFE201D191DF188CF6827A020DB8EFDFDA6493475F22F1"
+                      "size":  34174,
+                      "sha256":  "C6937A7F6E09C2E9AB8C213C54557D2E21304C1DC91A014B0E24AF7E56D85E97"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  22512,
-                      "sha256":  "4C8A9B4CFB1CBCB3A29754FD3848D50407E76DA1BEB2AA2B4A5B449AAFB89851"
+                      "sha256":  "BFFD9D8D960E9F65C1D3060ACC1618C004E4A6E6BDD22B39DB9C537467CCDDE7"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -359,8 +359,8 @@
                   },
                   {
                       "path":  "computer/Invoke-CIVResponse.ps1",
-                      "size":  39447,
-                      "sha256":  "B53ADFEED91AE2E2BC559DE0709E2A73BF18C572F8FA5E3D6B68590AF45860AC"
+                      "size":  57551,
+                      "sha256":  "57BD8FBA844F3D60D773C2AE46BC9C987F2F96412D65790475FFA1C464F742B6"
                   },
                   {
                       "path":  "computer/Load-Immunity.ps1",
@@ -479,8 +479,8 @@
                   },
                   {
                       "path":  "core/civ.py",
-                      "size":  35623,
-                      "sha256":  "584371D44380A7C4E4AD7E16C2D92BA422D0889FEBEA1B2ED33603FE6021EE39"
+                      "size":  42251,
+                      "sha256":  "D6A1B1328D93C9DC5C20CBADC9F0B8F1C9DAD1602B47AE1AE7C0E99CFF07B0AA"
                   },
                   {
                       "path":  "core/cli.py",
@@ -534,8 +534,8 @@
                   },
                   {
                       "path":  "docs/CIV-免疫缺陷病毒-诊断与根除.md",
-                      "size":  14615,
-                      "sha256":  "3DF1911ADF8AA615E6CE343EEB62CF078B3B4238CEE50D1752A660E8D7EBA60A"
+                      "size":  15799,
+                      "sha256":  "DA5F3177DD30E4DB561E070F8A624CD594F010520B2570C4111ACFF333A16C2D"
                   },
                   {
                       "path":  "docs/CIV-测试样本说明.md",
@@ -546,6 +546,11 @@
                       "path":  "docs/CIV-逆转录与基因整合-检测模型.md",
                       "size":  16968,
                       "sha256":  "5D2493494BB8C0D5D83CD293E59A20C95D31639D1A390228A2657A8ECB423E17"
+                  },
+                  {
+                      "path":  "docs/PE-Eradication-Guide.md",
+                      "size":  5598,
+                      "sha256":  "8E14EB939ED145F47D62721A96CCDB0E67AAB002EA6A49CBE2778BE6074652B9"
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
@@ -1128,6 +1133,11 @@
                       "sha256":  "C2C9B920A0A89E6B197F7FAAB4479126D19904696471417689B71BED01DE6089"
                   },
                   {
+                      "path":  "docs/降噪与误报.md",
+                      "size":  11923,
+                      "sha256":  "A57EBA0C1FBA10B2C7F18AE383C372A71B04A2F81579D9226B915AAD7D20BBC8"
+                  },
+                  {
                       "path":  "docs/项目交接总览.html",
                       "size":  15961,
                       "sha256":  "08D7918467F566200C1FE4A6AB7210C098374950FACBD9963E7D55E6D8E41953"
@@ -1549,8 +1559,8 @@
                   },
                   {
                       "path":  "tests/test_civ.py",
-                      "size":  17921,
-                      "sha256":  "9161E3162091CB4BB195ABCCE77A2A2D2BC0BEC3FCEC8B0AC7AB227758E983A3"
+                      "size":  23898,
+                      "sha256":  "D43F744CEBE57942F90FCE4561B909CD0162D1E04428CEF3A9C60FB6100F26F5"
                   },
                   {
                       "path":  "tests/test_cli.py",
@@ -1789,8 +1799,8 @@
                   },
                   {
                       "path":  "免疫型安全防御体系设计蓝图.md",
-                      "size":  18211,
-                      "sha256":  "BF903B2EE2592DE49B4AB135E42227B26992A6C26C444F5EE5C4ECC148ED3CA2"
+                      "size":  19362,
+                      "sha256":  "269F79D44776C3EC207CA92F1DF2F759B539361C838C40642B54CD39ECA7D80F"
                   }
               ]
 }

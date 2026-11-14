@@ -333,6 +333,156 @@ def _looks_windows(path: str) -> bool:
     p = path or ''
     return (len(p) > 2 and p[1] == ':') or '\\' in p
 
+# ---------------------------------------------------------------- 持久化目标提取（受控根除）
+# 只允许清理以下持久化位置；其余（系统关键键、任意路径）一律拒绝并记录原因。
+PERSIST_REGISTRY_ROOT_RE = re.compile(r'(?i)^(HKCU|HKEY_CURRENT_USER|HKLM|HKEY_LOCAL_MACHINE)(\\|$)')
+PERSIST_REGISTRY_ALLOWED_RE = re.compile(
+    r'(?i)(\\(CurrentVersion\\Run(Once)?|Image File Execution Options|Winlogon)(\\|$))')
+PERSIST_TASK_TN_RE = re.compile(r'(?i)/tn\s+"?([^"\s]+)"?')
+PERSIST_TASK_REGISTER_RE = re.compile(r'(?i)-taskname\s+"?([^"\s]+)"?')
+PERSIST_TASK_NAME_RE = re.compile(r'^[A-Za-z0-9_.\\ -]+$')
+PERSIST_TASK_FORBIDDEN_RE = re.compile(r'(?i)^\\?(?:microsoft\\windows\\|microsoft\\windows\\)')
+PERSIST_SERVICE_CMD_RE = re.compile(
+    r'(?i)\b(?:sc(?:\.exe)?\s+(?:stop|delete)|net\s+stop|stop-service(?:\.exe)?(?:\s+-name)?)\s+"?([A-Za-z0-9_.-]+)"?')
+PERSIST_SERVICE_NAME_RE = re.compile(r'^[A-Za-z0-9_.-]+$')
+PERSIST_FORBIDDEN_SERVICES = frozenset({
+    'windefend', 'sense', 'mpssvc', 'sysmon', 'sysmon64', 'eventlog',
+    'wuauserv', 'bfe', 'dnscache', 'lanmanserver', 'lanmanworkstation',
+    'rpcss', 'dcomlaunch', 'plugplay', 'profilesvc', 'securityhealthservice',
+})
+PERSIST_UNSAFE_CHARS = ('*', '?', '"', "'", '`', '\r', '\n', '|', '&', ';', '>', '<', '\t')
+PERSIST_KINDS = ('registry', 'task', 'service')
+
+
+def _as_alert(raw: Any) -> Optional[Alert]:
+    if isinstance(raw, Alert):
+        return raw
+    try:
+        return Alert.from_dict(raw)
+    except Exception:
+        return None
+
+
+def _persist_usable(value: str, max_len: int = 300) -> Tuple[bool, str]:
+    text = (value or '').strip()
+    if not text:
+        return False, '目标为空'
+    if len(text) > max_len:
+        return False, '目标过长（>%d）' % max_len
+    if text != text.strip():
+        return False, '目标含首尾空白'
+    if any(c in text for c in PERSIST_UNSAFE_CHARS):
+        return False, '目标含引号/通配符/换行/管道等危险字符'
+    return True, ''
+
+
+def _persist_registry_target(alert: Alert) -> Tuple[Optional[Dict[str, Any]], str]:
+    key = (alert.target or '').strip()
+    if not key:
+        cmd = alert.cmdline or ''
+        m = re.search(r'(?i)\breg(?:\.exe)?\s+add\s+"?([^"\s]+)"?', cmd)
+        key = m.group(1) if m else ''
+    ok, why = _persist_usable(key)
+    if not ok:
+        return None, why
+    if not PERSIST_REGISTRY_ROOT_RE.search(key):
+        return None, '注册表根不是 HKCU/HKLM'
+    if not PERSIST_REGISTRY_ALLOWED_RE.search(key):
+        return None, '注册表键不在允许的持久化位置（Run/RunOnce/IFEO/Winlogon）'
+    return {'kind': 'registry', 'name': key, 'path': key}, ''
+
+
+def _persist_task_target(alert: Alert) -> Tuple[Optional[Dict[str, Any]], str]:
+    cmd = alert.cmdline or ''
+    # 防“截断式”解析：/tn "Bad"Task” 会被正则截成 Bad；任务名里出现 * ? " 一律拒绝
+    seg = re.search(r'(?i)/tn\s+("[^"]*"|\S+)', cmd)
+    if seg:
+        raw = seg.group(1)
+        if any(c in raw for c in ('*', '?', '"')):
+            return None, '计划任务名含通配符/引号/截断字符'
+    m = PERSIST_TASK_TN_RE.search(cmd) or PERSIST_TASK_REGISTER_RE.search(cmd)
+    name = ''
+    if m:
+        name = m.group(1).strip()
+    elif alert.target:
+        name = str(alert.target).strip()
+    ok, why = _persist_usable(name)
+    if not ok:
+        return None, why
+    if not PERSIST_TASK_NAME_RE.match(name) or '..' in name:
+        return None, '计划任务名含非法字符/路径穿越'
+    if PERSIST_TASK_FORBIDDEN_RE.search(name):
+        return None, '计划任务位于系统保留目录（Microsoft\\Windows）'
+    return {'kind': 'task', 'name': name, 'path': name}, ''
+
+
+def _persist_service_target(alert: Alert) -> Tuple[Optional[Dict[str, Any]], str]:
+    cmd = alert.cmdline or ''
+    m = PERSIST_SERVICE_CMD_RE.search(cmd)
+    name = (m.group(1).strip() if m else '')
+    ok, why = _persist_usable(name)
+    if not ok:
+        return None, why
+    if not PERSIST_SERVICE_NAME_RE.match(name):
+        return None, '服务名含非法字符'
+    if name.lower() in PERSIST_FORBIDDEN_SERVICES:
+        return None, '服务属于系统关键服务，拒绝自动删除'
+    return {'kind': 'service', 'name': name, 'path': name}, ''
+
+
+def extract_persistence_targets(
+        alerts: Iterable[Any],
+        rejected: Optional[List[Dict[str, str]]] = None) -> List[Dict[str, Any]]:
+    # 从告警中提取“可安全根除”的持久化目标（只读纯函数，不执行任何系统操作）。
+    #
+    # 支持：
+    #   · R16：target 中的注册表键（仅 HKCU/HKLM 的 Run/RunOnce/IFEO/Winlogon）；
+    #   · R4：命令行里的 /tn <name> / Register-ScheduledTask -TaskName <name>；
+    #   · R8：命令行里的 sc stop|delete <name> / net stop <name> / Stop-Service <name>。
+    #
+    # 白名单模式之外的目标不会返回；若传入 rejected 列表，会把 {kind, value, reason}
+    # 追加进去（供调用方审计“为什么没删”）。返回项结构：
+    # {kind, name, path, evidence: [{rule, ts, image}], hits}
+    groups: Dict[Tuple[str, str], Dict[str, Any]] = {}
+    order: List[Tuple[str, str]] = []
+
+    def reject(kind: str, value: str, reason: str) -> None:
+        if rejected is not None:
+            rejected.append({'kind': kind, 'value': value, 'reason': reason})
+
+    for raw in (alerts or []):
+        alert = _as_alert(raw)
+        if alert is None:
+            reject('unknown', '', '无法解析的告警对象')
+            continue
+        rule = (alert.rule or '').upper()
+        if rule == 'R16':
+            parsed, why = _persist_registry_target(alert)
+        elif rule == 'R4':
+            parsed, why = _persist_task_target(alert)
+        elif rule == 'R8':
+            parsed, why = _persist_service_target(alert)
+        else:
+            continue
+        if parsed is None:
+            reject({'R16': 'registry', 'R4': 'task', 'R8': 'service'}[rule],
+                   str(alert.target or alert.cmdline or '')[:120], why)
+            continue
+        key = (parsed['kind'], parsed['path'])
+        if key not in groups:
+            groups[key] = {**parsed, 'evidence': [], 'hits': 0}
+            order.append(key)
+        groups[key]['evidence'].append({
+            'rule': alert.rule,
+            'ts': alert.ts,
+            'image': alert.image,
+        })
+        groups[key]['hits'] += 1
+
+    return [groups[k] for k in order]
+
+
+
 
 def _is_system_path(path: str) -> bool:
     """目标是否位于系统目录（是 → 只抚不剿，防「免疫系统攻击自身组织」）。"""

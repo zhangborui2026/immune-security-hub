@@ -21,6 +21,10 @@
 ## [v1.4.7] - 2026-11-14
 
 ### 工具
+- **CIV 受控根除**：`Invoke-CIVResponse.ps1` 新增持久化切断（注册表/服务/计划任务，先备份再删）、内存靶向（挂起→Dump→SHA256→强杀→本地哈希黑名单）、`-RollbackEradication`、`-AutoEradicate`（仍需 `-Apply -Confirm 剿`）；`core/civ.py` 增加 `extract_persistence_targets` 白名单提取（62 项测试）。
+- **微PE 离线根除指南**：`docs/PE-Eradication-Guide.md`（内核级 .sys 的备份/删除/回滚/验证）。
+- **设计蓝图 2.7 硅基免疫学**：根除立场与"敌进我退…"十六字诀。
+
 - **威胁情报联动 `tools\Update-ThreatIntel.ps1`**：读取服务器攻击月报 Top10 恶意 IP → Windows 防火墙入站+出站阻断
   （组 `Aegis-ThreatIntel`，默认 dry-run，`-Apply` 生效，`-Remove` 回滚）；计划任务每天 08:30。
 - **R14 降噪**：确认 WPS `regsvr32 /i:qingdriveshellext` 为正常反注册，加入 `immune-tolerance.json` 的 `trustedProxy` 类别，

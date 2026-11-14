@@ -375,5 +375,126 @@ class TestWindowsAdapter(unittest.TestCase):
         self.assertIn('repair:sensor', text)
 
 
+
+class TestPersistenceExtraction(unittest.TestCase):
+    """受控根除：只从告警里提取**白名单内**的持久化目标。"""
+
+    def test_registry_run_key_accepted(self):
+        a = models.Alert(rule='R16', rule_name='x', image=r'C:\Users\u\evil.exe',
+                         target=r'HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Evil')
+        got = civ.extract_persistence_targets([a])
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]['kind'], 'registry')
+        self.assertEqual(got[0]['path'], a.target)
+        self.assertEqual(got[0]['hits'], 1)
+
+    def test_registry_runonce_and_hklm_accepted(self):
+        a = models.Alert(rule='R16', rule_name='x',
+                         target=r'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce\Boot')
+        got = civ.extract_persistence_targets([a])
+        self.assertEqual(got[0]['kind'], 'registry')
+
+    def test_registry_outside_whitelist_rejected_with_reason(self):
+        rejected = []
+        a = models.Alert(rule='R16', rule_name='x',
+                         target=r'HKLM\SOFTWARE\Contoso\Settings\Theme')
+        got = civ.extract_persistence_targets([a], rejected=rejected)
+        self.assertEqual(got, [])
+        self.assertEqual(len(rejected), 1)
+        self.assertIn('持久化位置', rejected[0]['reason'])
+
+    def test_registry_services_key_rejected(self):
+        rejected = []
+        a = models.Alert(rule='R16', rule_name='x',
+                         target=r'HKLM\SYSTEM\CurrentControlSet\Services\evil')
+        got = civ.extract_persistence_targets([a], rejected=rejected)
+        self.assertEqual(got, [])
+        self.assertTrue(rejected)
+
+    def test_registry_unsafe_chars_rejected(self):
+        a = models.Alert(rule='R16', rule_name='x',
+                         target=r'HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Evil" & calc')
+        self.assertEqual(civ.extract_persistence_targets([a]), [])
+
+    def test_task_tn_accepted(self):
+        a = models.Alert(rule='R4', rule_name='x',
+                         cmdline=r'schtasks /create /tn AegisCIVTest\Bad /tr c:\x.exe')
+        got = civ.extract_persistence_targets([a])
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]['kind'], 'task')
+        self.assertEqual(got[0]['name'], r'AegisCIVTest\Bad')
+
+    def test_task_register_taskname_accepted(self):
+        a = models.Alert(rule='R4', rule_name='x',
+                         cmdline=r'Register-ScheduledTask -TaskName "EvilTask" -Action $a')
+        got = civ.extract_persistence_targets([a])
+        self.assertEqual(got[0]['name'], 'EvilTask')
+
+    def test_task_system_folder_rejected(self):
+        rejected = []
+        a = models.Alert(rule='R4', rule_name='x',
+                         cmdline=r'schtasks /create /tn \Microsoft\Windows\Bad /tr c:\x.exe')
+        got = civ.extract_persistence_targets([a], rejected=rejected)
+        self.assertEqual(got, [])
+        self.assertTrue(rejected)
+
+    def test_task_wildcard_or_quote_rejected(self):
+        for name in ('Bad*Task', 'Bad"Task'):
+            a = models.Alert(rule='R4', rule_name='x',
+                             cmdline='schtasks /create /tn "%s" /tr c:\\x.exe' % name)
+            self.assertEqual(civ.extract_persistence_targets([a]), [])
+
+    def test_service_sc_delete_and_stop_service_accepted(self):
+        for cmd, expected in ((r'sc delete EvilSvc', 'EvilSvc'),
+                              (r'Stop-Service -Name EvilSvc', 'EvilSvc'),
+                              (r'net stop EvilSvc', 'EvilSvc')):
+            got = civ.extract_persistence_targets([
+                models.Alert(rule='R8', rule_name='x', cmdline=cmd)])
+            self.assertEqual(len(got), 1, cmd)
+            self.assertEqual(got[0]['kind'], 'service', cmd)
+            self.assertEqual(got[0]['name'], expected, cmd)
+
+    def test_system_service_rejected(self):
+        rejected = []
+        for cmd in (r'sc delete WinDefend', r'sc stop Sysmon64'):
+            got = civ.extract_persistence_targets([
+                models.Alert(rule='R8', rule_name='x', cmdline=cmd)], rejected=rejected)
+            self.assertEqual(got, [], cmd)
+        self.assertEqual(len(rejected), 2)
+
+    def test_unrelated_rules_and_malformed_alerts_ignored(self):
+        got = civ.extract_persistence_targets([
+            models.Alert(rule='R2', rule_name='x', cmdline='powershell -enc AAAA'),
+            {'rule': 'R4'},                    # 缺字段的 dict 也不崩
+            'not-an-alert',
+        ])
+        self.assertEqual(got, [])
+
+    def test_same_target_grouped_with_evidence(self):
+        a1 = models.Alert(rule='R16', rule_name='x', image=r'C:\a.exe',
+                          target=r'HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Evil')
+        a2 = models.Alert(rule='R16', rule_name='x', image=r'C:\b.exe',
+                          target=a1.target)
+        got = civ.extract_persistence_targets([a1, a2])
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]['hits'], 2)
+        self.assertEqual(len(got[0]['evidence']), 2)
+        self.assertEqual(got[0]['evidence'][0]['rule'], 'R16')
+
+    def test_registry_cmdline_fallback(self):
+        a = models.Alert(rule='R16', rule_name='x',
+                         cmdline=r'reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run\x" /v y /d z')
+        got = civ.extract_persistence_targets([a])
+        self.assertEqual(len(got), 1)
+        self.assertTrue(got[0]['path'].startswith('HKCU'))
+
+    def test_return_structure_has_required_keys(self):
+        a = models.Alert(rule='R4', rule_name='x',
+                         cmdline=r'schtasks /create /tn AegisCIVTest\Bad /tr c:\x.exe')
+        item = civ.extract_persistence_targets([a])[0]
+        for key in ('kind', 'name', 'path', 'evidence', 'hits'):
+            self.assertIn(key, item)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

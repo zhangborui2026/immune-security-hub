@@ -54,6 +54,9 @@ param(
     [string]$StatePath = 'C:\Logs\CIV-state.json',
     [string]$OpsRoot = 'C:\Ops',
     [string]$QuarantineDir = 'C:\Ops\quarantine\civ',
+    [string]$BackupDir = '',
+    [switch]$RollbackEradication,
+    [switch]$AutoEradicate,
     [switch]$DecideOnly,
     [switch]$LoadOnly,
     [switch]$Json
@@ -90,6 +93,16 @@ $script:ForbiddenStems = @('lsass', 'csrss', 'winlogon', 'wininit', 'services')
 $script:MinEvidence = 2
 #: 路径里出现这些字符就拒绝自动处置（命令串由路径拼接，引号/换行会改写命令语义）
 $script:UnsafeTargetChars = @('"', "'", '`', "`r", "`n", '|', '&', ';', '>', '<')
+#: 持久化根除：允许的注册表位置 / 计划任务目录 / 系统关键服务（拒绝清单）
+$script:PersistRegistryAllowed = '(?i)\\(CurrentVersion\\Run(Once)?|Image File Execution Options|Winlogon)(\\|$)'
+$script:PersistRegistryRoot = '(?i)^(HKCU|HKEY_CURRENT_USER|HKLM|HKEY_LOCAL_MACHINE)\\'
+$script:PersistTaskNamePattern = '^[A-Za-z0-9_.\\ -]+$'
+$script:PersistServiceNamePattern = '^[A-Za-z0-9_.-]+$'
+$script:ForbiddenServices = @('windefend', 'sense', 'mpssvc', 'sysmon', 'sysmon64', 'eventlog',
+    'wuauserv', 'bfe', 'dnscache', 'lanmanserver', 'lanmanworkstation',
+    'rpcss', 'dcomlaunch', 'plugplay', 'profilesvc', 'securityhealthservice')
+$script:CivHashBlocklistJsonl = 'C:\Logs\civ\CIV-hash-blocklist.jsonl'
+$script:CivHashBlocklistJson = 'C:\Ops\computer\civ-hash-blocklist.json'
 
 #region ── 纯函数（无副作用，Pester 直接调用）──────────────────────────────
 
@@ -210,6 +223,192 @@ function Test-CIVEradication {
     return @{ Ok = $true; Reason = '' }
 }
 
+function Test-CIVSafeName {
+    <# 计划任务名/服务名/注册表键的通用安全校验：非空、无引号/通配符/换行/管道、无路径穿越。 #>
+    [CmdletBinding()]
+    param([string]$Name)
+    if ([string]::IsNullOrWhiteSpace($Name)) { return $false }
+    if ($Name -ne $Name.Trim()) { return $false }
+    if ($Name.Length -gt 200) { return $false }
+    foreach ($c in $script:UnsafeTargetChars) { if ($Name.Contains($c)) { return $false } }
+    if ($Name.Contains('*') -or $Name.Contains('?') -or $Name.Contains('..')) { return $false }
+    return $true
+}
+
+function Test-CIVSafeRegistryKey {
+    [CmdletBinding()]
+    param([string]$Key)
+    if (-not (Test-CIVSafeName -Name $Key)) { return $false }
+    if ($Key -notmatch $script:PersistRegistryRoot) { return $false }
+    return ($Key -match $script:PersistRegistryAllowed)
+}
+
+function Test-CIVSafeTaskName {
+    [CmdletBinding()]
+    param([string]$Name)
+    if (-not (Test-CIVSafeName -Name $Name)) { return $false }
+    if ($Name -notmatch $script:PersistTaskNamePattern) { return $false }
+    if ($Name -match '(?i)^\\?(microsoft\\windows\\|microsoft\\windows\\)') { return $false }
+    return $true
+}
+
+function Test-CIVSafeServiceName {
+    [CmdletBinding()]
+    param([string]$Name)
+    if (-not (Test-CIVSafeName -Name $Name)) { return $false }
+    if ($Name -notmatch $script:PersistServiceNamePattern) { return $false }
+    if ($script:ForbiddenServices -contains $Name.ToLowerInvariant()) { return $false }
+    return $true
+}
+
+function Get-CIVPersistenceTargets {
+    <# 从告警提取可安全根除的持久化目标（只读纯函数）。
+       R16 → 注册表 Run/RunOnce/IFEO/Winlogon；R4 → /tn 任务名；R8 → sc stop/delete 服务名。 #>
+    [CmdletBinding()]
+    param([object[]]$Alerts)
+    $groups = @{}
+    $order = New-Object System.Collections.ArrayList
+    foreach ($al in @($Alerts)) {
+        $rule = ([string]$al.Rule).ToUpperInvariant()
+        $kind = ''; $name = ''; $path = ''
+        if ($rule -eq 'R16') {
+            $kind = 'registry'
+            $key = ([string]$al.Target).Trim()
+            if (-not $key) {
+                $m = [regex]::Match([string]$al.Cmdline, '(?i)\breg(?:\.exe)?\s+add\s+"?([^"\s]+)"?')
+                if ($m.Success) { $key = $m.Groups[1].Value }
+            }
+            if (-not (Test-CIVSafeRegistryKey -Key $key)) { continue }
+            $name = $key; $path = $key
+        }
+        elseif ($rule -eq 'R4') {
+            $kind = 'task'
+            $m = [regex]::Match([string]$al.Cmdline, '(?i)/tn\s+"?([^"\s]+)"?')
+            if (-not $m.Success) { $m = [regex]::Match([string]$al.Cmdline, '(?i)-taskname\s+"?([^"\s]+)"?') }
+            if (-not $m.Success) { continue }
+            $name = $m.Groups[1].Value.Trim(); $path = $name
+            if (-not (Test-CIVSafeTaskName -Name $name)) { continue }
+        }
+        elseif ($rule -eq 'R8') {
+            $kind = 'service'
+            $m = [regex]::Match([string]$al.Cmdline, '(?i)\b(?:sc(?:\.exe)?\s+(?:stop|delete)|net\s+stop|stop-service(?:\.exe)?(?:\s+-name)?)\s+"?([A-Za-z0-9_.-]+)"?')
+            if (-not $m.Success) { continue }
+            $name = $m.Groups[1].Value.Trim(); $path = $name
+            if (-not (Test-CIVSafeServiceName -Name $name)) { continue }
+        }
+        else { continue }
+
+        $gk = $kind + '|' + $path
+        if (-not $groups.ContainsKey($gk)) {
+            $groups[$gk] = [pscustomobject]@{
+                Kind = $kind; Name = $name; Path = $path
+                Hits = 0; Evidence = New-Object System.Collections.ArrayList
+            }
+            [void]$order.Add($gk)
+        }
+        $g = $groups[$gk]
+        $g.Hits++
+        [void]$g.Evidence.Add([pscustomobject]@{ Rule = [string]$al.Rule; Ts = [string]$al.Ts; Image = [string]$al.Image })
+    }
+    return @($order | ForEach-Object { $groups[$_] })
+}
+
+function Get-CIVMemoryTargets {
+    <# R17/R18 注入证据按 (pid,image) 聚合；供 memory:<pid>:<image> 动作使用。 #>
+    [CmdletBinding()]
+    param([object[]]$Alerts)
+    $groups = @{}
+    $order = New-Object System.Collections.ArrayList
+    foreach ($al in @($Alerts)) {
+        if (@('R17', 'R18') -notcontains [string]$al.Rule) { continue }
+        $pidText = [string]$al.Pid
+        if (-not ($pidText -match '^\d+$')) { continue }
+        $img = [string]$al.Image
+        if (-not (Test-CIVSafeTarget -Path $img)) { continue }
+        $gk = $pidText + '|' + $img.ToLower()
+        if (-not $groups.ContainsKey($gk)) {
+            $groups[$gk] = [pscustomobject]@{ Pid = [int]$pidText; Image = $img; Hits = 0; Evidence = New-Object System.Collections.ArrayList }
+            [void]$order.Add($gk)
+        }
+        $groups[$gk].Hits++
+        [void]$groups[$gk].Evidence.Add([pscustomobject]@{ Rule = [string]$al.Rule; Ts = [string]$al.Ts })
+    }
+    return @($order | ForEach-Object { $groups[$_] })
+}
+
+function Get-CIVShortHash {
+    param([string]$Text)
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        $bytes = $sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes([string]$Text))
+        return (($bytes[0..3] | ForEach-Object { $_.ToString('x2') }) -join '')
+    } finally { $sha.Dispose() }
+}
+
+function New-CIVBackupDirCommand {
+    param([string]$BackupDir)
+    return ('New-Item -ItemType Directory -Path "{0}" -Force | Out-Null' -f $BackupDir)
+}
+
+function New-CIVGuardedDeleteCommand {
+    param([string]$BackupFile, [string]$DeleteCommand)
+    return ('$bf = "' + $BackupFile + '"; if ((Test-Path -LiteralPath $bf) -and ((Get-Item -LiteralPath $bf).Length -gt 0)) { ' + $DeleteCommand + ' } else { throw "备份文件不存在或为空，拒绝删除：$bf" }')
+}
+
+function Get-CIVRollbackPlan {
+    <# 从备份目录的 manifest.jsonl 生成回滚命令；备份缺失/为空会列入 Missing。 #>
+    [CmdletBinding()]
+    param([string]$BackupDir)
+    $commands = New-Object System.Collections.ArrayList
+    $missing = New-Object System.Collections.ArrayList
+    if (-not $BackupDir -or -not (Test-Path -LiteralPath $BackupDir)) {
+        [void]$missing.Add([string]$BackupDir)
+        return [pscustomobject]@{ Commands = @(); Missing = @($missing) }
+    }
+    $manifest = Join-Path $BackupDir 'manifest.jsonl'
+    if (-not (Test-Path -LiteralPath $manifest)) {
+        [void]$missing.Add($manifest)
+        return [pscustomobject]@{ Commands = @(); Missing = @($missing) }
+    }
+    foreach ($line in (Get-Content -LiteralPath $manifest -Encoding UTF8 -ErrorAction SilentlyContinue)) {
+        if (-not $line.Trim()) { continue }
+        $parts = $line -split '\|', 3
+        if ($parts.Count -lt 3) { continue }
+        $kind = $parts[0]; $name = $parts[1]; $file = Join-Path $BackupDir $parts[2]
+        if (-not (Test-Path -LiteralPath $file) -or ((Get-Item -LiteralPath $file).Length -le 0)) {
+            [void]$missing.Add($file); continue
+        }
+        switch ($kind) {
+            'registry' { [void]$commands.Add(('reg import "{0}"' -f $file)) }
+            'task' { [void]$commands.Add(('schtasks /create /tn "{0}" /xml "{1}" /f' -f $name, $file)) }
+            'service' {
+                [void]$commands.Add(('reg import "{0}"' -f $file))
+                [void]$commands.Add(('sc.exe start "{0}"' -f $name))
+            }
+        }
+    }
+    return [pscustomobject]@{ Commands = @($commands); Missing = @($missing) }
+}
+
+function Restore-CIVEradication {
+    <# 从备份恢复（默认干跑；-Apply 才执行）。失败逐条报告。 #>
+    [CmdletBinding()]
+    param([string]$BackupDir, [switch]$Apply)
+    $plan = Get-CIVRollbackPlan -BackupDir $BackupDir
+    Write-Host ('回滚计划：{0} 条命令，缺失/空备份 {1} 项' -f $plan.Commands.Count, $plan.Missing.Count) -ForegroundColor Cyan
+    foreach ($m in $plan.Missing) { Write-Host ('  [缺失] ' + $m) -ForegroundColor Red }
+    foreach ($c in $plan.Commands) {
+        if (-not $Apply) { Write-Host ('  [干跑] ' + $c) -ForegroundColor DarkGray; continue }
+        try {
+            $null = & powershell.exe -NoProfile -NonInteractive -Command $c 2>&1
+            Write-Host ('  [回滚] ' + $c) -ForegroundColor Green
+        } catch {
+            Write-Host ('  [回滚失败] {0} → {1}' -f $c, $_.Exception.Message) -ForegroundColor Red
+        }
+    }
+    return $plan
+}
+
 function New-CIVPlan {
     <# 诊断结果 → 处置计划。抚在前、剿在后；未剿目标必须留下原因。 #>
     [CmdletBinding()]
@@ -296,6 +495,58 @@ function New-CIVPlan {
                 AssetId = ''; StrainId = ''; Target = $img
                 Reason = '剿后追击：残留扫描 + 哈希入记忆库（防复发）'
                 Destructive = $false
+            })
+    }
+
+    # 持久化根除：注册表 / 计划任务 / 服务（仍走四道门槛；先备份，备份存在且非空才删）
+    foreach ($t in @($Diagnosis.Persistence)) {
+        $safe = switch ($t.Kind) {
+            'registry' { Test-CIVSafeRegistryKey -Key $t.Path }
+            'task' { Test-CIVSafeTaskName -Name $t.Path }
+            'service' { Test-CIVSafeServiceName -Name $t.Path }
+            default { $false }
+        }
+        if (-not $safe) {
+            [void]$blocked.Add([pscustomobject]@{ Target = $t.Path; Hits = $t.Hits; Reason = '持久化目标不在白名单/含非法字符：仅报告，不自动删除' })
+            continue
+        }
+        $verdict = Test-CIVEradication -Rounds $Rounds -Hits ([int]$t.Hits) -ToleranceHealthy $ToleranceHealthy -Image ([string]$t.Path) -OpsRoot $OpsRoot
+        if (-not $verdict.Ok) {
+            [void]$blocked.Add([pscustomobject]@{ Target = $t.Path; Hits = $t.Hits; Reason = $verdict.Reason })
+            continue
+        }
+        $pkey = switch ($t.Kind) {
+            'registry' { 'persist:registr:' + $t.Path }
+            'task' { 'persist:task:' + $t.Path }
+            'service' { 'persist:service:' + $t.Path }
+        }
+        [void]$eradicate.Add([pscustomobject]@{
+                Kind = 'eradicate'; Ladder = '敌疲我打'; Key = $pkey
+                AssetId = ''; StrainId = 'C6'; Target = [string]$t.Path
+                Reason = ('持久化目标（{0}，{1} 条证据）：先备份，备份非空才删除' -f $t.Kind, $t.Hits)
+                Destructive = $true
+            })
+    }
+
+    # 内存靶向：R17/R18 注入证据 ≥2 且已抚 → 挂起/转储/结束/哈希入本地黑名单
+    foreach ($m in @($Diagnosis.MemoryTargets)) {
+        if ($Rounds -lt 1) {
+            [void]$blocked.Add([pscustomobject]@{ Target = $m.Image; Hits = $m.Hits; Reason = '先抚后剿：未完成抚轮次' }); continue
+        }
+        if ([int]$m.Hits -lt $script:MinEvidence) {
+            [void]$blocked.Add([pscustomobject]@{ Target = $m.Image; Hits = $m.Hits; Reason = '注入证据不足（<2 条）' }); continue
+        }
+        if (-not $ToleranceHealthy) {
+            [void]$blocked.Add([pscustomobject]@{ Target = $m.Image; Hits = $m.Hits; Reason = '白名单不健康：fail-closed，拒绝内存靶向' }); continue
+        }
+        if (-not (Test-CIVSafeTarget -Path $m.Image)) {
+            [void]$blocked.Add([pscustomobject]@{ Target = $m.Image; Hits = $m.Hits; Reason = '目标含可疑字符，拒绝命令注入' }); continue
+        }
+        [void]$eradicate.Add([pscustomobject]@{
+                Kind = 'eradicate'; Ladder = '敌疲我打'; Key = ('memory:{0}:{1}' -f $m.Pid, $m.Image)
+                AssetId = ''; StrainId = 'C2'; Target = [string]$m.Image
+                Reason = ('注入证据 {0} 条（R17/R18）：挂起→转储→哈希→结束进程' -f $m.Hits)
+                Destructive = $true
             })
     }
 
@@ -399,6 +650,7 @@ function Get-CIVAlerts {
         [void]$out.Add([pscustomobject]@{
                 Ts = [string]$o.ts; Rule = [string]$o.rule; Level = [string]$o.level
                 Image = [string]$o.image; Target = [string]$o.target; Cmdline = [string]$o.cmdline
+                Pid = [string]$o.pid
             })
     }
     return @($out)
@@ -452,6 +704,9 @@ function Get-CIVDiagnosis {
         }
     }
 
+    $persistence = @(Get-CIVPersistenceTargets -Alerts $Alerts)
+    $memoryTargets = @(Get-CIVMemoryTargets -Alerts $Alerts)
+
     $silent = New-Object System.Collections.ArrayList
     foreach ($bid in @($broken)) {
         $spec = $script:Assets | Where-Object { $_.id -eq $bid } | Select-Object -First 1
@@ -472,6 +727,8 @@ function Get-CIVDiagnosis {
         ViralLoad     = $evidence.Count
         Opportunistic = @($opportunistic)
         Evidence      = @($evidence)
+        Persistence   = @($persistence)
+        MemoryTargets = @($memoryTargets)
         AssetEvidence = $evidenceOf
     }
 }
@@ -482,7 +739,8 @@ function Get-CIVDiagnosis {
 
 function Get-CIVCommands {
     [CmdletBinding()]
-    param([string]$Key, [string]$OpsRoot = 'C:\Ops', [string]$QuarantineDir = 'C:\Ops\quarantine\civ')
+    param([string]$Key, [string]$OpsRoot = 'C:\Ops', [string]$QuarantineDir = 'C:\Ops\quarantine\civ', [string]$Stamp = '')
+    $parts = @($Key -split ':', 3)
     $head, $arg = ($Key -split ':', 2)
     switch ($head) {
         'repair' {
@@ -542,6 +800,59 @@ function Get-CIVCommands {
                 ('Get-ChildItem -Path "$env:LOCALAPPDATA","$env:APPDATA","$env:ProgramData" -Recurse -Filter "{0}" -ErrorAction SilentlyContinue | Select-Object FullName' -f $name),
                 'reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Run"',
                 'reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Run"')
+        }
+        'persist' {
+            if ($parts.Count -lt 3) { return @('# 无效持久化动作：' + $Key) }
+            $kind = $parts[1]; $target = $parts[2]
+            $stampValue = if ($Stamp) { $Stamp } else { (Get-Date -Format 'yyyyMMdd_HHmmss') }
+            $backup = Join-Path $QuarantineDir $stampValue
+            $hash = Get-CIVShortHash -Text $target
+            $out = New-Object System.Collections.ArrayList
+            [void]$out.Add((New-CIVBackupDirCommand -BackupDir $backup))
+            if ($kind -eq 'registr') {
+                if (-not (Test-CIVSafeRegistryKey -Key $target)) { return @('# 拒绝：注册表目标不在白名单或含非法字符：' + $target) }
+                $file = Join-Path $backup ('reg-' + $hash + '.reg')
+                [void]$out.Add(('reg export "{0}" "{1}" /y' -f $target, $file))
+                [void]$out.Add((New-CIVGuardedDeleteCommand -BackupFile $file -DeleteCommand ('reg delete "{0}" /f' -f $target)))
+                [void]$out.Add(('Add-Content -LiteralPath "{0}" -Value "registry|{1}|{2}" -Encoding UTF8' -f (Join-Path $backup 'manifest.jsonl'), $target, ('reg-' + $hash + '.reg')))
+            }
+            elseif ($kind -eq 'task') {
+                if (-not (Test-CIVSafeTaskName -Name $target)) { return @('# 拒绝：计划任务名不在白名单或含非法字符：' + $target) }
+                $file = Join-Path $backup ('task-' + $hash + '.xml')
+                [void]$out.Add(('schtasks /query /tn "{0}" /xml > "{1}"' -f $target, $file))
+                [void]$out.Add((New-CIVGuardedDeleteCommand -BackupFile $file -DeleteCommand ('schtasks /delete /tn "{0}" /f' -f $target)))
+                [void]$out.Add(('Add-Content -LiteralPath "{0}" -Value "task|{1}|{2}" -Encoding UTF8' -f (Join-Path $backup 'manifest.jsonl'), $target, ('task-' + $hash + '.xml')))
+            }
+            elseif ($kind -eq 'service') {
+                if (-not (Test-CIVSafeServiceName -Name $target)) { return @('# 拒绝：服务名不在白名单或系统关键服务：' + $target) }
+                $qc = Join-Path $backup ('svc-' + $hash + '.txt')
+                $reg = Join-Path $backup ('svc-' + $hash + '.reg')
+                [void]$out.Add(('sc.exe qc "{0}" > "{1}"' -f $target, $qc))
+                [void]$out.Add(('reg export "HKLM\SYSTEM\CurrentControlSet\Services\{0}" "{1}" /y' -f $target, $reg))
+                [void]$out.Add((New-CIVGuardedDeleteCommand -BackupFile $reg -DeleteCommand ('sc.exe stop "{0}"' -f $target)))
+                [void]$out.Add((New-CIVGuardedDeleteCommand -BackupFile $reg -DeleteCommand ('sc.exe delete "{0}"' -f $target)))
+                [void]$out.Add(('Add-Content -LiteralPath "{0}" -Value "service|{1}|{2}" -Encoding UTF8' -f (Join-Path $backup 'manifest.jsonl'), $target, ('svc-' + $hash + '.reg')))
+            }
+            else { return @('# 未知持久化类型：' + $kind) }
+            return @($out)
+        }
+        'memory' {
+            if ($parts.Count -lt 3) { return @('# 无效内存动作：' + $Key) }
+            $pidText = $parts[1]; $image = $parts[2]
+            if (-not ($pidText -match '^\d+$')) { return @('# 拒绝：PID 非法：' + $pidText) }
+            if (-not (Test-CIVSafeTarget -Path $image)) { return @('# 拒绝：镜像路径含可疑字符：' + $image) }
+            $stampValue = if ($Stamp) { $Stamp } else { (Get-Date -Format 'yyyyMMdd_HHmmss') }
+            $backup = Join-Path $QuarantineDir $stampValue
+            $dump = Join-Path $backup ('mem-' + $pidText + '.dmp')
+            $name = [System.IO.Path]::GetFileName($image)
+            $out = New-Object System.Collections.ArrayList
+            [void]$out.Add((New-CIVBackupDirCommand -BackupDir $backup))
+            [void]$out.Add(('& "{0}\computer\Guerrilla-Response.ps1" -Phase Retreat -Target "{1}"' -f $OpsRoot, $name))
+            [void]$out.Add(('$dump = "{0}"; if (Get-Command procdump.exe -ErrorAction SilentlyContinue) {{ procdump.exe -accepteula -ma {1} "$dump" }} else {{ rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump {1} "$dump" full }}' -f $dump, $pidText))
+            [void]$out.Add(('$h = (Get-FileHash -LiteralPath "{0}" -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash; if ($h) {{ Add-Content -LiteralPath "{1}" -Value (ConvertTo-Json @{{sha256=$h;image="{2}";ts=(Get-Date).ToString("o")}} -Compress) -Encoding UTF8 }}' -f $dump, $script:CivHashBlocklistJsonl, $image))
+            [void]$out.Add(('$h = (Get-FileHash -LiteralPath "{0}" -Algorithm SHA256 -ErrorAction SilentlyContinue).Hash; if ($h) {{ $bl = "{1}"; $obj = @(); if (Test-Path -LiteralPath $bl) {{ try {{ $obj = @((Get-Content -LiteralPath $bl -Raw | ConvertFrom-Json).hashes) }} catch {{ }} }}; $obj += @{{ sha256 = $h; image = "{2}"; ts = (Get-Date).ToString("o") }}; [pscustomobject]@{{ schema = "aegis-civ-hash-blocklist/v1"; hashes = $obj }} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $bl -Encoding UTF8 }}' -f $dump, $script:CivHashBlocklistJson, $image))
+            [void]$out.Add(('taskkill /T /F /PID {0}' -f $pidText))
+            return @($out)
         }
         default { return @('# 未知动作：' + $Key) }
     }
@@ -662,6 +973,16 @@ function Invoke-CIVActions {
 # ── 主流程 ──────────────────────────────────────────────────────────────
 if ($LoadOnly) { return }   # 点源引用时只取函数定义（测试用）
 
+if ($RollbackEradication) {
+    $restoreDir = $BackupDir
+    if (-not $restoreDir) {
+        $restoreDir = Get-ChildItem -LiteralPath $QuarantineDir -Directory -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+    }
+    $null = Restore-CIVEradication -BackupDir $restoreDir -Apply:$Apply
+    return
+}
+
 $state = Get-CIVState -Path $StatePath
 $tolerance = Test-CIVToleranceHealthy -OpsRoot $OpsRoot
 if (-not $tolerance.Healthy) {
@@ -715,6 +1036,9 @@ switch ($Stage) {
     'Eradicate' {
         if ($Confirm -ne '剿') {
             Write-Host '✗ 剿需要显式确认：-Apply -Confirm 剿（先抚后剿；未确认不执行任何动作）' -ForegroundColor Red
+        }
+        elseif (-not $AutoEradicate) {
+            Write-Host '✗ 未指定 -AutoEradicate：本次仅预览，未执行任何删除（安全默认干跑）' -ForegroundColor Yellow
         }
         elseif ($plan.DestructiveCount -eq 0) {
             Write-Host '✗ 本轮没有满足门槛的剿动作（见「不剿」理由），已退回抚' -ForegroundColor Yellow
