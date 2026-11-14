@@ -109,3 +109,11 @@ tests/civ/civ-key.dpapi
 tests/civ/civ-config.sig
 tests/civ/sandbox.marker
 tests/civ/artifacts/
+
+# CIV-Retro 运行时材料（不入库）
+tests/civ-retro/civ-retro-config.json
+tests/civ-retro/civ-retro-config.sig
+tests/civ-retro/civ-retro-key.dpapi
+tests/civ-retro/sandbox.marker
+tests/civ-retro/rna-seed.json
+tests/civ-retro/artifacts/
