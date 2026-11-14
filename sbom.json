@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "c3ed55d16c8eef2beaef44bf04ef500e885a904a",
-    "generated_at":  "2026-11-14T20:06:15+08:00",
+    "commit":  "40f085d78262978ed32a69dc92fec61980f34637",
+    "generated_at":  "2026-11-14T20:07:46+08:00",
     "algorithm":  "SHA256",
-    "file_count":  305,
+    "file_count":  312,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -1503,9 +1503,29 @@
                       "sha256":  "8546EC026203035D8EBD125C1A66A752BD6BD048A1D0883A37F309528D26A76E"
                   },
                   {
+                      "path":  "tools/Verify-MacOS.sh",
+                      "size":  4132,
+                      "sha256":  "D6FA0807ACE4872EDDF3AEE1ED7CAFA357C229B802A4BEA579C3251B6E0BB03F"
+                  },
+                  {
                       "path":  "tools/clean-360.ps1",
                       "size":  5984,
                       "sha256":  "E1EE54A156317471BBE06B409C9E1A597FC155CBAAD8350FCBD1CB9F95FE6978"
+                  },
+                  {
+                      "path":  "tools/compare_adapters.py",
+                      "size":  2445,
+                      "sha256":  "94E9699982BAE928448E773FD3BF704C116E6F8C2041BA6CF116897576E571A2"
+                  },
+                  {
+                      "path":  "tools/e2e_linux.sh",
+                      "size":  33522,
+                      "sha256":  "70FBB7FACCE7E087838098BB7D6233D01457E7BB1A9A1E5C905395C8DE0F7199"
+                  },
+                  {
+                      "path":  "tools/e2e_windows.py",
+                      "size":  9786,
+                      "sha256":  "1F9230057E9ECF69D2DB0C2230A6D40A54DE7B264409497B8C78B3E7153FD4B1"
                   },
                   {
                       "path":  "tools/forensic-360-return.ps1",
@@ -1521,6 +1541,21 @@
                       "path":  "tools/scan-360.ps1",
                       "size":  9221,
                       "sha256":  "37E0D260CE9FD5A30571DFB7CFE2FF6C22020A59D3636505F319970CF6C2D7A2"
+                  },
+                  {
+                      "path":  "tools/soak_linux.sh",
+                      "size":  29698,
+                      "sha256":  "4D3E51BFEC46B1E9757647C8116B57DFC707BA04F88B06D746E223F05C70E031"
+                  },
+                  {
+                      "path":  "tools/verify_android.sh",
+                      "size":  4462,
+                      "sha256":  "16AB235B5DF9F58C39F3E3F997FD4C7BF1DA13FB10F6CACE187E4FAE1B9AAB94"
+                  },
+                  {
+                      "path":  "tools/verify_freebsd.sh",
+                      "size":  3616,
+                      "sha256":  "E4C97F8E0809CFB54D085DF2005EFF03E9CCF8F137B1C6D93FBC7C19C3EA2C18"
                   },
                   {
                       "path":  "web/Get-Status.ps1",

@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-05",
+  "generated_at_utc": "2026-11-05T17:05:17Z",
+  "total_events": 15063,
+  "unique_ips": 149,
+  "first_event": "2026-11-05 00:00:01.643006",
+  "last_event": "2026-11-05 23:59:49.986392",
+  "top_ips": [
+    {
+      "ip": "213.209.159.202",
+      "count": 8397
+    },
+    {
+      "ip": "45.148.10.161",
+      "count": 2279
+    },
+    {
+      "ip": "45.148.10.155",
+      "count": 2175
+    },
+    {
+      "ip": "194.59.30.196",
+      "count": 181
+    },
+    {
+      "ip": "123.176.36.187",
+      "count": 71
+    },
+    {
+      "ip": "80.94.95.116",
+      "count": 60
+    },
+    {
+      "ip": "124.64.61.121",
+      "count": 60
+    },
+    {
+      "ip": "139.199.80.137",
+      "count": 52
+    },
+    {
+      "ip": "138.226.239.233",
+      "count": 51
+    },
+    {
+      "ip": "218.75.36.2",
+      "count": 49
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 14904
+    },
+    "3306": {
+      "service": "mysql",
+      "count": 145
+    },
+    "8081": {
+      "service": "http",
+      "count": 14
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 5257
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 4830
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 4817
+    },
+    "8001": {
+      "label": "MySQL 登录尝试",
+      "count": 145
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 14
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 738
+    },
+    {
+      "username": "ubuntu",
+      "count": 112
+    },
+    {
+      "username": "user",
+      "count": 96
+    },
+    {
+      "username": "admin",
+      "count": 42
+    },
+    {
+      "username": "test",
+      "count": 32
+    },
+    {
+      "username": "dell",
+      "count": 32
+    },
+    {
+      "username": "inspur",
+      "count": 24
+    },
+    {
+      "username": "amax",
+      "count": 19
+    },
+    {
+      "username": "hz",
+      "count": 13
+    },
+    {
+      "username": "server",
+      "count": 13
+    }
+  ]
+}
