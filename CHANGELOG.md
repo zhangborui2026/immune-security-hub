@@ -5,6 +5,12 @@
 ## [v1.4.7] - 2026-11-14
 
 ### 工具
+- **威胁情报联动 `tools\Update-ThreatIntel.ps1`**：读取服务器攻击月报 Top10 恶意 IP → Windows 防火墙入站+出站阻断
+  （组 `Aegis-ThreatIntel`，默认 dry-run，`-Apply` 生效，`-Remove` 回滚）；计划任务每天 08:30。
+- **R14 降噪**：确认 WPS `regsvr32 /i:qingdriveshellext` 为正常反注册，加入 `immune-tolerance.json` 的 `trustedProxy` 类别，
+  R14 规则同步排除并补 Pester 用例（30 项通过）。
+- **月度 PPT**：`tools/Build-Monthly-PPT.py` → `docs/ppt/Aegis-月度安全态势感知报告-YYYY-MM.pptx`（10 页，含图表与诚实口径）。
+
 - **一键发布 `tools\Release.ps1`**：版本对齐 → 提交 → tag → CI → 打包 → 生成 Gitee Release 正文与 SHA；安全闸（脏树/tag 已存在/版本递增/发布说明）。
 - **电脑攻击日报 `tools\DailyReport.py`**：本机告警/自动查杀/自身加固/白名单 + 服务器蜜罐摘要；Markdown/JSON/PDF；计划任务每天 08:00。
 - **攻击月报 `tools\AttackMonthlyReport.py`**：整月聚合，**服务器/电脑分开**各 1 份 PDF + 1 份 JSON（中文名：`服务器攻击月报-YYYY-MM.pdf/.json`、`电脑攻击月报-YYYY-MM.pdf/.json`，同一目录）；计划任务每月 1 日 09:00。

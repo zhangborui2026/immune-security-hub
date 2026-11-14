@@ -1,186 +1,178 @@
 ﻿{
-    "version":  1,
-    "updated":  "2026-10-31",
-    "description":  "免疫耐受清单（self-tolerance）：系统必须先认得自己人，否则必然过敏/自身免疫。由 Load-Immunity.ps1 读取。",
-    "categories":  {
-                       "systemBaseline":  {
-                                              "label":  "系统基线",
-                                              "processNames":  [
-                                                                   "explorer",
-                                                                   "taskmgr",
-                                                                   "winlogon",
-                                                                   "csrss",
-                                                                   "services",
-                                                                   "lsass",
-                                                                   "smss",
-                                                                   "dwm",
-                                                                   "conhost",
-                                                                   "wininit",
-                                                                   "spoolsv",
-                                                                   "svchost",
-                                                                   "cmd",
-                                                                   "powershell",
-                                                                   "pwsh",
-                                                                   "SearchIndexer",
-                                                                   "SearchProtocolHost",
-                                                                   "SearchFilterHost",
-                                                                   "robocopy",
-                                                                   "xcopy",
-                                                                   "msiexec",
-                                                                   "VSSVC",
-                                                                   "taskhostw",
-                                                                   "dllhost",
-                                                                   "RuntimeBroker",
-                                                                   "ShellExperienceHost",
-                                                                   "StartMenuExperienceHost",
-                                                                   "ctfmon",
-                                                                   "sihost",
-                                                                   "fontdrvhost",
-                                                                   "System"
-                                                               ],
-                                              "hardPaths":  [
-                                                                "C:\\Windows\\explorer.exe",
-                                                                "C:\\Windows\\System32\\svchost.exe",
-                                                                "C:\\Windows\\System32\\conhost.exe",
-                                                                "C:\\Windows\\System32\\csrss.exe",
-                                                                "C:\\Windows\\System32\\smss.exe",
-                                                                "C:\\Windows\\System32\\wininit.exe",
-                                                                "C:\\Windows\\System32\\SearchIndexer.exe",
-                                                                "C:\\Windows\\System32\\SearchProtocolHost.exe",
-                                                                "C:\\Windows\\System32\\SearchFilterHost.exe",
-                                                                "C:\\Windows\\System32\\robocopy.exe",
-                                                                "C:\\Windows\\System32\\xcopy.exe",
-                                                                "C:\\Windows\\System32\\msiexec.exe",
-                                                                "C:\\Windows\\System32\\VSSVC.exe",
-                                                                "C:\\Windows\\System32\\taskhostw.exe"
-                                                            ],
-                                              "pathPrefixes":  [
-
-                                                               ],
-                                              "cmdlinePatterns":  [
-
-                                                                  ]
-                                          },
-                       "edrSelf":  {
-                                       "label":  "EDR 自身",
-                                       "processNames":  [
-                                                            "powershell",
-                                                            "pwsh",
-                                                            "wscript",
-                                                            "cscript"
-                                                        ],
-                                       "hardPaths":  [
-
-                                                     ],
-                                       "pathPrefixes":  [
-
-                                                        ],
-                                       "cmdlinePatterns":  [
-                                                               "*Guardian.ps1*",
-                                                               "*Monitor.ps1*",
-                                                               "*PopupBlocker.ps1*",
-                                                               "*Cleaner.ps1*",
-                                                               "*Watchdog.ps1*",
-                                                               "*immunity-guard.ps1*",
-                                                               "*net-radar.ps1*",
-                                                               "*Deploy-All.ps1*"
-                                                           ]
-                                   },
-                       "dshHost":  {
-                                       "label":  "DSH 宿主环境",
-                                       "processNames":  [
-
-                                                        ],
-                                       "hardPaths":  [
-
-                                                     ],
-                                       "pathPrefixes":  [
-                                                            "C:\\Users\\Administrator\\.workbuddy\\",
-                                                            "C:\\Users\\Administrator\\.dsh\\"
-                                                        ],
-                                       "cmdlinePatterns":  [
-                                                               "*app.asar*",
-                                                               "*workbuddy*",
-                                                               "*DeepSeek Harness*",
-                                                               "*node.exe*"
-                                                           ]
-                                   },
-                       "networkComponents":  {
-                                                 "label":  "网络组件",
-                                                 "processNames":  [
-
-                                                                  ],
-                                                 "hardPaths":  [
-                                                                   "C:\\Program Files\\WireGuard\\wireguard.exe"
-                                                               ],
-                                                 "pathPrefixes":  [
-                                                                      "C:\\Ops\\server\\scripts\\WinSCP\\",
-                                                                      "C:\\Ops\\server\\server_audit\\"
-                                                                  ],
-                                                 "cmdlinePatterns":  [
-                                                                         "*WinSCP*",
-                                                                         "*wireguard*"
-                                                                     ]
-                                             },
-                       "devTools":  {
-                                        "label":  "开发工具",
-                                        "processNames":  [
-                                                             "Code",
-                                                             "devenv",
-                                                             "pycharm64",
-                                                             "idea64",
-                                                             "webstorm64",
-                                                             "rider64",
-                                                             "goland64"
-                                                         ],
-                                        "hardPaths":  [
-
-                                                      ],
-                                        "pathPrefixes":  [
-
-                                                         ],
-                                        "cmdlinePatterns":  [
-                                                                "*Code.exe*",
-                                                                "*VSCode*",
-                                                                "*PyCharm*",
-                                                                "*IntelliJ*"
-                                                            ]
-                                    },
-                       "inputMethodBrowser":  {
-                                                  "label":  "输入法/浏览器",
-                                                  "processNames":  [
-                                                                       "SogouCloud",
-                                                                       "SGTool",
-                                                                       "sogoucloud",
-                                                                       "chrome",
-                                                                       "msedge",
-                                                                       "firefox"
-                                                                   ],
-                                                  "hardPaths":  [
-
-                                                                ],
-                                                  "pathPrefixes":  [
-
-                                                                   ],
-                                                  "cmdlinePatterns":  [
-                                                                          "*sogoupinyin*",
-                                                                          "*chrome.exe*",
-                                                                          "*msedge.exe*",
-                                                                          "*firefox.exe*"
-                                                                      ]
-                                              }
-                   },
-    "forbiddenTargets":  [
-                             "System",
-                             "Idle",
-                             "smss",
-                             "csrss",
-                             "wininit",
-                             "winlogon",
-                             "lsass",
-                             "services"
-                         ],
-    "cmdlinePatterns":  [
-                            "-File\\s+\"?C:\\\\Ops\\\\"
-                        ]
+    "version": 1,
+    "updated": "2026-11-14",
+    "description": "免疫耐受清单（self-tolerance）：系统必须先认得自己人，否则必然过敏/自身免疫。由 Load-Immunity.ps1 读取。",
+    "categories": {
+        "systemBaseline": {
+            "label": "系统基线",
+            "processNames": [
+                "explorer",
+                "taskmgr",
+                "winlogon",
+                "csrss",
+                "services",
+                "lsass",
+                "smss",
+                "dwm",
+                "conhost",
+                "wininit",
+                "spoolsv",
+                "svchost",
+                "cmd",
+                "powershell",
+                "pwsh",
+                "SearchIndexer",
+                "SearchProtocolHost",
+                "SearchFilterHost",
+                "robocopy",
+                "xcopy",
+                "msiexec",
+                "VSSVC",
+                "taskhostw",
+                "dllhost",
+                "RuntimeBroker",
+                "ShellExperienceHost",
+                "StartMenuExperienceHost",
+                "ctfmon",
+                "sihost",
+                "fontdrvhost",
+                "System"
+            ],
+            "hardPaths": [
+                "C:\\Windows\\explorer.exe",
+                "C:\\Windows\\System32\\svchost.exe",
+                "C:\\Windows\\System32\\conhost.exe",
+                "C:\\Windows\\System32\\csrss.exe",
+                "C:\\Windows\\System32\\smss.exe",
+                "C:\\Windows\\System32\\wininit.exe",
+                "C:\\Windows\\System32\\SearchIndexer.exe",
+                "C:\\Windows\\System32\\SearchProtocolHost.exe",
+                "C:\\Windows\\System32\\SearchFilterHost.exe",
+                "C:\\Windows\\System32\\robocopy.exe",
+                "C:\\Windows\\System32\\xcopy.exe",
+                "C:\\Windows\\System32\\msiexec.exe",
+                "C:\\Windows\\System32\\VSSVC.exe",
+                "C:\\Windows\\System32\\taskhostw.exe"
+            ],
+            "pathPrefixes": [],
+            "cmdlinePatterns": []
+        },
+        "edrSelf": {
+            "label": "EDR 自身",
+            "processNames": [
+                "powershell",
+                "pwsh",
+                "wscript",
+                "cscript"
+            ],
+            "hardPaths": [],
+            "pathPrefixes": [],
+            "cmdlinePatterns": [
+                "*Guardian.ps1*",
+                "*Monitor.ps1*",
+                "*PopupBlocker.ps1*",
+                "*Cleaner.ps1*",
+                "*Watchdog.ps1*",
+                "*immunity-guard.ps1*",
+                "*net-radar.ps1*",
+                "*Deploy-All.ps1*"
+            ]
+        },
+        "dshHost": {
+            "label": "DSH 宿主环境",
+            "processNames": [],
+            "hardPaths": [],
+            "pathPrefixes": [
+                "C:\\Users\\Administrator\\.workbuddy\\",
+                "C:\\Users\\Administrator\\.dsh\\"
+            ],
+            "cmdlinePatterns": [
+                "*app.asar*",
+                "*workbuddy*",
+                "*DeepSeek Harness*",
+                "*node.exe*"
+            ]
+        },
+        "networkComponents": {
+            "label": "网络组件",
+            "processNames": [],
+            "hardPaths": [
+                "C:\\Program Files\\WireGuard\\wireguard.exe"
+            ],
+            "pathPrefixes": [
+                "C:\\Ops\\server\\scripts\\WinSCP\\",
+                "C:\\Ops\\server\\server_audit\\"
+            ],
+            "cmdlinePatterns": [
+                "*WinSCP*",
+                "*wireguard*"
+            ]
+        },
+        "devTools": {
+            "label": "开发工具",
+            "processNames": [
+                "Code",
+                "devenv",
+                "pycharm64",
+                "idea64",
+                "webstorm64",
+                "rider64",
+                "goland64"
+            ],
+            "hardPaths": [],
+            "pathPrefixes": [],
+            "cmdlinePatterns": [
+                "*Code.exe*",
+                "*VSCode*",
+                "*PyCharm*",
+                "*IntelliJ*"
+            ]
+        },
+        "inputMethodBrowser": {
+            "label": "输入法/浏览器",
+            "processNames": [
+                "SogouCloud",
+                "SGTool",
+                "sogoucloud",
+                "chrome",
+                "msedge",
+                "firefox"
+            ],
+            "hardPaths": [],
+            "pathPrefixes": [],
+            "cmdlinePatterns": [
+                "*sogoupinyin*",
+                "*chrome.exe*",
+                "*msedge.exe*",
+                "*firefox.exe*"
+            ]
+        },
+        "trustedProxy": {
+            "label": "可信代理执行（签名软件自身组件）",
+            "description": "签名软件用系统白名单程序（regsvr32/rundll32）加载/卸载自身本地 DLL 时，不算代理执行攻击。",
+            "processNames": [
+                "ksomisc"
+            ],
+            "parentPathPatterns": [
+                "\\\\Kingsoft\\\\WPS Office\\\\"
+            ],
+            "cmdlinePatterns": [
+                "qingnse64\\.dll",
+                "qingdriveshellext"
+            ]
+        }
+    },
+    "forbiddenTargets": [
+        "System",
+        "Idle",
+        "smss",
+        "csrss",
+        "wininit",
+        "winlogon",
+        "lsass",
+        "services"
+    ],
+    "cmdlinePatterns": [
+        "-File\\s+\"?C:\\\\Ops\\\\"
+    ]
 }

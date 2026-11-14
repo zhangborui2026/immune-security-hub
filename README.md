@@ -12,11 +12,21 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-619%20passed-brightgreen" alt="619 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-703%20passed-brightgreen" alt="619 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
 <p align="center"><strong>当前 v1.4.7</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+
+## 实战数据（2026-11，真实日志）
+
+> **单月诱捕 22 万次公网攻击；本机完成 6 次高危处置演练。** 数据来自真实蜜罐与 Sysmon 日志，口径如实：服务器月报覆盖 13/30 天；6 次为自建演练样本，不是真实木马；R-360 误报已修复。
+
+- **服务器蜜罐**：220,222 次攻击（99.6% 打在 SSH 伪装端口 2222），单日峰值 38,389，Top1 攻击源 `139.162.171.111` 单月 37,693 次；
+- **本机处置**：6 次高危处置全链路演练（挂起 → 弹窗询问 → 隔离 → 提取 SHA256 → AI-CAP 回执），能力真实可用；
+- **降噪**：R-360 的 225 条告警经取证为误报（华硕签名 `IOMap64.sys` + 360 卸载残留 `ScanCache`），已改为"仅变化才告警"；R14 的 WPS `regsvr32` 已确认正常并加入 `trustedProxy` 白名单；
+- **情报联动**：服务器月报 Top10 攻击源已同步 Windows 防火墙入站/出站阻断（"云端挨打，本地拉黑"，可一键回滚）；
+- **报告**：`docs/ppt/Aegis-月度安全态势感知报告-2026-11.pptx`。
 
 ---
 

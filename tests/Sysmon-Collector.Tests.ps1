@@ -139,6 +139,11 @@ Describe 'Sysmon 规则引擎：命中检测' {
         ((Get-RuleIds $ev $noImmune) -contains 'R14') | Should Be $true
     }
 
+    It 'R14：WPS 反注册自身壳扩展（qingnse64.dll）不应命中' {
+        $ev = New-Ev -Image 'C:\Windows\SysWOW64\regsvr32.exe' -Cmd 'regsvr32 /s /u /n /i:qingdriveshellext*extraParams:abc "C:\Users\x\AppData\Local\Kingsoft\WPS Office\qingnse64.dll"'
+        ((Get-RuleIds $ev $noImmune) -contains 'R14') | Should Be $false
+    }
+
     It 'R15：隐藏属性/时间戳伪装应命中' {
         $ev = New-Ev -Image 'C:\Windows\System32\cmd.exe' -Cmd 'attrib +h +s c:\x'
         ((Get-RuleIds $ev $noImmune) -contains 'R15') | Should Be $true

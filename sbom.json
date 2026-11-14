@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "2426cb4a9af71f7bbb2baad30ca66459ee5bc161",
-    "generated_at":  "2026-11-14T20:36:31+08:00",
+    "commit":  "3b816be5e79c9ae172b924f98b551c23648c5d90",
+    "generated_at":  "2026-11-14T21:05:04+08:00",
     "algorithm":  "SHA256",
-    "file_count":  327,
+    "file_count":  328,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  30931,
-                      "sha256":  "0C8F419AC8434870E0494C4B72413D2665CD63207B7D0D0A46449B330AB0F7E7"
+                      "size":  31555,
+                      "sha256":  "2D3FDB1D1C2F513DFDE69187219944028221B870C113E1DCC30071CCA8E168A9"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  21436,
-                      "sha256":  "6DCE5AD561C4A744DAB209AD64017A18FB8A564F25FB7A61D77B6DF65F6551D1"
+                      "size":  22512,
+                      "sha256":  "B8040663EE510451BABD4EA02644AE4CD00C5EB07009F593D33CAC63A2B45E75"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -404,8 +404,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  39047,
-                      "sha256":  "5E68FF3B02F910EABF95336C02072757DC863250855E67D08AA87587940BE3B4"
+                      "size":  39389,
+                      "sha256":  "AF5050751F7B28F31FE3E3909C7871F61A3AE13AFAC28D3ED9DEA7524F71E5E7"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -459,8 +459,8 @@
                   },
                   {
                       "path":  "computer/immune-tolerance.json",
-                      "size":  12420,
-                      "sha256":  "39B2A015588414FF2E4AA82AF6AE0EF08ED15FC0B49FBC1D843BDF292D57C225"
+                      "size":  5517,
+                      "sha256":  "CB2FCD69483B33F1A78B801B38A94213FEE1B1025F9370FD8451FD4D30F3CCF8"
                   },
                   {
                       "path":  "core/__init__.py",
@@ -1018,6 +1018,11 @@
                       "sha256":  "42210653C59F2EF0493A279F4FA3B08EBB96561945E2044BF339DF1E02F35529"
                   },
                   {
+                      "path":  "docs/事件分析-2026-11-14-R14与R360.md",
+                      "size":  35683,
+                      "sha256":  "7CE4D4C6FD99C28AF125D21D9280FFB5E5FFB0AD41D6ABA454F4AB69F57A8A69"
+                  },
+                  {
                       "path":  "docs/交接文档-平台验证.html",
                       "size":  12120,
                       "sha256":  "B28111B278E2A428B741AB2837318CE0A5460C84C2552DE391D6B14D0F03C447"
@@ -1429,8 +1434,8 @@
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
-                      "size":  10568,
-                      "sha256":  "81FCE9D2D1282E1D573B074A0B939F5918612E6EFC5F3080D095784ECB11B3FB"
+                      "size":  10911,
+                      "sha256":  "1459939BF7452425C4ECF959BE5235BA8C2D17B542D362464EDE0F63FF83372D"
                   },
                   {
                       "path":  "tests/Unit.Tests.ps1",

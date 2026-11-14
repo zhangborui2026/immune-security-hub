@@ -325,7 +325,10 @@ $script:Rules = @(
             param($e)
             $c = [string]$e.CmdScan
             if (-not $c) { return $false }
-            return [bool]($c -match '(?i)(regsvr32.*(/i:|scrobj\.dll)|rundll32.*(javascript:|http)|mshta\s+(http|vbscript:|javascript:)|cscript.*//e:jscript|wmic\s+process\s+call\s+create)')
+                        # WPS Office 反注册自身壳扩展（qingnse64.dll / qingdriveshellext）——签名软件本地 DLL；
+            # 2026-11 全量 41 条 R14 均属此类，避免每月刷榜（见 docs/事件分析-2026-11-14-R14与R360.md）
+            if ($c -match '(?i)regsvr32.*(qingnse64\.dll|qingdriveshellext)') { return $false }
+return [bool]($c -match '(?i)(regsvr32.*(/i:|scrobj\.dll)|rundll32.*(javascript:|http)|mshta\s+(http|vbscript:|javascript:)|cscript.*//e:jscript|wmic\s+process\s+call\s+create)')
         }
         detail = { param($e) '命令行利用系统白名单程序代理执行（绕过应用控制）' }
     },
