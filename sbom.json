@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "361c2b6fec0045db84a65cce951da16634fed10c",
-    "generated_at":  "2026-11-14T21:28:55+08:00",
+    "commit":  "96bd87fc04c189599658a34aff676cfcacde81c3",
+    "generated_at":  "2026-11-14T21:33:40+08:00",
     "algorithm":  "SHA256",
     "file_count":  342,
     "excluded":  [
@@ -539,8 +539,8 @@
                   },
                   {
                       "path":  "docs/CIV-测试样本说明.md",
-                      "size":  15554,
-                      "sha256":  "4F074408648B0E7334289F4F2AF254538ED819A5C013806D998FD1CD98CBD293"
+                      "size":  16625,
+                      "sha256":  "6E7944CCFE39248E5D7219AD74BD71FD2A511AEAC0C8E4A735DD953781D294D6"
                   },
                   {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
@@ -1424,8 +1424,8 @@
                   },
                   {
                       "path":  "tests/CIV-Simulator.Tests.ps1",
-                      "size":  12232,
-                      "sha256":  "FAF9ACF19F0DFA63F83386DA34008DE9A3014A5F5977656407DA2478BD98101F"
+                      "size":  12414,
+                      "sha256":  "38D85CEDE77A7A118DFD2E058B2281F131096CCA9EA837D7D36D23D4B66555AC"
                   },
                   {
                       "path":  "tests/CIV.Tests.ps1",
@@ -1484,8 +1484,8 @@
                   },
                   {
                       "path":  "tests/civ/CIV-Simulator.ps1",
-                      "size":  28240,
-                      "sha256":  "F63314FC4CFE2AA3CE69D52EE48D192766AD3B1458F64F4458A58537E21D0BE3"
+                      "size":  28597,
+                      "sha256":  "D2E42D8F437C7C861FE3F02A1698EF9499707E77F59047F2099B1BE77C19F9F0"
                   },
                   {
                       "path":  "tests/civ/New-CIVConfig.ps1",
