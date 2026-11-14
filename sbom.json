@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "71d373107748f67c36fa73edee5248d5258ca96e",
-    "generated_at":  "2026-11-14T22:51:50+08:00",
+    "commit":  "a849a74484ea5ceb0197da84c6cd73f34f001846",
+    "generated_at":  "2026-11-14T23:04:18+08:00",
     "algorithm":  "SHA256",
-    "file_count":  354,
+    "file_count":  356,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -533,6 +533,11 @@
                       "sha256":  "F3E6A3E771864F8AB7472B92CA532F4E9573E1E5BF995391DA6AF55D217C61B5"
                   },
                   {
+                      "path":  "docs/BIOS-VT-x-开启指南.md",
+                      "size":  4038,
+                      "sha256":  "A82074723A78BCF0D83EBE86E9A41038554ECE0D7834CCAA58A12946DDCCC6A8"
+                  },
+                  {
                       "path":  "docs/CIV-免疫缺陷病毒-诊断与根除.md",
                       "size":  15799,
                       "sha256":  "DA5F3177DD30E4DB561E070F8A624CD594F010520B2570C4111ACFF333A16C2D"
@@ -938,6 +943,11 @@
                       "sha256":  "E8DC049E5E054751C3594EEC6C289ADF6ECA11C78EBFA47DE0FFF1E65F6E9AEC"
                   },
                   {
+                      "path":  "docs/ppt/Aegis-Immune-项目介绍-更新.py",
+                      "size":  38814,
+                      "sha256":  "FB870EDFDC1DD731EEC61399AC8AED883E60011733243A4C8889D42E1274DCE1"
+                  },
+                  {
                       "path":  "docs/ppt/build_deck.py",
                       "size":  33596,
                       "sha256":  "490B524B251B55D98FB21A3EF6E937B2D9A82F68A886B8A12B3D97D862503E96"
@@ -1144,8 +1154,8 @@
                   },
                   {
                       "path":  "docs/项目介绍-通用版.md",
-                      "size":  6900,
-                      "sha256":  "5AC344ECBAA502FC92C32F9E7193692E215FDEA1DE8860C797880CD85AB8F0B8"
+                      "size":  19751,
+                      "sha256":  "EDCFD3259321D8B0E78091B2897F9C099D46DDD3FEE67F244B0A6C8E1F619509"
                   },
                   {
                       "path":  "docs/项目详解.md",
@@ -1484,8 +1494,8 @@
                   },
                   {
                       "path":  "tests/Run-Tests.ps1",
-                      "size":  2055,
-                      "sha256":  "2FB16CD20CB6EC44D7EF303E4913904F5481FBC6AA61098196A72EDB8FDFFD62"
+                      "size":  2064,
+                      "sha256":  "89874563EC4BAB2848557E5F527E311181F60CF5335D1D8469C12CDECC4B951C"
                   },
                   {
                       "path":  "tests/SelfHardening.Tests.ps1",

@@ -16,7 +16,7 @@ param([switch]$Detailed)
 
 $ErrorActionPreference = 'Continue'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
-$tests = @(Get-ChildItem $here -Filter '*.Tests.ps1' | ForEach-Object { $_.FullName })
+$tests = @(Get-ChildItem $here -Filter '*.Tests.ps1' -Recurse | ForEach-Object { $_.FullName })
 
 if (-not $tests -or $tests.Count -eq 0) { throw '未找到任何 *.Tests.ps1 测试文件' }
 if (-not (Get-Module -ListAvailable Pester)) {
