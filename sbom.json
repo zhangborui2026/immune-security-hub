@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.6",
-    "commit":  "8b1c0cab92ee3a46da5fa9aef33f9f9820be6c4e",
-    "generated_at":  "2026-11-14T20:23:40+08:00",
+    "version":  "v1.4.7",
+    "commit":  "8cda2b040b549bd541d9d19a1988c97d5445fa33",
+    "generated_at":  "2026-11-14T20:23:54+08:00",
     "algorithm":  "SHA256",
-    "file_count":  324,
+    "file_count":  327,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  30832,
-                      "sha256":  "E39C30D8F72CD405307891B29DF77B79A7EAB65764B89E89526B50C411967FFD"
+                      "size":  30841,
+                      "sha256":  "3674470980124C5DEAC08555CD3F95E156F715417ABD68532FA95E1C2EE9B123"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  21436,
-                      "sha256":  "006D11501B2112C5E8AE7C74CC151E3D43282972EA64032D756D74E69C290CE5"
+                      "sha256":  "6DCE5AD561C4A744DAB209AD64017A18FB8A564F25FB7A61D77B6DF65F6551D1"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -536,6 +536,11 @@
                       "path":  "docs/RELEASE-NOTES-v1.4.6.md",
                       "size":  19963,
                       "sha256":  "CC6AB04D6FFC1303D589AC8E47A523A2C4B29EFD37BB62C2F749BEAFC29D4454"
+                  },
+                  {
+                      "path":  "docs/RELEASE-NOTES-v1.4.7.md",
+                      "size":  4200,
+                      "sha256":  "4E9ABDD5D0DE021F4909C371E3A331F6EE2284B68A35C28545F5AD50CEADF3B0"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -1488,6 +1493,11 @@
                       "sha256":  "1A921F600453D90D7FE71E373CA0DBE67073B8ADCE876B4BB15C3E7204B3B071"
                   },
                   {
+                      "path":  "tests/test_feishu_monthly.py",
+                      "size":  17567,
+                      "sha256":  "1DF372A8A77D2C36E9ECE1070D7667712DE78F031A54671DD43AC96E74062887"
+                  },
+                  {
                       "path":  "tests/test_linux_retention.py",
                       "size":  13608,
                       "sha256":  "3AA8B88BF79DA8004E5E39282F6C2E056B32AA1D9EAC527298500AA4A10F5F9A"
@@ -1541,6 +1551,11 @@
                       "path":  "tools/New-Sbom.ps1",
                       "size":  7536,
                       "sha256":  "B1F33008F9F574B70D06488222DADB72D0409960B31FBDDC89E2452C48273AF3"
+                  },
+                  {
+                      "path":  "tools/Push-FeishuMonthly.py",
+                      "size":  24904,
+                      "sha256":  "1BD471C0B9B9A040498006392DBD23B7CB477ABDE0763FCB59154E2233F9E490"
                   },
                   {
                       "path":  "tools/Release.ps1",

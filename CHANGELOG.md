@@ -2,7 +2,7 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v1.4.7] - 2026-11-14
 
 ### 工具
 - **一键发布 `tools\Release.ps1`**：版本对齐 → 提交 → tag → CI → 打包 → 生成 Gitee Release 正文与 SHA；安全闸（脏树/tag 已存在/版本递增/发布说明）。
