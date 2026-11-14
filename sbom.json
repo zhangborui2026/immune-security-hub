@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.6",
-    "commit":  "db712fe73167dec8dcfe822ea82db69a57fda4f4",
-    "generated_at":  "2026-11-14T14:43:58+08:00",
+    "commit":  "e96c2ad6d67794796eff2e1bf1325cb36fcd9a53",
+    "generated_at":  "2026-11-14T20:04:19+08:00",
     "algorithm":  "SHA256",
-    "file_count":  287,
+    "file_count":  303,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "B32263E065085D0BA928DC94D599AED0CA8BB69CB44476ED0F7B0427947A4CA5"
+                      "sha256":  "53B2BEF2C87699394421E828ABD1CD6FC1215F2042FABEED8D16CF23569436D1"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  28149,
-                      "sha256":  "DAA93841D0F3701CC070F4E98519D78B85BB8DA91DFD3EDE4C88ED2D69FD94C7"
+                      "size":  29035,
+                      "sha256":  "F469F80541630C6AD9C4CDA1BB39CFCB602FD70C35E85C6534E3AA42419D844C"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  21436,
-                      "sha256":  "D6E2E1A8EEF706E1EBA6C20EC5D835678D4595F567AD0AFB3DBBD01DBC50ED94"
+                      "sha256":  "1ED376BCAE672797215619E9E0120B6A3E18D88CB602A97E76B681EEB53866E2"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -414,8 +414,8 @@
                   },
                   {
                       "path":  "computer/Test-SelfHardening.ps1",
-                      "size":  9911,
-                      "sha256":  "89658E3B399F631E8F241583D80B4C865B36AA07B151E194B9502A520EDB70B6"
+                      "size":  10556,
+                      "sha256":  "DC2F134968221D48AFC65ACD6D6DF1E86EB55E07EE2E6F6E33D988F335311F5C"
                   },
                   {
                       "path":  "computer/Uninstall-Aegis.ps1",
@@ -1048,6 +1048,11 @@
                       "sha256":  "AEE9E67F66DE68169C0EAF207697D601A23412DB681009532DC5CEBCAFE6B081"
                   },
                   {
+                      "path":  "docs/攻击日报-本机与服务器.md",
+                      "size":  4301,
+                      "sha256":  "22E51291760B064FC55F6DCCA24D62D4A5622128DB80F273F4FB95B98B7E3087"
+                  },
+                  {
                       "path":  "docs/第三方反馈-2026-11-07-处置.md",
                       "size":  4229,
                       "sha256":  "B6E6800825336D7928C91656090A36D00B3EBA83C8C2029A15E52435B2CDD42B"
@@ -1179,8 +1184,8 @@
                   },
                   {
                       "path":  "server/scripts/sync_daily.ps1",
-                      "size":  5512,
-                      "sha256":  "48E0B9A430975944610BC17EBBDE2977506D752ED31A6533368EB65BCB9B562F"
+                      "size":  7255,
+                      "sha256":  "0779AFB1638BF47AEC9DE627E29D307CD38CE3C352B6E9610E391BF9C10882AC"
                   },
                   {
                       "path":  "server/server_audit/README.md",
@@ -1231,6 +1236,76 @@
                       "path":  "server/server_audit/scripts/weekly_audit.py",
                       "size":  21108,
                       "sha256":  "1AAB13CDC9F35FE5125C06424404202BF6B6AE433374B147911EDA4EC33540F5"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-07/2026-11-07.json",
+                      "size":  2067,
+                      "sha256":  "CD14891A18E46CB33BFA082E6A88335C075967E735FE1386028EFB36B05C97C0"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-07/2026-11-07.md",
+                      "size":  1375,
+                      "sha256":  "C31CC7AE3A43D360CFA5EACA8ED7FC676E396E3286F24F33681C23C68E8D9513"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-08/2026-11-08.json",
+                      "size":  2073,
+                      "sha256":  "AE05D88E3A7E7D0DB54AD25D5A4682A7E97C31F89EA7AB05145F9C39EBFEBB58"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-08/2026-11-08.md",
+                      "size":  1381,
+                      "sha256":  "F525CA8F5C856D12EF7DCB1DBEDDAF716F145AD70DE935F598CCB62CDC977372"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-09/2026-11-09.json",
+                      "size":  2062,
+                      "sha256":  "68DCCB9181C1E0CF9D62EBB50C8697BA5A376B1CF68D8F2E38FD3FBCBFC886C2"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-09/2026-11-09.md",
+                      "size":  1370,
+                      "sha256":  "F1F8E29DA60F9DFFABE6218E16766DC874C787CB3B66B4BE1008B80A8CDC07B2"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-10/2026-11-10.json",
+                      "size":  1914,
+                      "sha256":  "58805CA9B43C0D9FA9D93822907C713299DBF23CDB7EE731CB780DE3BDFE36AF"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-10/2026-11-10.md",
+                      "size":  1306,
+                      "sha256":  "25268F174C1A61109195803BB462480830792E10886A07167F8DF78F815878F3"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-11/2026-11-11.json",
+                      "size":  2065,
+                      "sha256":  "64C526EC614AF5533F4423419A179A02F5E674D3B393A19D824EBBEA6EA939A8"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-11/2026-11-11.md",
+                      "size":  1373,
+                      "sha256":  "F5B28DC6FDEE65BCABCE167E1B2238A336DEEE4247DB18317046FDFB377D5E83"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-12/2026-11-12.json",
+                      "size":  2176,
+                      "sha256":  "2F93E66AC50764D0AF34E854B27132219D233FEEBBCC52340732656B2856E022"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-12/2026-11-12.md",
+                      "size":  1400,
+                      "sha256":  "8512AA7BD34F7BB89F23B686594F8474940E95C0D937FC502260129F7630833D"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-13/2026-11-13.json",
+                      "size":  2068,
+                      "sha256":  "307891C5A1F188F007313D20713FC2F8A4B9194F1C98909576BC32302063D850"
+                  },
+                  {
+                      "path":  "server/攻击日报/2026-11-13/2026-11-13.md",
+                      "size":  1376,
+                      "sha256":  "93934BD78BB32F4034E8B931D57422F72A5471B7B96DABAA1FC3E21D453ABB2D"
                   },
                   {
                       "path":  "server/攻击日报/攻击日报汇总.json",
@@ -1346,6 +1421,11 @@
                       "path":  "tests/test_core.py",
                       "size":  21706,
                       "sha256":  "3F3D087C89F2C902ADEE0A05BA834FE544129577E39046391371DF3961D992E5"
+                  },
+                  {
+                      "path":  "tests/test_daily_report.py",
+                      "size":  6424,
+                      "sha256":  "1A921F600453D90D7FE71E373CA0DBE67073B8ADCE876B4BB15C3E7204B3B071"
                   },
                   {
                       "path":  "tests/test_linux_retention.py",

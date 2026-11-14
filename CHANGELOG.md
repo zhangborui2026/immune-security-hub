@@ -16,6 +16,14 @@
   auditd CPU 均值 0.51%、RSS 峰值 2,316 kB；日志 3,917 MiB、轮转 490 次；结束 auditd active、key 规则残留 0。
 
 ### 工具
+- **攻击月报 `tools\AttackMonthlyReport.py`**：整月聚合服务器蜜罐（真实键名 total_events/unique_ips/top_ips/by_port/by_logtype）
+  与本机日志，一次生成 4 份（docx + pdf + local.json + server.json）；计划任务 `AegisMonthlyReport` 每月 1 日 09:00。
+- **修复服务器日报解析**：旧解析读取 event_total/ports 等错误键名导致全 None；现按真实键名解析，缺失字段打印
+  `[ERROR] 服务器蜜罐数据解析失败` 并在日报标注"服务器数据异常"，不再静默。
+- **修复拉取链路**：`sync_daily.ps1` 在 WinSCP 缺失时回退 scp（缺失日期容忍），本机已可拉取最新日报。
+- **BitLocker 检测降级为 WARNING**：无法判断/未启用时不再让整体 Audit 变 FAIL（输出 [WARN]，verdict 仍 PASS）。
+- **电脑日报 PDF**：`DailyReport.py --pdf` 生成独立 PDF。
+
 - **电脑攻击日报 `tools\DailyReport.py`**：本机 24h 告警/自动查杀/自身加固/白名单变更 + 服务器蜜罐摘要，
   输出 `C:\Logs\reports\daily-YYYYMMDD.md|json`；计划任务 `AegisDailyReport` 每天 08:00 自动生成（本地、不联网）。
   新增 5 项测试（合计 666）。

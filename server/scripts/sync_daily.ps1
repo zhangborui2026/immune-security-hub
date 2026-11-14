@@ -23,9 +23,10 @@ function Write-Log([string]$msg) {
     Write-Host $line
 }
 
+$useScp = $false
 if (-not (Test-Path -LiteralPath $WinSCPcom)) {
-    Write-Log "ERROR WinSCP.com not found: $WinSCPcom"
-    exit 2
+    Write-Log "WARN WinSCP.com not found: $WinSCPcom -> fallback to scp（本机 OpenSSH）"
+    $useScp = $true
 }
 if (-not (Test-Path -LiteralPath $KeyFile)) {
     Write-Log "ERROR private key not found: $KeyFile"
@@ -41,6 +42,45 @@ $dates = @()
 for ($d = $windowStart; $d -le $today; $d = $d.AddDays(1)) { $dates += $d }
 
 Write-Log ("attempt start; host={0}; dates={1}..{2} ({3} day(s))" -f $SshHost, $windowStart.ToString('yyyy-MM-dd'), $today.ToString('yyyy-MM-dd'), $dates.Count)
+
+# ---- scp fallback（WinSCP 缺失时）----
+if ($useScp) {
+    $scpExe = 'C:\Windows\System32\OpenSSH\scp.exe'
+    if (-not (Test-Path -LiteralPath $scpExe)) {
+        $cmd = Get-Command scp.exe -ErrorAction SilentlyContinue
+        if ($cmd) { $scpExe = $cmd.Source } else { Write-Log 'ERROR scp.exe not found'; exit 2 }
+    }
+    $okCount = 0; $failCount = 0
+    foreach ($d in $dates) {
+        $ds = $d.ToString('yyyy-MM-dd')
+        $localDir = Join-Path $BaseDir $ds
+        New-Item -ItemType Directory -Force -Path $localDir | Out-Null
+        foreach ($ext in @('md', 'json', 'docx')) {
+            $remote = ('{0}@{1}:{2}/{3}.{4}' -f $SshUser, $SshHost, $RemoteDir, $ds, $ext)
+            $local = Join-Path $localDir ($ds + '.' + $ext)
+            $prevEap = $ErrorActionPreference
+            $ErrorActionPreference = 'Continue'
+            try {
+                $o = & $scpExe -o BatchMode=yes -o ConnectTimeout=8 $remote $local 2>&1
+                $scpCode = $LASTEXITCODE
+            } catch {
+                $o = $_.Exception.Message
+                $scpCode = 1
+            } finally {
+                $ErrorActionPreference = $prevEap
+            }
+            if ($scpCode -eq 0 -and (Test-Path -LiteralPath $local)) {
+                $okCount++
+            } else {
+                $failCount++
+                $msg = (($o | Out-String).Trim())
+                if ($msg -and $msg -notmatch 'No such file|not found|No such') { Write-Log ("WARN scp {0}.{1}: {2}" -f $ds, $ext, $msg) }
+            }
+        }
+    }
+    Write-Log ("scp fallback done: ok={0}, skipped/failed={1}" -f $okCount, $failCount)
+    if ($okCount -gt 0) { exit 0 } else { exit 2 }
+}
 
 # 生成 WinSCP 脚本（UTF-8 BOM，使中文本地路径可被正确识别）
 $scriptPath = Join-Path $env:TEMP ('sync_daily_{0}.txt' -f ([guid]::NewGuid().ToString('N').Substring(0, 8)))

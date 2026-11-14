@@ -40,10 +40,11 @@ if (-not $OutFile) {
 $checks = @()
 
 function Add-Check {
-    param([string]$Id, [string]$Title, [string]$Level, [bool]$Pass, [string]$Detail, [string]$Fix)
+    param([string]$Id, [string]$Title, [string]$Level, [bool]$Pass, [string]$Detail, [string]$Fix, [switch]$Warning)
+    if ($Warning) { $Pass = $true }
     $script:checks += [pscustomobject]@{
         id = $Id; title = $Title; level = $Level
-        pass = $Pass; detail = $Detail; fix = $Fix
+        pass = $Pass; warning = [bool]$Warning; detail = $Detail; fix = $Fix
     }
 }
 
@@ -146,9 +147,16 @@ Add-Check 'ADMIN_ACCOUNTS' '管理员账户数量与锁定策略' 'medium' ($loc
 # ---------- 8) BitLocker ----------
 $bl = Get-BitLockerVolume -MountPoint 'C:' -ErrorAction SilentlyContinue
 $blProt = if ($bl) { [string]$bl.ProtectionStatus } else { 'Unknown' }
-Add-Check 'BITLOCKER' '系统盘 BitLocker 已加密' 'medium' ($blProt -eq 'On') `
-    ('C: ProtectionStatus=' + $blProt) `
-    'Enable-BitLocker -MountPoint C: -EncryptionMethod XtsAes256 -UsedSpaceOnly（需 TPM/恢复密钥，谨慎）'
+$blWarning = $true
+$blDetail = if (-not $bl) {
+    'C: ProtectionStatus=Unknown（无法判断：Get-BitLockerVolume 不可用）→ WARNING，不计入 FAIL'
+} elseif ($blProt -eq 'On') {
+    'C: ProtectionStatus=On'
+} else {
+    ('C: ProtectionStatus=' + $blProt + '（未启用；按用户决定记录为 WARNING，不计入 FAIL）')
+}
+Add-Check 'BITLOCKER' '系统盘 BitLocker 已加密' 'medium' ($blProt -eq 'On') $blDetail `
+    'Enable-BitLocker -MountPoint C: -EncryptionMethod XtsAes256 -UsedSpaceOnly（需 TPM/恢复密钥，谨慎）' -Warning:$blWarning
 
 # ---------- 输出 ----------
 $result = [pscustomobject]@{
@@ -156,20 +164,22 @@ $result = [pscustomobject]@{
     host = $env:COMPUTERNAME
     opsRoot = $OpsRoot
     checks = $checks
-    fail = @($checks | Where-Object { -not $_.pass }).Count
+    fail = @($checks | Where-Object { (-not $_.pass) -and (-not $_.warning) }).Count
     pass = @($checks | Where-Object { $_.pass }).Count
-    verdict = if (@($checks | Where-Object { -not $_.pass }).Count -eq 0) { 'PASS' } else { 'FAIL' }
+    warnings = @($checks | Where-Object { $_.warning }).Count
+    verdict = if (@($checks | Where-Object { (-not $_.pass) -and (-not $_.warning) }).Count -eq 0) { 'PASS' } else { 'FAIL' }
 }
 $json = $result | ConvertTo-Json -Depth 5
 [System.IO.File]::WriteAllText($OutFile, $json, (New-Object System.Text.UTF8Encoding($false)))
 
 if ($Quiet) {
-    Write-Host ('基线自检: ' + $result.verdict + '（通过 ' + $result.pass + ' / 失败 ' + $result.fail + '）→ ' + $OutFile)
+    Write-Host ('基线自检: ' + $result.verdict + '（通过 ' + $result.pass + ' / 失败 ' + $result.fail + ' / 警告 ' + $result.warnings + '）→ ' + $OutFile)
 } else {
     Write-Host '=== 本机安全基线自检 ===' -ForegroundColor Cyan
     foreach ($c in $checks) {
-        $color = if ($c.pass) { 'Green' } else { 'Red' }
-        $mark = if ($c.pass) { 'PASS' } else { 'FAIL' }
+        if ($c.warning) { $color = 'Yellow'; $mark = 'WARN' }
+        elseif ($c.pass) { $color = 'Green'; $mark = 'PASS' }
+        else { $color = 'Red'; $mark = 'FAIL' }
         Write-Host ('  [{0}] {1,-12} {2}' -f $mark, $c.id, $c.title) -ForegroundColor $color
         if (-not $c.pass) {
             Write-Host ('        现状: ' + $c.detail) -ForegroundColor DarkGray
@@ -177,7 +187,7 @@ if ($Quiet) {
         }
     }
     Write-Host ''
-    Write-Host ('结论: ' + $result.verdict + '（通过 {0} / 失败 {1}）  报告: {2}' -f $result.pass, $result.fail, $OutFile) `
+    Write-Host ('结论: ' + $result.verdict + '（通过 {0} / 失败 {1} / 警告 {2}）  报告: {3}' -f $result.pass, $result.fail, $result.warnings, $OutFile) `
         -ForegroundColor $(if ($result.fail -eq 0) { 'Green' } else { 'Red' })
 }
 exit $(if ($result.fail -eq 0) { 0 } else { 1 })
