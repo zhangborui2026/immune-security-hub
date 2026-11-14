@@ -184,7 +184,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `adapters/android/` | ADB 旁路 → 标准事件（Tier 3，未在真机验证） |
 | `adapters/macos/` | OpenBSM → 标准事件（Tier 2 只读，未在真机验证） |
 | `adapters/linux/` | auditd → 标准事件（解析已离线验证，真实采集待 Ubuntu） |
-| `tests/` | 793 项自动化测试（222 Pester + 571 Python） |
+| `tests/` | 838 项自动化测试（249 Pester + 589 Python） |
 | `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP / 自动查杀-游击战模式 |
 | `C:\Logs\` | 运行日志与告警（jsonl） |
 

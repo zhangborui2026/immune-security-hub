@@ -59,18 +59,32 @@ sysmon64.exe -accepteula -i <配置文件.xml>
 
 这是本项目与其他 Sysmon 规则集的**差异点**：
 
-告警产生前，先经过 `immune-tolerance.json` 白名单过滤：
+告警产生前，先经过 `immune-tolerance.json` 白名单过滤。**2026-11-14 起，白名单按"路径 / 命令行"，不按"进程名"整体放行**：
 
-1. **进程名**命中 → 抑制
+1. **进程名**命中 → 抑制（但 `powershell` / `pwsh` 已从进程名白名单移除，见下）
 2. **硬路径 / 路径前缀**命中 → 抑制
 3. **命令行模式**命中 → 抑制
 
+**PowerShell 专用规则（修复 R2 盲区）**：事件进程是 `powershell` / `pwsh` 时，必须同时满足：
+
+- 镜像路径是标准系统路径：`C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`（或 SysWOW64 对应路径）；
+- 命令行命中 `cmdlinePatterns` 中登记的本项目受管脚本模式（`*C:\Ops\computer\*.ps1*` 等）。
+
+**R2 高置信优先**：`-EncodedCommand` / `FromBase64String` / `IEX` / `Invoke-Expression` / `::Load(` 等强特征，
+在脚本宿主（powershell/pwsh/cmd/mshta/wscript/cscript）上即使命中白名单也**不压制**，直接由 R2 告警；
+仅 `-WindowStyle Hidden` 不算强特征（避免 Aegis 自身计划任务噪声）。
+
 ```powershell
-# 告警前先过白名单
-if (Test-ImmuneSuppressed -Event $Event -Immune $Immune) { $Stats.suppressed++; return @() }
+# 告警前先过白名单；R2 强特征先于白名单（仅脚本宿主）
+if ($Immune -and -not $r2Strong -and (Test-ImmuneSuppressed -Event $Event -Immune $Immune)) {
+    $Stats.suppressed++; return @()
+}
 ```
 
-效果：开发者机器上 VS Code、编译器、构建脚本产生的"看起来像攻击"的行为（大量进程派生、写 Temp、连非常规端口）**不会淹没真正的告警**。统计时会单独输出"白名单压制 N 条"。
+效果：开发者机器上 VS Code、编译器、构建脚本产生的"看起来像攻击"的行为（大量进程派生、写 Temp、连非常规端口）**不会淹没真正的告警**；Aegis 自身的 `-File C:\Ops\...` 计划任务也不会刷屏，但编码/隐藏窗口的 powershell 会正常告警。统计时会单独输出"白名单压制 N 条"。
+
+> 详细设计、前后对比与加白指引见 `docs/降噪与误报.md`；对应回归测试见
+> `tests/Sysmon-Collector.Tests.ps1` 的「R2 白名单盲区回归（2026-11-14）」。
 
 ## 输出格式
 

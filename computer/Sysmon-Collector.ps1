@@ -90,32 +90,85 @@ function Get-ImmuneTolerance {
     return $result
 }
 
-function Test-ImmuneSuppressed {
-    <# 判断事件是否落在免疫耐受范围内（已知良好，不告警）。 #>
-    param($Event, $Immune)
-    $img = [string]$Event.Image
-    $cmd = [string]$Event.CommandLine
+# ── PowerShell 白名单：路径 + 命令行，不按进程名整体放行 ────────────────────
+# 背景（2026-11-14）：processNames 里曾包含 powershell/pwsh，导致 Test-ImmuneSuppressed
+# 对所有 powershell 事件直接放行，R2（-EncodedCommand/-w hidden/IEX）完全失明。
+# 现规则：
+#   ① 事件进程为 powershell/pwsh 时，只放行「标准系统 PowerShell 路径 + 已登记受管脚本命令行」；
+#   ② 非标准路径的 powershell.exe 永不按名字放行（防替换/伪装）；
+#   ③ 编码/动态执行类强指示（-EncodedCommand/FromBase64String/IEX/Invoke-Expression/::Load）
+#      不参与白名单，由 R2 优先告警；-WindowStyle Hidden 单独出现时按脚本白名单判断，
+#      避免本项目计划任务（-File C:/Ops/...）产生自我噪声。
+$script:R2Pattern = '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|-w\s+hidden|-windowstyle\s+hidden|::Load\()'
+$script:R2StrongPattern = '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|::Load\()'
 
-    if ($img) {
-        $leaf = [System.IO.Path]::GetFileNameWithoutExtension($img)
-        if ($Immune.processNames -contains $leaf) { return $true }
-        foreach ($p in $Immune.paths) {
-            if ($p -and $img.StartsWith($p, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
-        }
-    }
-    if ($cmd) {
-        foreach ($pat in $Immune.cmdlinePatterns) {
-            if (-not $pat) { continue }
-            # 兼容通配符写法（如 *app.asar*）：WildcardPattern 匹配，避免 -match 把 * 当正则量词报错
-            if ($pat -match '\*') {
-                $wp = New-Object System.Management.Automation.WildcardPattern($pat, [System.Management.Automation.WildcardOptions]::IgnoreCase)
-                if ($wp.IsMatch($cmd)) { return $true }
-            } elseif ($cmd -match $pat) {
-                return $true
-            }
+function Test-CmdlinePatternMatch {
+    <# JSON cmdlinePatterns 支持通配符（*?）与正则：含 * 时按 WildcardPattern，否则按正则。 #>
+    param([string]$CommandLine, $Patterns)
+    if ([string]::IsNullOrWhiteSpace($CommandLine)) { return $false }
+    foreach ($pat in @($Patterns)) {
+        if (-not $pat) { continue }
+        if ($pat -match '\*') {
+            $wp = New-Object System.Management.Automation.WildcardPattern($pat, [System.Management.Automation.WildcardOptions]::IgnoreCase)
+            if ($wp.IsMatch($CommandLine)) { return $true }
+        } elseif ($CommandLine -match $pat) {
+            return $true
         }
     }
     return $false
+}
+
+function Test-StandardPowerShellPath {
+    <# 仅接受 Windows 自带 PowerShell 的标准路径（含 SysWOW64 变体）。 #>
+    param([string]$Image)
+    if ([string]::IsNullOrWhiteSpace($Image)) { return $false }
+    return (($Image -ieq 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe') -or
+            ($Image -ieq 'C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe'))
+}
+
+function Test-R2Signature {
+    <# R2 特征判定。StrongOnly 排除“仅隐藏窗口”，用于白名单优先级判定。 #>
+    param($Event, [switch]$StrongOnly)
+    $c = [string]$Event.CmdScan
+    if (-not $c -and $Event.CommandLine) {
+        $c = [string]$Event.CommandLine
+        if ($c.Length -gt 400) { $c = $c.Substring(0, 400) }
+    }
+    if (-not $c) { return $false }
+    $pattern = if ($StrongOnly) { $script:R2StrongPattern } else { $script:R2Pattern }
+    return [bool]($c -match $pattern)
+}
+
+function Test-ImmuneSuppressed {
+    <# 判断事件是否落在免疫耐受范围内（已知良好，不告警）。
+       注意：powershell/pwsh 不再按进程名整体放行——必须同时满足“标准系统路径 + 受管脚本命令行”。 #>
+    param($Event, $Immune)
+    if (-not $Immune) { return $false }
+
+    $img = [string]$Event.Image
+    $cmd = [string]$Event.CommandLine
+    $leaf = if ($img) { [System.IO.Path]::GetFileNameWithoutExtension($img) } else { '' }
+    $isPowerShell = ($leaf -ieq 'powershell') -or ($leaf -ieq 'pwsh')
+
+    if ($isPowerShell) {
+        # 受信宿主目录（如 DSH 运行时）仍按路径前缀放行，避免宿主自身噪声
+        foreach ($p in @($Immune.paths)) {
+            if ($p -and $img -and $img.StartsWith($p, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+        }
+        # 非标准路径的 powershell/pwsh：不按进程名放行
+        if (-not (Test-StandardPowerShellPath -Image $img)) { return $false }
+        # 标准路径：只放行已登记的受管脚本命令行（本项目 -File C:/Ops/... 等）
+        return (Test-CmdlinePatternMatch -CommandLine $cmd -Patterns $Immune.cmdlinePatterns)
+    }
+
+    # 非 PowerShell 进程：保持原有「进程名 / 路径 / 命令行」白名单语义
+    if ($img) {
+        if ($leaf -and ($Immune.processNames -contains $leaf)) { return $true }
+        foreach ($p in @($Immune.paths)) {
+            if ($p -and $img.StartsWith($p, [System.StringComparison]::OrdinalIgnoreCase)) { return $true }
+        }
+    }
+    return (Test-CmdlinePatternMatch -CommandLine $cmd -Patterns $Immune.cmdlinePatterns)
 }
 
 # ---------------------------------------------------------------- 规则
@@ -184,9 +237,7 @@ $script:Rules = @(
         name = '编码或混淆的命令行'
         test = {
             param($e)
-            $c = [string]$e.CmdScan
-            if (-not $c) { return $false }
-            return [bool]($c -match '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|-w\s+hidden|-windowstyle\s+hidden|::Load\()')
+            return [bool](Test-R2Signature -Event $e)
         }
         detail = { param($e) '命令行包含编码、隐藏窗口或动态执行特征' }
     },
@@ -423,7 +474,20 @@ function Invoke-RuleEngine {
     <# 对一个标准化事件跑全部规则，返回命中列表。 #>
     param($Event, $Immune)
     $hits = @()
-    if ($Immune -and (Test-ImmuneSuppressed -Event $Event -Immune $Immune)) {
+    # 高置信 R2（编码/动态执行）优先：即使进程本身在白名单（含旧版 powershell 进程名白名单），也不得吞掉告警。
+    # 仅“隐藏窗口”不算强指示——本项目计划任务用 -WindowStyle Hidden -File C:/Ops/...，需按脚本白名单放行。
+    $r2Strong = $false
+    if ($Immune) {
+        # 仅对脚本宿主做“R2 优先于白名单”：避免把普通应用命令行里的 -enc 字样误当编码执行。
+        try {
+            $bypassLeaf = [System.IO.Path]::GetFileNameWithoutExtension([string]$Event.Image)
+            $scriptHosts = @('powershell', 'pwsh', 'cmd', 'mshta', 'wscript', 'cscript')
+            if ($bypassLeaf -and ($scriptHosts -contains $bypassLeaf.ToLowerInvariant())) {
+                $r2Strong = [bool](Test-R2Signature -Event $Event -StrongOnly)
+            }
+        } catch { $r2Strong = $false }
+    }
+    if ($Immune -and -not $r2Strong -and (Test-ImmuneSuppressed -Event $Event -Immune $Immune)) {
         $script:Stats.suppressed++
         return @()
     }

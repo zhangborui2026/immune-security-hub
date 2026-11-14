@@ -1,5 +1,5 @@
 ﻿{
-    "version": 1,
+    "version": 2,
     "updated": "2026-11-14",
     "description": "免疫耐受清单（self-tolerance）：系统必须先认得自己人，否则必然过敏/自身免疫。由 Load-Immunity.ps1 读取。",
     "categories": {
@@ -19,8 +19,6 @@
                 "spoolsv",
                 "svchost",
                 "cmd",
-                "powershell",
-                "pwsh",
                 "SearchIndexer",
                 "SearchProtocolHost",
                 "SearchFilterHost",
@@ -60,8 +58,6 @@
         "edrSelf": {
             "label": "EDR 自身",
             "processNames": [
-                "powershell",
-                "pwsh",
                 "wscript",
                 "cscript"
             ],
@@ -159,6 +155,20 @@
             "cmdlinePatterns": [
                 "qingnse64\\.dll",
                 "qingdriveshellext"
+            ]
+        },
+        "aegisManagedScripts": {
+            "label": "本项目受管 PowerShell 脚本（仅标准系统 PowerShell 路径 + 命令行模式放行）",
+            "processNames": [],
+            "hardPaths": [],
+            "pathPrefixes": [],
+            "cmdlinePatterns": [
+                "*C:\\Ops\\computer\\*.ps1*",
+                "*C:\\Ops\\tools\\*.ps1*",
+                "*C:\\Ops\\tests\\*.ps1*",
+                "*C:/Ops/computer/*.ps1*",
+                "*C:/Ops/tools/*.ps1*",
+                "*C:/Ops/tests/*.ps1*"
             ]
         }
     },

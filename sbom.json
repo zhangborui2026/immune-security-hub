@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "02620da142a38bb40e468f9d3efe76bd395f5306",
-    "generated_at":  "2026-11-14T21:36:28+08:00",
+    "commit":  "68c78dc3fb55ae1cf171583080faef9f8f22d663",
+    "generated_at":  "2026-11-14T22:11:12+08:00",
     "algorithm":  "SHA256",
-    "file_count":  342,
+    "file_count":  352,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  2118,
-                      "sha256":  "0E653337880CC3C7CB7C8D247A7EC9DE06121E0780E00693CDA33402D191CDCF"
+                      "size":  2410,
+                      "sha256":  "8E06A824FF90E3EA71FD6CD6E5884620779DEEA2789C369AFCD447F0C182866E"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "E79000484C1FB34DA5A4ADC30D95401EDFD7C0FC7A9EE41C02BA3C702E66B18F"
+                      "sha256":  "D99484A6EAB68563FD4637BE5D0E544EF47FB8513F51D8D12235D872DDB71BE8"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  22512,
-                      "sha256":  "1E7DC5823813E765D5BCD76A769AB666556FF5D36031785885D67783BEE6AF64"
+                      "sha256":  "4C8A9B4CFB1CBCB3A29754FD3848D50407E76DA1BEB2AA2B4A5B449AAFB89851"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -414,8 +414,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  39820,
-                      "sha256":  "6A4ED345630E5A5E1648F9BAE8C53788D07C08E84CFCD16D19BECD3FE935C7DA"
+                      "size":  43785,
+                      "sha256":  "FF89FF2C56B95D209A88125C2A96320BE4C2D8EEE1F366C3D4B5E86591CAA761"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -469,8 +469,8 @@
                   },
                   {
                       "path":  "computer/immune-tolerance.json",
-                      "size":  5517,
-                      "sha256":  "CB2FCD69483B33F1A78B801B38A94213FEE1B1025F9370FD8451FD4D30F3CCF8"
+                      "size":  5968,
+                      "sha256":  "32FF91067226EC32D300B789C8F08B70343808B154E15C21D66FBD796BEAA609"
                   },
                   {
                       "path":  "core/__init__.py",
@@ -543,6 +543,11 @@
                       "sha256":  "6E7944CCFE39248E5D7219AD74BD71FD2A511AEAC0C8E4A735DD953781D294D6"
                   },
                   {
+                      "path":  "docs/CIV-逆转录与基因整合-检测模型.md",
+                      "size":  16968,
+                      "sha256":  "5D2493494BB8C0D5D83CD293E59A20C95D31639D1A390228A2657A8ECB423E17"
+                  },
+                  {
                       "path":  "docs/RELEASE-NOTES-v1.4.0.md",
                       "size":  2631,
                       "sha256":  "7C177C0879A58B60F3E9F9B1B36E939FE99390FE6E2EEFE94490067B5277B4DD"
@@ -579,8 +584,8 @@
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
-                      "size":  10365,
-                      "sha256":  "3D9B0390F14C063FD5B9830458120E110D3E542630FD1A4471F363CC1176BDBA"
+                      "size":  11628,
+                      "sha256":  "DC4FA0B3F64E635F1900C816E404B5E299163C2A28084593C4DA07A0BB30BBB6"
                   },
                   {
                       "path":  "docs/TESTING.md",
@@ -591,6 +596,11 @@
                       "path":  "docs/Threat-Model-APT-红队推演.md",
                       "size":  12687,
                       "sha256":  "D6CC360408EF77687A44C0771179972727017BD47D7516E022319034F7C79DD2"
+                  },
+                  {
+                      "path":  "docs/VM-验证手册.md",
+                      "size":  17266,
+                      "sha256":  "5216D10903592DDA16465AE4D9FF42E128A9E0F0FDDE5F05852E1D5723A49C91"
                   },
                   {
                       "path":  "docs/benchmark.md",
@@ -1069,8 +1079,8 @@
                   },
                   {
                       "path":  "docs/开发者环境适配.md",
-                      "size":  5274,
-                      "sha256":  "1B2F7E6B125F946DA14F30C6AC71E03E8169EA3ACE52BB6E780B7D28172C49BB"
+                      "size":  5456,
+                      "sha256":  "210E15624992959D86E1B5D763BEA7B8227ED11554C8E89C170CCFD1E615D2AC"
                   },
                   {
                       "path":  "docs/开源项目拆解-20个项目.md",
@@ -1474,13 +1484,28 @@
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
-                      "size":  10911,
-                      "sha256":  "1459939BF7452425C4ECF959BE5235BA8C2D17B542D362464EDE0F63FF83372D"
+                      "size":  16215,
+                      "sha256":  "7499D557FCCF9DEB47D84B1FBD3EDEC6C2396F6D0383778A668EC57C16DEB303"
                   },
                   {
                       "path":  "tests/Unit.Tests.ps1",
                       "size":  13532,
                       "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
+                  },
+                  {
+                      "path":  "tests/civ-retro/CIV-Retro-Simulator.ps1",
+                      "size":  37912,
+                      "sha256":  "32961C24D315D02B2A4DB948973ACC7D0BC6B887E0090953D6D09C644B4FD566"
+                  },
+                  {
+                      "path":  "tests/civ-retro/CIV-Retro.Tests.ps1",
+                      "size":  16826,
+                      "sha256":  "0EA490202764EFAD6A4519F07A6CFBC819D87049EEC8957B06CD7FFEF33EA611"
+                  },
+                  {
+                      "path":  "tests/civ-retro/New-RetroConfig.ps1",
+                      "size":  13139,
+                      "sha256":  "C638F586B381B6159074AA65A838D67CCF1613B45A3706BF598107A7120199D5"
                   },
                   {
                       "path":  "tests/civ/CIV-Simulator.ps1",
@@ -1538,6 +1563,11 @@
                       "sha256":  "1E1053DEF4415A7AE9BAA7B1A824C5FE12BA3EF4C7B136BD1514AE14842CF6BD"
                   },
                   {
+                      "path":  "tests/test_console_civ.py",
+                      "size":  14903,
+                      "sha256":  "0C9C2B56CACA1C665E20A08B3940D7B019EB7F0C050EDA3FE0B00F043EA363F2"
+                  },
+                  {
                       "path":  "tests/test_console_http.py",
                       "size":  5933,
                       "sha256":  "EA7D14E5CA41C3049604EA70BFBBFAF1203C96FD8F2BD3A3502F930A010A8190"
@@ -1574,8 +1604,8 @@
                   },
                   {
                       "path":  "tools/AttackMonthlyReport.py",
-                      "size":  24261,
-                      "sha256":  "9A28E77719981245D08B1C1AD9A199E175B0C1602D991B5348326FFAB1CB8D1F"
+                      "size":  24255,
+                      "sha256":  "3CF6F34AC8F34A35A97B4E98A330E70A3FE3E98E6129EAA5A80F8F4B9788C79E"
                   },
                   {
                       "path":  "tools/Build-Monthly-PPT.py",
@@ -1623,6 +1653,11 @@
                       "sha256":  "E166E8375E6EC84CA6CC02E56DD8680ADA4B38F681CF84E28F612015C0420BD4"
                   },
                   {
+                      "path":  "tools/Refresh-MonthlyReport.ps1",
+                      "size":  2765,
+                      "sha256":  "5159259C325985F68018E1A748DE014C0D72B6D49F66D627581A358091C2601B"
+                  },
+                  {
                       "path":  "tools/Release.ps1",
                       "size":  11346,
                       "sha256":  "BB9C323CB721F522AA30285297517F27DC44CDF583C13BC1A2910263535C149B"
@@ -1646,6 +1681,21 @@
                       "path":  "tools/Update-ThreatIntel.ps1",
                       "size":  7332,
                       "sha256":  "2E86F1632322B974540213B1E6239C8B23D7B8784C820E19E9D9AAD5F1C0AA12"
+                  },
+                  {
+                      "path":  "tools/VM-Validation/Check-VMReadiness.ps1",
+                      "size":  20556,
+                      "sha256":  "10541E6AE7C7707EAD27C257E3ACACC7CF1FD9A27DB2131CFC3E27AC218DFADF"
+                  },
+                  {
+                      "path":  "tools/VM-Validation/Invoke-ARTValidation.ps1",
+                      "size":  26815,
+                      "sha256":  "ABA47F2B9454E71E38457D27683A92C65204CD1474E475AE6868AB59D4AF1CA3"
+                  },
+                  {
+                      "path":  "tools/VM-Validation/Invoke-EICARCheck.ps1",
+                      "size":  17529,
+                      "sha256":  "23A322FED97F7C899ACBAE433457FA0597732788CFBEC9E434BDA9191643D036"
                   },
                   {
                       "path":  "tools/Verify-Android.ps1",
@@ -1714,8 +1764,8 @@
                   },
                   {
                       "path":  "web/README.md",
-                      "size":  5840,
-                      "sha256":  "D2B6EFA14DC6B84BB68C6C325E51DC708698C236FF5D1FD074594A5096D44B9E"
+                      "size":  7056,
+                      "sha256":  "3111E05029EDC20068F759C659B9CE58B9C18E6AFFF5129DAE6F91ED3C045511"
                   },
                   {
                       "path":  "web/assets/aegis-icon.svg",
@@ -1729,8 +1779,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  41466,
-                      "sha256":  "6E8D28A4A3FDBF82F43CEEF86BA5429B5D70B7F3860E563E380C81410D25B91C"
+                      "size":  60252,
+                      "sha256":  "19DA2585E4CEC9B2C37F4E80576AC9072FC2044DD8C9D71C6F9DD63B2C9A1B2D"
                   },
                   {
                       "path":  "web/启动控制台.bat",
