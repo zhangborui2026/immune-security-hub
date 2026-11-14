@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-14",
+  "generated_at_utc": "2026-11-14T17:05:19Z",
+  "total_events": 27850,
+  "unique_ips": 217,
+  "first_event": "2026-11-14 00:00:04.307592",
+  "last_event": "2026-11-14 23:59:55.460836",
+  "top_ips": [
+    {
+      "ip": "172.104.233.135",
+      "count": 11996
+    },
+    {
+      "ip": "77.239.124.161",
+      "count": 7916
+    },
+    {
+      "ip": "77.239.124.105",
+      "count": 3871
+    },
+    {
+      "ip": "5.231.242.226",
+      "count": 2446
+    },
+    {
+      "ip": "39.173.159.35",
+      "count": 67
+    },
+    {
+      "ip": "182.44.26.211",
+      "count": 60
+    },
+    {
+      "ip": "115.190.211.57",
+      "count": 60
+    },
+    {
+      "ip": "58.33.97.119",
+      "count": 60
+    },
+    {
+      "ip": "124.193.81.23",
+      "count": 60
+    },
+    {
+      "ip": "118.145.107.219",
+      "count": 60
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 27703
+    },
+    "3306": {
+      "service": "mysql",
+      "count": 126
+    },
+    "8081": {
+      "service": "http",
+      "count": 21
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 10065
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 8822
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 8816
+    },
+    "8001": {
+      "label": "MySQL 登录尝试",
+      "count": 126
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 21
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 2724
+    },
+    {
+      "username": "user",
+      "count": 580
+    },
+    {
+      "username": "ubuntu",
+      "count": 564
+    },
+    {
+      "username": "admin",
+      "count": 364
+    },
+    {
+      "username": "deploy",
+      "count": 336
+    },
+    {
+      "username": "postgres",
+      "count": 326
+    },
+    {
+      "username": "test",
+      "count": 321
+    },
+    {
+      "username": "dell",
+      "count": 72
+    },
+    {
+      "username": "lenovo",
+      "count": 68
+    },
+    {
+      "username": "oracle",
+      "count": 38
+    }
+  ]
+}

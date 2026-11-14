@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "8e144276843adc7e8eaeb23efb2f0ecf25296983",
-    "generated_at":  "2026-11-14T23:44:36+08:00",
+    "commit":  "88429d70547e2c9eb2bbbae5a1d625e48cfc4343",
+    "generated_at":  "2026-11-15T01:18:56+08:00",
     "algorithm":  "SHA256",
-    "file_count":  356,
+    "file_count":  357,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -1726,6 +1726,11 @@
                       "path":  "tools/Verify-MacOS.sh",
                       "size":  4132,
                       "sha256":  "D6FA0807ACE4872EDDF3AEE1ED7CAFA357C229B802A4BEA579C3251B6E0BB03F"
+                  },
+                  {
+                      "path":  "tools/WindowsUpdate-Snapshot.ps1",
+                      "size":  9465,
+                      "sha256":  "C47D94CA30DA66E025289E19B42F15A82F820415B71D8827C74B85174E04EE6A"
                   },
                   {
                       "path":  "tools/clean-360.ps1",
