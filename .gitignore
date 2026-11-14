@@ -34,6 +34,7 @@ desktop.ini
 # 第三方工具二进制（NSSM/Sysmon 等）不入库，但保留自研脚本
 tools/*
 !tools/*.ps1
+!tools/*.py
 !tools/linux/
 !tools/linux/*.sh
 
