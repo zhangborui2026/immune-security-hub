@@ -117,6 +117,12 @@ $Script:KeyEntropy    = 'Aegis-CIV-Simulator/v1'
 $Script:ExpectedMarker = 'AUTHORIZED'
 $Script:HkcTestRoot   = 'HKCU:\Software\AegisCIVTest'
 $Script:TaskFolder    = '\AegisCIVTest\'
+if ($Script:TestMode) {
+    # 测试模式使用独立命名空间，避免与正常运行/并发测试互相清理
+    $modeLeaf = ([System.IO.Path]::GetFileName($Script:CivRoot)) -replace '^AegisCIV-', ''
+    $Script:HkcTestRoot = 'HKCU:\Software\AegisCIVTest-Test-' + $modeLeaf
+    $Script:TaskFolder = '\AegisCIVTest-Test-' + $modeLeaf + '\'
+}
 $Script:System32      = 'C:\Windows\System32'
 $Script:Regsvr32Path  = Join-Path $Script:System32 'regsvr32.exe'
 $Script:PowershellPath = Join-Path $Script:System32 'WindowsPowerShell\v1.0\powershell.exe'
@@ -281,7 +287,7 @@ function Assert-TestTarget {
                   ($Value -notmatch '(?i)CurrentVersion\\Run') -and
                   ($Value -notmatch '\.\.')
         }
-        'Task'     { $ok = ($Value -like '\AegisCIVTest\*') -and ($Value -notmatch '\.\.') }
+        'Task'     { $ok = ($Value -match '^\\AegisCIVTest[^\\]*\\') -and ($Value -notmatch '\.\.') }
         'System32' {
             $ok = (Test-UnderRoot -Path $Value -Root $Script:System32) -and ($Value -match '(?i)\.dll$')
         }

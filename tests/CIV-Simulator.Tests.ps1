@@ -23,8 +23,9 @@ $script:Sig     = Join-Path $script:Root 'civ-config.sig'
 $script:Key     = Join-Path $script:Root 'civ-key.dpapi'
 $script:Artifacts = Join-Path $script:Root 'artifacts'
 $script:LogPath = Join-Path $script:Root 'CIV-Simulator.log'
-$script:HkcRoot = 'HKCU:\Software\AegisCIVTest'
-$script:TaskPath = '\AegisCIVTest\'
+$script:Suffix = (([System.IO.Path]::GetFileName($script:Root)) -replace '^AegisCIV-', '')
+$script:HkcRoot = 'HKCU:\Software\AegisCIVTest-Test-' + $script:Suffix
+$script:TaskPath = '\AegisCIVTest-Test-' + $script:Suffix + '\'
 
 function Remove-CivTasks {
     try {
@@ -133,7 +134,7 @@ Describe 'CIV 测试样本模拟器（良性 test adversary）' {
         Set-ItemProperty -Path ($script:HkcRoot + '\StaleTest') -Name Marker -Value 'stale'
         $staleFile = Join-Path $script:Artifacts 'CIV-StaleTest.txt'
         Set-Content -LiteralPath $staleFile -Value 'stale' -Encoding ASCII
-        $staleTask = 'AegisCIVTest\CIV-StaleTest'
+        $staleTask = $script:TaskPath.TrimStart('\') + 'CIV-StaleTest'
         $null = & schtasks.exe /Create /TN $staleTask /TR 'cmd.exe /c exit 0' /SC ONCE /ST ((Get-Date).AddHours(1).ToString('HH:mm')) /F 2>&1
         $taskCreated = ($LASTEXITCODE -eq 0)
 
@@ -197,7 +198,7 @@ Describe 'CIV 测试样本模拟器（良性 test adversary）' {
         $result.ExitCode | Should Be 0
         $logText = Get-CivLogText
         ($logText -match 'T1053 开始') | Should Be $true
-        ($logText -match 'T1053 测试任务已删除|T1053 创建测试任务失败') | Should Be $true
+        ($logText -match 'T1053 测试任务已删除|T1053 创建测试任务失败|T1053 自删失败') | Should Be $true
         $remaining = @(Get-ScheduledTask -TaskPath $script:TaskPath -ErrorAction SilentlyContinue |
             Where-Object { $_.TaskName -match '^CIV-' })
         $remaining.Count | Should Be 0

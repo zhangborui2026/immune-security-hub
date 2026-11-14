@@ -62,6 +62,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\Ops\tests\civ\New-CIVConf
 
 `New-CIVConfig.ps1` 会同时收紧 `C:\Ops\tests\civ\` 的 ACL：去掉继承，仅当前用户可写；配置/签名/密钥仅当前用户与 SYSTEM 可读。
 
+> **测试隔离（重要）**：Pester 测试使用 `-TestMode -TestRoot <临时目录>`，把 marker/config/HMAC 密钥/日志/artifacts
+> 全部写在 `%TEMP%\AegisCIV-Tests-*` 下，测试结束自动删除；**不会在仓库目录生成任何密钥或动态产物**。
+> `-TestMode` 仅用于测试：它要求目录位于系统临时目录且目录名以 `AegisCIV-` 开头，正常使用不要带此参数。
+
 ### 2.2 运行模拟器
 
 ```powershell
@@ -244,8 +248,8 @@ Remove-Item C:\Logs\CIV-Simulator.log -Force -ErrorAction SilentlyContinue
 ## 8. 测试
 
 ```powershell
-# 仅本文件（Pester 3.4）
-& powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "Invoke-Pester -Path 'C:\Ops\tests\CIV-Simulator.Tests.ps1' -PassThru"
+# 仅本文件（Pester 3.4；不使用 -Show）
+Invoke-Pester -Path C:\Ops\tests\CIV-Simulator.Tests.ps1
 ```
 
 覆盖（10 项）：
@@ -259,6 +263,21 @@ Remove-Item C:\Logs\CIV-Simulator.log -Force -ErrorAction SilentlyContinue
 7. T1218 场景只调用 System32 无害 DLL（可被 R14 观测）；
 8. T1053 场景创建后 5 秒内删除，不残留任务；
 9. 静态断言：无网络/加密/持久化/自复制/凭据能力；删除动作全部落在白名单；关键护栏代码存在；
-10. 清理完整性：测试结束不残留 marker/配置/密钥/测试键/任务/测试文件。
+10. 清理完整性：测试结束不残留临时沙箱/测试键/任务，仓库 `tests\civ` 无动态产物。
 
-> 测试会临时生成并删除沙箱材料；运行测试需要当前用户可写 `C:\Ops\tests\civ\` 与 `C:\Logs\`，创建计划任务场景需要管理员。
+> 测试使用临时目录，不写入仓库；运行测试需要当前用户可写 `%TEMP%`，创建计划任务场景需要管理员。
+> 实测（2026-11-14，Windows PowerShell 5.1 + Pester 3.4）：**10/10 通过**。
+
+---
+
+## 9. 交付物清单（仅这些文件）
+
+| 文件 | 说明 |
+| :--- | :--- |
+| `tests/civ/CIV-Simulator.ps1` | 良性测试对手（护栏 + 3 个场景 + 清理） |
+| `tests/civ/New-CIVConfig.ps1` | 生成 config / HMAC 签名 / DPAPI 密钥 / marker + ACL（正常模式） |
+| `tests/CIV-Simulator.Tests.ps1` | Pester 3.4 测试（10 项，临时目录隔离） |
+| `docs/CIV-测试样本说明.md` | 本文档 |
+
+**不交付、不入库**：`sandbox.marker`、`civ-config.json`、`civ-config.sig`、`civ-key.dpapi`、`artifacts/`、任何日志。
+它们要么是运行时材料，要么包含当前用户 DPAPI 密钥。
