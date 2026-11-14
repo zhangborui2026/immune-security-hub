@@ -419,10 +419,10 @@ def main(argv=None) -> int:
                 pass
 
     print("生成（同一目录：%s）：" % args.out_dir)
-    print("  %s  %s" % (os.path.basename(server_pdf), "✅" if server_ok else "❌"))
-    print("  %s  %s" % (os.path.basename(server_json), "✅"))
-    print("  %s  %s" % (os.path.basename(local_pdf), "✅" if local_ok else "❌"))
-    print("  %s  %s" % (os.path.basename(local_json), "✅"))
+    print("  %s  %s" % (os.path.basename(server_pdf), "[OK]" if server_ok else "[FAIL]"))
+    print("  %s  [OK]" % os.path.basename(server_json))
+    print("  %s  %s" % (os.path.basename(local_pdf), "[OK]" if local_ok else "[FAIL]"))
+    print("  %s  [OK]" % os.path.basename(local_json))
     print("")
     print("摘要（%s）：服务器事件 %s（覆盖 %s/%s 天，异常 %s 天）；本机告警 %s（high %s）；自动查杀 %s 次" % (
         args.month, server["events_total"], server["days_with_data"], server["days_in_month"],

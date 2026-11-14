@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Aegis-Immune Web Control Center v2
@@ -19,6 +19,9 @@ from urllib.parse import urlparse, parse_qs
 
 # ---------------- paths / config ----------------
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)  # 让 web/console.py 能 import core.*（CIV 只读诊断用；控制台仍可独立运行）
 DEFAULT_OPS = r'C:\Ops'
 LOG_DIR = r'C:\Logs'
 PS = 'powershell.exe'
@@ -187,6 +190,314 @@ def read_tolerance():
         return {'error': '免疫耐受清单不存在（未连接或未部署）', 'path': p}
     with open(p, 'r', encoding='utf-8-sig') as f:
         return json.load(f)
+
+
+# ---------------- CIV 免疫诊断（只读）+ 手动「抚」 ----------------
+#: 只读 GET 的短 TTL 缓存：免疫姿态探测要跑 8 个只读探针，前端刷新不应每次都触发。
+CIV_CACHE = {'ts': 0.0, 'data': None}
+CIV_TTL = 90.0
+#: 与 computer/Invoke-CIVResponse.ps1 的 -StatePath 默认值保持一致（只读共享轮次）
+CIV_STATE_PATH = os.path.join(LOG_DIR, 'CIV-state.json')
+#: 控制台动作的 AI-CAP 回执（独立文件，不覆盖既有回执链）
+CIV_RECEIPT_LOG = os.path.join(LOG_DIR, 'civ', 'CIV-console-receipts.jsonl')
+#: POST /api/civ/pacify 的二次确认字（严格小写）
+CIV_PACIFY_CONFIRM = 'pacify'
+#: 任何命中这些字样的命令一律拒绝：控制台只允许「抚」，不碰「剿」/CIV PS 脚本
+_CIV_FORBIDDEN_COMMAND_MARKERS = (
+    '-Stage Eradicate', 'Eradicate', 'Invoke-CIVResponse', 'strike:', 'pursue:',
+)
+
+
+def is_loopback(addr):
+    """判断客户端地址是否为本机回环（「抚」只允许 127.0.0.1）。"""
+    text = str(addr or '').strip().lower()
+    if text.startswith('::ffff:'):
+        text = text[7:]
+    return text in ('127.0.0.1', '::1', 'localhost')
+
+
+def _civ_import():
+    from core import civ
+    return civ
+
+
+def collect_civ_posture():
+    """只读采集免疫姿态：复用 adapters/windows/civ.py 的短命令探针，不执行任何修复。"""
+    from adapters.windows import civ as win_civ
+    return win_civ.collect_posture()
+
+
+def civ_to_commands(action):
+    """把 core.civ.Action 翻译成命令字符串（只翻译、不执行）。"""
+    from adapters.windows import civ as win_civ
+    return win_civ.to_commands(action, ops_root=OPS)
+
+
+def _civ_alert_objects(limit=200):
+    """把告警日志（camelCase：ruleName 等）归一化成 core.models.Alert。
+
+    控制台的告警 JSONL 字段与 core.Alert 不完全同名；core.civ.diagnose 接受
+    Alert 实例或 dict，这里显式映射，坏条目直接跳过（诊断不因一条坏告警而失败）。
+    """
+    from core.models import Alert
+    out = []
+    for item in (read_alerts(limit=limit).get('items') or []):
+        if isinstance(item, Alert):
+            out.append(item)
+            continue
+        if not isinstance(item, dict):
+            continue
+        data = dict(item)
+        rule = data.get('rule') or data.get('rule_id') or '?'
+        data['rule'] = rule
+        data['rule_name'] = (data.get('rule_name') or data.get('ruleName')
+                             or data.get('name') or rule)
+        try:
+            out.append(Alert.from_dict(data))
+        except Exception:
+            continue
+    return out
+
+
+def _civ_read_rounds():
+    try:
+        with open(CIV_STATE_PATH, 'r', encoding='utf-8-sig') as f:
+            return int(json.load(f).get('rounds') or 0)
+    except Exception:
+        return 0
+
+
+def _civ_save_state(rounds, event, detail):
+    """与 Invoke-CIVResponse.ps1 同结构记录「抚」轮次（只写运行日志目录，不写仓库）。"""
+    try:
+        os.makedirs(os.path.dirname(CIV_STATE_PATH), exist_ok=True)
+        prev = {}
+        try:
+            with open(CIV_STATE_PATH, 'r', encoding='utf-8-sig') as f:
+                prev = json.load(f)
+        except Exception:
+            prev = {}
+        history = list(prev.get('history') or [])[-19:]
+        history.append({'ts': time.strftime('%Y-%m-%dT%H:%M:%S'),
+                        'event': event, 'detail': detail})
+        data = {
+            'rounds': int(rounds),
+            'lastPacify': time.strftime('%Y-%m-%dT%H:%M:%S') if event == 'pacify'
+                          else prev.get('lastPacify', ''),
+            'history': history,
+        }
+        tmp = CIV_STATE_PATH + '.tmp'
+        with open(tmp, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, CIV_STATE_PATH)
+        return True
+    except Exception as e:
+        log('[civ] 状态写入失败：%s' % e)
+        return False
+
+
+def _civ_write_receipt(client_ip, diag, executed, failed, rounds_before, rounds_after):
+    """把一次「抚」写入 AI-CAP 回执链（core.receipts），返回 (receipt, error)。"""
+    try:
+        from core import receipts
+        os.makedirs(os.path.dirname(CIV_RECEIPT_LOG), exist_ok=True)
+        lines = []
+        if os.path.isfile(CIV_RECEIPT_LOG):
+            with open(CIV_RECEIPT_LOG, 'r', encoding='utf-8') as f:
+                lines = [ln.rstrip('\n') for ln in f if ln.strip()]
+        receipt = {
+            'receipt_id': 'civ-pacify-%d' % int(time.time()),
+            'ts': time.strftime('%Y-%m-%dT%H:%M:%S'),
+            'action': 'civ_pacify',
+            'operator': 'web-console',
+            'client': client_ip,
+            'decision': 'Allow',
+            'stage': diag.stage,
+            'index': diag.index,
+            'rounds_before': rounds_before,
+            'rounds_after': rounds_after,
+            'executed': [item.get('key') for item in executed],
+            'commands': [item.get('command') for item in executed],
+            'failed': [item.get('key') for item in failed],
+            'protocol': '只执行抚；未调用 Eradicate',
+        }
+        new_line = receipts.append_receipt(lines, receipt)
+        with open(CIV_RECEIPT_LOG, 'a', encoding='utf-8', newline='\n') as f:
+            f.write(new_line + '\n')
+        return {'path': CIV_RECEIPT_LOG,
+                'hash': json.loads(new_line).get('hash')}, ''
+    except Exception as e:
+        return None, 'AI-CAP 回执写入失败：%s' % e
+
+
+def _civ_diagnose_and_plan():
+    """只读诊断 + 计划：posture（只读探针）+ 近期告警 + 轮次 → core.civ。"""
+    civ = _civ_import()
+    from core.policy import load_tolerance
+    posture = collect_civ_posture()
+    alerts = _civ_alert_objects(limit=200)
+    diag = civ.diagnose(posture=posture, alerts=alerts)
+    tolerance = load_tolerance(computer('immune-tolerance.json'))
+    rounds = _civ_read_rounds()
+    aplan = civ.plan(diag, tolerance=tolerance, rounds=rounds)
+    return civ, diag, aplan, rounds
+
+
+def _civ_actions_payload(aplan):
+    return {
+        'pacify': [a.to_dict() for a in aplan.pacify],
+        'eradicate': [a.to_dict() for a in aplan.eradicate],
+        'blocked': list(aplan.blocked),
+        'notes': list(aplan.notes),
+    }
+
+
+def get_civ(force=False):
+    """GET /api/civ：只读诊断，返回 stage/index/assets/actions(计划)；不执行任何动作。"""
+    now = time.time()
+    if (not force) and CIV_CACHE['data'] is not None and (now - CIV_CACHE['ts']) < CIV_TTL:
+        data = dict(CIV_CACHE['data'])
+        data['cached'] = True
+        return data
+    try:
+        civ, diag, aplan, rounds = _civ_diagnose_and_plan()
+    except Exception as e:
+        return {'ok': False, 'readonly': True, 'error': 'CIV 诊断失败：%s' % e,
+                'hint': '需要 Windows 本机 + core.civ + adapters.windows.civ 只读探针'}
+    payload = {
+        'ok': True,
+        'readonly': True,
+        'schema': 'aegis-civ-console/v1',
+        'as_of': diag.as_of,
+        'stage': diag.stage,
+        'stage_label': diag.stage_label,
+        'index': diag.index,
+        'cd4': diag.cd4,
+        'cd4_percent': diag.cd4_percent,
+        'broken': list(diag.broken),
+        'unknown': list(diag.unknown),
+        'strains': list(diag.strains),
+        'silent_strains': list(diag.silent_strains),
+        'viral_load': diag.viral_load,
+        'window_hours': diag.window_hours,
+        'notes': list(diag.notes),
+        'assets': [a.to_dict() for a in diag.assets],
+        'actions': _civ_actions_payload(aplan),
+        'rounds': rounds,
+        'can_pacify': bool(_select_pacify_actions(aplan, civ)),
+        'source': 'adapters.windows.civ.collect_posture（只读探针）+ core.civ.diagnose',
+        'cached': False,
+    }
+    CIV_CACHE['ts'] = now
+    CIV_CACHE['data'] = payload
+    return payload
+
+
+def _select_pacify_actions(aplan, civ):
+    """只挑「抚」类、非破坏性、且属于修复/扰动/冻结的动作；剿与未知动作一律排除。"""
+    selected = []
+    for action in list(getattr(aplan, 'pacify', None) or []):
+        if getattr(action, 'kind', '') != civ.KIND_PACIFY:
+            continue
+        if getattr(action, 'destructive', False):
+            continue
+        head = str(getattr(action, 'key', '') or '').split(':', 1)[0]
+        if head not in ('repair', 'contain', 'freeze'):
+            continue
+        selected.append(action)
+    return selected
+
+
+def _civ_command_forbidden(cmd):
+    text = str(cmd or '')
+    return any(marker in text for marker in _CIV_FORBIDDEN_COMMAND_MARKERS)
+
+
+def _run_civ_command(cmd, timeout=180):
+    """执行一条「抚」命令（与 Invoke-CIVActions 一样经 powershell -Command，不直接拉起 CIV PS 脚本）。"""
+    return run_ps(['-Command', str(cmd)], timeout=timeout)
+
+
+def pacify_civ(client_ip, payload, runner=None):
+    """POST /api/civ/pacify：手动执行「抚」（等价 -Stage Pacify -Apply），绝不执行剿。
+
+    返回 ``(http_code, dict)``。安全边界：
+      1. 仅 127.0.0.1；
+      2. 请求体必须 ``{"confirm": "pacify"}``；
+      3. 只执行 core.civ 计划里的 pacify 动作，且命令里出现剿/PS 脚本入口一律拒绝；
+      4. 动作写 AI-CAP 回执链 + console.log；失败返回错误 JSON 与非 200。
+    """
+    if not is_loopback(client_ip):
+        return 403, {'ok': False,
+                     'error': '仅允许本机 127.0.0.1 执行「抚」，已拒绝 %s' % client_ip}
+    if not isinstance(payload, dict) or payload.get('confirm') != CIV_PACIFY_CONFIRM:
+        return 400, {'ok': False,
+                     'error': '缺少二次确认：请求体必须包含 {"confirm": "pacify"}'}
+    try:
+        civ, diag, aplan, rounds = _civ_diagnose_and_plan()
+    except Exception as e:
+        return 500, {'ok': False, 'error': 'CIV 诊断失败：%s' % e}
+
+    actions = _select_pacify_actions(aplan, civ)
+    if not actions:
+        return 200, {'ok': True, 'mode': 'pacify', 'executed': [], 'failed': [],
+                     'rounds': rounds, 'stage': diag.stage, 'index': diag.index,
+                     'message': '本轮没有需要执行的「抚」动作（免疫完整，或只剩剿/不剿项）'}
+
+    runner = runner or _run_civ_command
+    executed, failed = [], []
+    for action in actions:
+        try:
+            commands = civ_to_commands(action)
+        except Exception as e:
+            failed.append({'key': action.key, 'command': '',
+                           'error': '命令翻译失败：%s' % e})
+            continue
+        for cmd in commands:
+            cmd = str(cmd or '')
+            if not cmd.strip() or cmd.lstrip().startswith('#'):
+                continue
+            if _civ_command_forbidden(cmd):
+                failed.append({'key': action.key, 'command': cmd,
+                               'error': '拒绝执行：命令包含剿/危险入口（控制台只允许抚）'})
+                continue
+            try:
+                rc, out = runner(cmd)
+            except Exception as e:
+                failed.append({'key': action.key, 'command': cmd,
+                               'error': '执行异常：%s' % e})
+                continue
+            item = {'key': action.key, 'kind': action.kind, 'command': cmd,
+                    'returncode': int(rc), 'output': str(out or '')[-800:]}
+            (executed if int(rc) == 0 else failed).append(item)
+
+    next_rounds = rounds + 1 if executed else rounds
+    if executed:
+        _civ_save_state(next_rounds, 'pacify',
+                        'Web 控制台手动执行抚：成功 %d 条' % len(executed))
+    receipt, receipt_error = _civ_write_receipt(
+        client_ip, diag, executed, failed, rounds, next_rounds)
+    CIV_CACHE['data'] = None  # 动作执行后让下次 GET 重新诊断
+    log('[civ] pacify client=%s executed=%d failed=%d rounds=%d receipt=%s'
+        % (client_ip, len(executed), len(failed), next_rounds,
+           (receipt or {}).get('path', '-')))
+    result = {
+        'ok': not failed,
+        'mode': 'pacify',
+        'stage': diag.stage,
+        'index': diag.index,
+        'rounds': rounds,
+        'next_rounds': next_rounds,
+        'executed': executed,
+        'failed': failed,
+        'receipt': receipt or {},
+        'receipt_error': receipt_error,
+        'message': '已执行「抚」%d 条命令%s'
+                   % (len(executed),
+                      ('，%d 条失败' % len(failed)) if failed
+                      else '；本轮不涉及「剿」'),
+    }
+    return (200 if not failed else 500), result
 
 
 def list_processes(q=''):
@@ -547,6 +858,25 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </div>
 <table><thead><tr><th style="width:130px">时间</th><th style="width:70px">等级</th><th style="width:200px">规则</th><th style="width:130px">ATT&amp;CK</th><th>详情</th></tr></thead><tbody id="t-alerts"></tbody></table>
 
+<h2>CIV 免疫诊断（只读）</h2>
+<div class="row" style="margin-bottom:8px">
+  <button onclick="loadCiv(true)">重新诊断</button>
+  <button class="primary" id="civ-pacify-btn" onclick="pacifyCiv()" disabled>执行抚（无损修复）</button>
+  <span class="note" id="civ-note">只读诊断 · 仅「抚」；「剿」只能人工在 PowerShell 执行</span>
+</div>
+<table><thead><tr><th style="width:230px">分期</th><th style="width:130px">免疫指数</th><th style="width:180px">缺口</th><th style="width:140px">活动毒株</th><th>证据数 / 备注</th></tr></thead>
+<tbody id="civ-summary"><tr><td colspan="5" class="note">点击「重新诊断」读取免疫姿态…</td></tr></tbody></table>
+<div class="two" style="margin-top:12px">
+  <div>
+    <table><thead><tr><th>免疫资产</th><th>层</th><th>状态</th><th>证据</th></tr></thead><tbody id="civ-assets"></tbody></table>
+  </div>
+  <div>
+    <table><thead><tr><th>计划动作（抚）</th><th>理由</th></tr></thead><tbody id="civ-actions"></tbody></table>
+    <div class="note" id="civ-blocked">-</div>
+  </div>
+</div>
+<pre id="civ-out">（尚未诊断）</pre>
+
 <h2>日志</h2>
 <div class="row" style="margin-bottom:8px">
   <select id="log-name">
@@ -680,7 +1010,56 @@ async function loadLog(){
   const r = await fetch('/api/logs?name='+encodeURIComponent(n)+'&lines=300&kw='+encodeURIComponent(kw));
   $('#log').textContent = (await r.text()) || '（空）';
 }
+// ---------------- CIV 免疫诊断（只读 GET）+ 手动「抚」（无「剿」按钮） ----------------
+let civState = null;
+async function loadCiv(force){
+  $('#civ-out').textContent = force ? '重新诊断中（只读探针，可能需要数秒）…' : '读取 CIV 诊断…';
+  try{
+    const r = await fetch('/api/civ' + (force ? '?refresh=1' : ''));
+    const d = await r.json();
+    if(!d.ok){ $('#civ-out').textContent = 'CIV 诊断失败：' + (d.error||'未知错误') + '\n' + (d.hint||''); $('#civ-pacify-btn').disabled = true; return; }
+    civState = d;
+    const danger = d.stage === 'aids' || d.stage === 'immunodeficiency';
+    $('#civ-summary').innerHTML = '<tr><td>'+pill(d.stage==='negative', d.stage_label||d.stage, danger)+'</td>'
+      + '<td class="mono">'+esc(d.index)+'/100（CD4 等效 '+esc(d.cd4_percent)+'%）</td>'
+      + '<td class="mono">'+esc((d.broken||[]).join('、')||'无')+'</td>'
+      + '<td class="mono">'+esc((d.strains||[]).join('、')||'无')+'</td>'
+      + '<td class="mono">'+esc(d.viral_load)+' 条证据 / '+esc((d.notes||[]).join('；')||'无备注')+'</td></tr>';
+    $('#civ-assets').innerHTML = (d.assets||[]).map(function(a){
+      return '<tr><td>'+esc(a.name||a.id)+'</td><td>'+esc(a.layer_label||a.layer||'')+'</td>'
+        + '<td>'+pill(a.healthy===true, a.status||'未探测', a.healthy===false)+'</td>'
+        + '<td class="mono" style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(a.evidence||'')+'">'+esc(a.evidence||'-')+'</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="note">无资产</td></tr>';
+    const pac = (d.actions && d.actions.pacify) || [];
+    $('#civ-actions').innerHTML = pac.map(function(a){
+      return '<tr><td class="mono">'+esc(a.key)+'</td><td>'+esc(a.reason||'')+'</td></tr>';
+    }).join('') || '<tr><td colspan="2" class="note">本轮无「抚」动作</td></tr>';
+    const blocked = (d.actions && d.actions.blocked) || [];
+    const erad = (d.actions && d.actions.eradicate) || [];
+    $('#civ-blocked').textContent = '不剿/待人工：'+blocked.length+' 项；剿动作：'+erad.length+' 项（仅允许人工在 PowerShell 执行，控制台不提供按钮）';
+    $('#civ-pacify-btn').disabled = !(d.can_pacify && pac.length);
+    $('#civ-out').textContent = '诊断时间 '+(d.as_of||'')+'；本轮「抚」'+pac.length+' 项'
+      + (d.cached ? '（缓存结果，可点「重新诊断」刷新）' : '') + '\n' + ((d.notes||[]).join('\n')||'无备注');
+  }catch(e){ $('#civ-out').textContent = '请求失败：'+e; }
+}
+async function pacifyCiv(){
+  if(!civState) return;
+  const n = ((civState.actions && civState.actions.pacify) || []).length;
+  if(!n){ alert('本轮没有可执行的「抚」动作'); return; }
+  if(!confirm('将执行 '+n+' 项「抚」（修复自身免疫，不包含「剿」）。确认继续？')) return;
+  if(prompt('二次确认：请输入 pacify（小写）') !== 'pacify'){ alert('二次确认失败，未执行'); return; }
+  $('#civ-out').textContent = '执行「抚」中…';
+  try{
+    const r = await fetch('/api/civ/pacify', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({confirm:'pacify'})});
+    const d = await r.json();
+    $('#civ-out').textContent = (d.ok?'✓ ':'✗ ') + '抚执行结果：成功 '+((d.executed||[]).length)+' 条，失败 '+((d.failed||[]).length)+' 条\n'
+      + (d.message||'') + '\n' + (d.receipt && d.receipt.path ? ('AI-CAP 回执：'+d.receipt.path) : ('回执错误：'+(d.receipt_error||'无')));
+    loadCiv(true);
+  }catch(e){ $('#civ-out').textContent = '执行失败：'+e; }
+}
+
 refresh(); loadProcs(); setInterval(quick, 3000); setInterval(refresh, 15000);
+setTimeout(function(){ loadCiv(false); }, 2500);
 // 深链接：?preview=进程名 自动填入并执行"预览"，便于演示与截图
 (function(){
   const name = new URLSearchParams(location.search).get('preview');
@@ -777,6 +1156,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps(read_tolerance(), ensure_ascii=False))
             except Exception as e:
                 return self._send(500, json.dumps({'error': str(e)}, ensure_ascii=False))
+        if path == '/api/civ':
+            force = (qs.get('refresh') or [''])[0] in ('1', 'true')
+            return self._send(200, json.dumps(get_civ(force=force), ensure_ascii=False))
         if path == '/api/logs':
             name = (qs.get('name') or ['Guardian.log'])[0]
             lines = int((qs.get('lines') or ['200'])[0])
@@ -788,6 +1170,15 @@ class Handler(BaseHTTPRequestHandler):
         if not self._auth_ok():
             return self._send(401, json.dumps({'error': 'token required'}, ensure_ascii=False))
         u = urlparse(self.path)
+        if u.path == '/api/civ/pacify':
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
+            except Exception as e:
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            code, result = pacify_civ(self.client_address[0], payload)
+            return self._send(code, json.dumps(result, ensure_ascii=False))
         if u.path != '/api/action':
             return self._send(404, json.dumps({'error': 'not found'}, ensure_ascii=False))
         try:

@@ -120,3 +120,17 @@ web/  (C:\Ops\web)                      G:\05_Development\deliverables\aegis-con
 - 进程路径对部分系统进程可能为空（权限原因），显示 `-`；
 - 趋势图数据仅保存在浏览器内存，刷新页面后重新累积；
 - 报告导出为 Markdown，未做 PDF 渲染（如需可后续接 LibreOffice）。
+
+## 九、CIV 免疫诊断（只读 + 手动「抚」）
+
+页面新增「CIV 免疫诊断」卡片，接的是 `core/civ.py`（不直接拉起 `computer/Invoke-CIVResponse.ps1`，避免 AMSI 误报）：
+
+| 接口 | 方法 | 说明 |
+| :--- | :--- | :--- |
+| `/api/civ` | GET | **只读**：`core.civ.diagnose()` + `adapters.windows.civ.collect_posture()` 只读探针，返回 `stage / index / assets / actions(计划)`；结果缓存 90s，`?refresh=1` 强制重算 |
+| `/api/civ/pacify` | POST | 手动执行「抚」：仅 127.0.0.1、请求体必须 `{"confirm":"pacify"}`；只执行计划里的抚动作，**绝不执行剿**；动作写 AI-CAP 回执 `C:\Logs\civ\CIV-console-receipts.jsonl`，轮次写 `C:\Logs\CIV-state.json` |
+
+- 页面上只有「执行抚（无损修复）」按钮，**没有「剿」按钮**；剿只能人工在 PowerShell 执行
+  `Invoke-CIVResponse.ps1 -Stage Eradicate -Apply -Confirm 剿`。
+- 失败返回 JSON（HTTP 400/403/500）并在「CIV 诊断」输出区显示；`GET` 不执行任何命令。
+- 安全测试：`python -m unittest tests.test_console_civ`（18 项，含非回环拒绝、confirm 缺失、只抚不剿、命令禁用词、AI-CAP 回执链校验）。
