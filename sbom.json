@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "3b816be5e79c9ae172b924f98b551c23648c5d90",
-    "generated_at":  "2026-11-14T21:05:04+08:00",
+    "commit":  "a0bfc5145b1ac84143cc07bec16fea8f8a3fe5ad",
+    "generated_at":  "2026-11-14T21:06:20+08:00",
     "algorithm":  "SHA256",
-    "file_count":  328,
+    "file_count":  330,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -70,7 +70,7 @@
                   {
                       "path":  "AGENTS.md",
                       "size":  13326,
-                      "sha256":  "6230ACF20586278DD931E3132E1C06B656BD0B57D8EFEE278DDA415B3D22F6CF"
+                      "sha256":  "F4B90B10D3F3A884AE0D807C796DF28B2FEE3CDCD39C2E2602956D3457C448B4"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  22512,
-                      "sha256":  "B8040663EE510451BABD4EA02644AE4CD00C5EB07009F593D33CAC63A2B45E75"
+                      "sha256":  "446246068B6C23E8E23D67DE36F788CCB8B947342855F858F29FCA4216D8EAFE"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -1523,6 +1523,11 @@
                       "sha256":  "9A28E77719981245D08B1C1AD9A199E175B0C1602D991B5348326FFAB1CB8D1F"
                   },
                   {
+                      "path":  "tools/Build-Monthly-PPT.py",
+                      "size":  17958,
+                      "sha256":  "8F658449F915A1720184F3D1B0CE85536488112AC07388C961CB0AF9D051B381"
+                  },
+                  {
                       "path":  "tools/Build-Release.ps1",
                       "size":  8778,
                       "sha256":  "F7669BAE0D79D5280134E36BC5CB6F18581B1286C3F26690E814298A85049AFF"
@@ -1576,6 +1581,11 @@
                       "path":  "tools/Run-Local-CI.ps1",
                       "size":  9167,
                       "sha256":  "231C5FCD4A294FDEB006CBA4584269F5753195FB732931FED70191EFFD7BF8B4"
+                  },
+                  {
+                      "path":  "tools/Update-ThreatIntel.ps1",
+                      "size":  7332,
+                      "sha256":  "2E86F1632322B974540213B1E6239C8B23D7B8784C820E19E9D9AAD5F1C0AA12"
                   },
                   {
                       "path":  "tools/Verify-Android.ps1",
