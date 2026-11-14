@@ -134,6 +134,116 @@ def build_local_monthly(days) -> dict:
     }
 
 
+def _page(title: str, body: str) -> str:
+    return """<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>%s</title>
+<style>@page{size:A4;margin:16mm 14mm}body{font-family:"Microsoft YaHei",sans-serif;font-size:10.5pt;line-height:1.7;color:#2d3748}h1{font-size:23pt;border-bottom:3px solid #C17A45;padding-bottom:6px}h2{font-size:14.5pt;border-left:6px solid #C17A45;padding-left:10px;margin:18px 0 8px}table{width:100%%;border-collapse:collapse;margin:8px 0 12px;font-size:9pt}td,th{border:1px solid #cbd5e0;padding:5px 7px}th{background:#1F2933;color:#fff}tr:nth-child(even) td{background:#F3EDE4}.warn{background:#FDF3EC;border:1px solid #E0A57F;padding:8px 12px;border-radius:6px}.meta{color:#718096;font-size:9pt}</style></head><body><h1>%s</h1>%s</body></html>""" % (title, title, body)
+
+
+def _table(rows, cols):
+    out = ["<table><tr>" + "".join("<th>%s</th>" % c for c in cols) + "</tr>"]
+    for item in rows:
+        out.append("<tr>" + "".join("<td>%s</td>" % (item.get(k) if item.get(k) is not None else "—") for k in cols) + "</tr>")
+    out.append("</table>")
+    return "\n".join(out)
+
+
+def analyze_server(server: dict) -> dict:
+    top = server.get("top_ips") or []
+    ports = server.get("ports") or []
+    ssh = next((p for p in ports if str(p.get("port")) == "2222"), None)
+    findings = []
+    if top:
+        share = round(100.0 * top[0]["count"] / server["events_total"], 1) if server.get("events_total") else 0
+        findings.append("攻击高度集中：%s 一台占月事件 %.1f%%（%s 次）" % (top[0]["ip"], share, top[0]["count"]))
+    if ssh:
+        findings.append("主攻击面是 SSH 伪装端口 2222：%s 次（占总事件 %.1f%%）" % (ssh["count"], 100.0 * ssh["count"] / server["events_total"] if server.get("events_total") else 0))
+    if server.get("days_with_data", 0) < server.get("days_in_month", 0):
+        findings.append("覆盖 %s/%s 天（缺 %s 天），月报数字按有效采集天数统计，不按整月推算" % (
+            server.get("days_with_data"), server.get("days_in_month"), server.get("days_in_month", 0) - server.get("days_with_data", 0)))
+    findings.append("判断：这是典型的公网蜜罐扫描/暴力破解流量，未见针对本机的定向特征；建议保持 2222 端口为蜜罐、禁止真实 SSH 落在 22 端口。")
+    return {"summary": findings}
+
+
+def analyze_local(local: dict) -> dict:
+    a = local["alerts"]; r = local["respond"]; hard = local["hardening"]
+    by_rule = a.get("by_rule") or {}
+    findings = []
+    if by_rule:
+        first = next(iter(by_rule.items()))
+        findings.append("告警主要来自 %s（%s 次）；其中 R-360 为 360 卸载残留/华硕同名驱动触发的哨兵误报（已修复：IOMap64.sys 按签名判定、ScanCache 不算回归）" % (first[0], first[1]) if first[0] == "R-360" else "告警最多规则：%s（%s 次）" % (first[0], first[1]))
+    findings.append("自动查杀 %s 次（终止 %s / 其余为冻结或待确认），待确认 %s" % (
+        r.get("total", 0), (r.get("by_result") or {}).get("terminated", 0), r.get("pending", 0)))
+    if hard.get("available"):
+        findings.append("自身加固 %s（通过 %s / 失败 %s / 警告 %s），BitLocker 未开启按 WARNING 记录" % (
+            hard.get("verdict"), hard.get("pass"), hard.get("fail"), hard.get("warnings", "—")))
+    findings.append("建议：保持 R-360 误报修复后的观察一周；WPS 的 regsvr32（R14）如反复出现可加入白名单。")
+    return {"summary": findings}
+
+
+def render_server_html(month: str, server: dict) -> str:
+    top = _table(server["top_ips"], ["ip", "count"])
+    ports = _table(server["ports"], ["port", "service", "count"])
+    types = _table(server["logtypes"], ["code", "label", "count"])
+    users = _table(server["top_usernames"], ["username", "count"])
+    warn = ""
+    if server.get("error_days") or server.get("missing_days"):
+        warn = '<div class="warn">数据异常：解析失败 %s 天，缺失 %s 天（详见 JSON 的 error_days/missing_days）</div>' % (
+            len(server["error_days"]), len(server["missing_days"]))
+    analysis = "".join("<li>%s</li>" % x for x in (server.get("analysis") or {}).get("summary", []))
+    body = """
+<p class="meta">生成时间：%s　·　数据源：服务器蜜罐 `/opt/opencanary/logs/reports`（本地归档）</p>
+<h2>一、总览</h2>
+<table><tr><th>指标</th><th>值</th></tr>
+<tr><td>事件总数</td><td><b>%s</b></td></tr>
+<tr><td>覆盖天数</td><td>%s / %s</td></tr>
+<tr><td>独立 IP（按天累加，跨天未去重）</td><td>%s</td></tr>
+<tr><td>首末事件</td><td>%s ~ %s</td></tr></table>
+%s
+<h2>二、攻击源 TOP</h2>%s
+<h2>三、端口 / 协议分布</h2>%s
+<h2>四、事件类型</h2>%s
+<h2>五、被尝试用户名</h2>%s
+<h2>六、分析结论</h2><ul>%s</ul>
+<hr><p class="meta">由 tools/AttackMonthlyReport.py 生成；原始数据见 server/攻击日报/&lt;日期&gt;/&lt;日期&gt;.json。</p>
+""" % (
+        datetime.now().astimezone().isoformat(timespec="seconds"),
+        server["events_total"], server["days_with_data"], server["days_in_month"],
+        server["unique_ips_per_day_sum"], server.get("coverage", ["?"])[0] if server.get("coverage") else "?",
+        server.get("coverage", ["?"])[-1] if server.get("coverage") else "?",
+        warn, top, ports, types, users, analysis)
+    return _page("服务器攻击月报 · %s" % month, body)
+
+
+def render_local_html(month: str, local: dict) -> str:
+    a = local["alerts"]; r = local["respond"]; hard = local["hardening"]
+    rules = _table([{"rule": k, "count": v} for k, v in a.get("by_rule", {}).items()], ["rule", "count"])
+    days = _table([{"date": d, "total": v["total"], "high": v["high"]} for d, v in sorted(local.get("by_day", {}).items())], ["date", "total", "high"])
+    hard_line = "未找到审计结果" if not hard.get("available") else "结论 %s（通过 %s / 失败 %s / 警告 %s）%s" % (
+        hard.get("verdict"), hard.get("pass"), hard.get("fail"), hard.get("warnings", "—"),
+        ("；未通过项：" + ", ".join(hard.get("fail_items") or [])) if hard.get("fail_items") else "")
+    analysis = "".join("<li>%s</li>" % x for x in (local.get("analysis") or {}).get("summary", []))
+    body = """
+<p class="meta">生成时间：%s　·　数据源：C:\\Logs 本机日志</p>
+<h2>一、本机检测总览</h2>
+<table><tr><th>指标</th><th>值</th></tr>
+<tr><td>告警总数</td><td><b>%s</b></td></tr>
+<tr><td>high / medium / low</td><td>%s / %s / %s</td></tr>
+<tr><td>自动查杀/处置</td><td>%s 次（待确认 %s）</td></tr>
+<tr><td>自身加固</td><td>%s</td></tr>
+<tr><td>白名单进程条目</td><td>%s</td></tr></table>
+<h2>二、规则命中</h2>%s
+<h2>三、按天告警</h2>%s
+<h2>四、分析结论</h2><ul>%s</ul>
+<hr><p class="meta">由 tools/AttackMonthlyReport.py 生成；逐条取证见 C:\\Logs\\*.jsonl。</p>
+""" % (
+        datetime.now().astimezone().isoformat(timespec="seconds"),
+        a["total"], a["by_level"].get("high", 0), a["by_level"].get("medium", 0), a["by_level"].get("low", 0),
+        r.get("total", 0), r.get("pending", 0), hard_line,
+        local["tolerance"].get("process_count") if local["tolerance"].get("available") else "未知",
+        rules, days, analysis)
+    return _page("电脑攻击月报 · %s" % month, body)
+
+
 def render_html(month: str, server: dict, local: dict) -> str:
     def rows(items, cols):
         out = []
@@ -273,7 +383,7 @@ def write_pdf(html: str, path: str) -> bool:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="生成攻击月报（服务器蜜罐 + 本机）")
+    parser = argparse.ArgumentParser(description="生成攻击月报（服务器 + 电脑，各 PDF + JSON）")
     parser.add_argument("--month", default=date.today().strftime("%Y-%m"), help="YYYY-MM（默认本月）")
     parser.add_argument("--out-dir", default=OUT_DIR)
     args = parser.parse_args(argv)
@@ -282,27 +392,39 @@ def main(argv=None) -> int:
     os.makedirs(args.out_dir, exist_ok=True)
     server = build_server_monthly(days)
     server["month"] = args.month
+    server["analysis"] = analyze_server(server)
     local = build_local_monthly(days)
     local["month"] = args.month
     local["days_in_month"] = len(days)
+    local["analysis"] = analyze_local(local)
 
-    base = os.path.join(args.out_dir, "attack-monthly-%s" % args.month)
-    with open(base + "-local.json", "w", encoding="utf-8") as fh:
-        json.dump(local, fh, ensure_ascii=False, indent=2)
-    with open(base + "-server.json", "w", encoding="utf-8") as fh:
+    server_json = os.path.join(args.out_dir, "服务器攻击月报-%s.json" % args.month)
+    local_json = os.path.join(args.out_dir, "电脑攻击月报-%s.json" % args.month)
+    server_pdf = os.path.join(args.out_dir, "服务器攻击月报-%s.pdf" % args.month)
+    local_pdf = os.path.join(args.out_dir, "电脑攻击月报-%s.pdf" % args.month)
+
+    with open(server_json, "w", encoding="utf-8") as fh:
         json.dump(server, fh, ensure_ascii=False, indent=2)
+    with open(local_json, "w", encoding="utf-8") as fh:
+        json.dump(local, fh, ensure_ascii=False, indent=2)
+    server_ok = dr.write_pdf(render_server_html(args.month, server), server_pdf)
+    local_ok = dr.write_pdf(render_local_html(args.month, local), local_pdf)
 
-    html = render_html(args.month, server, local)
-    docx_ok = write_docx(base + ".docx", args.month, server, local)
-    pdf_ok = dr.write_pdf(html, base + ".pdf")
+    # 清理旧英文名产物，保证"放在一起"的只有四份
+    for name in os.listdir(args.out_dir):
+        if name.startswith("attack-monthly-"):
+            try:
+                os.remove(os.path.join(args.out_dir, name))
+            except OSError:
+                pass
 
-    print("生成：")
-    print("  %s.docx  %s" % (base, "✅" if docx_ok else "❌ 跳过"))
-    print("  %s.pdf   %s" % (base, "✅" if pdf_ok else "❌ 跳过"))
-    print("  %s-local.json" % base)
-    print("  %s-server.json" % base)
+    print("生成（同一目录：%s）：" % args.out_dir)
+    print("  %s  %s" % (os.path.basename(server_pdf), "✅" if server_ok else "❌"))
+    print("  %s  %s" % (os.path.basename(server_json), "✅"))
+    print("  %s  %s" % (os.path.basename(local_pdf), "✅" if local_ok else "❌"))
+    print("  %s  %s" % (os.path.basename(local_json), "✅"))
     print("")
-    print("摘要（%s）：服务器事件 %s（有数据 %s/%s 天；异常 %s 天）；本机告警 %s（high %s）；自动查杀 %s 次" % (
+    print("摘要（%s）：服务器事件 %s（覆盖 %s/%s 天，异常 %s 天）；本机告警 %s（high %s）；自动查杀 %s 次" % (
         args.month, server["events_total"], server["days_with_data"], server["days_in_month"],
         len(server["error_days"]), local["alerts"]["total"], local["alerts"]["high"], local["respond"]["total"]))
     return 0

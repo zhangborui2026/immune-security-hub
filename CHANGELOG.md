@@ -7,7 +7,7 @@
 ### 工具
 - **一键发布 `tools\Release.ps1`**：版本对齐 → 提交 → tag → CI → 打包 → 生成 Gitee Release 正文与 SHA；安全闸（脏树/tag 已存在/版本递增/发布说明）。
 - **电脑攻击日报 `tools\DailyReport.py`**：本机告警/自动查杀/自身加固/白名单 + 服务器蜜罐摘要；Markdown/JSON/PDF；计划任务每天 08:00。
-- **攻击月报 `tools\AttackMonthlyReport.py`**：整月聚合服务器+本机，一次生成 4 份（docx + pdf + local.json + server.json）；计划任务每月 1 日 09:00。
+- **攻击月报 `tools\AttackMonthlyReport.py`**：整月聚合，**服务器/电脑分开**各 1 份 PDF + 1 份 JSON（中文名：`服务器攻击月报-YYYY-MM.pdf/.json`、`电脑攻击月报-YYYY-MM.pdf/.json`，同一目录）；计划任务每月 1 日 09:00。
 - **自动查杀观察报告 `tools\Report-AutoRespond.ps1`**：按结果/规则/天统计；计划任务每周日 20:00。
 - **Linux 日志留存**：`adapters/linux/retention.py` + `tools/linux/Set-AuditRetention.sh`；服务器 40 MiB → 640×4（≈15h41m）。
 - **飞书月报推送**：`tools/Push-FeishuMonthly.py`（webhook 由环境变量提供，`--dry-run` 预演）。

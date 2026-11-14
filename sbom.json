@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "8cda2b040b549bd541d9d19a1988c97d5445fa33",
-    "generated_at":  "2026-11-14T20:23:54+08:00",
+    "commit":  "c82b125ae744c70cb649b13b0e1de5c018d9ba6d",
+    "generated_at":  "2026-11-14T20:34:03+08:00",
     "algorithm":  "SHA256",
     "file_count":  327,
     "excluded":  [
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  30841,
-                      "sha256":  "3674470980124C5DEAC08555CD3F95E156F715417ABD68532FA95E1C2EE9B123"
+                      "size":  30931,
+                      "sha256":  "0C8F419AC8434870E0494C4B72413D2665CD63207B7D0D0A46449B330AB0F7E7"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -1054,8 +1054,8 @@
                   },
                   {
                       "path":  "docs/攻击日报-本机与服务器.md",
-                      "size":  4301,
-                      "sha256":  "22E51291760B064FC55F6DCCA24D62D4A5622128DB80F273F4FB95B98B7E3087"
+                      "size":  4495,
+                      "sha256":  "0EFD1C2E97D29AC57D0D8AB496C3FC31E768DDF7360C8C24004913668C693C16"
                   },
                   {
                       "path":  "docs/第三方反馈-2026-11-07-处置.md",
@@ -1514,8 +1514,8 @@
                   },
                   {
                       "path":  "tools/AttackMonthlyReport.py",
-                      "size":  16020,
-                      "sha256":  "362364D760B24A1809AD87CEDBB8A56F272D01C6AB9D7BD475D5D5EA97D4EE30"
+                      "size":  24261,
+                      "sha256":  "9A28E77719981245D08B1C1AD9A199E175B0C1602D991B5348326FFAB1CB8D1F"
                   },
                   {
                       "path":  "tools/Build-Release.ps1",
@@ -1554,8 +1554,8 @@
                   },
                   {
                       "path":  "tools/Push-FeishuMonthly.py",
-                      "size":  24904,
-                      "sha256":  "1BD471C0B9B9A040498006392DBD23B7CB477ABDE0763FCB59154E2233F9E490"
+                      "size":  26192,
+                      "sha256":  "E166E8375E6EC84CA6CC02E56DD8680ADA4B38F681CF84E28F612015C0420BD4"
                   },
                   {
                       "path":  "tools/Release.ps1",

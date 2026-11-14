@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """攻击月报飞书推送（纯标准库，默认 dry-run）。
 
-读取 `attack-monthly-<YYYY-MM>-server.json` 与 `-local.json`，组装中文摘要
+读取 `服务器攻击月报-<YYYY-MM>.json` 与 `电脑攻击月报-<YYYY-MM>.json`（兼容旧英文名），组装中文摘要
 （text 或 post 富文本），经飞书自定义机器人 Webhook 推送到群。
 
 用法（在仓库根目录）::
@@ -68,7 +68,7 @@ FILE_URL_KEYS = ('WEBHOOK_URL', 'FEISHU_WEBHOOK_URL', 'feishu_webhook_url',
 FILE_SECRET_KEYS = ('WEBHOOK_SECRET', 'FEISHU_WEBHOOK_SECRET',
                     'feishu_webhook_secret', 'webhook_secret', 'secret')
 
-MONTH_RE = re.compile(r'^attack-monthly-(\d{4}-\d{2})-server\.json$')
+MONTH_RE = re.compile(r'^(?:attack-monthly-|服务器攻击月报-)(\d{4}-\d{2})(?:-server)?\.json$')
 MONTH_ARG_RE = re.compile(r'^\d{4}-\d{2}$')
 
 
@@ -489,6 +489,17 @@ def find_latest_month(report_dir: str) -> str:
 
 
 def report_paths(report_dir: str, month: str) -> Dict[str, str]:
+    cn_server = os.path.join(report_dir, '服务器攻击月报-%s.json' % month)
+    cn_local = os.path.join(report_dir, '电脑攻击月报-%s.json' % month)
+    cn_server_pdf = os.path.join(report_dir, '服务器攻击月报-%s.pdf' % month)
+    cn_local_pdf = os.path.join(report_dir, '电脑攻击月报-%s.pdf' % month)
+    if os.path.exists(cn_server) or os.path.exists(cn_local):
+        return {
+            'server_json': cn_server,
+            'local_json': cn_local,
+            'docx': '',
+            'pdf': cn_server_pdf if os.path.exists(cn_server_pdf) else cn_local_pdf,
+        }
     base = 'attack-monthly-%s' % month
     return {
         'server_json': os.path.join(report_dir, base + '-server.json'),
