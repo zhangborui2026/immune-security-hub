@@ -1,0 +1,136 @@
+{
+  "date": "2026-11-12",
+  "generated_at_utc": "2026-11-12T17:05:19Z",
+  "total_events": 2223,
+  "unique_ips": 101,
+  "first_event": "2026-11-12 00:01:41.663785",
+  "last_event": "2026-11-12 23:57:37.365403",
+  "top_ips": [
+    {
+      "ip": "213.209.159.228",
+      "count": 269
+    },
+    {
+      "ip": "193.32.162.20",
+      "count": 231
+    },
+    {
+      "ip": "77.239.124.118",
+      "count": 96
+    },
+    {
+      "ip": "138.226.239.233",
+      "count": 93
+    },
+    {
+      "ip": "80.94.95.115",
+      "count": 67
+    },
+    {
+      "ip": "115.151.72.155",
+      "count": 60
+    },
+    {
+      "ip": "1.214.214.114",
+      "count": 60
+    },
+    {
+      "ip": "106.243.155.71",
+      "count": 60
+    },
+    {
+      "ip": "115.190.184.184",
+      "count": 60
+    },
+    {
+      "ip": "172.190.216.105",
+      "count": 60
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 2141
+    },
+    "3306": {
+      "service": "mysql",
+      "count": 66
+    },
+    "8081": {
+      "service": "http",
+      "count": 15
+    },
+    "8021": {
+      "service": "ftp",
+      "count": 1
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 802
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 671
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 668
+    },
+    "8001": {
+      "label": "MySQL 登录尝试",
+      "count": 66
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 15
+    },
+    "2000": {
+      "label": "FTP 登录尝试",
+      "count": 1
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 428
+    },
+    {
+      "username": "ubuntu",
+      "count": 102
+    },
+    {
+      "username": "user",
+      "count": 29
+    },
+    {
+      "username": "admin",
+      "count": 27
+    },
+    {
+      "username": "n",
+      "count": 10
+    },
+    {
+      "username": "test",
+      "count": 9
+    },
+    {
+      "username": "ubnt",
+      "count": 6
+    },
+    {
+      "username": "dev",
+      "count": 5
+    },
+    {
+      "username": "oracle",
+      "count": 4
+    },
+    {
+      "username": "guest",
+      "count": 4
+    }
+  ]
+}

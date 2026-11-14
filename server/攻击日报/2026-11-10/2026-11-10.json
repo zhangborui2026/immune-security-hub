@@ -1,0 +1,120 @@
+{
+  "date": "2026-11-10",
+  "generated_at_utc": "2026-11-10T17:05:18Z",
+  "total_events": 4188,
+  "unique_ips": 405,
+  "first_event": "2026-11-10 00:00:53.471679",
+  "last_event": "2026-11-10 23:59:41.513215",
+  "top_ips": [
+    {
+      "ip": "191.7.159.201",
+      "count": 1819
+    },
+    {
+      "ip": "193.226.17.157",
+      "count": 308
+    },
+    {
+      "ip": "181.23.83.39",
+      "count": 215
+    },
+    {
+      "ip": "128.14.225.164",
+      "count": 60
+    },
+    {
+      "ip": "115.178.75.242",
+      "count": 60
+    },
+    {
+      "ip": "114.220.176.69",
+      "count": 60
+    },
+    {
+      "ip": "118.196.114.236",
+      "count": 60
+    },
+    {
+      "ip": "154.221.20.92",
+      "count": 60
+    },
+    {
+      "ip": "49.64.85.138",
+      "count": 60
+    },
+    {
+      "ip": "186.209.52.216",
+      "count": 60
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 4176
+    },
+    "8081": {
+      "service": "http",
+      "count": 12
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 1743
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 1218
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 1215
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 12
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 490
+    },
+    {
+      "username": "admin",
+      "count": 59
+    },
+    {
+      "username": "debian",
+      "count": 16
+    },
+    {
+      "username": "user",
+      "count": 15
+    },
+    {
+      "username": "bin",
+      "count": 15
+    },
+    {
+      "username": "ubuntu",
+      "count": 14
+    },
+    {
+      "username": "ubnt",
+      "count": 13
+    },
+    {
+      "username": "oracle",
+      "count": 13
+    },
+    {
+      "username": "postgres",
+      "count": 12
+    },
+    {
+      "username": "centos",
+      "count": 11
+    }
+  ]
+}

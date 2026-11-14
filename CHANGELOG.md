@@ -16,6 +16,11 @@
   auditd CPU 均值 0.51%、RSS 峰值 2,316 kB；日志 3,917 MiB、轮转 490 次；结束 auditd active、key 规则残留 0。
 
 ### 工具
+- **电脑攻击日报 `tools\DailyReport.py`**：本机 24h 告警/自动查杀/自身加固/白名单变更 + 服务器蜜罐摘要，
+  输出 `C:\Logs\reports\daily-YYYYMMDD.md|json`；计划任务 `AegisDailyReport` 每天 08:00 自动生成（本地、不联网）。
+  新增 5 项测试（合计 666）。
+- **攻击日报文档**：`docs/攻击日报-本机与服务器.md`（两份日报的位置、生成方式、拉取方式与已知限制）。
+
 - **ENRICHED 兼容性验证**：真实 `log_format=ENRICHED` 的 audit.log 样例（`SYSCALL/EXECVE/PATH/CRED_REFR`）经
   `adapters/linux/auditd.py` 解析，事件/命令行/pid 均正确；追加 3 项回归测试（合计 661 项）。
 - **Linux 日志留存产品化**：`adapters/linux/retention.py`（策略计算/配置校验/CLI，30 项单测）+

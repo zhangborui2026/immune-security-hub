@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-09",
+  "generated_at_utc": "2026-11-09T17:05:18Z",
+  "total_events": 30827,
+  "unique_ips": 408,
+  "first_event": "2026-11-09 00:00:05.227958",
+  "last_event": "2026-11-09 23:59:59.216580",
+  "top_ips": [
+    {
+      "ip": "168.144.130.154",
+      "count": 13066
+    },
+    {
+      "ip": "139.162.171.111",
+      "count": 12495
+    },
+    {
+      "ip": "5.231.242.53",
+      "count": 2538
+    },
+    {
+      "ip": "194.59.30.196",
+      "count": 151
+    },
+    {
+      "ip": "193.187.110.160",
+      "count": 67
+    },
+    {
+      "ip": "114.220.176.69",
+      "count": 60
+    },
+    {
+      "ip": "153.99.92.11",
+      "count": 60
+    },
+    {
+      "ip": "36.134.69.15",
+      "count": 60
+    },
+    {
+      "ip": "121.229.13.210",
+      "count": 60
+    },
+    {
+      "ip": "34.91.0.68",
+      "count": 60
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 30732
+    },
+    "3306": {
+      "service": "mysql",
+      "count": 67
+    },
+    "8081": {
+      "service": "http",
+      "count": 28
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 10587
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 10073
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 10072
+    },
+    "8001": {
+      "label": "MySQL 登录尝试",
+      "count": 67
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 28
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 2488
+    },
+    {
+      "username": "ubuntu",
+      "count": 266
+    },
+    {
+      "username": "user",
+      "count": 212
+    },
+    {
+      "username": "test",
+      "count": 132
+    },
+    {
+      "username": "admin",
+      "count": 113
+    },
+    {
+      "username": "git",
+      "count": 92
+    },
+    {
+      "username": "oracle",
+      "count": 91
+    },
+    {
+      "username": "postgres",
+      "count": 80
+    },
+    {
+      "username": "guest",
+      "count": 79
+    },
+    {
+      "username": "es",
+      "count": 56
+    }
+  ]
+}
