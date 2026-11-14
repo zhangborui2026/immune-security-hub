@@ -254,7 +254,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **675 项全绿**（Pester 179 + Python 496） | `tests/`、[TESTING](docs/TESTING.md) |
+| 自动化测试 | **703 项全绿**（Pester 179 + Python 524） | `tests/`、[TESTING](docs/TESTING.md) |
 | 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
@@ -320,7 +320,7 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | Python：Windows 适配器 | 50 | ✅ |
 | Python：Linux 适配器 + 自愈 + 留存策略 | 117 | ✅ |
 | Python：macOS / Android / FreeBSD 适配器 | 45 + 74 + 72 | ✅ |
-| **合计** | **675** | ✅ CI 6/6 |
+| **合计** | **703** | ✅ CI 6/6 |
 
 > CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 

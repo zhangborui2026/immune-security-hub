@@ -2,6 +2,29 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 工具
+- **一键发布 `tools\Release.ps1`**：版本对齐 → 提交 → tag → CI → 打包 → 生成 Gitee Release 正文与 SHA；安全闸（脏树/tag 已存在/版本递增/发布说明）。
+- **电脑攻击日报 `tools\DailyReport.py`**：本机告警/自动查杀/自身加固/白名单 + 服务器蜜罐摘要；Markdown/JSON/PDF；计划任务每天 08:00。
+- **攻击月报 `tools\AttackMonthlyReport.py`**：整月聚合服务器+本机，一次生成 4 份（docx + pdf + local.json + server.json）；计划任务每月 1 日 09:00。
+- **自动查杀观察报告 `tools\Report-AutoRespond.ps1`**：按结果/规则/天统计；计划任务每周日 20:00。
+- **Linux 日志留存**：`adapters/linux/retention.py` + `tools/linux/Set-AuditRetention.sh`；服务器 40 MiB → 640×4（≈15h41m）。
+- **飞书月报推送**：`tools/Push-FeishuMonthly.py`（webhook 由环境变量提供，`--dry-run` 预演）。
+
+### 修复
+- 服务器日报 JSON 键名对齐（`total_events`/`unique_ips`/`top_ips`/`by_port`/`by_logtype`/`top_usernames`）；解析失败打印 `[ERROR]` 并标注"服务器数据异常"；不再静默 None。
+- 白名单 `immune-tolerance.json` 带 BOM 导致读取失败：JSON 读取统一 `utf-8-sig`。
+- `sync_daily.ps1` WinSCP 缺失时回退 scp（缺失日期容忍），补拉 11-01~11-13。
+- "最新一份"回退按日期选择（不再按 mtime）。
+- BitLocker 检查降级为 WARNING（`[WARN]`，不计入 Audit FAIL）。
+- 攻击月报 PDF 生成改为轮询等待落盘。
+- ENRICHED 格式兼容性验证 + 3 项回归测试。
+
+### 验证
+- 测试 675 项（Pester 179 + Python 496）；CI 6/6。
+- 11 月攻击月报（覆盖 11-01~11-13）：服务器 220,222 事件；本机告警 643（high 420）。
+
 ## [v1.4.6] - 2026-11-08
 
 - **FreeBSD 适配器（Tier 2，audit(4)/BSM）**：`adapters/freebsd/`——**复用 `adapters/macos/openbsm.py`**

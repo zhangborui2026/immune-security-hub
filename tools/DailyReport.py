@@ -101,7 +101,7 @@ def collect_respond(start: datetime, end: datetime) -> dict:
     pending_path = r"C:\Logs\AutoRespond-pending.json"
     if os.path.exists(pending_path):
         try:
-            with open(pending_path, "r", encoding="utf-8") as fh:
+            with open(pending_path, "r", encoding="utf-8-sig") as fh:
                 data = json.load(fh)
             pending = len(data) if isinstance(data, list) else 1
         except (OSError, json.JSONDecodeError):
@@ -124,7 +124,7 @@ def latest_hardening() -> dict:
         return {"available": False}
     path = max(files, key=os.path.getmtime)
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, "r", encoding="utf-8-sig") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError):
         return {"available": False}
@@ -144,7 +144,7 @@ def tolerance_summary() -> dict:
     if not os.path.exists(TOLERANCE):
         return {"available": False}
     try:
-        with open(TOLERANCE, "r", encoding="utf-8") as fh:
+        with open(TOLERANCE, "r", encoding="utf-8-sig") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError):
         return {"available": False}
@@ -227,7 +227,7 @@ def load_server_day(day: date) -> dict:
         }
     errors, missing = [], []
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, "r", encoding="utf-8-sig") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError) as exc:
         msg = "JSON 解析失败: %s" % exc
@@ -288,11 +288,13 @@ def server_digest(day: date) -> dict:
                     found.append(os.path.join(root, name))
     if not found:
         return digest
-    latest = max(found, key=os.path.getmtime)
-    try:
-        latest_day = datetime.strptime(os.path.basename(latest)[:10], "%Y-%m-%d").date()
-    except ValueError:
-        latest_day = day
+    def _date_of(path):
+        try:
+            return datetime.strptime(os.path.basename(path)[:10], "%Y-%m-%d").date()
+        except ValueError:
+            return date.min
+    latest = max(found, key=lambda p: (_date_of(p), os.path.getmtime(p)))
+    latest_day = _date_of(latest) if _date_of(latest) != date.min else day
     fallback = load_server_day(latest_day)
     if fallback.get("available"):
         fallback["stale"] = True

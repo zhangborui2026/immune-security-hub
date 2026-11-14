@@ -51,13 +51,26 @@ function Write-SLog([string]$m, [string]$level = 'info') {
 $findings = [ordered]@{}
 
 # ---------- ① 目录 ----------
-$dirs = @('C:\Program Files (x86)\360', 'C:\Program Files\360', 'C:\ProgramData\360safe')
+$dirs = @('C:\Program Files (x86)\360', 'C:\Program Files\360')
+# ProgramData\360safe 需要区分"卸载残留缓存"与"重新安装"：只有 ScanCache 视为残留，不算回归
+$pd = 'C:\ProgramData\360safe'
+if (Test-Path $pd) {
+    $pdReal = @(Get-ChildItem -LiteralPath $pd -Force -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'ScanCache' })
+    if ($pdReal.Count -gt 0) { $dirs += $pd }
+}
 $findings.dirs = @($dirs | Where-Object { Test-Path $_ })
 
 # ---------- ② 驱动文件 ----------
 $drvFiles = @()
 $drvFiles += @(Get-ChildItem 'C:\Windows\System32\drivers' -Filter '360*.sys' -File -ErrorAction SilentlyContinue)
-$drvFiles += @(Get-ChildItem 'C:\Windows\System32\drivers' -Filter 'IOMap64.sys' -File -ErrorAction SilentlyContinue)
+# IOMap64.sys：ASUS 签名（ASUSTeK）也会用同名驱动；只有签名者为 360/奇虎 才视为 360 组件
+$iomap = Get-ChildItem 'C:\Windows\System32\drivers' -Filter 'IOMap64.sys' -File -ErrorAction SilentlyContinue
+foreach ($drv in @($iomap)) {
+    $sig = Get-AuthenticodeSignature -LiteralPath $drv.FullName -ErrorAction SilentlyContinue
+    $subject = if ($sig -and $sig.SignerCertificate) { [string]$sig.SignerCertificate.Subject } else { '' }
+    if ($subject -match '(?i)qihoo|360') { $drvFiles += $drv }
+    else { Write-SLog ('忽略 IOMap64.sys：签名者非 360（' + $subject + '）') 'info' }
+}
 $findings.driverFiles = @($drvFiles | ForEach-Object { $_.Name })
 
 # ---------- ③ 服务 ----------
