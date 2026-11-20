@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "78cf2b6f95144d6b7ecdbbe3e16134686d9850d5",
-    "generated_at":  "2026-11-15T01:19:59+08:00",
+    "commit":  "209a4b828842bc039cb4b8b6466b65d119c56490",
+    "generated_at":  "2026-11-21T01:09:18+08:00",
     "algorithm":  "SHA256",
     "file_count":  359,
     "excluded":  [
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  23791,
-                      "sha256":  "90CE2EFFE47DC9F4C0199DE96FC38841D150B29D941CC4C81AD2C359DE831816"
+                      "size":  24265,
+                      "sha256":  "9C5346414BB4142B7FA2D1F0A348AA854B7CC7C3CBADC9407363E55DA7B579F8"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -944,8 +944,8 @@
                   },
                   {
                       "path":  "docs/ppt/Aegis-Immune-项目介绍-更新.py",
-                      "size":  43083,
-                      "sha256":  "884BBEC88A8DA279515091AA0DCDC0AB8FE802976154EEEE13ACAE14ADF9A3F0"
+                      "size":  43681,
+                      "sha256":  "663F955B596F1C509601DA2E7BDAA87A7EDF529EC0C3B46CCA2A295608B7F65C"
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
@@ -1154,8 +1154,8 @@
                   },
                   {
                       "path":  "docs/项目介绍-通用版.md",
-                      "size":  20782,
-                      "sha256":  "6842529BA850BE1A6CC7C26C16D8361FC523CB7A6FBD0EA522A83E7B33278426"
+                      "size":  21256,
+                      "sha256":  "C1B64EC8F68230127B5C741CF58B7663B7BB7AB1D1FEFE03E93E3C787F3BE001"
                   },
                   {
                       "path":  "docs/项目详解.md",
