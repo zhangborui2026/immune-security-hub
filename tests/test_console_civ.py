@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """web/console.py 的 CIV 接口测试（GET 只读诊断 / POST 手动「抚」）。
 
 不启动 HTTP 服务、不跑真实 PowerShell 探针、不执行任何修复动作：
@@ -14,6 +14,7 @@ import sys
 import tempfile
 import types
 import unittest
+from datetime import datetime, timezone
 from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -139,7 +140,8 @@ class CivGetTest(ConsoleCivBase):
     def test_alert_evidence_drives_acute_and_contain_action(self):
         self.patch_posture({asset.id: True for asset in civ.IMMUNE_ASSETS})
         self.patch_alerts([{
-            'ts': '2026-11-14T10:00:00+08:00', 'rule': 'R8', 'rule_name': '关闭防火墙',
+            'ts': datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds'),
+            'rule': 'R8', 'rule_name': '关闭防火墙',
             'level': 'high', 'image': 'C:\\Temp\\x.exe',
             'cmdline': 'netsh advfirewall set allprofiles state off',
         }])
