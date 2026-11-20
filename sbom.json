@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.7",
-    "commit":  "209a4b828842bc039cb4b8b6466b65d119c56490",
-    "generated_at":  "2026-11-21T01:09:18+08:00",
+    "commit":  "ea2d4a5ec497d6c93afb273a799dad3b37309e61",
+    "generated_at":  "2026-11-21T01:10:00+08:00",
     "algorithm":  "SHA256",
-    "file_count":  359,
+    "file_count":  362,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -1083,6 +1083,11 @@
                       "sha256":  "BB492F54B0B9B2D10911058BD553F133625981930F79C809A830BFF71E12818B"
                   },
                   {
+                      "path":  "docs/仓库自动化.md",
+                      "size":  3728,
+                      "sha256":  "F46A8E5F132C03F248C76B7A2BD41EBDAEB32C247E3EA7D84ADC376A3426AB1A"
+                  },
+                  {
                       "path":  "docs/使用指南.md",
                       "size":  17147,
                       "sha256":  "4F4E8DE71B5822CED246C22418AB515158532177764B9AEAA6F02A32B892010B"
@@ -1673,6 +1678,11 @@
                       "sha256":  "9BA000A2FDA4D955C2CAC3C7373B8EC381537E63A778AC8062ACE0CF50EA899A"
                   },
                   {
+                      "path":  "tools/Install-RepoAutomation.ps1",
+                      "size":  3414,
+                      "sha256":  "066511D471E06064B2D9C111BA89ABFA205B54F66F8CB527BF23B8151CE35810"
+                  },
+                  {
                       "path":  "tools/New-Sbom.ps1",
                       "size":  7536,
                       "sha256":  "B1F33008F9F574B70D06488222DADB72D0409960B31FBDDC89E2452C48273AF3"
@@ -1691,6 +1701,11 @@
                       "path":  "tools/Release.ps1",
                       "size":  11346,
                       "sha256":  "BB9C323CB721F522AA30285297517F27DC44CDF583C13BC1A2910263535C149B"
+                  },
+                  {
+                      "path":  "tools/Repo-Automation.ps1",
+                      "size":  5810,
+                      "sha256":  "C7598A7CD359FD4573403EBD0CE016896A252B47C2BBDD6217FC9CEF0A99265B"
                   },
                   {
                       "path":  "tools/Report-AutoRespond.ps1",
