@@ -1,8 +1,8 @@
-# 变更日志（Changelog）
+﻿# 变更日志（Changelog）
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v1.4.8] - 2026-11-21
 
 ### 新功能
 - **CIV（计算机免疫缺陷病毒）诊断与根除**：`core/civ.py`（跨平台判定）+ `adapters/windows/civ.py`（只读姿态探测 + 命令翻译）+ `computer/Invoke-CIVResponse.ps1`（Windows 落地）。
