@@ -18,7 +18,8 @@
 param(
     [string]$Month = (Get-Date).ToString('yyyy-MM'),
     [string]$Python = 'G:\05_Development\Miniconda3\python.exe',
-    [string]$RepoRoot = 'C:\Ops'
+    [string]$RepoRoot = 'C:\Ops',
+    [switch]$SkipThreatIntel
 )
 
 $ErrorActionPreference = 'Continue'
@@ -69,6 +70,25 @@ try {
     else { Write-Log '月报生成完成' }
 } catch {
     Write-Log ('[ERROR] 月报生成失败：' + $_.Exception.Message) 'error'
+}
+
+# 3) 月报 → Aegis 威胁情报（云端挨打，本地拉黑；失败不阻断月报）
+if (-not $SkipThreatIntel) {
+    try {
+        $ti = Join-Path $RepoRoot 'tools\Update-ThreatIntel.ps1'
+        if (Test-Path $ti) {
+            $out = & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $ti -Apply -TopN 20 2>&1
+            $code = $LASTEXITCODE
+            foreach ($l in @($out)) { if ("$l".Trim()) { Write-Log ('[threat-intel] ' + "$l".Trim()) } }
+            Write-Log ('威胁情报同步退出码={0}' -f $code)
+        } else {
+            Write-Log ('[WARN] 找不到 Update-ThreatIntel.ps1：' + $ti) 'warn'
+        }
+    } catch {
+        Write-Log ('[WARN] 威胁情报同步失败（不阻断）：' + $_.Exception.Message) 'warn'
+    }
+} else {
+    Write-Log '[INFO] 已指定 -SkipThreatIntel，跳过威胁情报同步'
 }
 
 Write-Log '刷新结束'

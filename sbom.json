@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "31d2587e04d9b0958e59e67741041fd6a2de565b",
-    "generated_at":  "2026-11-21T20:00:17+08:00",
+    "commit":  "f60d60ef38ab15ac3729ecfe4790ce772dd1966f",
+    "generated_at":  "2026-11-21T22:42:55+08:00",
     "algorithm":  "SHA256",
-    "file_count":  375,
+    "file_count":  380,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  35794,
-                      "sha256":  "5FEB4DA7AE6911C89176FB05C3AE6C06C163CE68FC58A09E0E94AFF4CC223128"
+                      "size":  36781,
+                      "sha256":  "E99F848F3B59B1242544F5C5084E72A45384B1DFAF48A108497D95B4C297C957"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  24265,
-                      "sha256":  "6ADDE5600ACD980A160923CC9386599869B3D50E984A66A03CEFE269457BA6A3"
+                      "size":  24377,
+                      "sha256":  "4206773171C6787052B201EC640C36BE1C84F89DEC0AB6A3598484495C8998F1"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -286,6 +286,26 @@
                       "path":  "assets/openedu-logo-v.svg",
                       "size":  706,
                       "sha256":  "3523037DC5753F00D28D4F72670065F4F653077D12A14B9508CB05D747337B1D"
+                  },
+                  {
+                      "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/README-给执行人.md",
+                      "size":  3337,
+                      "sha256":  "E2BDD0F3A4CA94CE96CBEFA5718A6C918259F8FB75FAB863869B6509199AEF7A"
+                  },
+                  {
+                      "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/Run-Validation.ps1",
+                      "size":  13192,
+                      "sha256":  "A38387CC718E7F15B1A37879B1749C5D10C03A35FA2AFE582E883E0BEF702ECC"
+                  },
+                  {
+                      "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/tools/sysmon/aegis-sysmon.xml",
+                      "size":  1090,
+                      "sha256":  "1051F17D57E69E4C6DD49D5F47704DD6967C88F7EFB8A69E2972162D2579BDFB"
+                  },
+                  {
+                      "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/一键验证.cmd",
+                      "size":  263,
+                      "sha256":  "91D802E83095DAFC52D341708649951FBE3B7E5F6818404648FB3F6468D3CCD8"
                   },
                   {
                       "path":  "computer/.gitignore",
@@ -1123,6 +1143,11 @@
                       "sha256":  "ABDAA5E29C6229EC7319EBEF9B94ECFF6EA0861526B71E36BAAE3FD515795942"
                   },
                   {
+                      "path":  "docs/攻击面分析-2026-11.md",
+                      "size":  4246,
+                      "sha256":  "8C45267C2A2171BCEDF163D188329F5199E6FA700686578718BC366D1624D59A"
+                  },
+                  {
                       "path":  "docs/服务器资料索引.md",
                       "size":  4391,
                       "sha256":  "4E83871A9996752F0138CA0B80EAF76B5024A9358320095C4357412224A3ECC8"
@@ -1704,8 +1729,8 @@
                   },
                   {
                       "path":  "tools/AttackMonthlyReport.py",
-                      "size":  24255,
-                      "sha256":  "3CF6F34AC8F34A35A97B4E98A330E70A3FE3E98E6129EAA5A80F8F4B9788C79E"
+                      "size":  24789,
+                      "sha256":  "351B180E08381243BEB875EA1E47B0CB4903785793368F3B27613E03503BF980"
                   },
                   {
                       "path":  "tools/Build-Monthly-PPT.py",
@@ -1759,8 +1784,8 @@
                   },
                   {
                       "path":  "tools/Refresh-MonthlyReport.ps1",
-                      "size":  3096,
-                      "sha256":  "2E24EEA0FF8C23668ECB9D553E59E382E944F9F2B5B054D39CFB39576D9F8E6C"
+                      "size":  3979,
+                      "sha256":  "C5E579822AB8AD18A087A1A4E8C794DD5BA20EFEC130270EC71DE03FEF0AB07E"
                   },
                   {
                       "path":  "tools/Release.ps1",

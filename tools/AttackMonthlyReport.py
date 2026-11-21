@@ -62,7 +62,13 @@ def build_server_monthly(days) -> dict:
     coverage = []
     missing_days = []
     error_days = []
+    future_days = []
+    today = date.today()
     for day in days:
+        # 当天日报要次日 01:05 才生成；当天及未来日期都不算“缺失/异常”
+        if day >= today:
+            future_days.append(day.isoformat())
+            continue
         digest = dr.load_server_day(day)
         if not digest.get("available"):
             if digest.get("status") == "missing":
@@ -94,11 +100,12 @@ def build_server_monthly(days) -> dict:
         "days_with_data": len(coverage),
         "coverage": coverage,
         "missing_days": missing_days,
+        "future_days": future_days,
         "error_days": error_days,
         "events_total": total_events,
         "unique_ips_per_day_sum": ips_sum,
         "unique_ips_note": "按天独立 IP 之和；跨天未去重（原始 IP 数据未落盘）",
-        "top_ips": [{"ip": ip, "count": cnt} for ip, cnt in top_ip.most_common(15)],
+        "top_ips": [{"ip": ip, "count": cnt} for ip, cnt in top_ip.most_common(30)],
         "ports": [{"port": p, "service": port_service.get(p), "count": cnt} for p, cnt in ports.most_common()],
         "logtypes": [{"code": c, "label": logtype_label.get(c), "count": cnt} for c, cnt in logtypes.most_common()],
         "top_usernames": [{"username": u, "count": cnt} for u, cnt in usernames.most_common(10)],
@@ -189,6 +196,9 @@ def render_server_html(month: str, server: dict) -> str:
     if server.get("error_days") or server.get("missing_days"):
         warn = '<div class="warn">数据异常：解析失败 %s 天，缺失 %s 天（详见 JSON 的 error_days/missing_days）</div>' % (
             len(server["error_days"]), len(server["missing_days"]))
+    elif server.get("future_days"):
+        warn = '<div class="meta">未到日期 %s 天未计入缺失（截至 %s；这些日期尚未生成日报，不是异常）。</div>' % (
+            len(server["future_days"]), date.today().isoformat())
     analysis = "".join("<li>%s</li>" % x for x in (server.get("analysis") or {}).get("summary", []))
     body = """
 <p class="meta">生成时间：%s　·　数据源：服务器蜜罐 `/opt/opencanary/logs/reports`（本地归档）</p>

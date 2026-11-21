@@ -1,6 +1,19 @@
-﻿# 变更日志（Changelog）
+# 变更日志（Changelog）
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
+
+## [Unreleased]
+
+### 新增
+- **攻击面分析**：`docs/攻击面分析-2026-11.md`，基于 11-01~11-20 共 20 份日报聚合：330,842 事件、SSH 占 99.6%、Top15 攻击源占 83.5%，并给出服务器侧加固建议。
+- **月报 → 威胁情报自动同步**：`tools/Refresh-MonthlyReport.ps1` 生成月报后自动调用 `Update-ThreatIntel.ps1 -Apply -TopN 20`，防火墙组 `Aegis-ThreatIntel` 入站/出站各阻断 Top20 攻击源；失败不阻断月报，可用 `-SkipThreatIntel` 跳过。
+
+### 修复
+- **月报“数据异常”误报**：当月当天及未来日期尚未生成日报时不再计入 `missing_days`，新增 `future_days` 字段；只有真正缺失/解析失败才告警（`tools/AttackMonthlyReport.py`）。
+- **月报 Top IP 扩容**：`top_ips` 从 Top15 扩到 Top30，供威胁情报选取 Top20。
+
+### 验证
+- 月报实测：服务器 330,842 事件 / 覆盖 20/30 天 / 缺失 0 天 / 未到 10 天；本机 1,065 告警（high 595）。
 
 ## [v1.4.8] - 2026-11-21
 
