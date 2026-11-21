@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     构建 Aegis-Immune 发布包（源码 + 文档 + 安装器，一键可装）。
