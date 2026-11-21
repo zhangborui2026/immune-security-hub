@@ -236,7 +236,7 @@ if ($failed.Count -eq 0) {
     Write-Host ''
     Write-Host '  下一步：' -ForegroundColor Gray
     Write-Host '    · 打开控制台：C:\Ops\web\启动控制台.bat' -ForegroundColor White
-    Write-Host '    · 看使用指南：C:\Ops\Aegis-Immune-使用指南.pdf' -ForegroundColor White
+    Write-Host '    · 看使用指南：C:\Ops\dist\materials\Aegis-Immune-使用指南.pdf' -ForegroundColor White
     Write-Host '    · 给 AI 的说明：C:\Ops\AGENTS.md' -ForegroundColor White
     exit 0
 } else {

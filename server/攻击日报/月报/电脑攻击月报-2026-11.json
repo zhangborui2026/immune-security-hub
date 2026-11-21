@@ -1,0 +1,349 @@
+{
+  "month": "2026-11",
+  "window": {
+    "start": "2026-11-01T00:00:00+08:00",
+    "end": "2026-11-30T00:00:00+08:00"
+  },
+  "alerts": {
+    "total": 1067,
+    "by_level": {
+      "medium": 462,
+      "low": 10,
+      "high": 595
+    },
+    "by_rule": {
+      "R5": 354,
+      "R2": 256,
+      "R-360": 225,
+      "R6": 69,
+      "R14": 62,
+      "R4": 35,
+      "R3": 28,
+      "R16": 23,
+      "R13": 11,
+      "R1": 4
+    },
+    "by_image": {
+      "mscorsvw.exe": 289,
+      "powershell.exe": 286,
+      "regsvr32.exe": 62,
+      "schtasks.exe": 35,
+      "LiveUpdate360.exe": 33,
+      "setup.exe": 31,
+      "curl.exe": 27,
+      "ssh.exe": 15,
+      "dismhost.exe": 13,
+      "QQLive.exe": 12
+    },
+    "by_hour": {
+      "00": 40,
+      "01": 21,
+      "02": 6,
+      "03": 8,
+      "04": 6,
+      "05": 6,
+      "06": 6,
+      "07": 14,
+      "08": 7,
+      "09": 6,
+      "10": 60,
+      "11": 178,
+      "12": 36,
+      "13": 14,
+      "14": 26,
+      "15": 35,
+      "16": 42,
+      "17": 52,
+      "18": 32,
+      "19": 211,
+      "20": 67,
+      "21": 91,
+      "22": 72,
+      "23": 31
+    },
+    "high": 595
+  },
+  "respond": {
+    "total": 8,
+    "by_result": {
+      "terminated": 5,
+      "contained-pending": 3
+    },
+    "by_rule": {
+      "R16": 4,
+      "R19": 4
+    },
+    "pending": 0,
+    "recent": [
+      {
+        "ts": "2026-11-08T00:29:03.5794017+08:00",
+        "id": "983d2a720720",
+        "pid": 9020,
+        "name": "aegis_test_evil",
+        "image": "C:\\Temp\\aegis_test_evil.exe",
+        "rule": "R19",
+        "actions": [
+          "approve",
+          "strike:quarantined sha256=E4224D18C3C96826E6F4240893FAC02C8A1FF335CE92614FC8744369594DD468",
+          "kill"
+        ],
+        "result": "terminated"
+      },
+      {
+        "ts": "2026-11-08T00:35:00.3788567+08:00",
+        "id": "e81647f9d16e",
+        "pid": 16680,
+        "name": "aegis_popup_demo",
+        "image": "C:\\Temp\\aegis_popup_demo.exe",
+        "rule": "R19",
+        "actions": [
+          "retreat:suspend-tree",
+          "retreat:snapshot"
+        ],
+        "result": "contained-pending"
+      },
+      {
+        "ts": "2026-11-08T00:38:20.8345191+08:00",
+        "id": "e81647f9d16e",
+        "pid": 16680,
+        "name": "aegis_popup_demo",
+        "image": "C:\\Temp\\aegis_popup_demo.exe",
+        "rule": "R19",
+        "actions": [
+          "approve",
+          "strike:quarantined sha256=E4224D18C3C96826E6F4240893FAC02C8A1FF335CE92614FC8744369594DD468",
+          "kill"
+        ],
+        "result": "terminated"
+      },
+      {
+        "ts": "2026-11-15T22:51:39.0276066+08:00",
+        "id": "7f056587e251",
+        "pid": 16712,
+        "name": "ms-teams",
+        "image": "C:\\Program Files\\WindowsApps\\MSTeams_26288.2004.5269.3420_x64__8wekyb3d8bbwe\\ms-teams.exe",
+        "rule": "R16",
+        "actions": [
+          "retreat:suspend-tree",
+          "retreat:snapshot"
+        ],
+        "result": "contained-pending"
+      },
+      {
+        "ts": "2026-11-15T22:51:44.2058506+08:00",
+        "id": "7f056587e251",
+        "pid": 16712,
+        "name": "ms-teams",
+        "image": "C:\\Program Files\\WindowsApps\\MSTeams_26288.2004.5269.3420_x64__8wekyb3d8bbwe\\ms-teams.exe",
+        "rule": "R16",
+        "actions": [
+          "approve",
+          "strike:quarantined sha256=8B3282087736C47F6933B45161315D5139F8EBC1C3E082EA877823E4AED8A7FD",
+          "kill"
+        ],
+        "result": "terminated"
+      }
+    ]
+  },
+  "hardening": {
+    "available": true,
+    "time": "2026-11-21T19:21:46+08:00",
+    "verdict": "PASS",
+    "pass": 10,
+    "fail": 0,
+    "fail_items": []
+  },
+  "tolerance": {
+    "available": true,
+    "process_count": 45,
+    "updated": "2026-11-14"
+  },
+  "git_tolerance_changes": [
+    "daf48e8 fix(rule): R2 白名单按路径/命令行收窄（powershell 不再整体放行）；补降噪文档与反例测试；838 项",
+    "a0bfc51 feat: 月度安全态势 PPT + R14 WPS 白名单/降噪 + Update-ThreatIntel 防火墙联动（Top10 已生效）+ README 实战数据"
+  ],
+  "by_day": {
+    "2026-11-01": {
+      "total": 171,
+      "high": 132,
+      "rules": {
+        "R2": 118,
+        "R5": 35,
+        "R16": 6,
+        "R1": 4,
+        "R14": 4,
+        "R6": 4
+      }
+    },
+    "2026-11-02": {
+      "total": 3,
+      "high": 3,
+      "rules": {
+        "R16": 3
+      }
+    },
+    "2026-11-03": {
+      "total": 33,
+      "high": 3,
+      "rules": {
+        "R6": 30,
+        "R16": 3
+      }
+    },
+    "2026-11-04": {
+      "total": 3,
+      "high": 3,
+      "rules": {
+        "R16": 3
+      }
+    },
+    "2026-11-06": {
+      "total": 27,
+      "high": 24,
+      "rules": {
+        "R-360": 17,
+        "R14": 4,
+        "R16": 3,
+        "R6": 3
+      }
+    },
+    "2026-11-07": {
+      "total": 162,
+      "high": 138,
+      "rules": {
+        "R-360": 96,
+        "R14": 27,
+        "R3": 16,
+        "R13": 11,
+        "R6": 9,
+        "R5": 2
+      }
+    },
+    "2026-11-08": {
+      "total": 171,
+      "high": 60,
+      "rules": {
+        "R5": 107,
+        "R-360": 60,
+        "R6": 4
+      }
+    },
+    "2026-11-09": {
+      "total": 5,
+      "high": 5,
+      "rules": {
+        "R-360": 4,
+        "R14": 1
+      }
+    },
+    "2026-11-10": {
+      "total": 1,
+      "high": 1,
+      "rules": {
+        "R-360": 1
+      }
+    },
+    "2026-11-11": {
+      "total": 25,
+      "high": 14,
+      "rules": {
+        "R5": 11,
+        "R-360": 10,
+        "R14": 4
+      }
+    },
+    "2026-11-12": {
+      "total": 3,
+      "high": 3,
+      "rules": {
+        "R-360": 3
+      }
+    },
+    "2026-11-13": {
+      "total": 7,
+      "high": 7,
+      "rules": {
+        "R-360": 7
+      }
+    },
+    "2026-11-14": {
+      "total": 84,
+      "high": 54,
+      "rules": {
+        "R-360": 27,
+        "R4": 26,
+        "R14": 20,
+        "R2": 7,
+        "R6": 4
+      }
+    },
+    "2026-11-15": {
+      "total": 31,
+      "high": 17,
+      "rules": {
+        "R2": 15,
+        "R5": 14,
+        "R16": 2
+      }
+    },
+    "2026-11-16": {
+      "total": 172,
+      "high": 22,
+      "rules": {
+        "R5": 150,
+        "R2": 20,
+        "R16": 2
+      }
+    },
+    "2026-11-17": {
+      "total": 12,
+      "high": 12,
+      "rules": {
+        "R2": 12
+      }
+    },
+    "2026-11-18": {
+      "total": 8,
+      "high": 8,
+      "rules": {
+        "R2": 8
+      }
+    },
+    "2026-11-19": {
+      "total": 14,
+      "high": 14,
+      "rules": {
+        "R2": 14
+      }
+    },
+    "2026-11-20": {
+      "total": 12,
+      "high": 10,
+      "rules": {
+        "R2": 10,
+        "R5": 2
+      }
+    },
+    "2026-11-21": {
+      "total": 123,
+      "high": 65,
+      "rules": {
+        "R2": 52,
+        "R5": 33,
+        "R6": 15,
+        "R3": 12,
+        "R4": 9,
+        "R14": 2
+      }
+    }
+  },
+  "days_in_month": 30,
+  "analysis": {
+    "summary": [
+      "告警最多规则：R5（354 次）",
+      "自动查杀 8 次（终止 5 / 其余为冻结或待确认），待确认 0",
+      "自身加固 PASS（通过 10 / 失败 0 / 警告 —），BitLocker 未开启按 WARNING 记录",
+      "建议：保持 R-360 误报修复后的观察一周；WPS 的 regsvr32（R14）如反复出现可加入白名单。"
+    ]
+  }
+}

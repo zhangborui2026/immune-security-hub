@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     构建 Aegis-Immune 发布包（源码 + 文档 + 安装器，一键可装）。
@@ -28,6 +28,7 @@ param(
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
+$materials = Join-Path (Split-Path -Parent $PSScriptRoot) 'dist\materials'
 $root = Split-Path -Parent $PSScriptRoot
 $git = 'G:\05_Development\Git\cmd\git.exe'
 if (-not (Test-Path $git)) { $git = 'git' }
@@ -73,6 +74,7 @@ Write-Host ('        源码文件数：' + (@(Get-ChildItem $stage -Recurse -Fil
 $excludeFromPackage = @(
     'Aegis-Immune-项目介绍.pdf', 'Aegis-Immune-项目介绍.pptx',
     'Aegis-Immune-作品介绍.pdf', 'Aegis-Immune-作品介绍.html', 'Aegis-Immune-作品介绍.md',
+    'docs/materials/Aegis-Immune-项目介绍.html',
     'Aegis-Immune-答辩演示.pptx',
     '免疫型安全防御体系设计蓝图.pdf', '免疫型安全防御体系设计蓝图.docx',
     'Production-Readiness-Review.pdf',
@@ -89,15 +91,15 @@ Write-Host ('        已排除竞赛/评审材料 ' + $removed + ' 个') -Foregr
 Write-Host '  [3/5] 追加文档与安装器 …' -ForegroundColor Gray
 # 面向使用者的文档（默认只放使用指南）
 $docs = @(
-    @{ Source = (Join-Path $root 'Aegis-Immune-使用指南.pdf'); Target = 'Aegis-Immune-使用指南.pdf' }
+    @{ Source = (Join-Path $materials 'Aegis-Immune-使用指南.pdf'); Target = 'Aegis-Immune-使用指南.pdf' }
 )
 # 竞赛/评审材料：不面向最终用户，默认不打进发布包（需要时加 -IncludeContestDocs）
 if ($IncludeContestDocs) {
     $docs += @(
-        @{ Source = (Join-Path $root 'Aegis-Immune-项目介绍.pdf');       Target = 'Aegis-Immune-项目介绍.pdf' },
-        @{ Source = (Join-Path $root '免疫型安全防御体系设计蓝图.pdf');  Target = '免疫型安全防御体系设计蓝图.pdf' },
-        @{ Source = (Join-Path $root 'Production-Readiness-Review.pdf'); Target = 'Production-Readiness-Review.pdf' },
-        @{ Source = (Join-Path $root 'Aegis-Immune-项目介绍.pptx');      Target = 'Aegis-Immune-项目介绍.pptx' },
+        @{ Source = (Join-Path $materials 'Aegis-Immune-项目介绍.pdf');       Target = 'Aegis-Immune-项目介绍.pdf' },
+        @{ Source = (Join-Path $materials '免疫型安全防御体系设计蓝图.pdf');  Target = '免疫型安全防御体系设计蓝图.pdf' },
+        @{ Source = (Join-Path $materials 'Production-Readiness-Review.pdf'); Target = 'Production-Readiness-Review.pdf' },
+        @{ Source = (Join-Path $materials 'Aegis-Immune-项目介绍.pptx');      Target = 'Aegis-Immune-项目介绍.pptx' },
         @{ Source = (Join-Path $root 'docs\赛道拆解-20个入围项目.md');   Target = 'docs\赛道拆解-20个入围项目.md' }
     )
 }

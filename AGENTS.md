@@ -1,8 +1,8 @@
-﻿# AGENTS.md — 给 AI 智能体的安装与操作说明书
+# AGENTS.md — 给 AI 智能体的安装与操作说明书
 
 > **读者是谁**：AI 编程智能体（DeepSeek Harness / WorkBuddy / Trae / Claude Code / Cursor 等）。
 > **目标**：让一个不熟悉本项目的智能体，在没有人工逐步指点的情况下，把 Aegis-Immune 装好、验证通过、并能安全地日常操作。
-> **人类读者**请读 [`Aegis-Immune-使用指南.pdf`](Aegis-Immune-使用指南.pdf) 或 [`docs/使用指南.md`](docs/使用指南.md)。
+> **人类读者**请读 [`Aegis-Immune-使用指南.pdf`](dist/materials/Aegis-Immune-使用指南.pdf) 或 [`docs/使用指南.md`](docs/使用指南.md)。
 
 ---
 

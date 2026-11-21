@@ -68,6 +68,22 @@ try {
     foreach ($l in @($out)) { if ("$l".Trim()) { Write-Log ('[report] ' + "$l".Trim()) } }
     if ($LASTEXITCODE -ne 0) { Write-Log ('[ERROR] 月报生成退出码=' + $LASTEXITCODE) 'error' }
     else { Write-Log '月报生成完成' }
+
+    # 归档副本到仓库（server/攻击日报/月报），方便随仓库交付/审查
+    try {
+        $repoMonthly = Join-Path $RepoRoot 'server\攻击日报\月报'
+        New-Item -ItemType Directory -Path $repoMonthly -Force | Out-Null
+        $names = @(
+            ('服务器攻击月报-{0}.pdf' -f $Month), ('服务器攻击月报-{0}.json' -f $Month),
+            ('电脑攻击月报-{0}.pdf' -f $Month), ('电脑攻击月报-{0}.json' -f $Month)
+        )
+        foreach ($n in $names) {
+            $src = Join-Path $logDir $n
+            if (Test-Path $src) { Copy-Item $src (Join-Path $repoMonthly $n) -Force; Write-Log ('[mirror] ' + $n) }
+        }
+    } catch {
+        Write-Log ('[WARN] 月报归档复制失败（不阻断）：' + $_.Exception.Message) 'warn'
+    }
 } catch {
     Write-Log ('[ERROR] 月报生成失败：' + $_.Exception.Message) 'error'
 }

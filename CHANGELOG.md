@@ -15,6 +15,11 @@
 ### 验证
 - 月报实测：服务器 330,842 事件 / 覆盖 20/30 天 / 缺失 0 天 / 未到 10 天；本机 1,065 告警（high 595）。
 
+### 仓库整理
+- 月报四份 + 攻击面分析归档到 `server/攻击日报/月报/`；`Refresh-MonthlyReport.ps1` 生成后自动镜像，保持仓库副本与运行目录一致。
+- 成品材料移入 `dist/materials/`，发布包移入 `dist/releases/`，验证包移入 `dist/kit/`；根目录只保留源码/入口/README 等。
+- 旧演示视频 v16 归档到 `docs/video/archive/`；`Build-Release.ps1` / `Install-Aegis.ps1` / `AGENTS.md` 路径同步更新。
+
 ## [v1.4.8] - 2026-11-21
 
 ### 新功能

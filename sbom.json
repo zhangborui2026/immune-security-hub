@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "f60d60ef38ab15ac3729ecfe4790ce772dd1966f",
-    "generated_at":  "2026-11-21T22:42:55+08:00",
+    "commit":  "0c858f9b2c4cb289815992603569c04970d6aaa3",
+    "generated_at":  "2026-11-21T22:55:22+08:00",
     "algorithm":  "SHA256",
-    "file_count":  380,
+    "file_count":  386,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -59,8 +59,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  2410,
-                      "sha256":  "8E06A824FF90E3EA71FD6CD6E5884620779DEEA2789C369AFCD447F0C182866E"
+                      "size":  2567,
+                      "sha256":  "17FA0EBD3440444E466C325B9BF35EE1D93D3BCD352A89E1B49C1B7E869853D7"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -69,18 +69,13 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  13326,
-                      "sha256":  "3A588F479A67331146406714971093170D52297E038E731F78038BC9A9F465EF"
-                  },
-                  {
-                      "path":  "Aegis-Immune-项目介绍.html",
-                      "size":  16089,
-                      "sha256":  "8FBF6472DC06C1C3EEAEE0110EFAF31A1867EE5CC34FF63394B0955B6033F5FD"
+                      "size":  13338,
+                      "sha256":  "32D293E2AB90AAF180049F8D5C9DA5EC1CFC1FCF60925750EBD3317C0C542D4F"
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  36781,
-                      "sha256":  "E99F848F3B59B1242544F5C5084E72A45384B1DFAF48A108497D95B4C297C957"
+                      "size":  37254,
+                      "sha256":  "9CBE9A1B4BB280C2145C4F6FBC004B8A7BD6D794183009BC48991BDA65B506AB"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -99,8 +94,8 @@
                   },
                   {
                       "path":  "Install-Aegis.ps1",
-                      "size":  12487,
-                      "sha256":  "0C3853452EA3B79F5036B6789537E7479550A4CF6755BEDCAAC510F23F4C0D19"
+                      "size":  12502,
+                      "sha256":  "5C7E59A1FE3A66443AF11351B2C03C291E975788CEB93B7BAB59DCF3AFE4286B"
                   },
                   {
                       "path":  "LICENSE",
@@ -129,8 +124,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  24377,
-                      "sha256":  "4206773171C6787052B201EC640C36BE1C84F89DEC0AB6A3598484495C8998F1"
+                      "size":  24424,
+                      "sha256":  "B0B586DBD6CBBD086A519D2E909D56FE3101FB63ECB5EF7B999D688EAF9BDB25"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -733,6 +728,16 @@
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
                   },
                   {
+                      "path":  "docs/materials/Aegis-Immune-项目介绍.html",
+                      "size":  16089,
+                      "sha256":  "8FBF6472DC06C1C3EEAEE0110EFAF31A1867EE5CC34FF63394B0955B6033F5FD"
+                  },
+                  {
+                      "path":  "docs/materials/README.md",
+                      "size":  713,
+                      "sha256":  "16790988CD30DF684ED3241B30C5F1941DEF9DBDB899D38704228ECB98B7E7FC"
+                  },
+                  {
                       "path":  "docs/platforms/android-verification.md",
                       "size":  5837,
                       "sha256":  "269107B4C48E3452DFBBF12950FA9912521FCA9EB52AEB40180D5291FA9D81A2"
@@ -1143,11 +1148,6 @@
                       "sha256":  "ABDAA5E29C6229EC7319EBEF9B94ECFF6EA0861526B71E36BAAE3FD515795942"
                   },
                   {
-                      "path":  "docs/攻击面分析-2026-11.md",
-                      "size":  4246,
-                      "sha256":  "8C45267C2A2171BCEDF163D188329F5199E6FA700686578718BC366D1624D59A"
-                  },
-                  {
                       "path":  "docs/服务器资料索引.md",
                       "size":  4391,
                       "sha256":  "4E83871A9996752F0138CA0B80EAF76B5024A9358320095C4357412224A3ECC8"
@@ -1553,6 +1553,36 @@
                       "sha256":  "5AFC3A1F3882974D44577AE4C9629FD35FA0E27D39A38CB7E051C760B1AD5130"
                   },
                   {
+                      "path":  "server/攻击日报/月报/README.md",
+                      "size":  1345,
+                      "sha256":  "2709D26C0B4C571D433C3502FD3C16F66166E8228F5749F160D598DD39157822"
+                  },
+                  {
+                      "path":  "server/攻击日报/月报/攻击面分析-2026-11.md",
+                      "size":  4246,
+                      "sha256":  "8C45267C2A2171BCEDF163D188329F5199E6FA700686578718BC366D1624D59A"
+                  },
+                  {
+                      "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.json",
+                      "size":  5046,
+                      "sha256":  "EB0BE1D42B2728566BF070581CD9DBA40DF9D7D36AF300D8839F36F44BDA011F"
+                  },
+                  {
+                      "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.pdf",
+                      "size":  162600,
+                      "sha256":  "791BAB212A79247207890B4514CE967F23673E0EC58C6496F6A09638057BEC63"
+                  },
+                  {
+                      "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.json",
+                      "size":  7581,
+                      "sha256":  "3CF9C182293C78B9EF895E32A2BCC2B56F25996897699D48C8FE06B4FFC24FD9"
+                  },
+                  {
+                      "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.pdf",
+                      "size":  120559,
+                      "sha256":  "F026E130192A1E3C95AB6A7BF26DB4319F24AF747548CBECA19914532C72CEE6"
+                  },
+                  {
                       "path":  "tests/AutoRespond.Tests.ps1",
                       "size":  6294,
                       "sha256":  "ACB0A433FA2A0CDA7594A270056308BDE913746B6DDB2095CF53055C03E8A812"
@@ -1739,8 +1769,8 @@
                   },
                   {
                       "path":  "tools/Build-Release.ps1",
-                      "size":  8778,
-                      "sha256":  "F7669BAE0D79D5280134E36BC5CB6F18581B1286C3F26690E814298A85049AFF"
+                      "size":  8928,
+                      "sha256":  "8B471D12F19750B0444C9F7307330BDE14EB3208B89C3F540CE9EC0A8948174A"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",
@@ -1784,8 +1814,8 @@
                   },
                   {
                       "path":  "tools/Refresh-MonthlyReport.ps1",
-                      "size":  3979,
-                      "sha256":  "C5E579822AB8AD18A087A1A4E8C794DD5BA20EFEC130270EC71DE03FEF0AB07E"
+                      "size":  4777,
+                      "sha256":  "EB50A33FC170AB4B755F851F8BADE24D9C39400A1E91B2E9E87538FBB6D7E4E8"
                   },
                   {
                       "path":  "tools/Release.ps1",

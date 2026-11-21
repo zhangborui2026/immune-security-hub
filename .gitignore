@@ -119,3 +119,7 @@ tests/civ-retro/civ-retro-key.dpapi
 tests/civ-retro/sandbox.marker
 tests/civ-retro/rna-seed.json
 tests/civ-retro/artifacts/
+
+# 服务器日报/月报归档：允许月报 PDF 入库（其余 PDF 仍按默认忽略）
+!server/攻击日报/月报/
+!server/攻击日报/月报/*.pdf
