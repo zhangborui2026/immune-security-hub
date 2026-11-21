@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-16",
+  "generated_at_utc": "2026-11-16T17:05:20Z",
+  "total_events": 1693,
+  "unique_ips": 188,
+  "first_event": "2026-11-16 00:02:32.564367",
+  "last_event": "2026-11-16 23:27:15.996725",
+  "top_ips": [
+    {
+      "ip": "193.187.110.160",
+      "count": 115
+    },
+    {
+      "ip": "138.226.239.233",
+      "count": 63
+    },
+    {
+      "ip": "58.20.236.52",
+      "count": 60
+    },
+    {
+      "ip": "138.84.41.250",
+      "count": 60
+    },
+    {
+      "ip": "49.207.244.158",
+      "count": 60
+    },
+    {
+      "ip": "61.155.106.101",
+      "count": 60
+    },
+    {
+      "ip": "14.103.118.140",
+      "count": 60
+    },
+    {
+      "ip": "106.13.186.96",
+      "count": 60
+    },
+    {
+      "ip": "120.87.99.202",
+      "count": 60
+    },
+    {
+      "ip": "115.190.181.18",
+      "count": 60
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 1576
+    },
+    "3306": {
+      "service": "mysql",
+      "count": 102
+    },
+    "8081": {
+      "service": "http",
+      "count": 15
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 617
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 481
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 478
+    },
+    "8001": {
+      "label": "MySQL 登录尝试",
+      "count": 102
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 15
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 401
+    },
+    {
+      "username": "admin",
+      "count": 35
+    },
+    {
+      "username": "user",
+      "count": 12
+    },
+    {
+      "username": "support",
+      "count": 8
+    },
+    {
+      "username": "deploy",
+      "count": 8
+    },
+    {
+      "username": "ubuntu",
+      "count": 8
+    },
+    {
+      "username": "operator",
+      "count": 6
+    },
+    {
+      "username": "test",
+      "count": 6
+    },
+    {
+      "username": "guest",
+      "count": 6
+    },
+    {
+      "username": "default",
+      "count": 5
+    }
+  ]
+}

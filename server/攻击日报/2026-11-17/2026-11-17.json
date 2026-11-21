@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-17",
+  "generated_at_utc": "2026-11-17T17:05:21Z",
+  "total_events": 14703,
+  "unique_ips": 160,
+  "first_event": "2026-11-17 00:02:14.589649",
+  "last_event": "2026-11-17 23:59:48.271707",
+  "top_ips": [
+    {
+      "ip": "45.148.10.47",
+      "count": 11580
+    },
+    {
+      "ip": "45.148.10.156",
+      "count": 2403
+    },
+    {
+      "ip": "193.187.110.160",
+      "count": 274
+    },
+    {
+      "ip": "102.220.160.67",
+      "count": 60
+    },
+    {
+      "ip": "122.228.103.5",
+      "count": 49
+    },
+    {
+      "ip": "93.152.221.50",
+      "count": 31
+    },
+    {
+      "ip": "102.220.161.84",
+      "count": 30
+    },
+    {
+      "ip": "93.152.221.19",
+      "count": 21
+    },
+    {
+      "ip": "93.152.221.206",
+      "count": 12
+    },
+    {
+      "ip": "35.206.176.149",
+      "count": 9
+    }
+  ],
+  "by_port": {
+    "2222": {
+      "service": "ssh",
+      "count": 14625
+    },
+    "3306": {
+      "service": "mysql",
+      "count": 62
+    },
+    "8081": {
+      "service": "http",
+      "count": 16
+    }
+  },
+  "by_logtype": {
+    "4000": {
+      "label": "SSH 新连接",
+      "count": 4963
+    },
+    "4001": {
+      "label": "SSH 版本探测",
+      "count": 4832
+    },
+    "4002": {
+      "label": "SSH 登录尝试",
+      "count": 4830
+    },
+    "8001": {
+      "label": "MySQL 登录尝试",
+      "count": 62
+    },
+    "3000": {
+      "label": "HTTP GET 请求",
+      "count": 16
+    }
+  },
+  "top_usernames": [
+    {
+      "username": "root",
+      "count": 900
+    },
+    {
+      "username": "user",
+      "count": 107
+    },
+    {
+      "username": "ubuntu",
+      "count": 105
+    },
+    {
+      "username": "admin",
+      "count": 34
+    },
+    {
+      "username": "dell",
+      "count": 31
+    },
+    {
+      "username": "test",
+      "count": 25
+    },
+    {
+      "username": "ps",
+      "count": 25
+    },
+    {
+      "username": "server",
+      "count": 22
+    },
+    {
+      "username": "amax",
+      "count": 19
+    },
+    {
+      "username": "megaium",
+      "count": 19
+    }
+  ]
+}
