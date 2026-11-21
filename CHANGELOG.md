@@ -1,4 +1,4 @@
-﻿# 变更日志（Changelog）
+# 变更日志（Changelog）
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
@@ -17,6 +17,23 @@
 
 ### 测试
 - 新增 `tests/test_civ.py`（47 项）与 `tests/CIV.Tests.ps1`（32 项）：毒株归因细分、分期边界、四道剿门槛逐条反证、`rounds=0` 恒不剿、fail-closed、禁区/系统目录/可疑路径拦截、命令翻译完整性。
+
+### 安全 / 降噪
+- **R2 白名单收窄**：PowerShell 不再按进程名整体放行；改为标准系统路径 + 受管脚本命令行白名单；`-EncodedCommand`/`-w hidden`/`IEX` 优先告警（实测可命中）。修正 `immune-tolerance` 通配符 `*app.asar*` 被 `-match` 当正则导致的异常。
+- **CIV 受控根除**：持久化（注册表/服务/计划任务）先备份再删、内存挂起→Dump→SHA256→强杀、`-RollbackEradication` 回滚、本地哈希黑名单；`-AutoEradicate` 仍需 `-Apply -Confirm 剿`；`docs/PE-Eradication-Guide.md` 微PE 离线指南。
+- **R2 修复**：`repair:audit` 改用 auditpol 子类 GUID（中英文系统兼容）；Pacify 不再冻结系统关键二进制。
+
+### 报表 / 自动化
+- 服务器月报键名对齐（`total_events/unique_ips/top_ips/by_port/by_logtype/top_usernames`）、BOM 容错、按日期回退、scp 重试；四份中文月报 + 每日电脑日报 PDF。
+- `tools/Repo-Automation.ps1`：pre-push Quick（语法/版本/SBOM）+ 每周 `AegisRepoCI` Full CI；`tools/WindowsUpdate-Snapshot.ps1` 更新前后基线对比。
+- 飞书月报推送（webhook 环境变量，默认 dry-run）。
+
+### 材料 / 治理
+- 项目介绍 PDF 11 页、PPT 16 页、介绍视频 v4（5:06.90）；README/设计蓝图（2.7 硅基免疫学）同步。
+- 鸣谢表：子渊 + DeepSeek/阿里云 ECS/开源中国 Gitee/中国电信/Python PSF/Microsoft/360（360 仅行业实践对照，仍禁止安装）。
+
+### 验证
+- 测试 **853 项**（Pester 249 + Python 604），本地 CI **6/6**；Windows 11 26H2 升级后复验通过。
 
 ## [v1.4.7] - 2026-11-14
 
