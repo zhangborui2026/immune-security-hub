@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     规则引擎 Pester 测试套件（Pester 3.4 / 4.x 兼容）。
@@ -347,5 +347,62 @@ Describe 'R2 白名单盲区回归（2026-11-14）' {
         $ev = New-Ev -Image $psImage -Cmd ('"' + $psImage + '" -Command "reg add ' + $runKey + ' /v y /d z"') `
             -TargetObject $runKey
         ((Get-RuleIds $ev (Get-ImmuneTolerance)) -contains 'R16') | Should Be $true
+    }
+}
+Describe '采集路径契约（2026-11-27：R17–R19 在 -Once 下不可达的回归）' {
+    # 背景：v1.4.0–v1.4.8 期间 -Once 只拉 1,3,11,13,22，-Follow 拉 1,3,8,10,11,13,22,25，
+    # 生产计划任务用的是 -Once → 依赖 8/10/25 的 R17/R18/R19 永远不触发；
+    # R7 依赖的 ImageLoad(7) 两条路径都没订阅。本组测试守「事件 ID 只有一个来源」。
+
+    $src = Get-Content -LiteralPath $collector -Raw
+
+    It '不在按模式各自硬编码 Id 列表（防再次漂移）' {
+        ($src -match 'Id\s*=\s*1,\s*3,\s*11,\s*13,\s*22') | Should Be $false
+        ($src -match 'Id\s*=\s*1,\s*3,\s*8,\s*10,\s*11,\s*13,\s*22,\s*25') | Should Be $false
+    }
+
+    It '-Once 的采集批次包含 8/10/25（R17–R19 依赖），且与核心事件分开限额' {
+        $script:aegisCaptured = @()
+        function Get-WinEvent {
+            param([hashtable]$FilterHashtable, [int]$MaxEvents, [switch]$ErrorAction)
+            $script:aegisCaptured += , @{ Ids = @($FilterHashtable['Id']); Cap = $MaxEvents }
+            return @()
+        }
+        try {
+            [void](Get-AegisEventBatch -Since (Get-Date).AddMinutes(-20) -MaxEvents 2000 -InjectionMaxEvents 500)
+        } finally {
+            Remove-Item function:Get-WinEvent -ErrorAction SilentlyContinue
+        }
+        ($script:aegisCaptured.Count) | Should Be 2
+        $injectionBatch = @($script:aegisCaptured | Where-Object { $_.Ids -contains 8 })
+        ($injectionBatch.Count) | Should Be 1
+        (($injectionBatch[0].Ids -contains 10) -and ($injectionBatch[0].Ids -contains 25)) | Should Be $true
+        ($injectionBatch[0].Ids -contains 7) | Should Be $false
+        $coreBatch = @($script:aegisCaptured | Where-Object { $_.Ids -contains 1 })
+        ($coreBatch[0].Cap) | Should Be 2000
+        ($injectionBatch[0].Cap) | Should Be 500
+    }
+
+    It '-IncludeImageLoad 才把事件 7 追加进采集（R7 的开关）' {
+        $script:aegisCaptured = @()
+        function Get-WinEvent {
+            param([hashtable]$FilterHashtable, [int]$MaxEvents, [switch]$ErrorAction)
+            $script:aegisCaptured += , @{ Ids = @($FilterHashtable['Id']); Cap = $MaxEvents }
+            return @()
+        }
+        try {
+            [void](Get-AegisEventBatch -Since (Get-Date).AddMinutes(-5) -IncludeImageLoad)
+        } finally {
+            Remove-Item function:Get-WinEvent -ErrorAction SilentlyContinue
+        }
+        $injectionBatch = @($script:aegisCaptured | Where-Object { $_.Ids -contains 8 })
+        ($injectionBatch[0].Ids -contains 7) | Should Be $true
+    }
+
+    It '-Once 与 -Follow 都调用统一采集入口，而不是各写一份查询' {
+        $onceBody = [regex]::Match($src, 'function Invoke-Once \{(?s).*?(?=function Invoke-Follow \{)').Value
+        $followBody = [regex]::Match($src, 'function Invoke-Follow \{(?s).*?(?=function Show-Stats \{)').Value
+        ($onceBody -match 'Get-AegisEventBatch\s+-Since') | Should Be $true
+        ($followBody -match 'Get-AegisEventBatch\s+-AfterRecordId') | Should Be $true
     }
 }
