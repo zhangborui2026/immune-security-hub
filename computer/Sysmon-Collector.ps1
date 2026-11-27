@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Aegis-Immune 阶段二：Sysmon 事件驱动采集与行为规则引擎。
@@ -23,7 +23,15 @@
     Once 模式下回溯的时间窗口（分钟），默认 30。
 
 .PARAMETER MaxEvents
-    单次最多处理事件数，默认 2000。
+    单次最多处理核心事件数（进程 / 网络 / 落盘 / 注册表 / DNS），默认 2000。
+
+.PARAMETER InjectionMaxEvents
+    单次最多处理注入类事件数（CreateRemoteThread / ProcessAccess / ProcessTampering），默认 500。
+    注入类事件量远高于进程创建，独立限额是为了避免它们挤占核心事件配额（否则 R1–R16 反而漏检）。
+
+.PARAMETER IncludeImageLoad
+    额外采集 Sysmon ImageLoad（事件 ID 7）。R7「从临时或下载目录加载模块」依赖该事件，
+    但 ImageLoad 事件量极大，默认关闭；需要 R7 生效时必须显式开启。
 
 .PARAMETER OutFile
     告警输出文件（JSONL），默认 C:\Logs\Sysmon-Alerts.jsonl。
@@ -44,6 +52,8 @@ param(
 
     [Parameter(ParameterSetName = 'Once')][int]$Minutes = 30,
     [int]$MaxEvents = 2000,
+    [int]$InjectionMaxEvents = 500,
+    [switch]$IncludeImageLoad,
     [string]$OutFile = 'C:\Logs\Sysmon-Alerts.jsonl',
     [switch]$SelfTest,
     [switch]$LoadOnly,
@@ -644,6 +654,56 @@ function Write-Alert {
     }
 }
 
+# ---------------------------------------------------------------- 事件拉取（单一事实来源）
+# 历史问题（v1.4.0–v1.4.8）：-Once 与 -Follow 各自硬编码事件 ID 列表，-Once 只取
+# 1,3,11,13,22，导致依赖 8/10/25 的 R17–R19 在生产计划任务（-Once）下永远不可达；
+# R7 依赖的 ImageLoad(7) 两条路径都没订阅。这里把 ID 收敛成常量 + 单一拉取入口，
+# 任何路径都不得再各自写死列表（回归测试见 tests/Sysmon-Collector.Tests.ps1）。
+#: 核心事件：进程创建 / 网络连接 / 文件落盘 / 注册表写入 / DNS 查询（R1–R6、R8–R16 依赖）
+$script:CoreEventIds = @(1, 3, 11, 13, 22)
+#: 注入类事件：CreateRemoteThread(8) / ProcessAccess(10) / ProcessTampering(25)（R17–R19 依赖）
+$script:InjectionEventIds = @(8, 10, 25)
+#: ImageLoad(7)：R7 依赖，事件量极大，默认不采集
+$script:ImageLoadEventId = 7
+
+function Get-AegisEventBatch {
+    <#
+      -Once / -Follow 共用的唯一采集入口。
+      核心事件与注入类事件**分批拉取、各自限额**：混检时高频 ProcessAccess(10) 会把
+      1/3/11/13 挤出 MaxEvents 窗口，等于用「补 R17–R19」换来「丢 R1–R16」。
+      -Since 指定时间窗（-Once）；-AfterRecordId 指定增量水位（-Follow），两者可同用。
+    #>
+    param(
+        [datetime]$Since,
+        [int]$MaxEvents = 2000,
+        [int]$InjectionMaxEvents = 500,
+        [switch]$IncludeImageLoad,
+        [long]$AfterRecordId = 0,
+        [int]$IncrementalMaxEvents = 200
+    )
+    $queries = @(
+        @{ Ids = $script:CoreEventIds;      Cap = $(if ($Since) { $MaxEvents } else { $IncrementalMaxEvents }) },
+        @{ Ids = $(if ($IncludeImageLoad) { @($script:InjectionEventIds) + $script:ImageLoadEventId } else { $script:InjectionEventIds })
+           Cap = $(if ($Since) { $InjectionMaxEvents } else { $IncrementalMaxEvents }) }
+    )
+    $collected = New-Object System.Collections.ArrayList
+    foreach ($q in $queries) {
+        $filter = @{ LogName = $script:Channel; Id = @($q.Ids) }
+        if ($Since) { $filter['StartTime'] = $Since }
+        try {
+            foreach ($rec in @(Get-WinEvent -FilterHashtable $filter -MaxEvents $q.Cap -ErrorAction Stop)) {
+                if ($AfterRecordId -gt 0 -and $rec.RecordId -le $AfterRecordId) { continue }
+                [void]$collected.Add($rec)
+            }
+        } catch {
+            # 该批次窗口内无事件时 Get-WinEvent 会抛错，属正常情况，不得影响另一批次
+            Write-Verbose ('拉取事件为空或失败（Id=' + ($q.Ids -join ',') + '）：' + $_.Exception.Message)
+        }
+    }
+    # 两批 ID 不重叠，去重只是兜底（防止后续调整 ID 集合时出现重复处理）
+    return @($collected | Sort-Object RecordId -Unique)
+}
+
 # ---------------------------------------------------------------- 主流程
 function Invoke-Once {
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
@@ -656,16 +716,11 @@ function Invoke-Once {
         return
     }
 
-    $filter = @{
-        LogName   = $script:Channel
-        StartTime = $since
-        Id        = 1, 3, 11, 13, 22
-    }
-    try {
-        $records = Get-WinEvent -FilterHashtable $filter -MaxEvents $MaxEvents -ErrorAction Stop
-    } catch {
-        Write-Warning "读取事件失败：$($_.Exception.Message)"
-        return
+    # 核心事件与注入类事件分批拉取、各自限额（见 Get-AegisEventBatch 注释）
+    $records = @(Get-AegisEventBatch -Since $since -MaxEvents $MaxEvents `
+            -InjectionMaxEvents $InjectionMaxEvents -IncludeImageLoad:$IncludeImageLoad)
+    if ($records.Count -eq 0) {
+        Write-Verbose "窗口内没有可处理的事件（可能是 Sysmon 未开启对应事件类型）"
     }
 
     foreach ($rec in $records) {
@@ -705,15 +760,9 @@ function Invoke-Follow {
         while ($true) {
             $poll++
             if ($poll % 30 -eq 0) { $immune = Get-ImmuneTolerance }   # 每 ~60s 刷新白名单
-            $recs = @()
-            try {
-                $recs = @(Get-WinEvent -FilterHashtable @{ LogName = $script:Channel; Id = 1, 3, 8, 10, 11, 13, 22, 25 } -MaxEvents 200 -ErrorAction Stop |
-                        Where-Object { $_.RecordId -gt $lastRecordId } |
-                        Sort-Object RecordId)
-            } catch {
-                Start-Sleep -Seconds $IntervalSeconds
-                continue
-            }
+            # 与 -Once 共用同一事件 ID 来源与分批限额，避免两条路径再次漂移
+            $recs = @(Get-AegisEventBatch -AfterRecordId $lastRecordId `
+                    -IncludeImageLoad:$IncludeImageLoad)
             foreach ($rec in $recs) {
                 $lastRecordId = [Math]::Max($lastRecordId, $rec.RecordId)
                 $script:Stats.collected++
