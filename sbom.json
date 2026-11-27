@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "cb71383fa3262708e99202b165d5ce2d716a1794",
-    "generated_at":  "2026-11-28T01:38:42+08:00",
+    "commit":  "56a7f1146c27babd6ba892e0588a9ca898b43bde",
+    "generated_at":  "2026-11-28T01:57:03+08:00",
     "algorithm":  "SHA256",
     "file_count":  386,
     "excluded":  [
@@ -429,8 +429,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  43785,
-                      "sha256":  "FF89FF2C56B95D209A88125C2A96320BE4C2D8EEE1F366C3D4B5E86591CAA761"
+                      "size":  47334,
+                      "sha256":  "3062A5D864D483D0ED3422E54920A967BEC233605FEF29D0A3C9EDD772F89803"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -614,8 +614,8 @@
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
-                      "size":  11628,
-                      "sha256":  "DC4FA0B3F64E635F1900C816E404B5E299163C2A28084593C4DA07A0BB30BBB6"
+                      "size":  15005,
+                      "sha256":  "C8E5B8D06AFB50B2BCC932576E2D5C7C66A644DC619CC4DE97DE94AA0AAFDD95"
                   },
                   {
                       "path":  "docs/TESTING.md",
@@ -1639,8 +1639,8 @@
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
-                      "size":  16215,
-                      "sha256":  "7499D557FCCF9DEB47D84B1FBD3EDEC6C2396F6D0383778A668EC57C16DEB303"
+                      "size":  19696,
+                      "sha256":  "94F0F636633B2D1DCA962E44D8AD2CFC34AF5650518CEA8799FEF00FD2D7F1B8"
                   },
                   {
                       "path":  "tests/Unit.Tests.ps1",
