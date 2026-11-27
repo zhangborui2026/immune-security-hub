@@ -35,25 +35,62 @@ sysmon64.exe -accepteula -i <配置文件.xml>
 
 ## 采集的事件 ID
 
-| ID | 事件 | 用途 |
-| ---: | :--- | :--- |
-| 1 | ProcessCreate | 进程创建（命令行、父进程、用户、完整性级别、哈希） |
-| 3 | NetworkConnect | 网络连接（目标 IP / 端口） |
-| 11 | FileCreate | 文件落盘（敏感目录写入） |
-| 13 | RegistryValueSet | 注册表写入（启动项） |
-| 22 | DNSQuery | DNS 查询（域名外联） |
+`-Once` 与 `-Follow` 共用同一份 ID 来源（`$script:CoreEventIds` / `$script:InjectionEventIds`，
+见 `computer\Sysmon-Collector.ps1`），两条路径不再各自硬编码列表——此前 `-Once` 漏了 8/10/25，
+导致 R17–R19 在生产计划任务下永远不可达（2026-11-27 修复）。
 
-## 检测规则（R1–R7）
+**核心事件**（`$script:CoreEventIds`，单次上限 `-MaxEvents` 默认 2000）
 
-| 规则 | 名称 | 判定逻辑 | 等级 | ATT&CK |
-| :--- | :--- | :--- | :--- | :--- |
-| **R1** | 可疑父进程派生脚本解释器 | Office / wscript / mshta / PDF 阅读器 派生 powershell、cmd、rundll32 等 | high | T1059.001 / T1566 |
-| **R2** | 编码或混淆命令行 | `-enc`、`FromBase64String`、`IEX`、`-w hidden`、`::Load()` | high | T1059.001 / T1027 |
-| **R3** | 下载执行或外联工具 | `DownloadString`、`certutil -urlcache`、`bitsadmin`、`curl http` | high | T1105 / T1071 |
-| **R4** | 持久化注册行为 | `schtasks /create`、`Register-ScheduledTask`、`sc create`、`reg add ...\Run` | medium | T1053.005 / T1547.001 |
-| **R5** | 敏感目录落盘 | 可执行文件写入 `\Startup\`、`\Tasks\`、`\Temp\`、`\Downloads\`、`AppData\Roaming\` | medium | T1547.001 / T1055 |
-| **R6** | 非常规端口外联 | 非系统进程连接 22/23/445/3389/4444/5555/6379/9200/11211 | medium | T1041 / T1571 |
-| **R7** | 从临时目录加载模块 | DLL 从 Temp / Downloads 加载 | medium | T1055 |
+| ID | 事件 | 用途 | 依赖规则 |
+| ---: | :--- | :--- | :--- |
+| 1 | ProcessCreate | 进程创建（命令行、父进程、用户、完整性级别、哈希） | R1–R4、R8–R15 |
+| 3 | NetworkConnect | 网络连接（目标 IP / 端口） | R6 |
+| 11 | FileCreate | 文件落盘（敏感目录写入） | R5 |
+| 13 | RegistryValueSet | 注册表写入（启动项） | R16 |
+| 22 | DNSQuery | DNS 查询（域名外联） | 目前仅入库留证，暂无规则消费 |
+
+**注入类事件**（`$script:InjectionEventIds`，单次上限 `-InjectionMaxEvents` 默认 500）
+
+| ID | 事件 | 用途 | 依赖规则 |
+| ---: | :--- | :--- | :--- |
+| 8 | CreateRemoteThread | 远程线程创建（注入） | R17 |
+| 10 | ProcessAccess | 进程内存访问（lsass 凭据） | R18 |
+| 25 | ProcessTampering | 进程映像篡改 | R19 |
+| 7 | ImageLoad | 模块加载（**默认不采集**，需 `-IncludeImageLoad`） | R7 |
+
+> 为什么分两批拉取：`ProcessAccess(10)` 事件量远高于进程创建。若两类 ID 混在一次
+> `Get-WinEvent -MaxEvents N` 里，高频 ID 会把 1/3/11/13 挤出窗口——等于「补上 R17–R19，
+> 丢掉 R1–R16」。核心事件与注入类事件各自限额后，互不挤占。
+
+> R7 需要 ImageLoad(7)，而 ImageLoad 在普通主机上是事件量最大的一类（每次 DLL 加载一条），
+> 默认关闭。要启用 R7：`-Once -Minutes 20 -IncludeImageLoad`。
+
+## 检测规则（R1–R19）
+
+19 条规则，去重后覆盖 **23 项 ATT&CK 技术**。规则定义以 `computer\Sysmon-Collector.ps1`
+的 `$script:Rules` 为准，本表与之逐条对应（含依赖事件，便于验证时知道该开哪类采集）。
+
+| 规则 | 名称 | 判定逻辑 | 等级 | ATT&CK | 依赖事件 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R1** | 可疑父进程派生脚本解释器 | Office / wscript / mshta / PDF 阅读器 派生 powershell、cmd、rundll32 等 | high | T1059.001 / T1566 | 1 |
+| **R2** | 编码或混淆命令行 | `-enc`、`FromBase64String`、`IEX`、`-w hidden`、`::Load()` | high | T1059.001 / T1027 | 1 |
+| **R3** | 下载执行或外联工具 | `DownloadString`、`certutil -urlcache`、`bitsadmin`、`curl http` | high | T1105 / T1071 | 1 |
+| **R4** | 持久化注册行为 | `schtasks /create`、`Register-ScheduledTask`、`sc create`、`reg add ...\Run` | medium | T1053.005 / T1547.001 | 1 |
+| **R5** | 敏感目录落盘 | 可执行文件写入 `\Startup\`、`\Tasks\`、`\Temp\`、`\Downloads\`、`AppData\Roaming\` | medium | T1547.001 / T1055 | 11 |
+| **R6** | 非常规端口外联 | 非系统进程连接 22/23/445/3389/4444/5555/6379/9200/11211 | medium | T1041 / T1571 | 3 |
+| **R7** | 从临时目录加载模块 | DLL 从 Temp / Downloads 加载（需 `-IncludeImageLoad`） | medium | T1055 | 7 |
+| **R8** | 防御能力削弱 | 关实时防护 / 加排除路径 / 关防火墙 / 停安全服务 / 放宽执行策略 | high | T1562.001 | 1 |
+| **R9** | 日志与痕迹清除 | `wevtutil cl`、`Clear-EventLog`、`fsutil usn deletejournal` | high | T1070.001 | 1 |
+| **R10** | 破坏系统恢复能力 | `vssadmin delete shadows`、`wbadmin delete`、`bcdedit recoveryenabled no` | high | T1490 | 1 |
+| **R11** | 账号与主机发现 | `net user/group/view`、`whoami /priv`、`nltest`、`dsquery` | medium | T1087 / T1033 | 1 |
+| **R12** | 凭据转储迹象 | `procdump lsass`、`comsvcs.dll MiniDump`、`sekurlsa`、`mimikatz` | high | T1003.001 | 1 |
+| **R13** | 远程执行与横向移动 | `psexec`、`wmic /node:`、`winrs -r:`、`sc \\`、`Enter-PSSession` | medium | T1021 / T1569.002 | 1 |
+| **R14** | 代理执行（系统白名单程序） | `regsvr32 /i:scrobj.dll`、`rundll32 javascript:`、`mshta http`、`wmic process call create` | high | T1218 | 1 |
+| **R15** | 隐藏属性或时间戳伪装 | `attrib +h +s`、`SetFileTime`、`timestomp` | low | T1564.001 / T1070.006 | 1 |
+| **R16** | 注册表自启动写入 | Run/RunOnce、Winlogon Shell/Userinit/Notify、Explorer\Run、IFEO Debugger | high | T1547.001 | 13 |
+| **R17** | 远程线程注入 | 非常规来源向高价值进程（lsass/winlogon/services/csrss）建远程线程 | high | T1055.002 | 8 |
+| **R18** | lsass 内存访问 | 非系统组件以读取类 GrantedAccess 打开 lsass | high | T1003.001 | 10 |
+| **R19** | 进程篡改（Process Tampering） | Image is replaced / locked for access / hollowing | high | T1055.012 | 25 |
 
 ## 与免疫耐受的联动（降噪的关键）
 
