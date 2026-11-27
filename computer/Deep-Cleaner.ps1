@@ -83,7 +83,7 @@ if ($conda) {
     $condaBase = ((& $conda.Source info --base 2>$null) | Select-Object -First 1)
     if ($condaBase -and (Test-Path (Join-Path $condaBase 'pkgs'))) { $targets += @{ Name = 'conda 包缓存'; Path = (Join-Path $condaBase 'pkgs') } }
 } else {
-    foreach ($cand in 'G:\05_Development\Miniconda3\pkgs','C:\Users\Administrator\Miniconda3\pkgs') {
+    foreach ($cand in 'C:\Tools\Miniconda3\pkgs','C:\Users\Administrator\Miniconda3\pkgs') {
         if (Test-Path -LiteralPath $cand) { $targets += @{ Name = 'conda 包缓存'; Path = $cand }; break }
     }
 }

@@ -43,7 +43,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $root = Split-Path -Parent $PSScriptRoot
 $git = 'git'
-if (Test-Path 'G:\05_Development\Git\cmd\git.exe') { $git = 'G:\05_Development\Git\cmd\git.exe' }
+if (Test-Path 'C:\Tools\Git\cmd\git.exe') { $git = 'C:\Tools\Git\cmd\git.exe' }
 
 function Info([string]$m) { Write-Host ('  ' + $m) -ForegroundColor Gray }
 function Step([string]$m) { Write-Host ''; Write-Host ('▶ ' + $m) -ForegroundColor Cyan }

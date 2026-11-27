@@ -22,7 +22,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $chrome = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
-$python = 'G:\05_Development\Miniconda3\python.exe'
+$python = 'C:\Tools\Miniconda3\python.exe'
 $ffmpeg = 'G:\05_Development\deliverables\tools\ffmpeg\ffmpeg.exe'
 $Name   = 'Aegis-Immune-介绍视频-v1.mp4'
 

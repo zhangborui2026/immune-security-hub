@@ -92,7 +92,7 @@ $marker = Join-Path $root 'computer\Sysmon-Collector.ps1'
 if (-not (Test-Path $marker)) {
     if ($RepoUrl) {
         $git = (Get-Command git -ErrorAction SilentlyContinue).Source
-        if (-not $git -and (Test-Path 'G:\05_Development\Git\cmd\git.exe')) { $git = 'G:\05_Development\Git\cmd\git.exe' }
+        if (-not $git -and (Test-Path 'C:\Tools\Git\cmd\git.exe')) { $git = 'C:\Tools\Git\cmd\git.exe' }
         if (-not $git) { Bad '未找到 git；请先安装 Git 或手动解压发布包到 C:\Ops'; exit 1 }
         Warn ('代码不存在，正在克隆：' + $RepoUrl)
         New-Item -ItemType Directory -Path $root -Force | Out-Null

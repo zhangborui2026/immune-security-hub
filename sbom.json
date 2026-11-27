@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "1f112f2d567eb3ed4005b52b116df50aba507056",
-    "generated_at":  "2026-11-21T23:02:28+08:00",
+    "commit":  "e1756b56b1a567526c46e46678a100eeecdc6a34",
+    "generated_at":  "2026-11-28T01:35:53+08:00",
     "algorithm":  "SHA256",
     "file_count":  386,
     "excluded":  [
@@ -94,8 +94,8 @@
                   },
                   {
                       "path":  "Install-Aegis.ps1",
-                      "size":  12502,
-                      "sha256":  "5C7E59A1FE3A66443AF11351B2C03C291E975788CEB93B7BAB59DCF3AFE4286B"
+                      "size":  12484,
+                      "sha256":  "898395FE9C2C9C4F7538FF7EBD49005A2965DB2709D20628F41E1FAB68E6A398"
                   },
                   {
                       "path":  "LICENSE",
@@ -309,8 +309,8 @@
                   },
                   {
                       "path":  "computer/Add-ImmuneTolerance.ps1",
-                      "size":  4772,
-                      "sha256":  "2B31A482C1281F319FFCC34FDAE2E2FE98CDBA94AAB058847244901E1A093C35"
+                      "size":  4745,
+                      "sha256":  "DE8890265602F9E522B02C8B9562C2D862A32B30457C015D97EC45731E7CD70E"
                   },
                   {
                       "path":  "computer/Auto-Respond.ps1",
@@ -334,8 +334,8 @@
                   },
                   {
                       "path":  "computer/Deep-Cleaner.ps1",
-                      "size":  6154,
-                      "sha256":  "B32847C83D4888BE949050FA658732D0AD5BFF6D922D21267324A91D9C225CAA"
+                      "size":  6145,
+                      "sha256":  "3A7E62133AB67EFAC4627AFAF24A18554A1018E8167BD5C092767D48AA0F735D"
                   },
                   {
                       "path":  "computer/Deny-360Install.ps1",
@@ -419,8 +419,8 @@
                   },
                   {
                       "path":  "computer/Rotate-Canaries.ps1",
-                      "size":  6585,
-                      "sha256":  "E6EFD099DA1F5FF1C8ECF0BE22B6A84E29166DE0D92950229BE3F98059505B1D"
+                      "size":  6749,
+                      "sha256":  "1737731CE8A059F477FC6B6B3E01A17B964A5CAD8DB92DF936854145A13E7C52"
                   },
                   {
                       "path":  "computer/Scan-PromptInjection.ps1",
@@ -449,8 +449,8 @@
                   },
                   {
                       "path":  "computer/Verify-ImmuneTolerance.ps1",
-                      "size":  1935,
-                      "sha256":  "9C5DD44AA24E8ECE702694C32601A3E9D2EB169316F3F915BF54AC5B9124E6E7"
+                      "size":  1917,
+                      "sha256":  "1C1008133F95B38F595D097D7D6DF89D97C1BE28FB1DDBD64F09BF2503E518E9"
                   },
                   {
                       "path":  "computer/Verify-SysmonIntegrity.ps1",
@@ -604,8 +604,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
-                      "size":  4511,
-                      "sha256":  "99C41D820A01099C7F4893549EF06602E09146C8FB56B0BA2E2F91CBACA155EE"
+                      "size":  4502,
+                      "sha256":  "E156F95F87FDE1A88AD3BADB3E37DBF9019C8DA96B9807ACF54868872332FDB7"
                   },
                   {
                       "path":  "docs/ROADMAP.md",
@@ -994,8 +994,8 @@
                   },
                   {
                       "path":  "docs/video-src/build-video.ps1",
-                      "size":  7660,
-                      "sha256":  "8C039E319B404D7FA15D93FDC4EE20ADE2729B07A630C450ABE708F2AD6B9A07"
+                      "size":  7651,
+                      "sha256":  "7A4EABF5010CCD172BB31502F6082EA461886DCAE85AA059FC8CF351CE6D3E8C"
                   },
                   {
                       "path":  "docs/video-src/gen-scenes.py",
@@ -1254,8 +1254,8 @@
                   },
                   {
                       "path":  "server/docs/auto-update-sg-guide.md",
-                      "size":  5818,
-                      "sha256":  "F8E8C67B1156FF5058E9BD98F5524E1C707718999AFA3E7E97C338AFE0EFEF3B"
+                      "size":  5767,
+                      "sha256":  "0C8A874475B5D694B9B82844484ACAE858C23E21A44F9A0FF999165AAF22E5BC"
                   },
                   {
                       "path":  "server/docs/feishu-push-guide.md",
@@ -1769,13 +1769,13 @@
                   },
                   {
                       "path":  "tools/Build-Release.ps1",
-                      "size":  9091,
-                      "sha256":  "FC584F13E50FD7EAF4CB5D7BC62DD1B1CF0D9715D48389625BDBFEE53D9B09CB"
+                      "size":  9082,
+                      "sha256":  "2D4B4B781DD86DF8CC648A4A151FC033779D9D9DF3C719A8AE5774DFCDE9034F"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",
-                      "size":  4139,
-                      "sha256":  "43510352A686729D6550F65C3609CEF3A7C983C22D2B1EFC70FBEE25B50842D4"
+                      "size":  4130,
+                      "sha256":  "638CC11529889CA7337C9A09ED02272330C00759346A2A52D941D362B68D8F2E"
                   },
                   {
                       "path":  "tools/Collect-Soak24h.ps1",
@@ -1784,13 +1784,13 @@
                   },
                   {
                       "path":  "tools/Compare-Adapters.ps1",
-                      "size":  7928,
-                      "sha256":  "63EFF9AD9AC873287BB9A60FF00D0AE820E6087EB99477CF98A769E5F649EB75"
+                      "size":  7919,
+                      "sha256":  "688D397758A6867598AFE0CEB3EE90E537C8EAB1E1568540E88A4FE52F6E893A"
                   },
                   {
                       "path":  "tools/DailyReport.py",
-                      "size":  25237,
-                      "sha256":  "F350B3A5A9D95C557279492E00C5E8285A3D12FB70CE3B0DBAC4EDC68F71A45C"
+                      "size":  25222,
+                      "sha256":  "4C1BADE2430A53E8D76B72D0F674A5A0707287D50234D4264A5F7367BFBCDC3B"
                   },
                   {
                       "path":  "tools/Demo-Aegis.ps1",
@@ -1799,13 +1799,13 @@
                   },
                   {
                       "path":  "tools/Install-RepoAutomation.ps1",
-                      "size":  3414,
-                      "sha256":  "066511D471E06064B2D9C111BA89ABFA205B54F66F8CB527BF23B8151CE35810"
+                      "size":  3405,
+                      "sha256":  "356D407AB078E9D276B8CB5453F41D783D9405F29DD47954BFA65D85372CF4DF"
                   },
                   {
                       "path":  "tools/New-Sbom.ps1",
-                      "size":  7536,
-                      "sha256":  "B1F33008F9F574B70D06488222DADB72D0409960B31FBDDC89E2452C48273AF3"
+                      "size":  7527,
+                      "sha256":  "83B9863736195A2BC02D6372D81ACE09FFA93D6D42008F0F36384683A33BE0E2"
                   },
                   {
                       "path":  "tools/Push-FeishuMonthly.py",
@@ -1814,18 +1814,18 @@
                   },
                   {
                       "path":  "tools/Refresh-MonthlyReport.ps1",
-                      "size":  4777,
-                      "sha256":  "EB50A33FC170AB4B755F851F8BADE24D9C39400A1E91B2E9E87538FBB6D7E4E8"
+                      "size":  4768,
+                      "sha256":  "600A4101026E4003A17E076C385CDBF9542EC8A74CE05CC7AC0D804B0FF8686A"
                   },
                   {
                       "path":  "tools/Release.ps1",
-                      "size":  11346,
-                      "sha256":  "BB9C323CB721F522AA30285297517F27DC44CDF583C13BC1A2910263535C149B"
+                      "size":  11328,
+                      "sha256":  "A94932A249184472825A51514BBFFEBB9B8E204D3ACE75183EFDE249434458B4"
                   },
                   {
                       "path":  "tools/Repo-Automation.ps1",
-                      "size":  5810,
-                      "sha256":  "C7598A7CD359FD4573403EBD0CE016896A252B47C2BBDD6217FC9CEF0A99265B"
+                      "size":  5801,
+                      "sha256":  "1F82E61DF694A8FDFDFB1202E91BACF41C5F8E8502894F10AF2C7D527A28D9DA"
                   },
                   {
                       "path":  "tools/Report-AutoRespond.ps1",
@@ -1834,8 +1834,8 @@
                   },
                   {
                       "path":  "tools/Run-Local-CI.ps1",
-                      "size":  9167,
-                      "sha256":  "231C5FCD4A294FDEB006CBA4584269F5753195FB732931FED70191EFFD7BF8B4"
+                      "size":  9158,
+                      "sha256":  "2EF133E4E68F953880A4DF79D165481C6F9CA7ABFC6656934DC0700C070405F7"
                   },
                   {
                       "path":  "tools/Test-AttackTechniques.ps1",
@@ -1874,8 +1874,8 @@
                   },
                   {
                       "path":  "tools/WindowsUpdate-Snapshot.ps1",
-                      "size":  9465,
-                      "sha256":  "C47D94CA30DA66E025289E19B42F15A82F820415B71D8827C74B85174E04EE6A"
+                      "size":  9447,
+                      "sha256":  "0601B96408E99AF3BEBDA0C21E012AB792BD3D70AEEC2D07A52FA3953A3F6CA2"
                   },
                   {
                       "path":  "tools/clean-360.ps1",

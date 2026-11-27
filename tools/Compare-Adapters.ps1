@@ -72,7 +72,7 @@ Write-Host ('  [PS] 回放 ' + $psResult.events + ' 条事件；全部规则命�
 # ---------- 3) Python 侧 ----------
 Write-Host '  [PY] 解析同一份 XML 并跑 core 规则 …' -ForegroundColor Gray
 $py = $null
-foreach ($c in @('python', 'python3', 'G:\05_Development\Miniconda3\python.exe')) {
+foreach ($c in @('python', 'python3', 'C:\Tools\Miniconda3\python.exe')) {
     $exe = $null
     $cmd = Get-Command $c -ErrorAction SilentlyContinue
     if ($cmd -and $cmd.Source) { $exe = $cmd.Source } elseif (Test-Path $c) { $exe = $c }

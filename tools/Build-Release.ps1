@@ -30,7 +30,7 @@ $ErrorActionPreference = 'Stop'
 
 $root = Split-Path -Parent $PSScriptRoot
 $materials = Join-Path $root 'dist\materials'
-$git = 'G:\05_Development\Git\cmd\git.exe'
+$git = 'C:\Tools\Git\cmd\git.exe'
 if (-not (Test-Path $git)) { $git = 'git' }
 
 # ---------- 版本 ----------

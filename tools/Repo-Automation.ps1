@@ -34,7 +34,7 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $Repo = Split-Path -Parent $PSScriptRoot
-$Git = 'G:\05_Development\Git\cmd\git.exe'
+$Git = 'C:\Tools\Git\cmd\git.exe'
 if (-not (Test-Path $Git)) {
     $cmd = Get-Command git.exe -ErrorAction SilentlyContinue
     if ($cmd) { $Git = $cmd.Source } else { $Git = 'git' }

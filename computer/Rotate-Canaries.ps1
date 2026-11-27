@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Aegis-Immune：反侦察金丝雀（Deception Canaries, Anti-Analysis 强化版）。
@@ -17,7 +17,7 @@
     命中原语：一旦有进程批量修改/加密这些文件，Rotate 或 Guardian 侧的告警即为高置信信号。
 
 .PARAMETER Root
-    金丝雀投放根目录，默认 G:\（可写的数据盘），禁止指向系统盘根目录。
+    金丝雀投放根目录，默认 C:\Logs\canaries\active（本地，避免占用可移动盘），禁止指向系统盘根目录。
 
 .PARAMETER Count
     金丝雀数量，默认 6。
@@ -27,11 +27,11 @@
 
 .EXAMPLE
     .\Rotate-Canaries.ps1
-    .\Rotate-Canaries.ps1 -Root 'G:\' -Count 8
+    .\Rotate-Canaries.ps1 -Root 'C:\Logs\canaries\active' -Count 8
 #>
 [CmdletBinding()]
 param(
-    [string]$Root = 'G:\',
+    [string]$Root = 'C:\Logs\canaries\active',
     [int]$Count = 6,
     [int]$MinMB = 1,
     [int]$MaxMB = 10,
@@ -49,6 +49,7 @@ function Write-CanaryLog {
 }
 
 # ---- 安全护栏：禁止在系统盘根目录投放 ----
+if (-not (Test-Path $Root)) { New-Item -ItemType Directory -Path $Root -Force | Out-Null }
 if (-not (Test-Path $Root)) { throw "根目录不存在：$Root" }
 $rootFull = (Resolve-Path $Root).Path
 if ($rootFull -match '^[A-Za-z]:\\$' -and $rootFull -like 'C:*') {

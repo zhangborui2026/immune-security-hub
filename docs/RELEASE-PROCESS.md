@@ -57,7 +57,7 @@ git push origin vX.Y.Z
 ## 3. 打包脚本（生成发布包）
 
 ```powershell
-$git   = 'G:\05_Development\Git\cmd\git.exe'
+$git   = 'C:\Tools\Git\cmd\git.exe'
 $stage = Join-Path $env:TEMP 'aegis_release'
 $zip   = "C:\Ops\Aegis-Immune-v$Version-Release.zip"
 

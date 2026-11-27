@@ -34,7 +34,7 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 if (-not $RepoRoot) { $RepoRoot = Split-Path -Parent $PSScriptRoot }
 if (-not $OutFile) { $OutFile = Join-Path $RepoRoot 'sbom.json' }
 
-$git = 'G:\05_Development\Git\cmd\git.exe'
+$git = 'C:\Tools\Git\cmd\git.exe'
 if (-not (Test-Path $git)) { $git = 'git' }
 
 # 生成物排除规则（生成与校验两侧共用）

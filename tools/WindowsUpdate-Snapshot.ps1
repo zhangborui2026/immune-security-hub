@@ -82,8 +82,8 @@ $snapshot = [ordered]@{
     bitlocker   = (Get-BitLockerVolume -MountPoint 'C:' -ErrorAction SilentlyContinue | Select-Object MountPoint, ProtectionStatus, VolumeStatus, EncryptionMethod)
     tasks       = @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName -like 'Aegis*' } | Select-Object TaskName, TaskPath, State)
     git         = [pscustomobject]@{
-        head = $(try { (& 'G:\05_Development\Git\cmd\git.exe' -C 'C:\Ops' rev-parse --short HEAD 2>$null) } catch { '' })
-        status = $(try { ((& 'G:\05_Development\Git\cmd\git.exe' -C 'C:\Ops' status --porcelain 2>$null) | Out-String).Trim() } catch { 'git unavailable' })
+        head = $(try { (& 'C:\Tools\Git\cmd\git.exe' -C 'C:\Ops' rev-parse --short HEAD 2>$null) } catch { '' })
+        status = $(try { ((& 'C:\Tools\Git\cmd\git.exe' -C 'C:\Ops' status --porcelain 2>$null) | Out-String).Trim() } catch { 'git unavailable' })
     }
     restore_points = @(Get-ComputerRestorePoint -ErrorAction SilentlyContinue | Select-Object CreationTime, Description, SequenceNumber)
 }

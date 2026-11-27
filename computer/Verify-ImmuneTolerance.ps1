@@ -21,7 +21,7 @@ function Write-FimLog([string]$m) {
 $Git = $null
 $cmd = Get-Command git.exe -ErrorAction SilentlyContinue
 if ($cmd) { $Git = $cmd.Source }
-elseif (Test-Path -LiteralPath 'G:\05_Development\Git\cmd\git.exe') { $Git = 'G:\05_Development\Git\cmd\git.exe' }
+elseif (Test-Path -LiteralPath 'C:\Tools\Git\cmd\git.exe') { $Git = 'C:\Tools\Git\cmd\git.exe' }
 if (-not $Git) { Write-FimLog 'ERROR 找不到 git.exe，FIM 跳过'; exit 2 }
 
 Push-Location $Root

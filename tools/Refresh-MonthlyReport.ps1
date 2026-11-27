@@ -17,7 +17,7 @@
 [CmdletBinding()]
 param(
     [string]$Month = (Get-Date).ToString('yyyy-MM'),
-    [string]$Python = 'G:\05_Development\Miniconda3\python.exe',
+    [string]$Python = 'C:\Tools\Miniconda3\python.exe',
     [string]$RepoRoot = 'C:\Ops',
     [switch]$SkipThreatIntel
 )

@@ -22,7 +22,7 @@ param([switch]$Uninstall)
 
 $ErrorActionPreference = 'Stop'
 $Repo = Split-Path -Parent $PSScriptRoot
-$Git = 'G:\05_Development\Git\cmd\git.exe'
+$Git = 'C:\Tools\Git\cmd\git.exe'
 if (-not (Test-Path $Git)) { $Git = (Get-Command git.exe).Source }
 $HookDir = Join-Path $Repo '.git\hooks'
 $Hook = Join-Path $HookDir 'pre-push'

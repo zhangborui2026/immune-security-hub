@@ -111,7 +111,7 @@ Add-Step 'Pester 回归测试' {
 
 # ---------- 5) Python 单元测试（console.py） ----------
 Add-Step 'Python 单元测试（console.py）' {
-    $cands = @('python', 'python3', 'G:\05_Development\Miniconda3\python.exe')
+    $cands = @('python', 'python3', 'C:\Tools\Miniconda3\python.exe')
     $py = $null
     foreach ($c in $cands) {
         $exe = $null

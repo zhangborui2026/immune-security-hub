@@ -1,4 +1,4 @@
-# 阿里云安全组动态 IP 自动更新 — 部署与运维手册
+﻿# 阿里云安全组动态 IP 自动更新 — 部署与运维手册
 
 > 项目：OEL 蜜罐 / 攻击日报系统
 > 组件：`auto_update_sg.py`（本机动态公网 IP → 阿里云 ECS 安全组 22 端口白名单自动更新）
@@ -46,15 +46,15 @@
 
 ### Python 位置
 
-- 实际位置：`G:\05_Development\Miniconda3\python.exe`（Python 3.13.11）
+- 实际位置：`C:\Tools\Miniconda3\python.exe`（Python 3.13.11）
 - 历史坑：曾误记/残留 `G:\05_Development\Python313`（**不存在**），以及 C 盘残留
   `<python 安装路径>`、`<conda 安装路径>`。
-  这些 C 盘残留会导致 `pip` 报 `Fatal error in launcher`。已清理，用户 PATH 现置顶 `G:\05_Development\Miniconda3` 及 `Scripts`、`Library\bin`。
+  这些 C 盘残留会导致 `pip` 报 `Fatal error in launcher`。已清理，用户 PATH 现置顶 `C:\Tools\Miniconda3` 及 `Scripts`、`Library\bin`。
 
 ### 安装依赖
 
 ```bat
-G:\05_Development\Miniconda3\python.exe -m pip install -r <repo>\honeypot\scripts\requirements.txt
+C:\Tools\Miniconda3\python.exe -m pip install -r <repo>\honeypot\scripts\requirements.txt
 ```
 
 ### .env 配置项
@@ -75,7 +75,7 @@ G:\05_Development\Miniconda3\python.exe -m pip install -r <repo>\honeypot\script
 | 触发 | 每 10 分钟 |
 | 运行身份 | Administrator，**Interactive only（仅登录时运行）** |
 | 权限 | 最高权限 |
-| 命令 | `G:\05_Development\Miniconda3\python.exe <repo>\honeypot\scripts\archived\auto_update_sg.py` |
+| 命令 | `C:\Tools\Miniconda3\python.exe <repo>\honeypot\scripts\archived\auto_update_sg.py` |
 
 > 说明：刻意保持 Interactive only（不用 SYSTEM），避免 SYSTEM 视角下 G 盘映射 / 密钥读取上下文错乱。个人交互式使用场景下，登录状态每 10 分钟跑一次足够。
 
@@ -89,10 +89,10 @@ schtasks /query /tn "OEL_AutoUpdateSG" /v /fo LIST
 schtasks /run /tn "OEL_AutoUpdateSG"
 
 :: 手动 dry-run（只查询、不改规则）
-G:\05_Development\Miniconda3\python.exe <repo>\honeypot\scripts\archived\auto_update_sg.py --dry-run
+C:\Tools\Miniconda3\python.exe <repo>\honeypot\scripts\archived\auto_update_sg.py --dry-run
 
 :: 手动真实执行一次
-G:\05_Development\Miniconda3\python.exe <repo>\honeypot\scripts\archived\auto_update_sg.py
+C:\Tools\Miniconda3\python.exe <repo>\honeypot\scripts\archived\auto_update_sg.py
 ```
 
 ## 6. 运维检查

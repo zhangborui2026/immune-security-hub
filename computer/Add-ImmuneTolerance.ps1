@@ -40,10 +40,10 @@ if (-not $NoGit -and -not $Git) {
     $found = Get-Command git.exe -ErrorAction SilentlyContinue
     if ($found) {
         $Git = $found.Source
-    } elseif (Test-Path -LiteralPath 'G:\05_Development\Git\cmd\git.exe') {
-        $Git = 'G:\05_Development\Git\cmd\git.exe'
+    } elseif (Test-Path -LiteralPath 'C:\Tools\Git\cmd\git.exe') {
+        $Git = 'C:\Tools\Git\cmd\git.exe'
     } else {
-        throw '找不到 git.exe：请安装 Git 并加入 PATH，或修改本脚本开头的 $Git 默认路径（当前: G:\05_Development\Git\cmd\git.exe）。'
+        throw '找不到 git.exe：请安装 Git 并加入 PATH，或修改本脚本开头的 $Git 默认路径（当前: C:\Tools\Git\cmd\git.exe）。'
     }
 }
 if (-not $NoGit) { Write-Host ("Git: " + $Git) }

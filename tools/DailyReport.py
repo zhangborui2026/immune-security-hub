@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """电脑（本机）攻击日报生成器（纯标准库）。
 
 把本机 24 小时的安全事件汇总成一份「电脑攻击日报」：
@@ -31,7 +31,7 @@ SELFTEST_DIR = r"C:\Logs"
 TOLERANCE = r"C:\Ops\computer\immune-tolerance.json"
 SERVER_REPORTS = r"C:\Ops\server\攻击日报"
 OUT_DIR = r"C:\Logs\reports"
-GIT = r"G:\05_Development\Git\cmd\git.exe" if os.path.exists(r"G:\05_Development\Git\cmd\git.exe") else "git"
+GIT = r"C:\Tools\Git\cmd\git.exe" if os.path.exists(r"C:\Tools\Git\cmd\git.exe") else "git"
 
 
 def _parse_ts(value) -> datetime | None:

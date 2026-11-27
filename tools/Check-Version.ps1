@@ -21,7 +21,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-$git = 'G:\05_Development\Git\cmd\git.exe'
+$git = 'C:\Tools\Git\cmd\git.exe'
 if (-not (Test-Path $git)) { $git = 'git' }
 
 $fail = @()
