@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Aegis-Immune：反侦察金丝雀（Deception Canaries, Anti-Analysis 强化版）。
@@ -154,7 +154,7 @@ if ($dir3 -and -not (Test-Path $dir3)) { New-Item -ItemType Directory -Path $dir
 
 Write-Host ('=== 金丝雀轮换完成 ===') -ForegroundColor Cyan
 Write-Host ('  投放目录 : ' + $rootFull)
-Write-Host ('  数量     : ' + $created.Count + '（大小 ' + $MinMB + '–' + $MaxMB + ' MB 随机）')
+Write-Host ('  数量     : {0}（大小 {1}–{2} MB 随机）' -f $created.Count, $MinMB, $MaxMB)
 $created | ForEach-Object {
     Write-Host ('  - ' + (Split-Path $_.path -Leaf) + '  ' + [math]::Round($_.size / 1MB, 2) + ' MB  mtime=' + $_.mtime) -ForegroundColor DarkGray
 }

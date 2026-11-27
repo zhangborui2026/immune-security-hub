@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "e1756b56b1a567526c46e46678a100eeecdc6a34",
-    "generated_at":  "2026-11-28T01:35:53+08:00",
+    "commit":  "cb71383fa3262708e99202b165d5ce2d716a1794",
+    "generated_at":  "2026-11-28T01:38:42+08:00",
     "algorithm":  "SHA256",
     "file_count":  386,
     "excluded":  [
@@ -419,8 +419,8 @@
                   },
                   {
                       "path":  "computer/Rotate-Canaries.ps1",
-                      "size":  6749,
-                      "sha256":  "1737731CE8A059F477FC6B6B3E01A17B964A5CAD8DB92DF936854145A13E7C52"
+                      "size":  6745,
+                      "sha256":  "66321972BCED507C2776DFD95A6761A3B081C556392943C5EB2D9578E878D82A"
                   },
                   {
                       "path":  "computer/Scan-PromptInjection.ps1",
