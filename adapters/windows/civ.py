@@ -18,8 +18,9 @@ import json
 import locale
 import os
 import re
+import shutil
 import subprocess
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from core.civ import IMMUNE_ASSETS, Action, Asset, posture_from_dict
 
@@ -146,33 +147,266 @@ def _check_shadows(text: str) -> Optional[bool]:
     return True
 
 
+#: 「未跟踪」在 ``git status --porcelain`` 行首的标记。
+_GIT_UNTRACKED_CODE = '??'
+#: evidence 里最多列出的路径条数（其余只保留计数，避免撑爆单行证据）。
+_GIT_PATH_SAMPLE = 3
+
+
+def _git_status_entries(text: str) -> Tuple[List[str], List[str]]:
+    """把 ``git status --porcelain`` 输出分成「已跟踪改动」与「未跟踪」两类路径。"""
+    tracked: List[str] = []
+    untracked: List[str] = []
+    for raw in (text or '').splitlines():
+        line = raw.rstrip()
+        if not line.strip() or line.startswith('##'):
+            continue
+        code = line[:2]
+        path = line[3:].strip() if len(line) > 3 else ''
+        entry = path or line.strip()
+        if code == _GIT_UNTRACKED_CODE:
+            untracked.append(entry)
+        else:
+            tracked.append(entry)
+    return tracked, untracked
+
+
 def _check_clean_git(text: str) -> Optional[bool]:
+    """「已跟踪内容与基线一致 = 健康」；未跟踪的运行期产物**不影响**健康判定。"""
     if _decode_failed(text):
         return None            # 乱码既不能证明干净，也不能证明有改动
-    t = (text or '').strip()
+    tracked, _untracked = _git_status_entries(text)
+    return not tracked
+
+
+def _git_drift_evidence(text: str) -> str:
+    """把两类漂移压成一行情报：``已跟踪改动 N 处 / 未跟踪 M 处``（附前几条路径）。
+
+    未跟踪条目从「健康判据」降级为「情报」：不判失效，但必须**看得见**。
+    """
+    tracked, untracked = _git_status_entries(text)
+    parts = ['已跟踪改动 %d 处 / 未跟踪 %d 处' % (len(tracked), len(untracked))]
+    if tracked:
+        parts.append('已跟踪：' + '、'.join(tracked[:_GIT_PATH_SAMPLE])
+                     + ('…' if len(tracked) > _GIT_PATH_SAMPLE else ''))
+    if untracked:
+        parts.append('未跟踪：' + '、'.join(untracked[:_GIT_PATH_SAMPLE])
+                     + ('…' if len(untracked) > _GIT_PATH_SAMPLE else ''))
+    return '；'.join(parts)
+
+
+# ---------------------------------------------------------------- git 定位（不依赖 PATH）
+#: ``git.exe`` 相对安装根目录的标准位置（Windows 版 Git 两套布局都支持）。
+_GIT_STANDARD_SUFFIXES = (r'cmd\git.exe', r'bin\git.exe')
+#: Git for Windows 安装器写入的注册表键（值名 ``InstallPath``）。
+_GIT_REGISTRY_KEY = r'SOFTWARE\GitForWindows'
+
+
+def _git_standard_roots() -> List[str]:
+    """PATH 之外的常见安装根目录（去重、保持优先级）。"""
+    roots: List[str] = []
+    for env_name in ('ProgramW6432', 'ProgramFiles', 'ProgramFiles(x86)'):
+        base = os.environ.get(env_name)
+        if base:
+            roots.append(os.path.join(base, 'Git'))
+    local = os.environ.get('LOCALAPPDATA')
+    if local:
+        roots.append(os.path.join(local, 'Programs', 'Git'))
+    roots.append(r'C:\Tools\Git')   # 本机/部分运维镜像的部署位置
+
+    seen = set()
+    out: List[str] = []
+    for root in roots:
+        key = os.path.normcase(root)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(root)
+    return out
+
+
+def _git_install_path_from_registry() -> Optional[str]:
+    """读 ``HKLM\\SOFTWARE\\GitForWindows`` 的 ``InstallPath``（64/32 位视图都查）。"""
+    if os.name != 'nt':
+        return None
+    try:
+        import winreg
+    except ImportError:        # 非 Windows 解释器：没有注册表可查
+        return None
+    access_modes = (winreg.KEY_READ | getattr(winreg, 'KEY_WOW64_64KEY', 0),
+                    winreg.KEY_READ | getattr(winreg, 'KEY_WOW64_32KEY', 0))
+    for access in access_modes:
+        try:
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, _GIT_REGISTRY_KEY, 0,
+                                access) as key:
+                value, _ = winreg.QueryValueEx(key, 'InstallPath')
+        except OSError:        # 键不存在 / 无权限：试下一个视图
+            continue
+        if value:
+            return str(value)
+    return None
+
+
+def _find_git() -> Optional[str]:
+    """定位 ``git.exe``：PATH → 标准安装路径 → 注册表；都没有才 ``None``。
+
+    本机 ``git`` 装在 ``C:\\Tools\\Git\\cmd\\git.exe`` 但不在 PATH：只靠 ``shutil.which``
+    会把 ``integrity`` 永远判成「未知」。定位到之后再执行原有的只读 ``git status``
+    （「干净=健康」口径不变）。
+    """
+    found = shutil.which('git')
+    if found and os.path.isfile(found):
+        return found
+
+    for root in _git_standard_roots():
+        for suffix in _GIT_STANDARD_SUFFIXES:
+            candidate = os.path.join(root, suffix)
+            if os.path.isfile(candidate):
+                return candidate
+
+    install = _git_install_path_from_registry()
+    if install:
+        for suffix in _GIT_STANDARD_SUFFIXES:
+            candidate = os.path.join(install, suffix)
+            if os.path.isfile(candidate):
+                return candidate
+    return None
+
+
+def _resolve_git_command(command: Sequence[str]) -> Optional[List[str]]:
+    """把探针里的 ``git`` 占位符换成定位到的绝对路径；找不到返回 ``None``。"""
+    git = _find_git()
+    if not git:
+        return None
+    return [git] + [str(a) for a in command[1:]]
+
+
+# ---------------------------------------------------------------- 本地化判据
+#: auditpol 的「进程创建」审核子类别 GUID：跨语言恒定，不随系统 UI 语言变化。
+#: 用 GUID 查询可避开「子类别名被本地化」与「带空格的名字被拆成两个参数」两个坑。
+AUDIT_PROCESS_CREATION_GUID = '{0CCE922B-69AE-11D9-BED3-505054503030}'
+
+#: 审核开关的文本取值：英文 / 简体中文 / 繁体中文。
+_AUDIT_NO_AUDITING = ('no auditing', '无审核', '無稽核')
+_AUDIT_SUCCESS = ('success', '成功')
+_AUDIT_FAILURE = ('failure', '失败', '失敗')
+
+
+def _parse_audit_setting(text: str) -> Optional[bool]:
+    """把 auditpol 的**单个设置值**判成开关（``Success``/``成功``/``No Auditing``/…）。
+
+    ``Success and Failure`` / ``成功和失败`` 含「成功」→ 开启（进程创建有成功审计可看）；
+    只开失败审计不算健康：检测进程创建要看成功事件。
+    """
+    t = (text or '').strip().lower()
     if not t:
+        return None
+    if any(k in t for k in _AUDIT_NO_AUDITING):
+        return False
+    if any(k in t for k in _AUDIT_SUCCESS):
         return True
-    return not any(line.strip() for line in t.splitlines()
-                   if not line.startswith('##'))
+    if any(k in t for k in _AUDIT_FAILURE):
+        return False
+    return None
 
 
-#: asset_id → 探针定义。命令全部只读；``check`` 把 stdout 归约成健康/失效/未知。
+def _audit_csv_setting(line: str) -> Optional[bool]:
+    """``auditpol ... /r`` 的 CSV 行：取 Inclusion Setting 一列（本地化文本）。"""
+    fields = [f.strip() for f in line.split(',')]
+    for field in fields[4:]:   # 前四列是机器/范围/子类别/GUID
+        value = _parse_audit_setting(field)
+        if value is not None:
+            return value
+    return None
 
-def _audit_ok(text: str):
-    """auditpol /get /category:* 输出中定位 Process Creation 的成功审计开关。"""
+
+def _audit_ok(text: str) -> Optional[bool]:
+    """判「进程创建」审核是否开启：命令按 GUID 查询，输出可中/英、可为 ``/r`` 的 CSV。"""
     if _decode_failed(text):
         return None
     if not text or not text.strip():
         return None
-    current = None
+    low = text.lower()
+    if 'auditpol' in low and ('用法' in text or 'usage:' in low):
+        return None            # 参数写错时只回用法：不能读成「开启」或「关闭」
     for line in text.splitlines():
-        if 'Process Creation' in line:
-            current = line
-            break
-    if current is None:
-        return None
-    return 'Success' in current
+        if AUDIT_PROCESS_CREATION_GUID.upper() in line.upper():
+            return _audit_csv_setting(line)
+        value = _parse_audit_setting(line)
+        if value is not None:
+            return value
+    return None
 
+
+#: 三档防火墙配置文件（``netsh advfirewall show allprofiles state`` 的段标题，中英都认）。
+_FIREWALL_PROFILES = ('domain', 'private', 'public')
+_FIREWALL_HEADING_PATTERNS = (
+    ('domain', re.compile(r'(?i)(domain\s+profile|域\s*配置文件)')),
+    ('private', re.compile(r'(?i)(private\s+profile|专用\s*配置文件|私人\s*配置文件)')),
+    ('public', re.compile(r'(?i)(public\s+profile|公用\s*配置文件|公共\s*配置文件)')),
+)
+
+
+def _firewall_profile(line: str) -> Optional[str]:
+    for name, pattern in _FIREWALL_HEADING_PATTERNS:
+        if pattern.search(line):
+            return name
+    return None
+
+
+def _parse_switch_value(line: str) -> Optional[bool]:
+    """解析「状态」行的开关值：英 ``ON``/``OFF``、中 ``启用``/``关闭``/``禁用``。"""
+    t = (line or '').strip()
+    if not t:
+        return None
+    if re.search(r'(?i)\bon\b', t):
+        return True
+    if re.search(r'(?i)\boff\b', t):
+        return False
+    if '启用' in t:
+        return True
+    if '关闭' in t or '禁用' in t:
+        return False
+    return None
+
+
+def _check_firewall(text: str) -> Optional[bool]:
+    """域/专用/公用三档是否**全部**开启（中英输出都判）。
+
+    判定口径：三档全开 → ``True``；任一档明确关闭 → ``False``；
+    缺档位或状态行解析不到 → ``None``（不猜，既不当健康也不当失效）。
+    """
+    if _decode_failed(text):
+        return None
+    if not text or not text.strip():
+        return None
+    values: Dict[str, Optional[bool]] = {}
+    current: Optional[str] = None
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        profile = _firewall_profile(line)
+        if profile:
+            current = profile
+            values.setdefault(profile, None)
+            continue
+        if current is None:
+            continue
+        value = _parse_switch_value(line)
+        if value is not None and values.get(current) is None:
+            values[current] = value
+
+    if any(v is False for v in values.values()):
+        return False           # 任一档关闭即不健康，其余档解析不到也不改变结论
+    if set(values) != set(_FIREWALL_PROFILES):
+        return None            # 三档没认全：不猜
+    if any(values[p] is None for p in _FIREWALL_PROFILES):
+        return None
+    return True
+
+
+#: asset_id → 探针定义。命令全部只读；``check`` 把 stdout 归约成健康/失效/未知。
 
 PROBES: Dict[str, Dict[str, Any]] = {
     'av-realtime': {
@@ -192,15 +426,14 @@ PROBES: Dict[str, Dict[str, Any]] = {
     },
     'firewall': {
         'command': ['netsh', 'advfirewall', 'show', 'allprofiles', 'state'],
-        'check': lambda t: None if not t.strip() else (t.lower().count('on') >= 2
-                                                      and 'off' not in t.lower()),
+        'check': _check_firewall,
         'hint': '三档 profile 是否全部开启',
     },
     'audit': {
         # auditpol 不接受带空格的 /subcategory:Process Creation（会被拆成两个参数），
-        # 改用 /category:* 再在文本里定位 Process Creation 行
-        # 用「进程创建」子类的 GUID 查询，避免中文/英文系统上子类名不同、以及带空格参数被拆分
-        'command': ['auditpol', '/get', '/subcategory:" + GUID + "'],
+        # 且子类别名随系统 UI 语言变化；改用跨语言恒定的 GUID 查询，再解析输出里的
+        # 设置值（Success/成功、No Auditing/无审核 …）。
+        'command': ['auditpol', '/get', '/subcategory:' + AUDIT_PROCESS_CREATION_GUID],
         'check': _audit_ok,
         'hint': '进程创建审计是否启用',
     },
@@ -216,7 +449,19 @@ PROBES: Dict[str, Dict[str, Any]] = {
         'hint': '卷影副本是否存在',
     },
     'integrity': {
-        'command': ['git', '-C', r'C:\Ops', 'status', '--porcelain'],
+        # git 不在 PATH 时由 ``resolve`` 换成定位到的绝对路径（标准安装路径/注册表）。
+        # **一次** ``git status --porcelain`` 同时拿两类信号：
+        #   * 已跟踪改动（X/Y 非 '?'）→ 决定 healthy（有则 False，与原口径一致）；
+        #   * 未跟踪（行首 '??'）→ 不影响 healthy，但计数/前几条路径写进 evidence。
+        # 运行期产物（如 C:\Ops\server\攻击日报/）不属于「脚本与基线一致」，不应误报为篡改；
+        # 但「仓库里多了东西」这件事仍要看得见（降级为情报，不删除信号）。
+        # ``--no-optional-locks``：只读探针不刷新索引、不留锁。
+        # ``core.quotepath=false``：让 evidence 里的中文路径可读（仍是**一次**调用）。
+        'command': ['git', '--no-optional-locks', '-c', 'core.quotepath=false',
+                    '-C', r'C:\Ops', 'status', '--porcelain', '--untracked-files=normal'],
+        'resolve': _resolve_git_command,
+        'missing': '未找到 git（PATH/标准安装路径/注册表均无）：无法比对基线',
+        'evidence': _git_drift_evidence,
         'check': _check_clean_git,
         'hint': '本项目脚本/白名单是否与 Git 基线一致',
     },
@@ -244,6 +489,14 @@ def collect_posture(runner: Optional[Runner] = None,
             out.append(spec.with_state(None, '无探针'))
             continue
         command = [ops_root if a == r'C:\Ops' else a for a in probe['command']]
+        resolve = probe.get('resolve')
+        if resolve is not None:
+            resolved = resolve(command)
+            if resolved is None:
+                # 工具本身找不到（如 git 不在 PATH/标准路径/注册表）：未知，不崩。
+                out.append(spec.with_state(None, probe.get('missing', '探针不可用')))
+                continue
+            command = resolved
         try:
             res = run(command, DEFAULT_TIMEOUT)
             text = (getattr(res, 'stdout', '') or '') + (getattr(res, 'stderr', '') or '')
@@ -254,7 +507,12 @@ def collect_posture(runner: Optional[Runner] = None,
                 evidence = [DECODE_FAILED_HINT]
             else:
                 healthy = probe['check'](text)
-                evidence = (text or '').strip().splitlines()
+                builder = probe.get('evidence')
+                if builder is not None:
+                    # 某些探针的「情报」比原始输出更有用（如 git 的已跟踪/未跟踪计数）
+                    evidence = [builder(text)]
+                else:
+                    evidence = (text or '').strip().splitlines()
             out.append(spec.with_state(healthy,
                                        (evidence[0][:160] if evidence else '') or probe['hint']))
         except Exception as e:  # 探测失败不是错误，是「未知」
