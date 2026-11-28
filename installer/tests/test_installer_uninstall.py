@@ -321,6 +321,24 @@ class TestUninstall(Base):
         self.assertEqual(backend.calls, [], '干跑不得调用服务后端')
         self.assertTrue(self.layout.engine_exe.is_file())
 
+    def test_dry_run_never_deletes_own_tasks(self):
+        """S17 安全修复：dry-run 只读枚举，不得发出任何 /delete。"""
+        backend = self._prepare()
+        runner = FakeTaskRunner(names=['AegisV2KeepMe'])
+        with mock.patch.object(uninstall_mod, 'is_admin', return_value=True):
+            result = uninstall_mod.uninstall(
+                self.layout, dry_run=True, backend=backend,
+                task_runner=runner, healer=FakeHealer(), logger=_logger())
+        self.assertTrue(result.ok, result.errors)
+        verbs = [args[1] for args, _ in runner.calls if args[0] == 'schtasks.exe']
+        self.assertNotIn('/delete', verbs, '干跑绝不能删除计划任务')
+        self.assertEqual(verbs, ['/query'], '干跑只允许只读枚举')
+        self.assertEqual(runner.names, ['AegisV2KeepMe'], '任务必须原样保留')
+        step = next(s for s in result.steps if s.name == 'task-cleanup')
+        self.assertFalse(step.executed)
+        self.assertIn('干跑：将删除本体系计划任务 1 个', step.detail)
+        self.assertIn('AegisV2KeepMe', step.detail)
+
     def test_sysmon_removal_requires_token(self):
         backend = self._prepare()
         healer = FakeHealer(uninstall_ok=False)

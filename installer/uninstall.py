@@ -147,17 +147,28 @@ def uninstall(layout: Layout, *, remove_data: bool = False, remove_sysmon: bool 
         add('sysmon-uninstall', sysmon.ok,
             sysmon.error or '已执行 sysmon64 -u', executed=sysmon.executed)
 
-    # 4) 清本体系计划任务（只碰 AegisV2*）
-    try:
-        own = tasks.cleanup_own_tasks(runner=task_runner)
-    except (RuntimeError, OSError) as exc:
-        add('task-cleanup', False, '清理本体系计划任务失败：%s' % exc)
+    # 4) 清本体系计划任务（只碰 AegisV2*；干跑只读枚举，绝不删除）
+    if dry_run:
+        try:
+            planned = tasks.list_own_tasks(runner=task_runner)
+        except (RuntimeError, OSError) as exc:
+            add('task-cleanup', False, '干跑：枚举本体系计划任务失败：%s' % exc)
+        else:
+            add('task-cleanup', True,
+                '干跑：将删除本体系计划任务 %d 个：%s' % (
+                    len(planned), ', '.join(planned) or '（无）'),
+                executed=False)
     else:
-        remaining = tasks.list_own_tasks(runner=task_runner) if not dry_run else []
-        add('task-cleanup', all(action.ok for action in own) and not remaining,
-            '本体系计划任务删除 %d 个%s' % (
-                len(own),
-                '' if not remaining else '；仍残留：%s' % ', '.join(remaining)))
+        try:
+            own = tasks.cleanup_own_tasks(runner=task_runner)
+        except (RuntimeError, OSError) as exc:
+            add('task-cleanup', False, '清理本体系计划任务失败：%s' % exc)
+        else:
+            remaining = tasks.list_own_tasks(runner=task_runner)
+            add('task-cleanup', all(action.ok for action in own) and not remaining,
+                '本体系计划任务删除 %d 个%s' % (
+                    len(own),
+                    '' if not remaining else '；仍残留：%s' % ', '.join(remaining)))
 
     # 5) 删残留目录（宿主二进制；--remove-data 连数据一起删）
     if dry_run:
