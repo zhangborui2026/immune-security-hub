@@ -12,6 +12,8 @@
     service.host           —— 服务宿主引导（pywin32 DLL 目录、仓库根注入）
     service.winservice     —— AegisEngine 服务入口（SCM 宿主）
     service.watchdog_service —— AegisWatchdog 服务入口
+    service.console_config —— 控制台令牌/配置文件契约（S11）
+    service.console_service —— AegisConsole 服务入口（S11：宿主 web/console.py）
     installer.*            —— 安装 / 卸载 / 8 项安装验收
 
 三条硬性设计约束（不接受再讨论，安装器与自愈逻辑一律照此实现）：
@@ -28,13 +30,16 @@
 """
 from __future__ import annotations
 
-__all__ = ['ENGINE_SERVICE_NAME', 'WATCHDOG_SERVICE_NAME', 'SERVICE_DISPLAY_NAME',
-           'WATCHDOG_DISPLAY_NAME']
+__all__ = ['ENGINE_SERVICE_NAME', 'WATCHDOG_SERVICE_NAME', 'CONSOLE_SERVICE_NAME',
+           'SERVICE_DISPLAY_NAME', 'WATCHDOG_DISPLAY_NAME', 'CONSOLE_DISPLAY_NAME']
 
 #: 引擎服务名（与验收命令 ``sc.exe query AegisEngine`` 对应）。
 ENGINE_SERVICE_NAME = 'AegisEngine'
 #: 看门狗服务名（负责「服务被停 → 拉起」，幂等）。
 WATCHDOG_SERVICE_NAME = 'AegisWatchdog'
+#: 控制台服务名（S11：宿主 ``web/console.py``，只监听 127.0.0.1:8808）。
+CONSOLE_SERVICE_NAME = 'AegisConsole'
 #: 服务显示名。
 SERVICE_DISPLAY_NAME = 'Aegis-Immune Engine'
 WATCHDOG_DISPLAY_NAME = 'Aegis-Immune Watchdog'
+CONSOLE_DISPLAY_NAME = 'Aegis-Immune Console'

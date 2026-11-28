@@ -42,10 +42,13 @@ SCM 里只需要一个**稳定路径**、**零参数**：
     AegisEngine.exe --version             # 版本（打包后为产品版本）
     AegisEngine.exe --install-service     # 注册 + 启动（AUTO_START/LocalSystem）
     AegisEngine.exe --uninstall-service   # 停服务 → 删服务 → 计划任务 → 残留
+    AegisEngine.exe --install-console     # 生成令牌 + 注册并启动 AegisConsole（S11）
+    AegisEngine.exe --uninstall-console   # 停并删除 AegisConsole（S11）
+    AegisEngine.exe --console-service     # AegisConsole 服务模式（SCM 拉起）
     AegisEngine.exe --uninstall-service --remove-sysmon --dry-run   # 只核对 Sysmon 计划
 
 在源码树里直接 ``python installer/nsis/engine_entry.py --help`` 也能跑（便于演练），
-此时 ``--install-service`` 会拒绝执行（开发期请用 ``python -m installer install``）。
+此时安装类子命令会拒绝执行（开发期请用 ``python -m installer install``）。
 """
 from __future__ import annotations
 
@@ -64,6 +67,8 @@ PRODUCT_VERSION_FALLBACK = '2.0.0'
 TASK_NAME_PREFIX = 'AegisV2'
 #: 引擎服务名（与 service/__init__.py 一致；此处重复一次是为了 import 失败时仍能报错）。
 ENGINE_SERVICE_NAME_FALLBACK = 'AegisEngine'
+#: 控制台服务名（S11；同上，重复一次便于在 import 失败时仍能提示）。
+CONSOLE_SERVICE_NAME_FALLBACK = 'AegisConsole'
 
 
 # --------------------------------------------------------------------------- 路径
@@ -255,13 +260,21 @@ def health_checks(home: Optional[str] = None) -> Dict[str, Any]:
     def pywin32_probe() -> str:
         import servicemanager  # noqa: F401
         import win32evtlog  # noqa: F401
-        import win32serviceutil
+        import win32serviceutil  # noqa: F401
         return 'servicemanager/win32evtlog/win32serviceutil ok'
 
     def layout_probe() -> str:
         layout = _layout(home)
         return 'repo_root=%s home=%s engine_entry_exists=%s' % (
             layout.repo_root, layout.home, (layout.repo_root / 'service').is_dir())
+
+    def console_assets() -> str:
+        base = bundle_root()
+        required = [base / 'web' / 'console.py', base / 'web' / 'Get-Status.ps1']
+        missing = [str(item) for item in required if not item.is_file()]
+        if missing:
+            raise FileNotFoundError('缺少控制台资源：%s' % ', '.join(missing))
+        return 'web/console.py + web/Get-Status.ps1 ok（%s）' % (base / 'web')
 
     def config_probe() -> str:
         from service.config import load_config_file
@@ -278,6 +291,7 @@ def health_checks(home: Optional[str] = None) -> Dict[str, Any]:
     check('ctypes', ctypes_probe)
     check('pywin32', pywin32_probe)
     check('layout', layout_probe)
+    check('console-assets', console_assets)
     check('config', config_probe)
     return {
         'action': 'selfcheck', 'ok': all(item['ok'] for item in checks),
@@ -494,6 +508,99 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
     return result
 
 
+# --------------------------------------------------------------------------- 控制台（S11）
+def install_console(*, home: Optional[str] = None, dry_run: bool = False,
+                    start: bool = True) -> Dict[str, Any]:
+    """AegisConsole 安装编排：令牌下发 → ACL → 注册服务 → 启动 → 复核。
+
+    与 ``install_service`` 分成两个子命令，是为了让 NSIS 钩子里**显式**出现
+    「注册控制台」这一步（而不是藏在默认行为里）；失败可以单独提示。
+    """
+    from service.paths import ENGINE_EXE_NAME
+
+    layout = _layout(home)
+    exe = Path(sys.executable).resolve()
+    result: Dict[str, Any] = {
+        'action': 'install-console', 'ok': False, 'dry_run': dry_run,
+        'product': PRODUCT_NAME, 'version': product_version(),
+        'frozen': frozen(), 'exe': str(exe), 'install_root': str(install_root()),
+        'home': str(layout.home), 'repo_root': str(layout.repo_root), 'steps': [],
+    }
+
+    def step(name: str, ok: bool, detail: str) -> bool:
+        result['steps'].append({'name': name, 'ok': ok, 'detail': detail})
+        return ok
+
+    if not frozen():
+        step('frozen-check', False,
+             '源码模式不注册控制台服务（开发期请用 python -m service.console_service '
+             '--console 手动验证；正式安装用打包后的安装包）')
+        return result
+    if exe.name != ENGINE_EXE_NAME:
+        step('exe-name', False, '宿主文件名必须是 %s，实际 %s' % (ENGINE_EXE_NAME, exe.name))
+        return result
+
+    if dry_run:
+        step('plan', True, '干跑：不写令牌文件、不动 SCM')
+        step('plan-token', True,
+             '将写入 %s（Users 只读 + SYSTEM/Administrators 完全控制）'
+             % (layout.home / 'console.json'))
+        step('plan-service', True,
+             '%s（AUTO_START / LocalSystem，BINARY_PATH_NAME="%s" --console-service）'
+             % (CONSOLE_SERVICE_NAME_FALLBACK, exe))
+        step('plan-port', True,
+             '只监听 127.0.0.1:8808；端口被占用时明确失败退出，不静默换端口')
+        result['ok'] = True
+        return result
+
+    from installer.console import install_console as _install_console
+
+    layout.ensure_dirs()
+    logger = _logger(layout, 'aegis.installer')
+    logger.info('控制台安装开始：exe=%s home=%s', exe, layout.home)
+    outcome = _install_console(layout, exe=exe, version=product_version(),
+                               install_root=install_root(), start=start, logger=logger)
+    result['console'] = outcome.to_dict()
+    for item in result['console'].get('steps', []):
+        step(str(item.get('name')), bool(item.get('ok')), str(item.get('detail', '')))
+    result['ok'] = bool(result['console'].get('ok'))
+    _write_json_report(layout.logs_dir / 'console-setup-install.json', result)
+    logger.info('控制台安装结束：ok=%s', result['ok'])
+    return result
+
+
+def uninstall_console(*, home: Optional[str] = None, dry_run: bool = False) -> Dict[str, Any]:
+    """卸载编排：停止并删除 ``AegisConsole``（令牌文件按数据/证据保留）。"""
+    layout = _layout(home)
+    result: Dict[str, Any] = {
+        'action': 'uninstall-console', 'ok': False, 'dry_run': dry_run,
+        'product': PRODUCT_NAME, 'version': product_version(),
+        'home': str(layout.home), 'steps': [],
+    }
+
+    def step(name: str, ok: bool, detail: str) -> bool:
+        result['steps'].append({'name': name, 'ok': ok, 'detail': detail})
+        return ok
+
+    if dry_run:
+        step('plan', True, '干跑：sc stop/delete %s' % CONSOLE_SERVICE_NAME_FALLBACK)
+        step('plan-token', True, '令牌文件 %s 保留（数据/证据，不随卸载删除）'
+             % (layout.home / 'console.json'))
+        result['ok'] = True
+        return result
+
+    from installer.console import remove_console
+
+    logger = _logger(layout, 'aegis.uninstaller')
+    outcome = remove_console(layout, logger=logger)
+    result['console'] = outcome.to_dict()
+    for item in result['console'].get('steps', []):
+        step(str(item.get('name')), bool(item.get('ok')), str(item.get('detail', '')))
+    result['ok'] = bool(result['console'].get('ok'))
+    _write_json_report(layout.logs_dir / 'console-setup-uninstall.json', result)
+    return result
+
+
 # --------------------------------------------------------------------------- 卸载
 def _decode_console(raw: bytes) -> str:
     """解码控制台程序输出（中文 Windows 为 OEM 代码页）。"""
@@ -563,7 +670,6 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
                       remove_sysmon: bool = False, confirm_token: str = '',
                       purge_data: bool = False) -> Dict[str, Any]:
     """卸载编排：停服务 → 删服务 →（Sysmon，仅计划/默认不执行）→ 计划任务 → 残留。"""
-    from service.paths import ENGINE_EXE_NAME
     from installer.services import Pywin32Backend, specs
 
     layout = _layout(home)
@@ -604,7 +710,22 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
         except OSError as exc:
             step('watchdog-disable', False, '写禁用标记失败：%s' % exc)
 
-    # 1) 停服务 → 删服务
+    # 1) 控制台服务（S11）：先停并删它，释放 8808 与宿主文件锁；
+    #    再删引擎。两步都幂等，NSIS 钩子也会显式再调一次 --uninstall-console。
+    if dry_run:
+        step('console-delete', True,
+             '干跑：sc stop/delete %s' % CONSOLE_SERVICE_NAME_FALLBACK, False)
+    else:
+        from installer.console import remove_console
+        console_result = remove_console(layout, backend=backend, logger=logger)
+        result['console'] = console_result.to_dict()
+        step('console-delete', console_result.ok,
+             '；'.join(str(item.get('detail', '')) for item in console_result.steps))
+        if logger is not None:
+            logger.info('控制台服务卸载：ok=%s state=%s',
+                        console_result.ok, console_result.service_state)
+
+    # 2) 停服务 → 删服务
     for name in (engine_spec.name,):
         if dry_run:
             step('service-stop:%s' % name, True, '干跑：sc stop %s' % name, False)
@@ -620,7 +741,7 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
         if logger is not None:
             logger.info('服务 %s 已删除（状态 %s）', name, state)
 
-    # 2) Sysmon（代码 only；默认不执行）
+    # 3) Sysmon（代码 only；默认不执行）
     plan = sysmon_uninstall_plan()
     if not remove_sysmon:
         step('sysmon', True, '按红线 1 跳过 Sysmon 卸载（只保留代码路径）：service=%s'
@@ -639,7 +760,7 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
              'sysmon -u 返回码 %d' % proc.returncode)
     result['sysmon_plan'] = plan
 
-    # 3) 计划任务（只清 AegisV2* 命名空间）
+    # 4) 计划任务（只清 AegisV2* 命名空间）
     tasks = list_v2_tasks()
     if dry_run:
         step('tasks', True, '干跑：将删除 %s' % (', '.join(tasks) if tasks else '（无 AegisV2* 任务）'),
@@ -651,7 +772,7 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
                                             '' if not failures else '；失败：%s' % ', '.join(failures)))
     result['tasks_found'] = tasks
 
-    # 4) 残留
+    # 5) 残留
     if dry_run:
         step('leftovers', True, '干跑：保留 %s（数据/证据）；--purge-data 才删除' % layout.home, False)
     elif purge_data:
@@ -669,7 +790,7 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
     else:
         step('leftovers', True, '保留数据/证据目录 %s（未传 --purge-data）' % layout.home, False)
 
-    # 5) 复核：服务必须已消失
+    # 6) 复核：服务必须已消失
     if not dry_run:
         state = backend.query_state(engine_spec.name)
         step('verify', state == 'missing', 'sc query %s → %s' % (engine_spec.name, state))
@@ -696,6 +817,12 @@ def build_parser() -> argparse.ArgumentParser:
                         help='注册并启动 Windows 服务（NSIS 安装钩子）')
     parser.add_argument('--uninstall-service', action='store_true',
                         help='停服务、删服务、清 AegisV2* 任务、清残留（NSIS 卸载钩子）')
+    parser.add_argument('--install-console', action='store_true',
+                        help='生成令牌并注册/启动 AegisConsole 服务（NSIS 安装钩子，S11）')
+    parser.add_argument('--uninstall-console', action='store_true',
+                        help='停止并删除 AegisConsole 服务（NSIS 卸载钩子，S11）')
+    parser.add_argument('--console-service', action='store_true',
+                        help='以 AegisConsole 服务模式运行（SCM 拉起，S11）')
     parser.add_argument('--remove-sysmon', action='store_true',
                         help='（红线）卸载 Sysmon；默认不执行，需配合确认令牌')
     parser.add_argument('--confirm-remove-sysmon', default='', metavar='TOKEN',
@@ -719,6 +846,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         from service import winservice
         return int(winservice.main(args))
 
+    # S11：AegisConsole 与引擎共用本 exe；SCM 用 --console-service 选择控制台模式。
+    if args[0] == '--console-service':
+        from service import console_service
+        return int(console_service.main(args[1:]))
+
     if args[0] in ('--version', '-V'):
         print('%s %s (v2 packaged engine)' % (PRODUCT_NAME, product_version()))
         return 0
@@ -726,6 +858,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = build_parser()
     namespace, unknown = parser.parse_known_args(args)
     if unknown and not (namespace.install_service or namespace.uninstall_service
+                        or namespace.install_console or namespace.uninstall_console
                         or namespace.selfcheck):
         # 未知参数交给业务入口（winservice 自己会忽略/报用法）。
         from service import winservice
@@ -742,6 +875,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                                    remove_sysmon=namespace.remove_sysmon,
                                    confirm_token=namespace.confirm_remove_sysmon,
                                    purge_data=namespace.purge_data)
+    elif namespace.install_console:
+        result = install_console(home=namespace.home, dry_run=namespace.dry_run,
+                                 start=not namespace.no_start)
+    elif namespace.uninstall_console:
+        result = uninstall_console(home=namespace.home, dry_run=namespace.dry_run)
     else:
         parser.print_help()
         return 2
