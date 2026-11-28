@@ -66,7 +66,10 @@ EXCLUDES = ('tkinter', 'matplotlib', 'numpy', 'pandas', 'scipy', 'PIL',
 HIDDEN_IMPORTS = ('servicemanager', 'win32service', 'win32serviceutil', 'win32api',
                   'win32con', 'win32event', 'win32evtlog', 'win32evtlogutil',
                   'win32security', 'win32timezone', 'winreg', 'winerror',
-                  'pywintypes', 'pythoncom', 'ntsecuritycon')
+                  'pywintypes', 'pythoncom', 'ntsecuritycon',
+                  # S11：AegisConsole 按文件路径加载 web/console.py，其中的
+                  # 核心诊断（CIV）是惰性 import，PyInstaller 静态分析看不到。
+                  'core.civ', 'core.models', 'adapters.windows.civ')
 #: conda 解释器的扩展模块依赖 ``Library\\bin`` 里的 DLL（PyInstaller 的默认搜索路径
 #: 不含该目录，会报 “Library not found”，运行时才炸）。这里显式带进 ``_internal``：
 #: ``pyexpat``→``libexpat``（Sysmon 事件是 XML）、``_hashlib``→``libcrypto``、
@@ -127,7 +130,13 @@ def project_version() -> str:
 
 # --------------------------------------------------------------------------- stage
 def stage() -> None:
-    """准备引擎打包用的数据目录（``service/`` 源码 + 版本文件）。"""
+    """准备引擎打包用的数据目录（``service/`` + ``web/`` 源码 + 版本文件）。
+
+    S11 起控制台服务（AegisConsole）由同一个 ``AegisEngine.exe`` 以
+    ``--console-service`` 承载，因此 ``web/console.py`` 与其唯一依赖
+    ``web/Get-Status.ps1`` 必须一起进 ``_internal/web``——否则装完服务起不来，
+    用户看到的还是「控制台不可用」。
+    """
     if STAGE.exists():
         shutil.rmtree(STAGE)
     repo_root = STAGE / 'repo_root'
@@ -139,8 +148,18 @@ def stage() -> None:
         shutil.copy2(item, service_dst / item.name)
         copied += 1
     # service/tests 不打进发布包（C3 禁入项），因此这里只复制顶层 *.py。
+    web_src = REPO / 'web'
+    web_dst = repo_root / 'web'
+    web_dst.mkdir(parents=True)
+    web_files = ('console.py', 'Get-Status.ps1')
+    missing = [name for name in web_files if not (web_src / name).is_file()]
+    if missing:
+        raise SystemExit('stage：缺少控制台资源 %s' % ', '.join(missing))
+    for name in web_files:
+        shutil.copy2(web_src / name, web_dst / name)
     (repo_root / 'PRODUCT-VERSION.txt').write_text(project_version() + '\n', encoding='utf-8')
-    log('stage：%s（%d 个 service/*.py + PRODUCT-VERSION.txt）' % (repo_root, copied))
+    log('stage：%s（%d 个 service/*.py + web/%s + PRODUCT-VERSION.txt）'
+        % (repo_root, copied, '/'.join(web_files)))
 
 
 # --------------------------------------------------------------------------- engine
@@ -156,7 +175,7 @@ def conda_dlls() -> List[Path]:
 
 
 def verify_engine_bundle() -> None:
-    """构建后断言：关键 DLL 与 ``service/`` 数据目录都在 ``_internal`` 里。"""
+    """构建后断言：关键 DLL、``service/`` 数据目录与控制台资源都在 ``_internal`` 里。"""
     internal = ENGINE_OUT / '_internal'
     missing: List[str] = []
     for pattern in REQUIRED_BUNDLED_DLLS:
@@ -164,11 +183,18 @@ def verify_engine_bundle() -> None:
             missing.append(pattern)
     if not (internal / 'service' / 'winservice.py').is_file():
         missing.append('service/winservice.py（repo-root 不变量）')
+    if not (internal / 'service' / 'console_service.py').is_file():
+        missing.append('service/console_service.py（AegisConsole 服务入口）')
+    if not (internal / 'web' / 'console.py').is_file():
+        missing.append('web/console.py（AegisConsole 承载的接口实现）')
+    if not (internal / 'web' / 'Get-Status.ps1').is_file():
+        missing.append('web/Get-Status.ps1（/api/status 依赖）')
     if not (internal / 'PRODUCT-VERSION.txt').is_file():
         missing.append('PRODUCT-VERSION.txt')
     if missing:
         raise SystemExit('引擎产物缺少必需文件：%s' % ', '.join(missing))
-    log('engine：关键 DLL 与 repo-root 不变量已核对（libexpat/ffi/libcrypto + service/）')
+    log('engine：关键 DLL、repo-root 不变量与控制台资源已核对'
+        '（libexpat/ffi/libcrypto + service/ + web/console.py + Get-Status.ps1）')
 
 
 def build_engine() -> None:

@@ -5,6 +5,9 @@
  *
  * 设计要点：
  *   · 令牌只存在于主进程内存，经 `X-Aegis-Token` 请求头发送；渲染进程不可见。
+ *   · 令牌优先级：显式 `--token` / `AEGIS_CONSOLE_TOKEN` > 安装器下发的机读文件
+ *     `%ProgramData%\Aegis-Immune\console.json`（S11）。两者都只在本进程内使用，
+ *     绝不写进页面、URL 或日志。
  *   · 请求由主进程发起，不带浏览器 Origin/Sec-Fetch-* 头，因此服务端 S4 的同源
  *     校验放行（S4 规则：写操作若带 Origin，必须与控制台同源；无 Origin 的命令行
  *     客户端可凭 token 通过）。
@@ -12,9 +15,39 @@
  *   · 不跟随重定向（redirect: 'error'），避免被本机其他服务劫持到别处。
  */
 
+const fs = require('fs');
+const path = require('path');
 const { net } = require('electron');
 
 const API_VERSION_RE = /^(AegisConsole)\/(\d+)\.(\d+)/i;
+
+/** 默认令牌文件（安装器写入；ACL：Users 只读 + SYSTEM/Administrators 完全控制）。 */
+function defaultTokenFile() {
+  const programData = process.env.ProgramData || 'C:\\ProgramData';
+  return path.join(programData, 'Aegis-Immune', 'console.json');
+}
+
+/** 令牌文件路径（允许用 AEGIS_CONSOLE_TOKEN_FILE 覆盖，便于演练/测试）。 */
+function tokenFilePath() {
+  return process.env.AEGIS_CONSOLE_TOKEN_FILE || defaultTokenFile();
+}
+
+/**
+ * 从机读文件读取令牌；任何失败都返回空串（**不抛错、不打印内容**）。
+ * @param {string} [file]
+ * @returns {string}
+ */
+function readStoredToken(file) {
+  try {
+    const raw = fs.readFileSync(file || tokenFilePath(), 'utf8');
+    const data = JSON.parse(raw);
+    const token = data && typeof data.token === 'string' ? data.token.trim() : '';
+    return token;
+  } catch (err) {
+    return '';
+  }
+}
+
 
 class ConsoleRequestError extends Error {
   constructor(code, message, hint) {
@@ -38,7 +71,7 @@ function describeNetworkError(err) {
     return new ConsoleRequestError(
       'E_CONNECTION_REFUSED',
       '无法连接控制台服务：连接被拒绝',
-      '请先启动控制台服务：在仓库根目录执行 `C:\\Tools\\Miniconda3\\python.exe web\\console.py --no-open`，或启动 AegisEngine 服务。'
+      '请确认「Aegis-Immune 控制台」服务（AegisConsole）已启动：以管理员身份运行 `sc.exe start AegisConsole`，或在「服务」管理器中查看 AegisConsole。安装完成时该服务会自动启动；若安装被中断，请重新运行安装包。'
     );
   }
   if (/ERR_NAME_NOT_RESOLVED|ENOTFOUND/i.test(raw)) {
@@ -73,14 +106,33 @@ function parseApiVersion(serverHeader) {
 class ConsoleClient {
   constructor({ consoleUrl, token, expectedApi, healthTimeoutMs = 5000 }) {
     this.consoleUrl = consoleUrl;
-    this.token = token || '';
+    this.explicitToken = String(token || '').trim();
+    // 显式令牌优先；否则读安装器下发的机读文件（S11）。
+    this.token = this.explicitToken || readStoredToken();
+    this.tokenSource = this.explicitToken ? 'explicit' : this.token ? 'file' : 'none';
     this.expectedApi = expectedApi;
     this.healthTimeoutMs = healthTimeoutMs;
   }
 
+  /**
+   * 解析令牌（懒加载）：如果桌面端启动时服务/令牌文件还没就绪，下一次请求再读一次。
+   * @returns {string}
+   */
+  resolveToken() {
+    if (!this.token) {
+      const stored = readStoredToken();
+      if (stored) {
+        this.token = stored;
+        this.tokenSource = 'file';
+      }
+    }
+    return this.token;
+  }
+
   buildHeaders(extra = {}) {
     const headers = Object.assign({ Accept: 'application/json' }, extra);
-    if (this.token) headers['X-Aegis-Token'] = this.token;
+    const token = this.resolveToken();
+    if (token) headers['X-Aegis-Token'] = token;
     return headers;
   }
 
@@ -122,11 +174,13 @@ class ConsoleClient {
   /** 服务存活 + API 版本校验（启动时与托盘「重新检测」共用）。 */
   async check() {
     const startedAt = Date.now();
+    const token = this.resolveToken();
     const base = {
       consoleUrl: this.consoleUrl,
       expectedApi: this.expectedApi,
       checkedAt: new Date().toISOString(),
-      tokenConfigured: Boolean(this.token),
+      tokenConfigured: Boolean(token),
+      tokenSource: this.tokenSource,
     };
 
     let response;
@@ -155,16 +209,21 @@ class ConsoleClient {
     let error = null;
     if (!httpOk) {
       if (response.status === 401) {
+        const missing = !this.resolveToken();
         error = {
-          code: 'E_UNAUTHORIZED',
-          message: '控制台要求访问令牌（HTTP 401）',
-          hint: '控制台以 --token 启动时必须给桌面端同样的令牌：`npm start -- --token <令牌>` 或设置环境变量 AEGIS_CONSOLE_TOKEN。令牌只在主进程使用，页面脚本拿不到。',
+          code: missing ? 'E_TOKEN_MISSING' : 'E_UNAUTHORIZED',
+          message: missing
+            ? '控制台要求访问令牌，但本机未找到令牌文件（HTTP 401）'
+            : '控制台访问令牌不匹配（HTTP 401）',
+          hint: missing
+            ? '安装器会把令牌写入 %ProgramData%\\Aegis-Immune\\console.json，桌面端启动时自动读取。请确认该文件存在且未被删除；开发模式仍可用 --token 或环境变量 AEGIS_CONSOLE_TOKEN 显式指定。令牌只在主进程使用，页面脚本拿不到。'
+            : '令牌文件与控制台服务不一致（可能手工改过 console.json）。请重新运行安装包，或让服务与桌面端使用同一令牌；令牌只在主进程使用，页面脚本拿不到。',
         };
       } else {
         error = {
           code: 'E_HTTP_' + response.status,
           message: '控制台返回异常状态 HTTP ' + response.status,
-          hint: '请查看控制台输出或 web/console.log 中的错误信息。',
+          hint: '请查看 %ProgramData%\\Aegis-Immune\\logs\\console.log 与服务日志中的错误信息。',
         };
       }
     } else if (!versionOk) {
@@ -193,4 +252,12 @@ class ConsoleClient {
   }
 }
 
-module.exports = { ConsoleClient, ConsoleRequestError, parseApiVersion, describeNetworkError };
+module.exports = {
+  ConsoleClient,
+  ConsoleRequestError,
+  parseApiVersion,
+  describeNetworkError,
+  readStoredToken,
+  tokenFilePath,
+  defaultTokenFile,
+};
