@@ -1,0 +1,134 @@
+# v2 实施期发现（lead 记录，逐条带证据）
+
+> 本文件记录的是**任务书未预见、但在本机实施时实测到的**事实。
+> 每条都附复现命令与输出，供 S8/S9 报告引用。**不要删除，这是审计线索。**
+
+---
+
+## F1 · 本机工具链与任务书假设不一致（不阻塞，已绕过）
+
+| 事实 | 证据 | 处置 |
+|---|---|---|
+| `pwsh`（PowerShell 7）**未安装**，只有 Windows PowerShell 5.1 | `(Get-Command pwsh)` → not found；`$PSVersionTable.PSVersion` = 5.1.26100.9818 | 任务书所有 `pwsh` 命令改用 `powershell` |
+| `git` 不在 PATH | `Get-Command git` → not found；实际在 `C:\Tools\Git\cmd\git.exe` | 全流程用绝对路径 |
+| `python` 不在 PATH（PATH 上是 Microsoft Store 空壳，**静默不执行**） | `python --version` 无输出；真实解释器 `C:\Tools\Miniconda3\python.exe`（3.13.11） | 全流程用绝对路径 |
+| HEAD 与任务书不符 | 任务书写 `71d41b1`，实测 `af95335`（`71d41b1` 的下一提交，仅改文档；代码基线仍 `95606f2`） | 无影响，已记录 |
+
+---
+
+## F2 · 阶段分支不能叫 `v2/Sx-*`（git ref 命名空间冲突）
+
+任务书 §5 要求分支名 `v2/S1-collector`，同时要求合并目标是 `v2` 分支。**二者互斥**：
+
+```
+$ git checkout -b v2/S0-baseline v2
+fatal: cannot lock ref 'refs/heads/v2/S0-baseline': 'refs/heads/v2' exists;
+       cannot create 'refs/heads/v2/S0-baseline'
+```
+
+**处置**：阶段分支改名为 `v2-Sx-<slug>`（连字符），PR 目标仍为 `v2`。
+
+---
+
+## F3 · 杀软按**路径**白名单，worktree 里的 `.ps1` 被执行会被 AMSI 拦截
+
+从 `C:\Ops-wt\*` 执行 `computer\Sysmon-Collector.ps1`：
+
+```
+At ...\Sysmon-Collector.ps1:1 char:1
++ #Requires -Version 5.1
+This script contains malicious content and has been blocked by your antivirus software.
+    + FullyQualifiedErrorId : ScriptContainedMaliciousContent
+```
+
+同一脚本从 `C:\Ops` 执行：`EXIT=0`，正常输出 JSON。
+
+**处置**：
+- v1 侧（PS 基准实现）一律从 `C:\Ops` **只读执行**。
+- 子智能体在自己的 worktree 里**只读源码**，不执行 `.ps1`。
+- **不**把 `C:\Ops-wt` 加进免疫耐受白名单（那是改产品数据，越界）。
+
+---
+
+## F4 · 🔴 部署用 Sysmon 配置让 R7 / R17 / R19 在真机上**永久不可达**
+
+这是**任务书没有列出的第五个结构性缺陷**，性质与任务书 §2.3 描述的 `-Once` 漏订同源
+（PR #2 只修了「采集器订阅」一侧，**没修「Sysmon 配置」一侧**）。
+
+### 证据 A：运行中 Sysmon 的配置
+
+```
+$ C:\WINDOWS\Sysmon64.exe -c
+ - Config file:  C:\Ops\tools\sysmon\aegis-sysmon.xml
+ - Image loading:  disabled
+Rule configuration (version 4.90):
+ - CreateRemoteThread   onmatch: include   combine rules using 'And'
+ - ProcessAccess        onmatch: include   combine rules using 'And'
+        TargetImage filter: is  value: 'C:\Windows\system32\lsass.exe'
+ - FileCreate           onmatch: include   combine rules using 'And'
+        TargetFilename filter: contains  value: '\Temp\'
+```
+
+### 证据 B：仓库里的配置源文件
+
+`C:\Ops\tools\sysmon\aegis-sysmon.xml`：
+
+```xml
+<CreateRemoteThread onmatch="include" />          <!-- 无任何过滤规则 -->
+<ProcessTampering  onmatch="include" />           <!-- 无任何过滤规则 -->
+（整个文件里没有 <ImageLoad> 元素）
+```
+
+Sysmon 语义：`onmatch="include"` 且**过滤规则集为空** → **不产出任何事件**。
+`Image loading: disabled` + 无 `<ImageLoad>` 元素 → **事件 7 从不产出**。
+
+### 证据 C：实测通道根本收不到这三类事件
+
+`python -m collector --probe`（读整段通道）：
+
+```json
+{"required_event_ids":[1,3,7,8,10,11,13,25],
+ "counts":{"1":36379,"3":19995,"7":0,"8":0,"10":1047,"11":18241,"13":1,"25":0}}
+```
+
+### 结论：规则可达性
+
+| 规则 | 依赖事件 | 真机可达性 |
+|---|---|---|
+| R7（Temp/Downloads 加载 DLL） | 7 | ❌ 永不触发（ImageLoad 关闭） |
+| R17（远程线程注入） | 8 | ❌ 永不触发（CreateRemoteThread 空 include） |
+| R18（lsass 内存访问） | 10 | ✅ 正常（已配置 lsass 过滤） |
+| R19（进程篡改） | 25 | ❌ 永不触发（ProcessTampering 空 include） |
+
+即：**v1 在真机上 R7 / R17 / R19 从未生效过**。这与任务书 §2.3
+「少一个，对应规则永久不可达」的判断一致，但根因在 **Sysmon 配置**，不在采集器。
+
+### 可选处置（**需人工决策，agent 不得自行选择**）
+
+| 方案 | 做法 | 代价 |
+|---|---|---|
+| **A** | 改 `aegis-sysmon.xml`：补 `<ImageLoad>` include 规则；给 `CreateRemoteThread` / `ProcessTampering` 加具体过滤规则，然后 `sysmon64 -c` 重载 | ImageLoad 事件量极大（磁盘/CPU 压力需评估）；且会让 R7/R17/R19 从「从不触发」变成「能触发」，**改变告警基线**，S7 双跑对比需重设基准 |
+| **B** | 不动本机生产配置，在隔离 VM/测试机上启用 7/8/25 后取证 | 需要一台可用 VM（本机无干净 Windows 实例） |
+| **C** | 把「已实现且能解析 7/8/25」的证据限定为**回放 + 查询覆盖 + 契约测试**，实时可达性记为已知未完成项 | 最省事，但 R7/R17/R19 的真机有效性**仍未被证明** |
+
+> 当前状态：**三者均未执行**。S1 已完成「能读 8 类事件」的证明（离线回放 41/41，8 类全覆盖，逐字段零差异），
+> 但「真机能产出 8 类事件」取决于上面这个配置决策。
+
+---
+
+## F5 · 本机不具备的验收前提（需在报告中降级申明）
+
+| 任务书要求 | 本机现实 | 影响阶段 |
+|---|---|---|
+| 在**一台干净 Windows** 上从零装机验收 | 本机已装 v1（`C:\Ops`）、Sysmon、若干 `Aegis*` 计划任务；无可用干净 Windows 实例（WSL 是 Linux，不能替代） | S6 验收 1–4 项 |
+| 在**未装 Python** 的机器上跑 `AegisEngine.exe --version` | 本机装了 Python（`C:\Tools\Miniconda3`） | S8.4 |
+| Gitee Go CI 进分支保护必需检查 | 需仓库网页管理员操作，agent 无此权限 | S8.5 |
+
+---
+
+## F6 · 本机 auto-respond 已启用（**造事件时必须避开 R16/R19**）
+
+`C:\Ops\computer\auto-respond.local.json`：`enabled=true`，`killRules=["R16","R19"]`。
+
+→ 任何子智能体**不得**在真机上制造 R16（注册表自启动写入）或 R19（进程篡改）事件，
+否则会触发 v1 的自动查杀，**真的杀进程**。造事件一律用 R2，或用合成事件走单测。
