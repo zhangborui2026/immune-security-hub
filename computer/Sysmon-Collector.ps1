@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     Aegis-Immune 阶段二：Sysmon 事件驱动采集与行为规则引擎。
