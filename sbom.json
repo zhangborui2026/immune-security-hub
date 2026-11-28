@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.8",
-    "commit":  "ac65df5473c9b455145f85a5697d7b0eaebf19ff",
-    "generated_at":  "2026-11-28T19:16:20+08:00",
+    "version":  "v2.0.0",
+    "commit":  "431e3cdf69cd296d0ffdafedb63f67ccd6c293fa",
+    "generated_at":  "2026-11-28T19:22:00+08:00",
     "algorithm":  "SHA256",
-    "file_count":  527,
+    "file_count":  528,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -74,8 +74,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  38261,
-                      "sha256":  "A086BFB17A2EB96503E5DDC2569F1A9A6B804D665F572CCCF85E4FE8261DCF5D"
+                      "size":  40173,
+                      "sha256":  "EAECD7C7F0A7CE423085D1CF8D97B89EC44FE25B8EE63D7A0FBCB00A4FB5FF65"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -125,7 +125,7 @@
                   {
                       "path":  "README.md",
                       "size":  24139,
-                      "sha256":  "09E9836747D16C82DDCB06316371D646CAB8673763CF79AC3E8A2CE5CF4CB749"
+                      "sha256":  "4CD9813C44F956C412048B3EE7B636CB108AC68A441384AEDC0166D088DC3763"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -1139,13 +1139,13 @@
                   },
                   {
                       "path":  "docs/v2/Aegis-Immune-v2-报告.pdf",
-                      "size":  1570582,
-                      "sha256":  "395CAF5446AFEC7B9EB68DBE7ADA20D8FFB2C2A43EB11F9C1498AF84AAD166A2"
+                      "size":  1570581,
+                      "sha256":  "941BEEE9F2D3B6B6985A683B8C9E33AD0C929DFEB558D2B60F9EA89FB972567C"
                   },
                   {
                       "path":  "docs/v2/STATUS.md",
-                      "size":  16675,
-                      "sha256":  "E7B1F55F41652DE8E42E530471E7E4779D4776F53EAE4286CE4B82876914E25E"
+                      "size":  19235,
+                      "sha256":  "F2B6075F3C76CF7A73F7E9192DFD44C03BB19C671A8D4209E8A79A4A00B32432"
                   },
                   {
                       "path":  "docs/v2/TASKBOOK.md",
@@ -1245,7 +1245,7 @@
                   {
                       "path":  "docs/v2/report.html",
                       "size":  81906,
-                      "sha256":  "5A7F0A78C6B6D87305FE7421D83DAA57B9AAE003599A69FF73A9A1CB86BCF044"
+                      "sha256":  "319C10AFBAA30AC02EF4D6FB828687ED0A6A5BF423F76614914DB32154BFD48E"
                   },
                   {
                       "path":  "docs/v2/ruff-classic.txt",
@@ -2384,8 +2384,8 @@
                   },
                   {
                       "path":  "tests/test_s8_l2_admin.py",
-                      "size":  3818,
-                      "sha256":  "8346D43ABB435B45FF79B09A090243B961A10D4FEFE677AA74FD250EDD1096BB"
+                      "size":  4222,
+                      "sha256":  "DA2CD36A84EB833FDC310ABC3C2B4B6938D0B27AEE211EB3FAED84D948AB87FB"
                   },
                   {
                       "path":  "tests/test_s8_p0.py",
@@ -2411,6 +2411,11 @@
                       "path":  "tests/test_selfheal.py",
                       "size":  7731,
                       "sha256":  "044B3A532F89FCCAA23E5C4AB22700FC160E6A4EE53D953CBCA5AA06651ACCA5"
+                  },
+                  {
+                      "path":  "tests/test_version_alignment.py",
+                      "size":  3592,
+                      "sha256":  "25D15BE0116179E4549B1C4380431D1E8281666845A6CE9568C1494A43A67095"
                   },
                   {
                       "path":  "tools/AI-CAP-Receipt.ps1",

@@ -2,7 +2,28 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v2.0.0] - 2026-11-28
+
+### v2 重构（Windows 服务化 Python 引擎 + Electron 客户端）
+
+- **采集层**：`collector/` 用 pywin32 `EvtSubscribe` 实时订阅 + `EventRecordID` 增量读取；
+  与 PowerShell 版同机 60s 对拍 **1549/1549 逐字段零差异**，8 类事件（1/3/7/8/10/11/13/25）全覆盖。
+- **规则层**：`core/rules_win.py` 19 条规则等价迁移，回放 `by_rule` 与基线逐字一致；
+  `CmdScan` 取消 400 字符截断（P0-4）。
+- **服务化**：`AegisEngine`（LocalSystem / AUTO_START / 崩溃 5-10-30s 恢复）+ `AegisConsole`
+  （`127.0.0.1:8808`，令牌走 Header 并落机读文件），Session 0 可产生告警，配置漂移自动回滚。
+- **告警链路**：接入免疫耐受压制（含 strong-R2 优先）与速率限制（5 分钟 10 次 → 摘要 + 静默）。
+- **客户端**：`desktop/` Electron 壳，关窗驻留托盘；`nodeIntegration=false` /
+  `contextIsolation=true` / `sandbox=true` / CSP，安全自检 35/35，攻击者可控字段全程 `textContent`。
+- **接口加固**：四个 P0（命令注入 / 鉴权与 CSRF / 哈希链外部锚定 / CmdScan 截断）全部生效并有反证。
+- **打包**：PyInstaller `--onedir` 引擎 + electron-builder/NSIS 安装包，自带 Python 运行时；
+  卸载清服务与计划任务，卸载 Sysmon 仅保留代码路径（不在真机执行）。
+- **质量门禁**：749 unittest / 1180+7 pytest（skipped=0）/ 覆盖率 88%（rules_win 与 receipts 100%）/
+  `ruff` 0 / `mypy` 0 / 回放 PASS / flaky 20/20。
+- **运行路径去 PowerShell**（C2）：`installer/tasks.py` 改 `schtasks` 参数数组；
+  另修 `uninstall --dry-run` 仍会真删任务的缺陷。
+- **CIV 只读诊断**：修复中文环境乱码（按来源解码），修复 `audit`/`firewall`/`integrity` 三个探针缺陷，
+  免疫指数 89 → 100；未跟踪运行期产物不再误判为完整性损坏。
 
 ### 安全修复（P0，2026-11-28）
 - **进程终止命令注入**：`web/console.py` 的 `act_proc_kill` 不再把进程名拼进 PowerShell `-Command`；改为严格进程名白名单 + `taskkill.exe` 参数数组（shell=False），并新增注入/wildcard/路径/非法 PID 拒绝测试。

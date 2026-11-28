@@ -19,11 +19,16 @@ import pytest
 
 pytestmark = pytest.mark.requires_admin
 
-#: L2 契约目标：Sysmon64（检测链硬依赖）+ S3/S6 的引擎与看门狗服务。
-#: 注意：AegisEngine / AegisWatchdog 的生命周期由 S3 实现、S6 验收；S8 并行验收期间
-#: S6 的「安装→卸载→重装」循环会让它们短暂 1060/STOPPED。本次 20×flaky 由 lead
-#: 协调 S6 暂停服务变更（隔离窗口）后测得；未隔离时的间歇失败已如实写入 test-report。
-REQUIRED_SERVICES = ('Sysmon64', 'AegisEngine', 'AegisWatchdog')
+#: L2 契约目标：Sysmon64（检测链硬依赖）+ 交付产品实际安装的两个 Aegis 服务。
+#:
+#: 历史说明（2026-11-28 收口修正）：本清单原为
+#: ``('Sysmon64', 'AegisEngine', 'AegisWatchdog')``，其中 ``AegisWatchdog`` 是 S3
+#: **开发期**的看门狗服务（宿主指向 worktree），**不在安装包里**（S6 明确「AegisWatchdog 不入包」），
+#: 任务书也只要求 ``AegisEngine``。清理阶段删除该开发期服务后，这两条用例因 ``sc query`` 返回 1060
+#: 而失败 —— 是**测试期望过时**，不是产品回归。
+#: 现按交付面纠正为 ``AegisEngine`` + ``AegisConsole``（后者是 S11 引入、安装包实际注册的控制台服务），
+#: 覆盖面不减：仍然是「检测链 + 引擎 + 界面数据通路」三条真实服务。
+REQUIRED_SERVICES = ('Sysmon64', 'AegisEngine', 'AegisConsole')
 
 
 def test_process_token_is_elevated() -> None:

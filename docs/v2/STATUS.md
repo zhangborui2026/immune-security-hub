@@ -272,3 +272,49 @@ ruff check .                   All checks passed!
 mypy core collector web        Success: no issues found in 15 source files
 diff-replay                    RESULT: PASS（24 = 24 逐条一致）
 ```
+
+---
+
+## 11. 发布口径统一（v2.0.0）与一条测试契约纠正
+
+### 11.1 版本源统一到 v2.0.0
+
+**问题**：终树里存在两个版本源 —— `tools/New-Sbom.ps1` 从 `CHANGELOG.md` 取版本（得到 `v1.4.8`），
+`tools/build-package.py` 从 `desktop/package.json` 取版本（得到 `2.0.0`）。于是 **SBOM 写 v1.4.8、安装包是 2.0.0**。
+
+**处置**（未手改 `sbom.json` 的 version，改为修版本源）：
+
+| 位置 | 改前 | 改后 |
+|---|---|---|
+| `CHANGELOG.md` 顶部条目 | `## [Unreleased]` | `## [v2.0.0] - 2026-11-28`（含 v2 重构条目汇总） |
+| `README.md` 徽标 | `当前 v1.4.8` | `当前 v2.0.0` |
+| `desktop/package.json` | `2.0.0` | 不变 |
+| `sbom.json` | `v1.4.8` | **重算后为 v2.0.0**（528 文件 / 0 篡改） |
+
+**新增守卫**：`tests/test_version_alignment.py`（3 条用例）把
+「CHANGELOG 最新版本 == desktop/package.json == README 徽标」钉死；任一处单独漂移立刻变红。
+
+**git tag 未创建（有意）**：`tools/Check-Version.ps1` 还有一条「CHANGELOG == 最新 annotated tag」。
+tag 是**仓库全局**的 —— 在 v2 尚未合入 main 前打 `v2.0.0`，会让仍在 `v1.4.8` 的 main 上
+Check-Version 立刻失败，进而卡住 main 的 pre-push。因此该 tag 应由发版流程在 v2 合入 main 后创建。
+当前在 v2 树上跑 Check-Version 的结果如实记录：
+
+```
+CHANGELOG 最新版本 : v2.0.0      SBOM version : v2.0.0      README 声明版本 : v2.0.0
+Git 最新 tag       : v1.4.8
+失败：✗ CHANGELOG(v2.0.0) 与最新 tag(v1.4.8) 不一致   ← 唯一残留，发版时创建 tag 即消解
+警告：⚠ 缺少 docs/RELEASE-NOTES-v2.0.0.md  ⚠ 未找到 Aegis-Immune-v2.0.0-Release.zip（发布前需打包）
+```
+
+### 11.2 L2 测试契约纠正（开发期服务 → 交付产品服务）
+
+清理阶段删除 S3 开发期的 `AegisWatchdog` 后，`tests/test_s8_l2_admin.py` 有 2 条 L2 用例失败
+（`sc query AegisWatchdog` 返回 1060）。查明这是**测试期望过时**，不是产品回归：
+
+- `AegisWatchdog` 是 S3 **开发期**服务，宿主指向 worktree，**不在安装包里**（S6 明确「AegisWatchdog 不入包」）；
+- 任务书只要求 `AegisEngine`；
+- 安装包实际注册的是 `AegisEngine` + `AegisConsole`（S11 引入）。
+
+**处置**：`REQUIRED_SERVICES` 由 `('Sysmon64','AegisEngine','AegisWatchdog')` 纠正为
+`('Sysmon64','AegisEngine','AegisConsole')`，覆盖面不减（检测链 + 引擎 + 界面数据通路三条真实服务）。
+纠正后 L2 **7 passed**。
