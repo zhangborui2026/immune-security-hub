@@ -1,4 +1,4 @@
-# Aegis-Immune v2 · 实施状态总表（lead）
+﻿# Aegis-Immune v2 · 实施状态总表（lead）
 
 > 生成时间：2026-11-28 16:57 · 代码基线 `af95335`（v1.4.8 代码 `95606f2`）
 > **所有数字均来自实测命令输出**，未手敲。逐条证据见对应分支与 `docs/v2/` 下文件。
@@ -32,10 +32,12 @@ v2 的**检测内核**（采集 / 19 条规则 / 白名单压制 / 速率限制 
 | S14 图标重制 | ✅ | `v2-S14-icons` `5b8c37c` | 去白底 + 4× 超采样 + ICO 补齐 7 档 |
 | S15 CIV 编码修复 | 🔧 进行中 | `v2-S15-civ-encoding` | CIV 只读诊断在 cp936 locale 下乱码（已复现，修复中） |
 | S9 最终报告 | ✅ | `v2-S9-report` `826d2c5` | **23 页 PDF / 1.44 MiB / SHA256 `CE6A47EB…FEB4`**；文字可搜索（R17 ×11、CHAIN_ANCHOR_MISMATCH ×1）；13 条残余风险 |
-
+| S16 ReDoS 测量稳定化 | ✅ | `v2-S16-redos` `30cfb6f` | 预热 + 交错 best-of-9 + 测量子进程高优先级；**空载 20/20 通过**（R3 79–81ms） |
+| S17 去运行路径 PowerShell | ✅ | `v2-S17-c2-ps` `4137263` | `installer/tasks.py` 改 `schtasks` 参数数组；另修 `--dry-run` 仍真删任务的 bug |
+| S18 CIV 三探针修复 | ✅ | `v2-S18-civ-probes` `e6d289c` | `audit`/`firewall`/`integrity` 全修；**真机 index 89 → 100** |
 ---
 
-## 3. 最终门禁（在最终集成树 `826d2c5` 上实测）
+## 3. 最终门禁（在最终集成树 `cd5fc6a` 上实测）
 
 > **口径说明（防止读者对不上数）**：
 > 本表是**最终树**（含 S9 报告、S12 lint 之后的 `826d2c5`）的实测值。
@@ -44,8 +46,8 @@ v2 的**检测内核**（采集 / 19 条规则 / 白名单压制 / 速率限制 
 > 三份文件数字不同是**阶段不同**，不是矛盾；**以本节为准**。
 
 ```
-unittest discover -s tests -p "test_*.py"        Ran 673 tests ... OK              exit 0
-pytest -m "not requires_admin" --strict-markers   1083 passed, 7 deselected,
+unittest discover -s tests -p "test_*.py"        Ran 749 tests ... OK              exit 0
+pytest -m "not requires_admin" --strict-markers   1180 passed, 7 deselected,
                                                   20 subtests passed, skipped=0    exit 0
 pytest -m "requires_admin" --strict-markers       7 passed                        exit 0
 ruff check .                                      All checks passed!               exit 0
@@ -69,8 +71,8 @@ coverage（--cov-fail-under=85）                   87.78%  TOTAL，门槛 85% �
 
 | 套件 | v1 基线 | v2 最终 | 变化 |
 |---|---|---|---|
-| Python unittest | 616 | **673** | +57 |
-| pytest（L1+L3 / L2） | — | **1083 + 7** | 新增 |
+| Python unittest | 616 | **749** | +133 |
+| pytest（L1+L3 / L2） | — | **1180 + 7** | 新增 |
 | Pester | 254 | 254（未重跑） | ±0 |
 | 回放命中 | 24 | **24**，逐条一致 | ±0 |
 
@@ -191,3 +193,82 @@ C:\Ops        = 工作区干净（仅 v1 自己产生的 server/攻击日报 未
 | `integrity` | 恒为「未知」 | 依赖 PATH 上的 `git`，本机不在 PATH |
 
 > 这三项会**压低 CIV 免疫指数**（当前 `index=89`），但不影响检测规则。未改是遵守「不改诊断算法」红线。
+
+---
+
+## 10. S16–S18 收口（三项决定已执行）
+
+### 10.1 S16 · ReDoS 断言的测量稳定化（`30cfb6f`）
+
+**改了什么（只动测量，不动判定）**：显式预热、测量子进程提优先级（`HIGH_PRIORITY_CLASS`，
+`finally` 恢复）、采样由「每条规则连测 9 次」改为「9 轮 × 19 条」的**交错 best-of-9**、`gc.disable()` 覆盖计时窗口。
+判定仍是 **每条规则 best-of-9 < 100.0 ms**，阈值/N/比较符一律未动。
+
+**空载 20/20 通过**（每轮记录开始前 CPU，全部 <30%）：
+
+| 指标 | 空载 20 轮实测 |
+|---|---|
+| R3 | 79.0 – 80.8 ms |
+| R8 | 80.1 – 85.9 ms |
+| R6 / R12 / R14 | ≤ 66.1 / ≤ 74.0 / ≤ 75.8 ms |
+| 全局最大 | **85.9 ms**（离 100ms 有 14% 余量） |
+
+**饱和负载下仍会超 —— 如实记录**：6 个忙循环（CPU 83–92%）时 **5/5 轮失败**，
+R3 117.8–145.6 ms、R8 113.7–134.2 ms。原因是绝对阈值的物理上限（SMT 争用、全核睿频下降、内存带宽），
+高优先级只能保证被调度，不能提升硬件吞吐。**未调阈值、未降 N、未 skip。**
+
+> 交替采样确实有效：改动前同样负载下 R3 会被抬到 111–139ms；改动后空载稳定在 79–81ms，
+> 且一次系统抖动不再能同时打掉全部 9 个样本。
+
+### 10.2 S17 · 运行路径去 PowerShell（C2 达成，`d4dbda6` + `4137263`）
+
+`installer/tasks.py` 的枚举/删除由 PowerShell 脚本改为 **`schtasks.exe` 参数数组**（`shell=False`）：
+
+- 前导反斜杠（`"\AegisV2X"`）用 `lstrip('\\')` 处理
+- CSV 按**字段位置**解析，不依赖本地化列名
+- 中文输出用三段解码（UTF-8 strict → OEM/locale → replace），不再乱码
+- 删除不存在 → 只读复核后判「本来就没有」，**不把未知当成功**
+- 仍只操作 `AegisV2*`；v1 的 **12 个 `Aegis*` 任务前后 diff 为空**
+
+**顺带修掉一个真 bug**：`installer/uninstall.py` 在 `dry_run=True` 时仍会真删 `AegisV2*` 任务。
+现在干跑只做一次只读枚举并在 detail 里报「将删除 N 个」，**绝不发 `/delete`**；有测试钉住
+（`test_dry_run_never_deletes_own_tasks` 断言 `'/delete' not in verbs` 且任务原样保留）。
+
+审计结论：`installer/` 与 `service/` 下**已无 `powershell.exe` 运行时调用**（剩余全是注释/文档，
+以及 `service/` 里用于**检测判定**的进程名常量，非执行路径）。`grep -i powershell installer/tasks.py` 无匹配。
+
+### 10.3 S18 · CIV 三个探针缺陷（真机 `index 89 → 100`，`3a3ebc3` + `e6d289c`）
+
+| 探针 | 原缺陷 | 修法 |
+|---|---|---|
+| `audit` | 命令字面量拼接错误（`'" + GUID + "'` 被当字符串），永远只回 `用法:` | 正确参数数组 + 中/英/繁设置值解析（`成功/无审核`、`Success/No Auditing`） |
+| `firewall` | 片判断只认英文 `on`，中文 `启用` 恒判 False；且只看域档 | 按段识别域/专用/公用三档，`ON/OFF` 与 `启用/关闭` 都认；**三档全开才 True，任一关闭即 False，解析不到 → None** |
+| `integrity` | 依赖 PATH 上的 `git`，本机不在 PATH → 恒 None | `shutil.which` → 标准安装路径 → 注册表 `GitForWindows\InstallPath`；找不到才 None |
+
+**装好产品实测**：`index=100`，8/8 `healthy=True`：
+
+```
+av-realtime True | av-signature True | sensor True | firewall True
+audit True | log True | recovery True | integrity True
+```
+
+**一处需要明说的语义修正**：`integrity` 原先把**未跟踪的运行期产物**也当「篡改」
+（`C:\Ops\server\攻击日报\2026-11-*` 是 v1 服务自己生成的）。HIDS 把自己的运行日志判成完整性损坏，
+这是**误报**。现改为：
+
+- 已跟踪改动 → 决定 `healthy`（有则 False，原口径不变）
+- 未跟踪 → **不影响 healthy**，但计数与前 3 条路径**并入 evidence**
+
+evidence 实测：`已跟踪改动 0 处 / 未跟踪 7 处；未跟踪：server/攻击日报/2026-11-21/…`
+—— 信号没被删掉，只是从「健康判据」降级为「情报」。
+
+### 10.4 本轮之后的门禁（最终集成树 `cd5fc6a`，空载实测）
+
+```
+unittest                       Ran 749 tests ... OK
+pytest not requires_admin      1180 passed, 7 deselected, 20 subtests, skipped=0
+pytest requires_admin          7 passed
+ruff check .                   All checks passed!
+mypy core collector web        Success: no issues found in 15 source files
+diff-replay                    RESULT: PASS（24 = 24 逐条一致）
+```

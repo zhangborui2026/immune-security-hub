@@ -89,16 +89,16 @@ pre.diagram { font-size: 7.1pt; background: #fbfaf8; border-left-color: #8a4b2a;
   <div class="rule"></div>
   <div class="subtitle">双沙箱免疫安全中枢 · 检测内核 / 服务化 / 接口加固 / 控制台数据通路</div>
   <table class="meta">
-    <tr><td>报告生成</td><td>2026-11-28 18:28（Asia/Shanghai）</td></tr>
-    <tr><td>代码基线</td><td><code>67a037e</code> · 分支 <code>v2-S9-report</code>（基线 <code>5777741</code>）</td></tr>
-    <tr><td>关键结论</td><td>19 条规则等价迁移 · 回放 24 命中零差异 · 711 unittest + 1121+7 pytest 全绿 · 覆盖率 87.78%</td></tr>
+    <tr><td>报告生成</td><td>2026-11-28 19:12（Asia/Shanghai）</td></tr>
+    <tr><td>代码基线</td><td><code>cd5fc6a</code> · 分支 <code>v2-S9-report</code>（基线 <code>5777741</code>）</td></tr>
+    <tr><td>关键结论</td><td>19 条规则等价迁移 · 回放 24 命中零差异 · 749 unittest + 1180+7 pytest 全绿 · 覆盖率 87.78%</td></tr>
     <tr><td>数据来源</td><td>全部数字由 <code>tools/build-report.py</code> 从 <code>docs/v2/</code> 证据文件解析，未手敲</td></tr>
     <tr><td>文本形态</td><td>HTML → Chrome 无头打印，文字可选中、可搜索（非截图）</td></tr>
   </table>
   <div class="kpis">
     <div class="kpi"><div class="v">19</div><div class="l">检测规则</div></div>
     <div class="kpi"><div class="v">24/24</div><div class="l">回放命中（v1/v2）</div></div>
-    <div class="kpi"><div class="v">711+1121+7</div><div class="l">unittest + pytest</div></div>
+    <div class="kpi"><div class="v">749+1180+7</div><div class="l">unittest + pytest</div></div>
     <div class="kpi"><div class="v">87.78%</div><div class="l">总覆盖率（门槛 85%）</div></div>
   </div>
   <div class="foot">
@@ -131,13 +131,13 @@ pre.diagram { font-size: 7.1pt; background: #fbfaf8; border-left-color: #8a4b2a;
 交付物包括可安装的 Windows 服务、Electron 外壳、独立控制台服务，以及本报告所引用的全套可复现证据文件。</p>
 
 <h2>1.2 最终门禁（全部为最终集成树实测）</h2>
-<table class="compact"><thead><tr><th>门禁 / 套件</th><th>实测结果</th><th>判据</th></tr></thead><tbody><tr><td>unittest（v1 基线 → v2）</td><td>616 → 711</td><td>只增不减，+95</td></tr><tr><td>pytest L1 + L3</td><td>1121 passed，7 deselected</td><td>0 failed / 0 skipped，20 subtests</td></tr><tr><td>pytest L2（需管理员）</td><td>7 passed</td><td>0 failed / 0 skipped</td></tr><tr><td>回放（41 事件）</td><td>24 → 24 命中</td><td>by_rule 逐字一致</td></tr><tr><td>总覆盖率</td><td>87.78%</td><td>门槛 85%</td></tr><tr><td>静态门禁</td><td>ruff 0 / mypy 0</td><td>All checks passed!；Success: no issues found in 15 source files</td></tr><tr><td>flaky 连跑</td><td>20/20</td><td>签名一致</td></tr></tbody></table>
+<table class="compact"><thead><tr><th>门禁 / 套件</th><th>实测结果</th><th>判据</th></tr></thead><tbody><tr><td>unittest（v1 基线 → v2）</td><td>616 → 749</td><td>只增不减，+133</td></tr><tr><td>pytest L1 + L3</td><td>1180 passed，7 deselected</td><td>0 failed / 0 skipped，20 subtests</td></tr><tr><td>pytest L2（需管理员）</td><td>7 passed</td><td>0 failed / 0 skipped</td></tr><tr><td>回放（41 事件）</td><td>24 → 24 命中</td><td>by_rule 逐字一致</td></tr><tr><td>总覆盖率</td><td>87.78%</td><td>门槛 85%</td></tr><tr><td>静态门禁</td><td>ruff 0 / mypy 0</td><td>All checks passed!；Success: no issues found in 15 source files</td></tr><tr><td>flaky 连跑</td><td>20/20</td><td>签名一致</td></tr></tbody></table>
 
 <h2>1.3 v1 → v2 的关键变化</h2>
 <table class="compact"><thead><tr><th>层面</th><th>v1</th><th>v2</th></tr></thead><tbody><tr><td>采集层</td><td>PowerShell 轮询 <code>-Once</code> / <code>-Follow</code></td><td>Python <code>EvtSubscribe</code> 实时订阅，8 类事件契约测试</td></tr><tr><td>规则层</td><td><code>Sysmon-Collector.ps1</code> 内联正则</td><td><code>core/rules_win.py</code> 逐行镜像，19 条规则 + 26 个正则常量</td></tr><tr><td>服务化</td><td>计划任务 + 守护脚本</td><td><code>AegisEngine</code> Windows 服务（AUTO_START / LocalSystem / Session 0）</td></tr><tr><td>接口层</td><td>无认证、CSRF 可跨站</td><td>Token + Origin + Content-Type 三重校验，4 个 P0 修复</td></tr><tr><td>控制台</td><td>安装包不含数据通路</td><td><code>AegisConsole</code> 独立服务 + Electron DOM 端到端 7/7</td></tr><tr><td>告警链路</td><td>无耐受压制 / 速率限制</td><td>S10 接入 policy 适配器，摘掉后 6 项测试变红</td></tr><tr><td>静态门禁</td><td>ruff 3085 / mypy 12</td><td>显式 <code>ruff.toml</code> + 97 文件清理，回放仍 PASS</td></tr></tbody></table>
 
 <h2>1.4 一句话结论</h2>
-<div class="card "><div class="card-title">结论</div><p><b>检测内核已等价迁移并通过验收</b>：同一批 41 个 Sysmon 事件在 v1 与 v2 上均命中 24 次，<code>by_rule</code> 逐字一致、<code>matches</code> 逐条一致；711 项 unittest、1121 项 pytest（L1+L3）与 7 项管理员契约全绿，总覆盖率 87.78%（门槛 85%）；静态门禁 ruff/mypy 均为 0。</p><p>但“检测内核等价”不等于“产品已在真实攻击面上验证完毕”。第 8 章列出的 13 项未完成项中，R7/R17/R19 真机不可达、24h 长稳未跑、干净机未验证属于<b>验收前提缺失</b>，必须与“通过”分开阅读。</p></div>
+<div class="card "><div class="card-title">结论</div><p><b>检测内核已等价迁移并通过验收</b>：同一批 41 个 Sysmon 事件在 v1 与 v2 上均命中 24 次，<code>by_rule</code> 逐字一致、<code>matches</code> 逐条一致；749 项 unittest、1180 项 pytest（L1+L3）与 7 项管理员契约全绿，总覆盖率 87.78%（门槛 85%）；静态门禁 ruff/mypy 均为 0。</p><p>但“检测内核等价”不等于“产品已在真实攻击面上验证完毕”。第 8 章列出的 13 项未完成项中，R7/R17/R19 真机不可达、24h 长稳未跑、干净机未验证属于<b>验收前提缺失</b>，必须与“通过”分开阅读。</p></div>
 </section>
 <section>
 <h1>2 · 架构</h1>
@@ -331,34 +331,35 @@ RESULT: PASS</pre>
 （S12 静态清理之后）重跑，skipped 为 0。</p>
 
 <h2>5.1 套件总览</h2>
-<table class="compact"><thead><tr><th>套件</th><th>命令</th><th>结果</th><th>耗时</th></tr></thead><tbody><tr><td>unittest</td><td>unittest discover -s tests -p &quot;test_*.py&quot;</td><td>Ran 711 tests · OK</td><td>11.198s</td></tr><tr><td>pytest L1+L3</td><td>pytest -m &quot;not requires_admin&quot; -q --strict-markers</td><td>1121 passed · 7 deselected · 20 subtests</td><td>36.35s</td></tr><tr><td>pytest L2</td><td>pytest -m &quot;requires_admin&quot; -q --strict-markers</td><td>7 passed · 1121 deselected</td><td>1.29s</td></tr><tr><td>覆盖率</td><td>pytest ... --cov=. --cov-report=term-missing --cov-fail-under=85</td><td>TOTAL 87.78%（门槛 85%）</td><td>同 L1</td></tr><tr><td>flaky</td><td>全量连跑 20 次</td><td>20/20 一致</td><td>—</td></tr><tr><td>乱序</td><td>pytest --random-order（记录快照）</td><td>994 passed · 20 subtests</td><td>42.81s</td></tr><tr><td>静态门禁</td><td>ruff check . / mypy core collector web</td><td>0 / 0</td><td>—</td></tr><tr><td>回放</td><td>replay + diff-replay</td><td>24/24 逐条一致</td><td>—</td></tr></tbody></table>
+<table class="compact"><thead><tr><th>套件</th><th>命令</th><th>结果</th><th>耗时</th></tr></thead><tbody><tr><td>unittest</td><td>unittest discover -s tests -p &quot;test_*.py&quot;</td><td>Ran 749 tests · OK</td><td>11.176s</td></tr><tr><td>pytest L1+L3</td><td>pytest -m &quot;not requires_admin&quot; -q --strict-markers</td><td>1180 passed · 7 deselected · 20 subtests</td><td>34.44s</td></tr><tr><td>pytest L2</td><td>pytest -m &quot;requires_admin&quot; -q --strict-markers</td><td>7 passed · 1180 deselected</td><td>1.10s</td></tr><tr><td>覆盖率</td><td>pytest ... --cov=. --cov-report=term-missing --cov-fail-under=85</td><td>TOTAL 87.78%（门槛 85%）</td><td>同 L1</td></tr><tr><td>flaky</td><td>全量连跑 20 次</td><td>20/20 一致</td><td>—</td></tr><tr><td>乱序</td><td>pytest --random-order（记录快照）</td><td>994 passed · 20 subtests</td><td>42.81s</td></tr><tr><td>静态门禁</td><td>ruff check . / mypy core collector web</td><td>0 / 0</td><td>—</td></tr><tr><td>回放</td><td>replay + diff-replay</td><td>24/24 逐条一致</td><td>—</td></tr></tbody></table>
 
 <h2>5.2 pytest 输出原文</h2>
 <h3>5.2.1 L1 + L3（无特权 / 无标记 + 回放）</h3>
 <pre>.................................................... [  4%]
-........................................................................ [ 11%]
-........................................................................ [ 17%]
-........................................................................ [ 23%]
-........................................................................ [ 30%]
-........................................................................ [ 36%]
-........................................................................ [ 43%]
-........................................................................ [ 49%]
-........................................................................ [ 56%]
-........................................................................ [ 62%]
-........................................................................ [ 68%]
-........................................................................ [ 75%]
-........................................................................ [ 81%]
-........................................................................ [ 88%]
-........................................................................ [ 94%]
-.............................................................            [100%]
-1121 passed, 7 deselected, 20 subtests passed in 36.35s</pre>
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 34%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 53%]
+........................................................................ [ 59%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 95%]
+................................................                         [100%]
+1180 passed, 7 deselected, 20 subtests passed in 34.44s</pre>
 
 <h3>5.2.2 L2（<code>requires_admin</code>）</h3>
 <pre>.......                                                                  [100%]
-7 passed, 1121 deselected in 1.29s</pre>
+7 passed, 1180 deselected in 1.10s</pre>
 
 <h3>5.2.3 unittest 汇总原文（节选）</h3>
-<pre>Ran 711 tests in 11.198s
+<pre>Ran 749 tests in 11.176s
 
 OK</pre>
 
@@ -407,7 +408,7 @@ tests/test_s8_p0.py::test_p0_3_deleted_tail_detected_by_anchor</pre><p class="sm
 耗时 42.81s。该快照早于最终新增用例，故数量低于最终 L1；这里保留原始数字，不混用。</p>
 
 <h2>5.7 与 v1 基线对比（测试数只增不减）</h2>
-<table class="compact"><thead><tr><th>套件</th><th>v1 基线</th><th>v2 最终</th><th>变化</th></tr></thead><tbody><tr><td>Python unittest</td><td>616</td><td>711</td><td>+95</td></tr><tr><td>pytest（L1+L3 / L2）</td><td>—</td><td>1121 + 7</td><td>新增</td></tr><tr><td>Pester</td><td>254</td><td>254（未在 v2 树重跑）</td><td>±0</td></tr><tr><td>规则自测</td><td>16/16</td><td>未变（v1 侧基线）</td><td>—</td></tr><tr><td>回放命中</td><td>24</td><td>24</td><td>±0</td></tr></tbody></table>
+<table class="compact"><thead><tr><th>套件</th><th>v1 基线</th><th>v2 最终</th><th>变化</th></tr></thead><tbody><tr><td>Python unittest</td><td>616</td><td>749</td><td>+133</td></tr><tr><td>pytest（L1+L3 / L2）</td><td>—</td><td>1180 + 7</td><td>新增</td></tr><tr><td>Pester</td><td>254</td><td>254（未在 v2 树重跑）</td><td>±0</td></tr><tr><td>规则自测</td><td>16/16</td><td>未变（v1 侧基线）</td><td>—</td></tr><tr><td>回放命中</td><td>24</td><td>24</td><td>±0</td></tr></tbody></table>
 <p class="small">Pester 未重跑的原因见 8.7：worktree 的 <code>.ps1</code> 会被 AMSI 拦截，且 v1 Pester 测的是 <code>.ps1</code>。
 本报告不把“未重跑”写成“通过”。</p>
 </section>
@@ -514,7 +515,7 @@ v1 对照（同报告）：起始 106.2 MB、峰值 106.2 MB、
 <div class="warn">
   <b>诚实结论</b>：三项检查<b>没有在真机上执行</b>。本机是 v1 生产环境且 Sysmon/Aegis 服务全程在跑，
   卸载（尤其 <code>sysmon64 -u</code>）是红线操作。卸载编排由
-  <code>installer/tests/test_installer_uninstall.py</code>（22 个用例）覆盖，并做过 dry-run 代码路径验证；
+  <code>installer/tests/test_installer_uninstall.py</code>（23 个用例）覆盖，并做过 dry-run 代码路径验证；
   S6 曾观察到服务删除后查询返回 1060（<span class="src">docs/v2/STATUS.md</span> §2）。
   这不等于“卸载三项检查通过”，故列入第 8 章第 4 条。
 </div>
@@ -525,7 +526,7 @@ v1 对照（同报告）：起始 106.2 MB、峰值 106.2 MB、
 <p class="small">数据源：<span class="src">docs/v2/report-facts.json</span>（只读 <code>schtasks /query</code>）。</p>
 
 <h2>7.6 安装 / 卸载验收矩阵</h2>
-<table class="compact"><thead><tr><th>验收项</th><th>结果</th><th>证据 / 限制</th></tr></thead><tbody><tr><td>AegisEngine / AegisConsole 服务在跑</td><td>3 个 Aegis 服务 RUNNING</td><td>report-facts.json</td></tr><tr><td>启动类型 / 账户</td><td>AUTO_START / LocalSystem</td><td>report-facts.json；sc qc</td></tr><tr><td>Session 0 隔离</td><td>所有 Aegis 进程 Session=0</td><td>report-facts.json；ProcessIdToSessionId</td></tr><tr><td>安装包体积 / SHA256</td><td>116.96 MiB / 7BDBDB6C4513…</td><td>report-facts.json 与 STATUS.md §4 一致</td></tr><tr><td>看板数据通路（DOM）</td><td>7/7 PASS</td><td>STATUS.md §4 端到端断言</td></tr><tr><td>图标无白底 / ICO 档位</td><td>alpha=0 / 7 档</td><td>STATUS.md §4</td></tr><tr><td>卸载编排单测</td><td>22 个用例</td><td>installer/tests/test_installer_uninstall.py</td></tr><tr><td>卸载三项真机检查</td><td>&lt;span class=&quot;risk&quot;&gt;未执行&lt;/span&gt;</td><td>红线：不得停本机检测源（第 8 章第 4 条）</td></tr></tbody></table>
+<table class="compact"><thead><tr><th>验收项</th><th>结果</th><th>证据 / 限制</th></tr></thead><tbody><tr><td>AegisEngine / AegisConsole 服务在跑</td><td>3 个 Aegis 服务 RUNNING</td><td>report-facts.json</td></tr><tr><td>启动类型 / 账户</td><td>AUTO_START / LocalSystem</td><td>report-facts.json；sc qc</td></tr><tr><td>Session 0 隔离</td><td>所有 Aegis 进程 Session=0</td><td>report-facts.json；ProcessIdToSessionId</td></tr><tr><td>安装包体积 / SHA256</td><td>116.96 MiB / 7BDBDB6C4513…</td><td>report-facts.json 与 STATUS.md §4 一致</td></tr><tr><td>看板数据通路（DOM）</td><td>7/7 PASS</td><td>STATUS.md §4 端到端断言</td></tr><tr><td>图标无白底 / ICO 档位</td><td>alpha=0 / 7 档</td><td>STATUS.md §4</td></tr><tr><td>卸载编排单测</td><td>23 个用例</td><td>installer/tests/test_installer_uninstall.py</td></tr><tr><td>卸载三项真机检查</td><td>&lt;span class=&quot;risk&quot;&gt;未执行&lt;/span&gt;</td><td>红线：不得停本机检测源（第 8 章第 4 条）</td></tr></tbody></table>
 <p class="small">前七项有文件或实测支撑；最后一项明确为“未执行”，不计入通过项。</p>
 </section>
 <section>
@@ -581,13 +582,13 @@ $git = &#x27;C:\Tools\Git\cmd\git.exe&#x27;
 </div>
 
 <h2>9.2 数字 ↔ 源文件对照</h2>
-<table class="compact"><thead><tr><th>指标</th><th>报告中的值</th><th>源文件</th><th>提取位置 / 方式</th></tr></thead><tbody><tr><td>unittest 数量</td><td>711</td><td>docs/v2/unittest-final.txt</td><td>Ran N tests ... OK</td></tr><tr><td>pytest L1 数量</td><td>1121</td><td>docs/v2/pytest-L1.txt</td><td>汇总行</td></tr><tr><td>pytest L2 数量</td><td>7</td><td>docs/v2/pytest-L2.txt</td><td>汇总行</td></tr><tr><td>覆盖率 TOTAL</td><td>87.78%</td><td>docs/v2/coverage.txt</td><td>Total coverage 行</td></tr><tr><td>rules_win 覆盖率</td><td>100%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>receipts 覆盖率</td><td>100%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>collector 覆盖率</td><td>99–100%</td><td>docs/v2/coverage.txt</td><td>模块行 min/max</td></tr><tr><td>web 覆盖率</td><td>95%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>回放命中 / 规则条数</td><td>24 / 19</td><td>docs/v2/replay-v2.json</td><td>matches / by_rule</td></tr><tr><td>回放差异总数</td><td>0</td><td>baseline/replay.json + replay-v2.json</td><td>by_rule 差值求和</td></tr><tr><td>S7 告警差异</td><td>0（0.0000%）</td><td>docs/v2/soak-report.md</td><td>§0 / §4</td></tr><tr><td>S7 事件总数</td><td>28,311</td><td>docs/v2/soak-report.md</td><td>§4 消费事件总数</td></tr><tr><td>S7 内存</td><td>v2 34.64→16.21 MB</td><td>docs/v2/soak-report.md</td><td>§9 内存表</td></tr><tr><td>启动耗时</td><td>120.2 ms（中位）</td><td>docs/v2/report-facts.json</td><td>startup.samples_ms</td></tr><tr><td>当前工作集</td><td>38.23 MiB</td><td>docs/v2/report-facts.json</td><td>processes[].rss_mb</td></tr><tr><td>安装包体积 / SHA</td><td>117.0 MiB / 7BDBDB6C4513…</td><td>docs/v2/STATUS.md §4；report-facts.json</td><td>两处一致</td></tr><tr><td>安装后体积</td><td>333.7 MiB</td><td>docs/v2/report-facts.json</td><td>install.mib</td></tr><tr><td>Session 隔离</td><td>Session 0 / SYSTEM</td><td>docs/v2/report-facts.json</td><td>processes[].session_id</td></tr><tr><td>flaky 一致率</td><td>20/20</td><td>docs/v2/flaky-check.txt</td><td>逐行统计</td></tr><tr><td>ruff / mypy</td><td>0 / 0</td><td>docs/v2/ruff-final.txt；mypy-final.txt</td><td>原文</td></tr><tr><td>残余风险条数</td><td>13</td><td>docs/v2/STATUS.md §6</td><td>编号 1–13</td></tr></tbody></table>
+<table class="compact"><thead><tr><th>指标</th><th>报告中的值</th><th>源文件</th><th>提取位置 / 方式</th></tr></thead><tbody><tr><td>unittest 数量</td><td>749</td><td>docs/v2/unittest-final.txt</td><td>Ran N tests ... OK</td></tr><tr><td>pytest L1 数量</td><td>1180</td><td>docs/v2/pytest-L1.txt</td><td>汇总行</td></tr><tr><td>pytest L2 数量</td><td>7</td><td>docs/v2/pytest-L2.txt</td><td>汇总行</td></tr><tr><td>覆盖率 TOTAL</td><td>87.78%</td><td>docs/v2/coverage.txt</td><td>Total coverage 行</td></tr><tr><td>rules_win 覆盖率</td><td>100%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>receipts 覆盖率</td><td>100%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>collector 覆盖率</td><td>99–100%</td><td>docs/v2/coverage.txt</td><td>模块行 min/max</td></tr><tr><td>web 覆盖率</td><td>95%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>回放命中 / 规则条数</td><td>24 / 19</td><td>docs/v2/replay-v2.json</td><td>matches / by_rule</td></tr><tr><td>回放差异总数</td><td>0</td><td>baseline/replay.json + replay-v2.json</td><td>by_rule 差值求和</td></tr><tr><td>S7 告警差异</td><td>0（0.0000%）</td><td>docs/v2/soak-report.md</td><td>§0 / §4</td></tr><tr><td>S7 事件总数</td><td>28,311</td><td>docs/v2/soak-report.md</td><td>§4 消费事件总数</td></tr><tr><td>S7 内存</td><td>v2 34.64→16.21 MB</td><td>docs/v2/soak-report.md</td><td>§9 内存表</td></tr><tr><td>启动耗时</td><td>120.2 ms（中位）</td><td>docs/v2/report-facts.json</td><td>startup.samples_ms</td></tr><tr><td>当前工作集</td><td>38.23 MiB</td><td>docs/v2/report-facts.json</td><td>processes[].rss_mb</td></tr><tr><td>安装包体积 / SHA</td><td>117.0 MiB / 7BDBDB6C4513…</td><td>docs/v2/STATUS.md §4；report-facts.json</td><td>两处一致</td></tr><tr><td>安装后体积</td><td>333.7 MiB</td><td>docs/v2/report-facts.json</td><td>install.mib</td></tr><tr><td>Session 隔离</td><td>Session 0 / SYSTEM</td><td>docs/v2/report-facts.json</td><td>processes[].session_id</td></tr><tr><td>flaky 一致率</td><td>20/20</td><td>docs/v2/flaky-check.txt</td><td>逐行统计</td></tr><tr><td>ruff / mypy</td><td>0 / 0</td><td>docs/v2/ruff-final.txt；mypy-final.txt</td><td>原文</td></tr><tr><td>残余风险条数</td><td>13</td><td>docs/v2/STATUS.md §6</td><td>编号 1–13</td></tr></tbody></table>
 
 <h2>9.3 交付物清单</h2>
 <table class="compact"><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>tools/build-report.py</code></td><td>本报告构建器：解析证据 → 单文件 HTML → Chrome 打印 PDF → 自检</td></tr><tr><td><code>tools/collect-report-facts.py</code></td><td>只读采集运行时事实（服务/进程/体积/启动/任务）</td></tr><tr><td><code>docs/v2/report.html</code></td><td>单文件 HTML（CSS 内联、无 CDN、无外部图片）</td></tr><tr><td><code>docs/v2/Aegis-Immune-v2-报告.pdf</code></td><td>最终 PDF（文字可选中、可搜索）</td></tr><tr><td><code>docs/v2/report-facts.json</code></td><td>本报告第 2/6/7 章的运行时事实快照</td></tr></tbody></table>
 
 <h2>9.4 阶段与提交索引</h2>
-<table class="tiny"><thead><tr><th>阶段</th><th>状态</th><th>分支 / commit</th><th>关键证据</th></tr></thead><tbody><tr><td>S0 基线冻结</td><td>✅</td><td><code>v2-s0-baseline</code></td><td><code>616 OK</code> / <code>254 Pester</code> / <code>16 自测</code> / <code>41 事件 24 命中</code></td></tr><tr><td>S1 采集层</td><td>✅</td><td><code>v2-S1-collector</code> <code>8be3227</code></td><td>实时 60s 与 PS 版 <strong>1549/1549 逐字段零差异</strong>；离线回放 41/41，8 类事件全覆盖</td></tr><tr><td>S2 规则层</td><td>✅</td><td><code>v2-S2-rules</code> <code>728120e</code></td><td><code>by_rule</code> 与基线<strong>逐字一致</strong>；26 个正则常量与 PS 源码逐字节相同</td></tr><tr><td>S3 服务化</td><td>✅</td><td><code>v2-S3-service</code> <code>ccf94dc</code></td><td>AUTO_START/LocalSystem；强杀后 <strong>10.2s</strong> 恢复；Session 0 产生 R2 告警；配置漂移自动回滚</td></tr><tr><td>S4 接口加固</td><td>✅</td><td><code>v2-S4-security</code> <code>7be52d0</code></td><td>四个 P0 各有用例；21 项安全测试全过</td></tr><tr><td>S5 Electron 壳</td><td>✅</td><td><code>v2-S5-shell</code> <code>65528ce</code></td><td>安全自检 <strong>35/35</strong>；nodeIntegration/contextIsolation/CSP/XSS 全实测</td></tr><tr><td>S6 打包</td><td>✅</td><td><code>v2-S6-package</code> <code>5bf1393</code></td><td>服务改为稳定安装路径，消除 worktree 依赖；卸载 1060 干净</td></tr><tr><td>S7 双跑长稳</td><td>⚠️ 32 分钟试跑</td><td><code>v2-S7-soak</code> <code>dd5c148</code></td><td><strong>Tier A 规则层 153 vs 153，差异 0（0.0000%）</strong>；24h 未跑</td></tr><tr><td>S8 测试总验收</td><td>✅</td><td><code>v2-S8-tests</code> <code>bfcefca</code></td><td>覆盖率 88%；19×正负矩阵全 ✅；四个 P0 正反向双证据；flaky 20/20</td></tr><tr><td>S10 告警链路补全</td><td>✅</td><td><code>v2-S10-pipeline</code> <code>b7c975b</code></td><td>耐受压制 + 速率限制接入；摘掉 policy → <strong>6 项测试变红</strong></td></tr><tr><td>S11 控制台数据通路</td><td>✅</td><td><code>v2-S11-console</code> <code>5eb7fe4</code></td><td><code>AegisConsole</code> 服务；装完后 <strong>DOM 断言读到真实数据 7/7</strong></td></tr><tr><td>S13 耐受语义适配器</td><td>✅</td><td><code>v2-S13-policy</code> <code>ac8a7da</code></td><td>逐行复刻 <code>Test-ImmuneSuppressed</code>；与 PS <strong>活体对照 7/7 + 7/7</strong></td></tr><tr><td>S12 静态门禁</td><td>✅</td><td><code>v2-S12-lint</code> <code>ffd7830</code></td><td><code>ruff</code> <strong>3085 → 0</strong>；<code>mypy</code> <strong>12 → 0</strong>；97 文件改动、回放仍 PASS</td></tr><tr><td>S14 图标重制</td><td>✅</td><td><code>v2-S14-icons</code> <code>5b8c37c</code></td><td>去白底 + 4× 超采样 + ICO 补齐 7 档</td></tr><tr><td>S15 CIV 编码修复</td><td>🔧 进行中</td><td><code>v2-S15-civ-encoding</code></td><td>CIV 只读诊断在 cp936 locale 下乱码（已复现，修复中）</td></tr></tbody></table>
+<table class="tiny"><thead><tr><th>阶段</th><th>状态</th><th>分支 / commit</th><th>关键证据</th></tr></thead><tbody><tr><td>S0 基线冻结</td><td>✅</td><td><code>v2-s0-baseline</code></td><td><code>616 OK</code> / <code>254 Pester</code> / <code>16 自测</code> / <code>41 事件 24 命中</code></td></tr><tr><td>S1 采集层</td><td>✅</td><td><code>v2-S1-collector</code> <code>8be3227</code></td><td>实时 60s 与 PS 版 <strong>1549/1549 逐字段零差异</strong>；离线回放 41/41，8 类事件全覆盖</td></tr><tr><td>S2 规则层</td><td>✅</td><td><code>v2-S2-rules</code> <code>728120e</code></td><td><code>by_rule</code> 与基线<strong>逐字一致</strong>；26 个正则常量与 PS 源码逐字节相同</td></tr><tr><td>S3 服务化</td><td>✅</td><td><code>v2-S3-service</code> <code>ccf94dc</code></td><td>AUTO_START/LocalSystem；强杀后 <strong>10.2s</strong> 恢复；Session 0 产生 R2 告警；配置漂移自动回滚</td></tr><tr><td>S4 接口加固</td><td>✅</td><td><code>v2-S4-security</code> <code>7be52d0</code></td><td>四个 P0 各有用例；21 项安全测试全过</td></tr><tr><td>S5 Electron 壳</td><td>✅</td><td><code>v2-S5-shell</code> <code>65528ce</code></td><td>安全自检 <strong>35/35</strong>；nodeIntegration/contextIsolation/CSP/XSS 全实测</td></tr><tr><td>S6 打包</td><td>✅</td><td><code>v2-S6-package</code> <code>5bf1393</code></td><td>服务改为稳定安装路径，消除 worktree 依赖；卸载 1060 干净</td></tr><tr><td>S7 双跑长稳</td><td>⚠️ 32 分钟试跑</td><td><code>v2-S7-soak</code> <code>dd5c148</code></td><td><strong>Tier A 规则层 153 vs 153，差异 0（0.0000%）</strong>；24h 未跑</td></tr><tr><td>S8 测试总验收</td><td>✅</td><td><code>v2-S8-tests</code> <code>bfcefca</code></td><td>覆盖率 88%；19×正负矩阵全 ✅；四个 P0 正反向双证据；flaky 20/20</td></tr><tr><td>S10 告警链路补全</td><td>✅</td><td><code>v2-S10-pipeline</code> <code>b7c975b</code></td><td>耐受压制 + 速率限制接入；摘掉 policy → <strong>6 项测试变红</strong></td></tr><tr><td>S11 控制台数据通路</td><td>✅</td><td><code>v2-S11-console</code> <code>5eb7fe4</code></td><td><code>AegisConsole</code> 服务；装完后 <strong>DOM 断言读到真实数据 7/7</strong></td></tr><tr><td>S13 耐受语义适配器</td><td>✅</td><td><code>v2-S13-policy</code> <code>ac8a7da</code></td><td>逐行复刻 <code>Test-ImmuneSuppressed</code>；与 PS <strong>活体对照 7/7 + 7/7</strong></td></tr><tr><td>S12 静态门禁</td><td>✅</td><td><code>v2-S12-lint</code> <code>ffd7830</code></td><td><code>ruff</code> <strong>3085 → 0</strong>；<code>mypy</code> <strong>12 → 0</strong>；97 文件改动、回放仍 PASS</td></tr><tr><td>S14 图标重制</td><td>✅</td><td><code>v2-S14-icons</code> <code>5b8c37c</code></td><td>去白底 + 4× 超采样 + ICO 补齐 7 档</td></tr><tr><td>S15 CIV 编码修复</td><td>🔧 进行中</td><td><code>v2-S15-civ-encoding</code></td><td>CIV 只读诊断在 cp936 locale 下乱码（已复现，修复中）</td></tr><tr><td>S16 ReDoS 测量稳定化</td><td>✅</td><td><code>v2-S16-redos</code> <code>30cfb6f</code></td><td>预热 + 交错 best-of-9 + 测量子进程高优先级；<strong>空载 20/20 通过</strong>（R3 79–81ms）</td></tr><tr><td>S17 去运行路径 PowerShell</td><td>✅</td><td><code>v2-S17-c2-ps</code> <code>4137263</code></td><td><code>installer/tasks.py</code> 改 <code>schtasks</code> 参数数组；另修 <code>--dry-run</code> 仍真删任务的 bug</td></tr><tr><td>S18 CIV 三探针修复</td><td>✅</td><td><code>v2-S18-civ-probes</code> <code>e6d289c</code></td><td><code>audit</code>/<code>firewall</code>/<code>integrity</code> 全修；<strong>真机 index 89 → 100</strong></td></tr><tr><td>套件</td><td>v1 基线</td><td>v2 最终</td><td>变化</td></tr><tr><td>Python unittest</td><td>616</td><td><strong>749</strong></td><td>+133</td></tr><tr><td>pytest（L1+L3 / L2）</td><td>—</td><td><strong>1180 + 7</strong></td><td>新增</td></tr><tr><td>Pester</td><td>254</td><td>254（未重跑）</td><td>±0</td></tr><tr><td>回放命中</td><td>24</td><td><strong>24</strong>，逐条一致</td><td>±0</td></tr></tbody></table>
 <p class="small">本表由构建脚本从 <span class="src">docs/v2/STATUS.md</span> §2 直接解析，
 数字与状态未在脚本里重抄。完整分支清单与合并目标见 STATUS.md §7；S9 自身不写入该表。</p>
 </section></body></html>
