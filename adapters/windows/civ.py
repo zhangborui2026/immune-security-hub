@@ -20,7 +20,7 @@ import re
 import subprocess
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
-from core.civ import Action, Asset, IMMUNE_ASSETS, posture_from_dict
+from core.civ import IMMUNE_ASSETS, Action, Asset, posture_from_dict
 
 DEFAULT_TIMEOUT = 20.0
 QUARANTINE_DIR = r'C:\Ops\quarantine\civ'
@@ -149,7 +149,7 @@ def collect_posture(runner: Optional[Runner] = None,
     绝不把「没测到」当成「健康」——这是安全工具最容易出的一类假绿。
     """
     if json_path:
-        with open(json_path, 'r', encoding='utf-8-sig') as f:
+        with open(json_path, encoding='utf-8-sig') as f:
             return posture_from_dict(json.load(f))
 
     run = runner or default_runner

@@ -20,7 +20,6 @@ import hmac
 import json
 import os
 import secrets
-import tempfile
 import time
 from typing import Any, Dict, Iterable, List, Optional
 
@@ -73,7 +72,7 @@ def canonical_json(obj: Any) -> str:
     """紧凑、键排序的 JSON（与 PowerShell 侧 Get-CanonicalJson 等价）。"""
     if isinstance(obj, dict):
         items = []
-        for key in sorted(obj.keys(), key=lambda k: str(k)):
+        for key in sorted(obj.keys(), key=str):
             items.append(json.dumps(str(key), ensure_ascii=False) + ':' + canonical_json(obj[key]))
         return '{' + ','.join(items) + '}'
     if isinstance(obj, (list, tuple)):
@@ -129,7 +128,7 @@ def _anchor_sig_ok(record: Dict[str, Any], key: bytes) -> bool:
 
 def _read_anchor(path: str) -> Optional[Dict[str, Any]]:
     try:
-        with open(path, 'r', encoding='utf-8') as f:
+        with open(path, encoding='utf-8') as f:
             data = json.load(f)
     except Exception:
         return None
@@ -152,8 +151,8 @@ def _hash_at(lines: List[str], total: int) -> Optional[str]:
 
 
 def _first_hash(lines: Iterable[str]) -> str:
-    for line in lines:
-        line = (line or '').strip()
+    for raw_line in lines:
+        line = (raw_line or '').strip()
         if not line:
             continue
         try:
@@ -166,8 +165,11 @@ def _first_hash(lines: Iterable[str]) -> str:
 
 
 def _anchor_matches(record: Dict[str, Any], lines: List[str]) -> bool:
+    raw_total = record.get('total')
+    if raw_total is None:
+        return False
     try:
-        total = int(record.get('total'))
+        total = int(raw_total)
     except (TypeError, ValueError):
         return False
     head = str(record.get('head_hash') or '')

@@ -18,24 +18,31 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from collector.models import NormalizedEvent  # noqa: E402
-from collector.sysmon import CollectedEvent  # noqa: E402
-from core import policy  # noqa: E402
-from core.rules_win import RuleHit  # noqa: E402
-from service import config as cfg_mod  # noqa: E402
-from service import policy_adapter  # noqa: E402
-from service.alerts import Alert, AlertCounters, AlertSink  # noqa: E402
-from service.engine import (RATE_SUMMARY_DETAIL, RATE_SUMMARY_RULE_SUFFIX,  # noqa: E402
-                            TOLERANCE_REFRESH_SECONDS, Engine, EngineStats,
-                            RateLimiter, rate_key, read_heartbeat)
-from service.paths import Layout  # noqa: E402
+from collector.models import NormalizedEvent
+from collector.sysmon import CollectedEvent
+from core import policy
+from core.rules_win import RuleHit
+from service import config as cfg_mod
+from service import policy_adapter
+from service.alerts import Alert, AlertCounters, AlertSink
+from service.engine import (
+    RATE_SUMMARY_DETAIL,
+    RATE_SUMMARY_RULE_SUFFIX,
+    TOLERANCE_REFRESH_SECONDS,
+    Engine,
+    EngineStats,
+    RateLimiter,
+    rate_key,
+    read_heartbeat,
+)
+from service.paths import Layout
 
 
 def _logger() -> logging.Logger:
@@ -88,7 +95,7 @@ class _FakeHealer:
     def check_sysmon(self, *, config_path: str = '', expected_digest: str = '') -> Any:
         class Status:
             ok = True
-            problems: List[str] = []
+            problems: ClassVar[List[str]] = []
 
         return Status()
 

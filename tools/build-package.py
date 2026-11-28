@@ -42,7 +42,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 REPO = Path(__file__).resolve().parent.parent
 DESKTOP = REPO / 'desktop'
@@ -387,7 +387,7 @@ def selftest() -> int:
     failed = 0
     for title, extra, expected in cases:
         log('selftest：%s' % title)
-        proc = subprocess.run([str(exe)] + extra + ['--home', str(home)],
+        proc = subprocess.run([str(exe), *extra, '--home', str(home)],
                               capture_output=True, text=True, encoding='utf-8',
                               errors='replace', check=False)
         print(proc.stdout.strip())

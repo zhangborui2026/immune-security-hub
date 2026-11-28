@@ -37,7 +37,7 @@ def load_tolerance(path: Optional[str] = None) -> Tolerance:
     if not os.path.isfile(path):
         return Tolerance(source='default(empty)', status='missing')
     try:
-        with open(path, 'r', encoding='utf-8-sig') as f:
+        with open(path, encoding='utf-8-sig') as f:
             data = json.load(f)
     except Exception as e:
         return Tolerance(source=path, status='error', error=str(e)[:300])

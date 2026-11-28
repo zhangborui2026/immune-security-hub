@@ -16,10 +16,9 @@ import json
 import sys
 from typing import List, Optional, Sequence
 
-from . import __version__
-from .models import Alert
+from . import __version__, rules, store
 from . import receipts as rc
-from . import rules, store
+from .models import Alert
 
 
 def cmd_detect(args: argparse.Namespace) -> int:
@@ -39,7 +38,7 @@ def cmd_detect(args: argparse.Namespace) -> int:
 
 def cmd_verify_receipts(args: argparse.Namespace) -> int:
     try:
-        with open(args.file, 'r', encoding='utf-8-sig') as f:
+        with open(args.file, encoding='utf-8-sig') as f:
             lines = f.read().splitlines()
     except FileNotFoundError:
         print('回执文件不存在：%s' % args.file, file=sys.stderr)

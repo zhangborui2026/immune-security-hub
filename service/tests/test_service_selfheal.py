@@ -13,12 +13,17 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import config as cfg_mod  # noqa: E402
-from service.paths import Layout  # noqa: E402
-from service.alerts import AlertSink  # noqa: E402
-from service.selfheal import (CommandResult, HealResult, ServiceHealer,  # noqa: E402
-                              SYSMON_APPLY_TOKEN, SYSMON_UNINSTALL_TOKEN)
-from service.watchdog import WatchdogLoop  # noqa: E402
+from service import config as cfg_mod
+from service.alerts import AlertSink
+from service.paths import Layout
+from service.selfheal import (
+    SYSMON_APPLY_TOKEN,
+    SYSMON_UNINSTALL_TOKEN,
+    CommandResult,
+    HealResult,
+    ServiceHealer,
+)
+from service.watchdog import WatchdogLoop
 
 RUNNING = '''
 SERVICE_NAME: AegisEngine

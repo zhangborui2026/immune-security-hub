@@ -29,9 +29,9 @@ import threading
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, NoReturn, Optional, Sequence, Tuple
+from typing import Any, Dict, Generator, Iterator, List, NoReturn, Optional, Sequence, Tuple
 
-from .models import NormalizedEvent, TIMESTAMP_FORMAT
+from .models import TIMESTAMP_FORMAT, NormalizedEvent
 from .normalize import CollectorParseError, RawEvent, normalize_event_data, parse_event_xml
 
 LOGGER = logging.getLogger('collector.sysmon')
@@ -61,11 +61,10 @@ DEFAULT_WATERMARK_PATH = Path(
 
 _WIN32_IMPORT_ERROR: Optional[BaseException] = None
 try:  # pywin32 只在 Windows 上可用；缺失时给出明确错误而不是 ImportError 栈。
-    import winerror
-
-    import pywintypes
-    import win32event
-    import win32evtlog
+    import pywintypes  # type: ignore[import-untyped]  # pywin32 无官方类型存根
+    import win32event  # type: ignore[import-untyped]  # pywin32 无官方类型存根
+    import win32evtlog  # type: ignore[import-untyped]  # pywin32 无官方类型存根
+    import winerror  # type: ignore[import-untyped]  # pywin32 无官方类型存根
 except ImportError as exc:  # pragma: no cover - 非 Windows 平台
     winerror = None  # type: ignore[assignment]
     pywintypes = None  # type: ignore[assignment]
@@ -134,7 +133,7 @@ def event_ids(include_image_load: bool = False) -> Tuple[int, ...]:
     """
     ids: Tuple[int, ...] = CORE_EVENT_IDS + INJECTION_EVENT_IDS
     if include_image_load:
-        ids = ids + (IMAGE_LOAD_EVENT_ID,)
+        ids = (*ids, IMAGE_LOAD_EVENT_ID)
     return tuple(sorted(set(ids)))
 
 
@@ -325,7 +324,7 @@ def read_events(
     injection_cap = injection_max_events if since is not None else incremental_max_events
     injection_ids: Tuple[int, ...] = INJECTION_EVENT_IDS
     if include_image_load:
-        injection_ids = injection_ids + (IMAGE_LOAD_EVENT_ID,)
+        injection_ids = (*injection_ids, IMAGE_LOAD_EVENT_ID)
 
     merged: Dict[int, CollectedEvent] = {}
     batches: Tuple[Tuple[Sequence[int], int], ...] = (
@@ -352,7 +351,7 @@ def subscribe(
     stop_event: Optional[threading.Event] = None,
     batch_size: int = 64,
     poll_interval: float = 0.25,
-) -> Iterator[CollectedEvent]:
+) -> Generator[CollectedEvent, None, None]:
     """实时订阅通道中的**新事件**（``EvtSubscribeToFutureEvents``）。
 
     实现要点：``EvtSubscribe`` 采用 ``Callback=None`` 的拉取式订阅句柄，自建
@@ -450,7 +449,7 @@ class Watermark:
     updated_at: str = ''
 
     @classmethod
-    def load(cls, path: Path | str) -> 'Watermark':
+    def load(cls, path: Path | str) -> Watermark:
         """读取水位文件；文件不存在返回水位 0，损坏抛 :class:`WatermarkError`。"""
         watermark_path = Path(path)
         if not watermark_path.exists():
@@ -482,7 +481,7 @@ class Watermark:
 
         :raises WatermarkError: 目录或文件不可写
         """
-        payload = {
+        payload: Dict[str, Any] = {
             'channel': self.channel,
             'last_record_id': int(self.last_record_id),
             'updated_at': datetime.now().strftime(TIMESTAMP_FORMAT),
@@ -507,7 +506,7 @@ def follow(
     poll_seconds: float = 2.0,
     watermark_path: Path | str = DEFAULT_WATERMARK_PATH,
     max_records: int = 5000,
-) -> Iterator[CollectedEvent]:
+) -> Generator[CollectedEvent, None, None]:
     """增量跟随：按 ``EventRecordID`` 水位轮询 + 水位落盘，断点续读。
 
     与 PS ``Invoke-Follow`` 一致：水位文件不存在时以通道当前最大记录号初始化
@@ -602,7 +601,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             sink = sink_path.open('a', encoding='utf-8')
 
         if args.subscribe or args.follow:
-            stream: Iterator[CollectedEvent]
+            stream: Generator[CollectedEvent, None, None]
             if args.subscribe:
                 stream = subscribe(include_image_load=args.include_image_load, stop_event=stop)
             else:

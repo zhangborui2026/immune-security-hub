@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from core import civ, receipts  # noqa: E402
+from core import civ, receipts
 
 CONSOLE = os.path.join(ROOT, 'web', 'console.py')
 
@@ -270,7 +270,7 @@ class CivPacifyTest(ConsoleCivBase):
         plan = self.make_plan(pacify_keys=('repair:sensor',))
         self.patch_plan(plan)
         self.patch_commands({'repair:sensor': ['fail-cmd']})
-        calls, runner = self.make_runner(failures=('fail-cmd',))
+        _calls, runner = self.make_runner(failures=('fail-cmd',))
         code, result = self.c.pacify_civ('127.0.0.1', {'confirm': 'pacify'},
                                          runner=runner)
         self.assertEqual(code, 500)
@@ -284,7 +284,7 @@ class CivPacifyTest(ConsoleCivBase):
         self.patch_plan(plan, rounds=2)
         self.patch_commands({'repair:av-realtime': ['cmd-a'],
                              'contain:C2': ['cmd-b']})
-        calls, runner = self.make_runner()
+        _calls, runner = self.make_runner()
         code, result = self.c.pacify_civ('127.0.0.1', {'confirm': 'pacify'},
                                          runner=runner)
         self.assertEqual(code, 200)

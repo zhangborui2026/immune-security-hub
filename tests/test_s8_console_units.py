@@ -826,7 +826,7 @@ def test_main_without_token_prints_notice_and_opens_browser(console: Any,
             mock.patch.object(console, 'ThreadingHTTPServer', _FakeServer), \
             mock.patch.object(console.threading, 'Timer', ImmediateTimer), \
             mock.patch.object(console.webbrowser, 'open',
-                              side_effect=lambda url: opened.append(url)):
+                              side_effect=opened.append):
         console.main()
     output = capsys.readouterr().out
     assert '未配置 --token' in output

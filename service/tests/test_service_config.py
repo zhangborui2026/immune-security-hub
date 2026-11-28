@@ -7,15 +7,16 @@ import logging
 import sys
 import tempfile
 import unittest
+from dataclasses import FrozenInstanceError
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import config as cfg_mod  # noqa: E402
-from service.config import ConfigError, EngineConfig  # noqa: E402
-from service.paths import Layout  # noqa: E402
+from service import config as cfg_mod
+from service.config import ConfigError, EngineConfig
+from service.paths import Layout
 
 
 def _logger() -> logging.Logger:
@@ -186,7 +187,7 @@ class TestRollback(unittest.TestCase):
 
     def test_engine_config_is_immutable(self):
         config = EngineConfig()
-        with self.assertRaises(Exception):
+        with self.assertRaises(FrozenInstanceError):
             config.poll_seconds = 1.0  # type: ignore[misc]
 
 

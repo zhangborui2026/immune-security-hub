@@ -66,7 +66,7 @@ def test_required_windows_service_is_running(service: str) -> None:
     """只读查询服务状态；绝不 start/stop/delete（S6 仍需这些服务在线）。"""
     completed = subprocess.run(
         ['sc.exe', 'query', service],
-        capture_output=True, text=True, timeout=30)
+        capture_output=True, text=True, timeout=30, check=False)
     assert completed.returncode == 0, completed.stderr
     assert 'RUNNING' in completed.stdout, '%s 未运行：\n%s' % (service, completed.stdout)
 

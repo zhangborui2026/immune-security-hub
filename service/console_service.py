@@ -45,11 +45,18 @@ import win32service  # noqa: E402
 import win32serviceutil  # noqa: E402
 
 from service import CONSOLE_DISPLAY_NAME, CONSOLE_SERVICE_NAME  # noqa: E402
-from service.console_config import (CONSOLE_API, CONSOLE_HOST, CONSOLE_PORT,  # noqa: E402
-                                    ConsoleConfig, ConsoleConfigError,
-                                    console_config_path, console_data_dir,
-                                    default_ops_root, load_console_config,
-                                    token_from_environment)
+from service.console_config import (  # noqa: E402
+    CONSOLE_API,
+    CONSOLE_HOST,
+    CONSOLE_PORT,
+    ConsoleConfig,
+    ConsoleConfigError,
+    console_config_path,
+    console_data_dir,
+    default_ops_root,
+    load_console_config,
+    token_from_environment,
+)
 from service.logging_util import build_logger  # noqa: E402
 from service.paths import Layout, resolve_layout  # noqa: E402
 from service.version import version_string  # noqa: E402
@@ -97,7 +104,7 @@ def load_console_module(layout: Layout) -> Any:
     sys.modules['aegis_web_console'] = module
     try:
         spec.loader.exec_module(module)
-    except Exception as exc:  # noqa: BLE001 - 加载失败要带路径报出来
+    except Exception as exc:  # 加载失败要带路径报出来
         sys.modules.pop('aegis_web_console', None)
         raise ConsoleStartError('控制台脚本加载失败：%s（%r）' % (script, exc)) from exc
     return module
@@ -114,10 +121,10 @@ def configure_console_module(module: Any, layout: Layout, config: ConsoleConfig)
         raise ConsoleStartError('控制台日志目录不可创建：%s（%s）' % (log_path.parent, exc)) from exc
     # P0：console.log 原在 web/ 目录（安装后是 Program Files，不适合写运行日志）。
     # 这里只重定向文件句柄与 /api/logs 的允许清单，接口路径与返回结构不动。
-    module._console_log = str(log_path)  # noqa: SLF001 - 适配层显式重定向
+    module._console_log = str(log_path)  # 适配层显式重定向
     try:
         module.LOG_ALLOW['console.log'] = str(log_path)
-    except Exception:  # noqa: BLE001 - LOG_ALLOW 结构变化时不影响启动
+    except Exception:  # LOG_ALLOW 结构变化时不影响启动
         pass
     return log_path
 
@@ -236,7 +243,7 @@ def start_server(module: Any, layout: Layout, config: ConsoleConfig, logger: Any
     try:
         module.log('console service started at http://%s:%d/ ops=%s data=%s'
                    % (CONSOLE_HOST, int(config.port), config.ops_root, config.data_dir))
-    except Exception:  # noqa: BLE001 - 日志失败不应阻止服务
+    except Exception:  # 日志失败不应阻止服务
         pass
     try:
         if stop_event is None:
@@ -250,7 +257,7 @@ def start_server(module: Any, layout: Layout, config: ConsoleConfig, logger: Any
     finally:
         try:
             server.server_close()
-        except Exception:  # noqa: BLE001 - 关闭阶段的异常不覆盖主错误
+        except Exception:  # 关闭阶段的异常不覆盖主错误
             pass
         logger.info('控制台已停止')
     return 0
@@ -291,7 +298,7 @@ class AegisConsoleService(win32serviceutil.ServiceFramework):
             return
         try:
             threading.Thread(target=server.shutdown, daemon=True).start()
-        except Exception:  # noqa: BLE001 - 停止阶段尽力而为
+        except Exception:  # 停止阶段尽力而为
             pass
 
     def SvcDoRun(self) -> None:
@@ -328,7 +335,7 @@ class AegisConsoleService(win32serviceutil.ServiceFramework):
         try:
             module.log('console service started at http://%s:%d/ ops=%s data=%s'
                        % (CONSOLE_HOST, int(config.port), config.ops_root, config.data_dir))
-        except Exception:  # noqa: BLE001
+        except Exception:
             pass
         try:
             if self._stop_event.is_set():
@@ -337,7 +344,7 @@ class AegisConsoleService(win32serviceutil.ServiceFramework):
         finally:
             try:
                 server.server_close()
-            except Exception:  # noqa: BLE001
+            except Exception:
                 pass
             logger.info('服务停止：service=%s', CONSOLE_SERVICE_NAME)
 

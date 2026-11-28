@@ -549,8 +549,8 @@ def _untracked_files(root: Path, known: set, git_path: str) -> List[str]:
         if proc.returncode != 0 or proc.stdout is None:
             continue
         added: List[str] = []
-        for rel in proc.stdout.split('\0'):
-            rel = rel.strip().replace('\\', '/')
+        for raw_rel in proc.stdout.split('\0'):
+            rel = raw_rel.strip().replace('\\', '/')
             if not rel or rel == 'sbom.json' or rel.startswith('docs/ci/'):
                 continue
             if rel not in known:

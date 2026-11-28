@@ -49,10 +49,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
 from service import CONSOLE_DISPLAY_NAME, CONSOLE_SERVICE_NAME
-from service.console_config import (CONSOLE_API, CONSOLE_HOST,
-                                    CONSOLE_PORT, CONSOLE_SCHEMA, ConsoleConfigError,
-                                    console_config_path, console_data_dir,
-                                    default_ops_root, load_console_config)
+from service.console_config import (
+    CONSOLE_API,
+    CONSOLE_HOST,
+    CONSOLE_PORT,
+    CONSOLE_SCHEMA,
+    ConsoleConfigError,
+    console_config_path,
+    console_data_dir,
+    default_ops_root,
+    load_console_config,
+)
 from service.paths import Layout
 
 from .services import Pywin32Backend, ServiceError
@@ -118,7 +125,7 @@ class Pywin32AclBackend:
             win32security.SetFileSecurity(str(path), win32security.DACL_SECURITY_INFORMATION, sd)
         except ConsoleSetupError:
             raise
-        except Exception as exc:  # noqa: BLE001 - 统一成可读错误
+        except Exception as exc:  # 统一成可读错误
             raise ConsoleSetupError('设置令牌文件 ACL 失败：%s（%s）' % (path, exc)) from exc
 
     def describe(self, path: Path) -> List[Dict[str, Any]]:
@@ -142,7 +149,7 @@ class Pywin32AclBackend:
                     'sid': win32security.ConvertSidToStringSid(sid),
                 })
             return entries
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise ConsoleSetupError('读取令牌文件 ACL 失败：%s（%s）' % (path, exc)) from exc
 
 
@@ -212,7 +219,7 @@ def ensure_console_config(layout: Layout, *, install_root: Optional[Path | str] 
     if existing:
         try:
             token = str(existing.get('token') or '').strip()
-        except Exception:  # noqa: BLE001
+        except Exception:
             token = ''
         if len(token) < 24:
             token = ''
@@ -322,7 +329,7 @@ class Win32ConsoleServiceOps:
                 description=CONSOLE_DESCRIPTION,
             )
             return 'installed'
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             raise ConsoleSetupError('注册服务 %s 失败：%s' % (CONSOLE_SERVICE_NAME, exc)) from exc
 
     def binary_path(self) -> str:
@@ -338,18 +345,18 @@ class Win32ConsoleServiceOps:
             handle = win32service.OpenService(scm, CONSOLE_SERVICE_NAME,
                                               win32service.SERVICE_QUERY_CONFIG)
             return str(win32service.QueryServiceConfig(handle)[3])
-        except Exception:  # noqa: BLE001 - 只用于证据，失败返回空串
+        except Exception:  # 只用于证据，失败返回空串
             return ''
         finally:
             if handle is not None:
                 try:
                     win32service.CloseServiceHandle(handle)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     pass
             if scm is not None:
                 try:
                     win32service.CloseServiceHandle(scm)
-                except Exception:  # noqa: BLE001
+                except Exception:
                     pass
 
 
@@ -393,7 +400,7 @@ def _query_state(backend: Any, name: str) -> str:
     """查询服务状态（后端可能没有该方法时返回 unknown）。"""
     try:
         return str(backend.query_state(name))
-    except Exception:  # noqa: BLE001
+    except Exception:
         return 'unknown'
 
 

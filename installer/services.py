@@ -25,8 +25,12 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from service import (ENGINE_SERVICE_NAME, SERVICE_DISPLAY_NAME, WATCHDOG_DISPLAY_NAME,
-                     WATCHDOG_SERVICE_NAME)
+from service import (
+    ENGINE_SERVICE_NAME,
+    SERVICE_DISPLAY_NAME,
+    WATCHDOG_DISPLAY_NAME,
+    WATCHDOG_SERVICE_NAME,
+)
 from service.paths import Layout
 
 #: 失败恢复动作（秒）——全部 ≤ 30 秒。

@@ -20,12 +20,13 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import ENGINE_SERVICE_NAME, WATCHDOG_SERVICE_NAME  # noqa: E402
-from service import config as cfg_mod  # noqa: E402
-from service.paths import Layout  # noqa: E402
-from service.selfheal import HealResult  # noqa: E402
-from installer import install as install_mod  # noqa: E402
-from installer import probe_session0, runtime, tasks, uninstall as uninstall_mod  # noqa: E402
+from installer import install as install_mod
+from installer import probe_session0, runtime, tasks
+from installer import uninstall as uninstall_mod
+from service import ENGINE_SERVICE_NAME, WATCHDOG_SERVICE_NAME
+from service import config as cfg_mod
+from service.paths import Layout
+from service.selfheal import HealResult
 
 
 def _logger() -> logging.Logger:
@@ -120,7 +121,7 @@ class FakeSchtasksRunner:
         if args[0] == 'schtasks.exe':
             verb = args[1]
             if verb == '/create':
-                return _completed(args, self.create_rc, '' if not self.create_rc else '')
+                return _completed(args, self.create_rc, '')
             if verb == '/run':
                 if self.on_run is not None and self.run_rc == 0:
                     self.on_run()
@@ -245,7 +246,7 @@ class TestInstall(Base):
             second = install_mod.install(self.layout, backend=backend, logger=_logger())
         self.assertTrue(first.ok and second.ok)
         self.assertEqual(second.config['digest'], digest_before)
-        config_step = [step for step in second.steps if step.name == 'config'][0]
+        config_step = next(step for step in second.steps if step.name == 'config')
         self.assertIn('保留已有配置', config_step.detail)
 
     def test_broken_config_is_backed_up(self):
@@ -350,7 +351,7 @@ class TestProbeSession0(Base):
     def _alert_path(self) -> Path:
         return self.layout.alert_path(self.config.alert_file)
 
-    def _write_alert(self, *, rule: str = 'R2', command_line: str = None,
+    def _write_alert(self, *, rule: str = 'R2', command_line: str | None = None,
                      session_id: int = 0, kind: str = 'detection',
                      image: str = r'C:\Windows\System32\cmd.exe',
                      user: str = 'NT AUTHORITY\\SYSTEM',
@@ -372,7 +373,7 @@ class TestProbeSession0(Base):
             handle.write(json.dumps(record, ensure_ascii=False) + '\n')
 
     def test_probe_finds_alert_and_deletes_task(self):
-        runner = FakeSchtasksRunner(on_run=lambda: self._write_alert())
+        runner = FakeSchtasksRunner(on_run=self._write_alert)
         result = probe_session0.probe_session0(
             self.layout, timeout=1.0, runner=runner, sleep=lambda s: None,
             alert_path=self._alert_path())
@@ -381,7 +382,7 @@ class TestProbeSession0(Base):
         self.assertEqual(result.alert['user'], 'NT AUTHORITY\\SYSTEM')
         verbs = [args[1] for args, _ in runner.calls if args[0] == 'schtasks.exe']
         self.assertEqual(verbs, ['/create', '/run', '/delete'])
-        created = [args for args, _ in runner.calls if args[0] == 'schtasks.exe'][0]
+        created = next(args for args, _ in runner.calls if args[0] == 'schtasks.exe')
         self.assertIn('/ru', created)
         self.assertEqual(created[created.index('/ru') + 1], 'SYSTEM')
         self.assertNotIn('/rl', created, '不得使用 /rl HIGHEST')

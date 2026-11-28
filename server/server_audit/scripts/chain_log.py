@@ -80,10 +80,10 @@ def read_new_events(
     size = os.path.getsize(raw_path)
     if size < pos:
         pos = 0  # 日志被截断或轮转
-    with open(raw_path, "r", encoding="utf-8", errors="replace") as fh:
+    with open(raw_path, encoding="utf-8", errors="replace") as fh:
         fh.seek(pos)
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -99,7 +99,7 @@ def read_new_events(
 
 def load_pos(path: str) -> int:
     try:
-        with open(path, "r", encoding="utf-8") as fh:
+        with open(path, encoding="utf-8") as fh:
             return int(fh.read().strip() or "0")
     except (FileNotFoundError, ValueError):
         return 0
@@ -117,9 +117,9 @@ def read_head(chain_path: str) -> Tuple[int, str]:
     if not os.path.exists(chain_path):
         return -1, ""
     last: Optional[Dict[str, Any]] = None
-    with open(chain_path, "r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+    with open(chain_path, encoding="utf-8") as fh:
+        for raw_line in fh:
+            line = raw_line.strip()
             if line:
                 last = json.loads(line)
     if last is None:
@@ -159,9 +159,9 @@ def verify_chain_file(
     expected_prev = HASH_ZERO
     expected_seq = GENESIS_SEQ
     count = 0
-    with open(chain_path, "r", encoding="utf-8") as fh:
-        for lineno, line in enumerate(fh, start=1):
-            line = line.strip()
+    with open(chain_path, encoding="utf-8") as fh:
+        for lineno, raw_line in enumerate(fh, start=1):
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -190,8 +190,8 @@ def verify_chain_file(
                 return (
                     False,
                     expected_seq,
-                    f"line {lineno}: hash mismatch at seq {seq} "
-                    f"(record may be tampered)",
+                    (f"line {lineno}: hash mismatch at seq {seq} "
+                    f"(record may be tampered)"),
                 )
             expected_prev = stored_hash
             expected_seq = seq + 1

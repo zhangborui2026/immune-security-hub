@@ -30,9 +30,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adapters.windows import WindowsAdapter      # noqa: E402
-from core import receipts                        # noqa: E402
-from core import rules                           # noqa: E402
+from adapters.windows import WindowsAdapter  # noqa: E402
+from core import (  # noqa: E402 - 必须在 sys.path 注入后导入
+    receipts,
+    rules,
+)
 
 TRIGGER_URL = 'http://127.0.0.1:1/x.sh'
 TRIGGER_ARGS = ['curl.exe', '-s', '--connect-timeout', '1', '--max-time', '1', TRIGGER_URL]
@@ -65,7 +67,7 @@ def main(argv=None) -> int:
         print('非 Windows 平台：Windows E2E 需要真实 Sysmon，跳过（退出码 2）')
         return 2
 
-    stamp = dt.datetime.now().strftime('%Y%m%d_%H%M%S')
+    dt.datetime.now().strftime('%Y%m%d_%H%M%S')
     out_dir = args.out or os.path.join(ROOT, 'docs', 'platforms', 'windows-e2e-evidence')
     os.makedirs(out_dir, exist_ok=True)
     rec = Recorder()
@@ -81,7 +83,7 @@ def main(argv=None) -> int:
     # ---- 1) 触发一条真实事件（R3 特征：curl + URL）----
     started = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(seconds=2)
     trigger_start = dt.datetime.now()
-    proc = subprocess.run(TRIGGER_ARGS, capture_output=True, timeout=10)
+    proc = subprocess.run(TRIGGER_ARGS, capture_output=True, timeout=10, check=False)
     pid = None
     try:
         pid = int(proc.args and 0) or None

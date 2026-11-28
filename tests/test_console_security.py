@@ -300,7 +300,7 @@ def test_p0_2_valid_same_origin_reaches_dispatch(tmp_path):
 
 
 def test_p0_2_get_api_requires_token_but_static_page_is_public(tmp_path):
-    with console_server(tmp_path) as (c, port):
+    with console_server(tmp_path) as (_c, port):
         code, _ = _http(port, 'GET', '/api/alerts?limit=1')
         assert code == 401
         code, body = _http(port, 'GET', '/')
@@ -535,7 +535,7 @@ def _run_sysmon_cmdscan_boundaries(tmp_path) -> Dict[int, Dict[str, Any]]:
     proc = subprocess.run(
         [powershell, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
          '-Command', script],
-        capture_output=True, text=True, timeout=180)
+        capture_output=True, text=True, timeout=180, check=False)
     assert proc.returncode == 0, 'PowerShell 失败:\n%s\n%s' % (proc.stdout, proc.stderr)
     with open(out_file, encoding='utf-8-sig') as f:
         data = json.load(f)

@@ -125,7 +125,7 @@ def test_p0_1_injection_name_rejected_and_no_file_side_effect(tmp_path: Path) ->
 
 def test_p0_1_http_action_injection_has_no_side_effect(tmp_path: Path) -> None:
     marker = tmp_path / 'pwned-http.txt'
-    with console_server(tmp_path) as (c, port):
+    with console_server(tmp_path) as (_c, port):
         code, body = _post_json(
             port, '/api/action',
             {'action': 'proc_kill', 'name': _injection(marker)},

@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service.engine import EngineStats  # noqa: E402
-from service.tests.test_service_pipeline import (  # noqa: E402
+from service.engine import EngineStats
+from service.tests.test_service_pipeline import (
     PipelineBase,
     _event,
     _hit,

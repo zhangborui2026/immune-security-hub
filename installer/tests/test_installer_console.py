@@ -17,10 +17,10 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import CONSOLE_SERVICE_NAME  # noqa: E402
-from service.console_config import ConsoleConfigError, console_config_path  # noqa: E402
-from service.paths import Layout  # noqa: E402
-from installer import console as mod  # noqa: E402
+from installer import console as mod
+from service import CONSOLE_SERVICE_NAME
+from service.console_config import ConsoleConfigError, console_config_path
+from service.paths import Layout
 
 #: 合规 ACL：SYSTEM/Administrators FILE_ALL_ACCESS，Users FILE_GENERIC_READ。
 GOOD_ACL = [

@@ -12,8 +12,11 @@ import re
 from typing import Iterable, List
 
 from .models import (
-    Alert, Event,
-    EVENT_NETWORK_CONNECT, EVENT_PROCESS_CREATE, EVENT_REGISTRY_WRITE,
+    EVENT_NETWORK_CONNECT,
+    EVENT_PROCESS_CREATE,
+    EVENT_REGISTRY_WRITE,
+    Alert,
+    Event,
 )
 
 RULES = [

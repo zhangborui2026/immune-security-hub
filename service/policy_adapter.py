@@ -164,10 +164,10 @@ def cmdline_pattern_match(command_line: str, patterns: Any) -> bool:
         return False
     if isinstance(patterns, str):        # PS `@($Patterns)` 会把单个字符串包成数组
         patterns = (patterns,)
-    for pattern in patterns or ():
-        if not pattern:                  # PS 第 120 行 if (-not $pat) { continue }
+    for raw_pattern in patterns or ():
+        if not raw_pattern:              # PS 第 120 行 if (-not $pat) { continue }
             continue
-        pattern = str(pattern)
+        pattern = str(raw_pattern)
         if '*' in pattern:               # PS 第 121 行 $pat -match '\*'
             translated = _wildcard_to_regex(pattern)
             if translated is None:

@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from chain_log import CHAIN_FILE, verify_chain_file  # noqa: E402
+from chain_log import CHAIN_FILE, verify_chain_file
 
 
 def main() -> int:

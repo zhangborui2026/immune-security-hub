@@ -290,7 +290,7 @@ def working_set_bytes(pid: int) -> Optional[int]:
         for attempt in range(3):
             try:
                 return int(psutil.Process(pid).memory_info().rss)
-            except (psutil.NoSuchProcess,):
+            except psutil.NoSuchProcess:
                 return None
             except (psutil.AccessDenied, OSError):
                 if attempt == 2:
@@ -462,7 +462,7 @@ def run_ps_replay(script_path: Path, batch_path: Path, out_dir: Path, *,
     if with_immune:
         command.append('-WithImmune')
     started = time.monotonic()
-    completed = subprocess.run(command, capture_output=True, cwd=str(OPS_ROOT), timeout=1800)
+    completed = subprocess.run(command, capture_output=True, cwd=str(OPS_ROOT), timeout=1800, check=False)
     elapsed_ms = int((time.monotonic() - started) * 1000)
     stdout = completed.stdout.decode('utf-8', 'replace')
     stderr = completed.stderr.decode('utf-8', 'replace')
@@ -482,8 +482,8 @@ def run_ps_replay(script_path: Path, batch_path: Path, out_dir: Path, *,
     immune_hits, _ = read_jsonl(immune_out)
     suppressed_ids = set()
     if suppressed_out.is_file():
-        for line in suppressed_out.read_text(encoding='utf-8-sig', errors='replace').splitlines():
-            line = line.strip()
+        for raw_line in suppressed_out.read_text(encoding='utf-8-sig', errors='replace').splitlines():
+            line = raw_line.strip()
             if line:
                 suppressed_ids.add(int(line))
     return {
@@ -1089,7 +1089,7 @@ class SoakRun:
                 max_events=self.args.max_events,
                 injection_max_events=self.args.injection_max_events,
             )
-        except Exception as exc:  # noqa: BLE001 - 采集失败必须记录后继续
+        except Exception as exc:  # 采集失败必须记录后继续
             self.incident('batch_failed', '周期 %d 读取事件失败：%s' % (index, exc))
             return
         self.log('  批次：%d 条事件（从通道读取 %d ms）'
@@ -1105,7 +1105,7 @@ class SoakRun:
         try:
             ps = run_ps_replay(script_path, batch, self.workdir,
                                with_immune=not self.args.no_immune_pass)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self.incident('ps_replay_failed', '周期 %d v1 回放失败：%s' % (index, exc))
             return
 
@@ -1210,7 +1210,7 @@ class SoakRun:
                 try:
                     self.run_cycle(window_start,
                                    self.run_end - timedelta(seconds=END_GUARD_SECONDS))
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     self.incident('final_cycle_failed', str(exc))
             self.stop_all()
             self.sample_memory('停止后')
@@ -1400,7 +1400,7 @@ def _os_caption() -> str:
     try:
         return '%s %s' % (os.environ.get('OS', 'Windows'),
                           platform_release())
-    except Exception:  # noqa: BLE001
+    except Exception:
         return ''
 
 
@@ -1409,7 +1409,7 @@ def platform_release() -> str:
     import platform
     try:
         return platform.release()
-    except Exception:  # noqa: BLE001
+    except Exception:
         return ''
 
 
@@ -1419,7 +1419,7 @@ def _ps_version() -> str:
         completed = subprocess.run(
             [POWERSHELL, '-NoProfile', '-NonInteractive', '-Command',
              '$PSVersionTable.PSVersion.ToString()'],
-            capture_output=True, timeout=60,
+            capture_output=True, timeout=60, check=False,
         )
         return completed.stdout.decode('utf-8', 'replace').strip()
     except (OSError, subprocess.SubprocessError):
@@ -1429,21 +1429,21 @@ def _ps_version() -> str:
 def _known_gaps() -> List[str]:
     """已知未完成项（**如实列出**，不粉饰）。"""
     return [
-        '🔴 24 小时全量双跑**未执行**（本回合墙钟时间不够，只做了分段实测）；'
-        '且**必须在 S10（耐受压制+速率限制）合并之后重跑**，见 §10',
-        '本次对比**不含**免疫耐受压制与速率限制（范围声明见文首）：v2 侧这两项由 S10 承接，'
-        '因此 Tier B 的差异不代表生产告警条数会不一致',
+        ('🔴 24 小时全量双跑**未执行**（本回合墙钟时间不够，只做了分段实测）；'
+        '且**必须在 S10（耐受压制+速率限制）合并之后重跑**，见 §10'),
+        ('本次对比**不含**免疫耐受压制与速率限制（范围声明见文首）：v2 侧这两项由 S10 承接，'
+        '因此 Tier B 的差异不代表生产告警条数会不一致'),
         'v2 尚未实现免疫耐受压制（v1 Test-ImmuneSuppressed）——S10 范围',
         'v2 尚未实现速率抑制（v1 同维度 5 分钟 >10 次转入静默）——S10 范围',
         'v2 未实现“每轮采集上限”语义（v1 -Follow 每轮 200 条，突发时旧事件被挤出）',
-        'Tier B 的 B 类差异无法逐条区分“速率抑制”“采集上限丢事件”“轮询耗时”'
-        '（v1 被强杀，进程内统计未落盘）',
-        '🔴 v1 既有缺陷（本次实测发现，未修，禁止修 C:\\Ops）：'
+        ('Tier B 的 B 类差异无法逐条区分“速率抑制”“采集上限丢事件”“轮询耗时”'
+        '（v1 被强杀，进程内统计未落盘）'),
+        ('🔴 v1 既有缺陷（本次实测发现，未修，禁止修 C:\\Ops）：'
         'Sysmon 的 Image="<unknown process>" 会让 Sysmon-Collector.ps1 第 160 行 '
         'GetFileNameWithoutExtension 抛 ArgumentException，-Follow 直接退出；'
-        '本工具只能自动重启并记录空洞',
-        '🔴 v1 既有缺陷（§8.6 实测）：`-Follow` 每轮上限 200 条 + 轮询耗时，'
-        '高事件速率下漏掉大量事件（覆盖率见 §8.6）；Tier B 因此只能作观测口径',
+        '本工具只能自动重启并记录空洞'),
+        ('🔴 v1 既有缺陷（§8.6 实测）：`-Follow` 每轮上限 200 条 + 轮询耗时，'
+        '高事件速率下漏掉大量事件（覆盖率见 §8.6）；Tier B 因此只能作观测口径'),
     ]
 
 
@@ -1469,7 +1469,7 @@ def _fmt(value: Any, suffix: str = '') -> str:
 
 def _duration_text(minutes: float) -> str:
     """``N 分钟（约 H 小时 M 分）``。"""
-    hours, mins = divmod(int(round(minutes)), 60)
+    hours, mins = divmod(round(minutes), 60)
     if hours:
         return '%d 分钟（约 %d 小时 %d 分）' % (minutes, hours, mins)
     return '%d 分钟' % minutes
@@ -1516,7 +1516,7 @@ def _v1_coverage(result: Dict[str, Any]) -> List[Dict[str, Any]]:
             if overlap <= 0:
                 continue
             span_events += float(cycle['events']) * (overlap / win)
-        span_events_int = int(round(span_events))
+        span_events_int = round(span_events)
         collected = stats[index]['collected'] if index < len(stats) else None
         rows.append({
             'index': index + 1,
@@ -2197,7 +2197,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     _ensure_utf8_stdout()
     raw = list(sys.argv[1:] if argv is None else argv)
     if not raw or (raw[0].startswith('-') and raw[0] not in ('-h', '--help')):
-        raw = ['run'] + raw
+        raw = ['run', *raw]
     parser = build_parser()
     args = parser.parse_args(raw)
     if args.command == 'v2follow':

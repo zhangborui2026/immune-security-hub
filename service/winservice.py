@@ -44,8 +44,7 @@ import win32service  # noqa: E402
 import win32serviceutil  # noqa: E402
 
 from service import ENGINE_SERVICE_NAME, SERVICE_DISPLAY_NAME  # noqa: E402
-from service.config import (ConfigError, EngineConfig, check_and_rollback,  # noqa: E402
-                            load_config_file)
+from service.config import ConfigError, EngineConfig, check_and_rollback, load_config_file  # noqa: E402
 from service.engine import Engine  # noqa: E402
 from service.logging_util import build_logger  # noqa: E402
 from service.paths import Layout, resolve_layout  # noqa: E402

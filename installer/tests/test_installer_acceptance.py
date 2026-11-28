@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import config as cfg_mod  # noqa: E402
-from service.paths import Layout  # noqa: E402
-from installer import acceptance  # noqa: E402
+from installer import acceptance
+from service import config as cfg_mod
+from service.paths import Layout
 
 QC_GOOD = '''
 SERVICE_NAME: AegisEngine
@@ -105,7 +105,7 @@ class Base(unittest.TestCase):
         cfg_mod.install_config(self.layout, self.config)
 
     def _write_heartbeat(self, *, session_id: Any = 0, age_seconds: float = 1.0,
-                         pid: int = None) -> None:
+                         pid: int | None = None) -> None:
         stamp = (datetime.now() - timedelta(seconds=age_seconds)).strftime('%Y-%m-%dT%H:%M:%S')
         payload = {
             'schema': 'aegis-engine-heartbeat/v1',
@@ -273,7 +273,8 @@ class TestCheckDetection(unittest.TestCase):
             self.event.event_id = event_id
 
     def test_events_present_passes(self):
-        reader = lambda minutes: [self._Record(1), self._Record(1), self._Record(3)]
+        def reader(minutes):
+            return [self._Record(1), self._Record(1), self._Record(3)]
         result = acceptance.check_detection(reader=reader)
         self.assertTrue(result.ok)
         self.assertEqual(result.detail['count'], 3)
@@ -421,8 +422,8 @@ class TestRunAcceptance(Base):
             sbom_report=dirty,
             recovery_reader=lambda name: [5000, 10000, 30000])
         self.assertEqual(report.verdict, 'FAIL')
-        self.assertIn('篡改 1', [check.evidence for check in report.checks
-                                 if check.name == 'SBOM 完整性'][0])
+        self.assertIn('篡改 1', next(check.evidence for check in report.checks
+                                 if check.name == 'SBOM 完整性'))
 
     def test_skip_tests_makes_verdict_incomplete(self):
         self._write_heartbeat()

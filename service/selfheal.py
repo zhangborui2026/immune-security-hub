@@ -45,9 +45,9 @@ _WINERROR_SERVICE_ALREADY_RUNNING = 1056
 _WINERROR_SERVICE_DOES_NOT_EXIST = 1060
 
 #: ``sysmon64 -c`` 的确认令牌（防误触发）。
-SYSMON_APPLY_TOKEN = 'APPLY-SYSMON-CONFIG'
+SYSMON_APPLY_TOKEN = 'APPLY-SYSMON-CONFIG'  # noqa: S105 - 人工确认口令，防误触发，非凭据
 #: ``sysmon64 -u`` 的确认令牌（防误触发；红线 1）。
-SYSMON_UNINSTALL_TOKEN = 'REMOVE-SYSMON'
+SYSMON_UNINSTALL_TOKEN = 'REMOVE-SYSMON'  # noqa: S105 - 人工确认口令，防误触发，非凭据
 
 
 @dataclass(frozen=True)

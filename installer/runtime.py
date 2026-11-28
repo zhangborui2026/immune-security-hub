@@ -187,7 +187,7 @@ def build_host(layout: Layout, python_exe: Optional[Path | str] = None, *,
     if not exe.is_file():
         raise HostBuildError('解释器不存在：%s' % exe)
     python_dir = exe.parent
-    versioned_dll, pth_name = python_versioned_dlls(exe)
+    versioned_dll, _pth_name = python_versioned_dlls(exe)
 
     if layout.engine_exe.exists() and layout.watchdog_exe.exists() and not force:
         # 幂等：已构建过就只复核冒烟；冒烟失败说明宿主不完整，重建而不是硬报错。
@@ -202,7 +202,7 @@ def build_host(layout: Layout, python_exe: Optional[Path | str] = None, *,
     shutil.copy2(exe, layout.watchdog_exe)
 
     missing_optional: List[str] = []
-    dlls = _copy_dlls(python_dir, layout.engine_dir, (versioned_dll,) + CRT_DLLS,
+    dlls = _copy_dlls(python_dir, layout.engine_dir, (versioned_dll, *CRT_DLLS),
                       missing_optional)
     if versioned_dll not in dlls:
         raise HostBuildError('缺少必需 DLL：%s（解释器目录 %s）' % (versioned_dll, python_dir))

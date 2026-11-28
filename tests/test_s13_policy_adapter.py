@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.models import Tolerance  # noqa: E402
-from service.policy_adapter import (  # noqa: E402
+from core.models import Tolerance
+from service.policy_adapter import (
     cmdline_pattern_match,
     is_standard_powershell_path,
     is_suppressed,

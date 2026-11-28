@@ -30,8 +30,14 @@
 """
 from __future__ import annotations
 
-__all__ = ['ENGINE_SERVICE_NAME', 'WATCHDOG_SERVICE_NAME', 'CONSOLE_SERVICE_NAME',
-           'SERVICE_DISPLAY_NAME', 'WATCHDOG_DISPLAY_NAME', 'CONSOLE_DISPLAY_NAME']
+__all__ = [
+           'CONSOLE_DISPLAY_NAME',
+           'CONSOLE_SERVICE_NAME',
+           'ENGINE_SERVICE_NAME',
+           'SERVICE_DISPLAY_NAME',
+           'WATCHDOG_DISPLAY_NAME',
+           'WATCHDOG_SERVICE_NAME',
+]
 
 #: 引擎服务名（与验收命令 ``sc.exe query AegisEngine`` 对应）。
 ENGINE_SERVICE_NAME = 'AegisEngine'

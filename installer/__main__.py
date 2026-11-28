@@ -14,7 +14,9 @@ from typing import List, Optional
 
 from service.paths import Layout, resolve_layout
 
-from . import acceptance, install as install_mod, probe_session0, uninstall as uninstall_mod
+from . import acceptance, probe_session0
+from . import install as install_mod
+from . import uninstall as uninstall_mod
 
 #: 验收报告默认相对数据目录的路径（与 v1 ``C:\\Logs\\INSTALL-REPORT.md`` 对应）。
 DEFAULT_REPORT_RELPATH = Path('logs') / 'INSTALL-REPORT.md'

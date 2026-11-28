@@ -14,14 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools.replay import load_xml_events, replay_xml  # noqa: E402
+from tools.replay import load_xml_events, replay_xml
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'sysmon-evasion-cases.xml'
 BASELINE = ROOT / 'docs' / 'v2' / 'baseline' / 'replay.json'
 
 
 def _baseline() -> dict:
-    with open(BASELINE, 'r', encoding='utf-8-sig') as handle:
+    with open(BASELINE, encoding='utf-8-sig') as handle:
         return json.load(handle)
 
 

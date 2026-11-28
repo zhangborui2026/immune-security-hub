@@ -28,7 +28,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from typing import Any, Dict, List, Optional, Sequence
 
 # ---------------------------------------------------------------- 常量
@@ -91,12 +90,12 @@ def humanize_hours(hours: float) -> str:
     """把小时数转成便于阅读的中文描述（用于日志/文档/汇报）。"""
     hours = max(float(hours), 0.0)
     if hours < 1.0:
-        total_seconds = int(round(hours * 3600))
+        total_seconds = round(hours * 3600)
         if total_seconds < 60:
             return '%d 秒' % total_seconds
         return '%d 分 %d 秒' % (total_seconds // 60, total_seconds % 60)
     whole = int(hours)
-    minutes = int(round((hours - whole) * 60))
+    minutes = round((hours - whole) * 60)
     if minutes == 60:
         whole += 1
         minutes = 0
@@ -346,7 +345,7 @@ def cmd_plan(args: argparse.Namespace) -> int:
 def cmd_verify(args: argparse.Namespace) -> int:
     path = args.conf
     try:
-        with open(path, 'r', encoding='utf-8-sig', errors='replace') as handle:
+        with open(path, encoding='utf-8-sig', errors='replace') as handle:
             text = handle.read()
     except FileNotFoundError:
         print(json.dumps({'conf': path, 'exists': False,

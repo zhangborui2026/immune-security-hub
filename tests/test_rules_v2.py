@@ -24,9 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core import rules_win  # noqa: E402
-from core.rules_win import SysmonEvent  # noqa: E402
-from tools.replay import load_xml_events, replay_events, replay_xml  # noqa: E402
+from core import rules_win
+from core.rules_win import SysmonEvent
+from tools.replay import load_xml_events, replay_events, replay_xml
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'sysmon-evasion-cases.xml'
 BASELINE = ROOT / 'docs' / 'v2' / 'baseline' / 'replay.json'
@@ -99,7 +99,7 @@ def test_replay_by_rule_equals_baseline() -> None:
 
 def test_replay_matches_equal_baseline() -> None:
     result = replay_xml(str(FIXTURE))
-    with open(BASELINE, 'r', encoding='utf-8-sig') as fh:
+    with open(BASELINE, encoding='utf-8-sig') as fh:
         baseline = json.load(fh)
     assert result['matches'] == baseline['matches']
 
@@ -299,8 +299,8 @@ def test_r16_all_autostart_locations() -> None:
         r'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon\Notify',
         r'HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer\Run\x',
         r'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Run\x',
-        r'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution '
-        r'Options\notepad.exe\Debugger',
+        (r'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution '
+        r'Options\notepad.exe\Debugger'),
     )
     for target in positives:
         assert rules_win.match_r16(_event(TargetObject=target)) is True, target

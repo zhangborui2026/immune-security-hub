@@ -132,8 +132,8 @@ class AlertSink:
             return []
         records = []
         try:
-            for line in self.path.read_text(encoding='utf-8').splitlines():
-                line = line.strip()
+            for raw_line in self.path.read_text(encoding='utf-8').splitlines():
+                line = raw_line.strip()
                 if line:
                     records.append(json.loads(line))
         except (OSError, ValueError) as exc:
