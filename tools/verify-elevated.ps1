@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     一次提权跑完 Aegis-Immune v2 的全部环境查验（S3/S6/S8 共用，见任务书附录 B）。

@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     规则引擎 Pester 测试套件（Pester 3.4 / 4.x 兼容）。
