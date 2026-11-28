@@ -9,11 +9,9 @@
 """
 
 import importlib.util
-import io
 import json
 import os
 import shutil
-import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -50,7 +48,7 @@ class ConsoleTestBase(unittest.TestCase):
     def write(self, relpath, text, encoding='utf-8'):
         p = os.path.join(self.ops, relpath)
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with io.open(p, 'w', encoding=encoding, newline='\n') as f:
+        with open(p, 'w', encoding=encoding, newline='\n') as f:
             f.write(text)
         return p
 
@@ -70,7 +68,7 @@ class TestPaths(ConsoleTestBase):
 
 class TestDecode(ConsoleTestBase):
     def test_utf8_bytes(self):
-        self.assertEqual(self.c._decode('中文'.encode('utf-8'), 'utf-8'), '中文')
+        self.assertEqual(self.c._decode('中文'.encode(), 'utf-8'), '中文')
 
     def test_gbk_bytes_with_gbk_preference(self):
         raw = '中文'.encode('gbk')
@@ -78,7 +76,7 @@ class TestDecode(ConsoleTestBase):
 
     def test_unknown_encoding_falls_back(self):
         # prefer 乱填时，仍应能解码 UTF-8 内容而不是抛异常
-        self.assertEqual(self.c._decode('hello'.encode('utf-8'), 'no-such-encoding'), 'hello')
+        self.assertEqual(self.c._decode(b'hello', 'no-such-encoding'), 'hello')
 
     def test_invalid_bytes_never_raise(self):
         out = self.c._decode(b'\xff\xfe\x00bad', 'gbk')
@@ -88,7 +86,7 @@ class TestDecode(ConsoleTestBase):
 class TestReadAlerts(ConsoleTestBase):
     def _set_alert_log(self, content):
         p = os.path.join(self.tmp, 'Sysmon-Alerts.jsonl')
-        with io.open(p, 'w', encoding='utf-8', newline='\n') as f:
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write(content)
         self.c.ALERT_LOG = p
         return p
@@ -131,7 +129,7 @@ class TestReadTolerance(ConsoleTestBase):
     def test_reads_utf8_bom_json(self):
         payload = {'version': 13, 'categories': {'systemBaseline': {'processNames': ['explorer']}}}
         p = os.path.join(self.ops, 'computer', 'immune-tolerance.json')
-        with io.open(p, 'w', encoding='utf-8-sig', newline='') as f:
+        with open(p, 'w', encoding='utf-8-sig', newline='') as f:
             json.dump(payload, f, ensure_ascii=False)
         r = self.c.read_tolerance()
         self.assertEqual(r['version'], 13)
@@ -145,7 +143,7 @@ class TestReadLog(ConsoleTestBase):
 
     def test_tail_lines(self):
         p = os.path.join(self.tmp, 'a.log')
-        with io.open(p, 'w', encoding='utf-8', newline='\n') as f:
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join('line%d' % i for i in range(10)) + '\n')
         self.c.LOG_ALLOW = dict(self.c.LOG_ALLOW)
         self.c.LOG_ALLOW['test.log'] = p
@@ -155,7 +153,7 @@ class TestReadLog(ConsoleTestBase):
 
     def test_keyword_filter(self):
         p = os.path.join(self.tmp, 'b.log')
-        with io.open(p, 'w', encoding='utf-8', newline='\n') as f:
+        with open(p, 'w', encoding='utf-8', newline='\n') as f:
             f.write('alpha 命中\nbeta 平静\ngamma 命中\n')
         self.c.LOG_ALLOW = dict(self.c.LOG_ALLOW)
         self.c.LOG_ALLOW['b.log'] = p
@@ -168,7 +166,7 @@ class TestReadLog(ConsoleTestBase):
 class TestAssetPath(ConsoleTestBase):
     def test_normal_asset_inside_ops(self):
         p = os.path.join(self.ops, 'assets', 'favicon.ico')
-        io.open(p, 'w', encoding='utf-8').close()
+        open(p, 'w', encoding='utf-8').close()
         out = self.c.asset_path('favicon.ico')
         self.assertTrue(os.path.isfile(out))
         self.assertEqual(os.path.normpath(out), os.path.normpath(p))
@@ -176,7 +174,7 @@ class TestAssetPath(ConsoleTestBase):
     def test_path_traversal_is_neutralized(self):
         # 在 assets 之外放一个"机密"文件，确保穿越取不到
         secret = os.path.join(self.tmp, 'secret.txt')
-        with io.open(secret, 'w', encoding='utf-8') as f:
+        with open(secret, 'w', encoding='utf-8') as f:
             f.write('TOP-SECRET')
         for name in ('../secret.txt', '..\\secret.txt', '../../secret.txt'):
             out = self.c.asset_path(name)
@@ -254,7 +252,7 @@ class TestPageConstants(ConsoleTestBase):
         self.assertIn('AegisConsole', self.c.Handler.server_version)
 
     def test_static_route_uses_basename(self):
-        src = io.open(CONSOLE, encoding='utf-8').read()
+        src = open(CONSOLE, encoding='utf-8').read()
         self.assertIn("os.path.basename(path)", src)
 
 

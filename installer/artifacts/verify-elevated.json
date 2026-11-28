@@ -1,0 +1,70 @@
+﻿{
+    "At":  "2026-11-28T13:56:48+08:00",
+    "Host":  "PC-20220104SHNB",
+    "OS":  "Microsoft Windows NT 10.0.26300.0",
+    "PowerShell":  "5.1.26100.9818",
+    "RepoRoot":  "C:\\Ops-wt\\S3",
+    "HomeDir":  "C:\\ProgramData\\Aegis-Immune",
+    "IsAdmin":  true,
+    "EngineService":  "Running",
+    "WatchdogService":  "Running",
+    "StartType":  "START_TYPE         : 2   AUTO_START",
+    "StartName":  "SERVICE_START_NAME : LocalSystem",
+    "Recovery":  [
+                     "FAILURE_ACTIONS              : RESTART -- Delay = 5000 milliseconds.",
+                     "RESTART -- Delay = 10000 milliseconds.",
+                     "RESTART -- Delay = 30000 milliseconds."
+                 ],
+    "SysmonService":  "Running",
+    "SysmonChannel":  "OK",
+    "SysmonMaxRecordId":  2350825,
+    "V1Tasks":  [
+                    "Aegis360Sentinel",
+                    "AegisAutoRespond",
+                    "AegisAutoRespondReport",
+                    "AegisBaselineDaily",
+                    "AegisDailyReport",
+                    "AegisMonthlyRefresh",
+                    "AegisMonthlyReport",
+                    "AegisRepoCI",
+                    "AegisSysmonDetect",
+                    "AegisSysmonIntegrity",
+                    "AegisThreatIntel",
+                    "AegisWallpaperGuard"
+                ],
+    "OwnTasks":  [
+
+                 ],
+    "Heartbeat":  {
+                      "schema":  "aegis-engine-heartbeat/v1",
+                      "service":  "AegisEngine",
+                      "state":  "running",
+                      "pid":  21372,
+                      "session_id":  0,
+                      "repo_root":  "C:\\Ops-wt\\S3",
+                      "alert_file":  "C:\\ProgramData\\Aegis-Immune\\logs\\alerts.jsonl",
+                      "stats":  {
+                                    "started_at":  "2026-11-28T13:55:41",
+                                    "updated_at":  "2026-11-28T13:56:41",
+                                    "events":  1615,
+                                    "stream_failures":  0,
+                                    "self_checks":  1,
+                                    "config_rollbacks":  0,
+                                    "sysmon_problems":  0,
+                                    "sink_errors":  0,
+                                    "last_event_at":  "2026-11-28T13:56:41",
+                                    "last_error":  ""
+                                },
+                      "alerts":  {
+                                     "detection":  8,
+                                     "selfheal":  0
+                                 }
+                  },
+    "AlertFile":  "C:\\ProgramData\\Aegis-Immune\\logs\\alerts.jsonl",
+    "AlertLines":  135,
+    "Listen":  [
+
+               ],
+    "EngineVersion":  "Aegis-Immune v1.4.8 (v2/S3 service)",
+    "L2Pytest":  "PASS"
+}

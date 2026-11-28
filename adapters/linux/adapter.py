@@ -154,7 +154,7 @@ class LinuxAdapter:
 
         if os.path.isfile(source):
             try:
-                with open(source, 'r', encoding='utf-8-sig', errors='replace') as handle:
+                with open(source, encoding='utf-8-sig', errors='replace') as handle:
                     return auditd.parse_events(handle, host=self.host)
             except OSError as exc:
                 self.last_error = '读取日志失败：%s' % exc

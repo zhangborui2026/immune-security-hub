@@ -1,0 +1,87 @@
+# Aegis-Immune v2 · electron-builder 配置（S6）
+#
+# 交付形态对标任务书 §3.1：
+#
+#   Aegis-Immune/
+#   ├── Aegis-Immune.exe          ← Electron 壳（用户双击）
+#   ├── resources/
+#   │   ├── app.asar              ← 前端页面（源码不可见）
+#   │   └── engine/               ← Python 引擎（PyInstaller --onedir 产物）
+#   │       ├── AegisEngine.exe
+#   │       └── _internal/        ← 内嵌 Python 运行时（用户无需装 Python）
+#   ├── locales/
+#   ├── *.dll
+#   └── Uninstall Aegis-Immune.exe
+#
+# 几条硬性约束（改动前先读）：
+#   · `files` 只放运行必需的 package.json / src / renderer：tests、tools、docs、
+#     .github、.gitee、archive 一律不进包（任务书 C3）。devDependencies（electron、
+#     electron-builder）由 electron-builder 自动剪掉，不会被塞进 app.asar。
+#   · `extraResources` 把 `.s6-build/engine-dist/AegisEngine` 整个复制成
+#     `resources/engine`，服务因此**只依赖安装目录**，不再引用任何 C:\Ops-wt 工作副本。
+#   · NSIS 的服务注册/卸载不依赖 electron-builder 默认行为：钩子在
+#     installer/nsis/installer.nsh 里显式调用 resources\engine\AegisEngine.exe
+#     --install-service / --uninstall-service。
+#   · 不做自动更新（任务书 C6）。
+
+appId: com.aegisimmune.desktop
+productName: Aegis-Immune
+copyright: Copyright © 2026 Aegis-Immune
+
+directories:
+  output: ../dist/desktop
+  buildResources: ../installer/nsis
+
+# 只打运行必须的文件；**不要**加 `**/*`，那会把 tests/docs 之类带进 app.asar。
+files:
+  - package.json
+  - src/**/*
+  - renderer/**/*
+
+extraResources:
+  - from: ../.s6-build/engine-dist/AegisEngine
+    to: engine
+    filter:
+      - '**/*'
+
+asar: true
+compression: maximum
+
+win:
+  icon: renderer/assets/favicon.ico
+  executableName: Aegis-Immune
+  artifactName: Aegis-Immune-Setup-${version}.${ext}
+  # 版本信息（FileDescription/ProductName/CompanyName）来自 package.json 的
+  # description / productName / author，electron-builder 会自动写进 exe 的资源段。
+  legalTrademarks: Aegis-Immune
+  requestedExecutionLevel: asInvoker
+  # 只保留中英两种 Chromium 语言包：locales 从 55 个（48.8 MiB）降到 2 个（约 1 MiB）。
+  # 界面文案本身是应用内的中文静态页面，不依赖 Chromium 语言包。
+  electronLanguages:
+    - zh-CN
+    - en-US
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  # 一次 UAC：perMachine 装到 Program Files（安装器本身提权，应用以普通用户运行）。
+  oneClick: false
+  perMachine: true
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  # 图标（安装器/卸载器/窗口）
+  installerIcon: renderer/assets/favicon.ico
+  uninstallerIcon: renderer/assets/favicon.ico
+  installerHeaderIcon: renderer/assets/favicon.ico
+  # 快捷方式：桌面 + 开始菜单
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Aegis-Immune
+  # 卸载时清掉 Electron 的用户数据（%APPDATA%\Aegis-Immune）
+  deleteAppDataOnUninstall: true
+  # 装完默认启动（静默安装不启动，便于自动化验收）
+  runAfterFinish: true
+  # 自定义钩子：服务注册/停止/删除、计划任务清理、Sysmon 卸载（仅代码路径）
+  include: installer.nsh

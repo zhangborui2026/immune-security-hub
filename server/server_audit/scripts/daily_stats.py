@@ -78,9 +78,9 @@ LOGTYPE_LABELS = {
 def iter_chain(chain_path: str):
     if not os.path.exists(chain_path):
         return
-    with open(chain_path, "r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+    with open(chain_path, encoding="utf-8") as fh:
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -234,8 +234,8 @@ def render_markdown(stats: Dict[str, Any]) -> str:
 def render_docx(stats: Dict[str, Any], path: str) -> str:
     """生成与 Markdown 内容一致的 Word 日报。"""
     from docx import Document
-    from docx.shared import Pt
     from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Pt
 
     doc = Document()
 
@@ -328,7 +328,7 @@ def render_push_text(stats: Dict[str, Any]) -> str:
         lines.append(f"· {info['service']}({port})：{info['count']}")
     lines.append("")
     lines.append("事件类型 TOP 5：")
-    for ltype, info in list(stats["by_logtype"].items())[:5]:
+    for _ltype, info in list(stats["by_logtype"].items())[:5]:
         lines.append(f"· {info['label']}：{info['count']}")
     return "\n".join(lines)
 
@@ -336,15 +336,15 @@ def render_push_text(stats: Dict[str, Any]) -> str:
 def push_feishu(text: str) -> bool:
     """复用 weekly_audit 的 webhook 通知；先注入 .env 环境变量再导入。"""
     env_path = "/opt/opencanary/.env"
-    with open(env_path, "r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+    with open(env_path, encoding="utf-8") as fh:
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
             key, _, value = line.partition("=")
             os.environ.setdefault(key.strip(), value.strip())
     sys.path.insert(0, "/opt/opencanary/scripts")
-    import weekly_audit  # noqa: E402
+    import weekly_audit
     return weekly_audit._notify_text(text)
 
 
@@ -380,7 +380,7 @@ def main() -> int:
     json_path, md_path, docx_path = write_reports(stats, args.outdir)
     try:
         push_feishu(render_push_text(stats))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"[push] feishu push failed (ignored): {exc}", file=sys.stderr)
     print(
         f"report for {target}: {stats['total_events']} event(s), "

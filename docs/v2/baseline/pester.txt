@@ -1,0 +1,314 @@
+﻿Pester 版本: 3.4.0
+测试文件  : , 
+
+
+
+
+
+
+Describing Auto-Respond：自动查杀（游击战模式）
+ [+] 脚本存在且可解析；声明关键参数 603ms
+ [+] 默认配置为关闭（enabled=false），且 killRules 仅 R16/R19 157ms
+ [+] enabled=false 时 -Apply 拒绝执行 592ms
+ [+] 决策：系统关键进程 / 白名单 / 中危 均被跳过 925ms
+ [+] 不含真实杀进程命令在无 -Apply 时执行（干跑） 854ms
+ [+] 安全护栏：保护名单与项目组件名单不为空 22ms
+Describing Confirm-Quarantine：人工确认后查杀
+ [+] 脚本存在且可解析；声明交互/批准/拒绝参数 144ms
+ [+] 列表模式在无待确认时输出提示 532ms
+ [+] Auto-Respond 支持"先控制后确认"（ContainOnly/Prompt/AutoKill 参数） 83ms
+ [+] Auto-Respond 含 local 覆盖（本地启用、仓库默认关闭） 65ms
+Describing CIV 测试样本模拟器（良性 test adversary）
+ [+] 护栏1：无沙箱标记时拒绝运行，且不产生任何测试痕迹 2.12s
+ [+] 护栏2：配置 HMAC 签名被篡改时中止（退出码 3）并写日志 2.65s
+ [+] 护栏3：到达最大运行时间后无条件自毁（退出码 124，且清理测试痕迹） 4.75s
+ [+] 护栏5：-Cleanup 能清理测试注册表键、计划任务与测试文件 4.82s
+ [+] 日志：正常运行产生完整留痕（启动/场景/清理/正常结束） 3.25s
+ [+] 场景白名单：拒绝未授权场景名（退出码 2） 2.72s
+ [+] 场景 T1218：只调用 System32 下无害 DLL，不联网、不落盘到测试目录之外 2.96s
+ [+] 场景 T1053：测试计划任务创建后 5 秒内删除，不形成持久化 9.21s
+ [+] 静态断言：模拟器不含网络/加密/持久化/自复制/AMSI 高危能力 67ms
+ [+] 清理完整性：测试结束后不残留临时沙箱/测试键/计划任务，仓库目录无动态产物 1.6s
+Describing Get-CIVStrainFor（毒株归因：共享规则必须靠文本细分）
+ [+] R8 + 关闭实时防护 → C1（免疫抑制） 135ms
+ [+] R8 + 关防火墙 → C4（屏障穿孔） 30ms
+ [+] R8 + 停安全服务 → C2（免疫细胞溶解） 17ms
+ [+] 命令行缺失时退回规则号（注入类事件没有命令行） 20ms
+ [+] 清日志 → C3；删卷影 → C5；无关规则 → 空 24ms
+Describing Complete-CIVPosture / Get-CIVIndex（分母永远是全部资产）
+ [+] 部分姿态补全为 8 项，缺失记为未探测 64ms
+ [+] 全部健康 → 指数 100 43ms
+ [+] 断两条关键资产（3+3/19）→ 指数 68 38ms
+ [+] 未探测不计入缺口（否则离线复算会假红） 26ms
+Describing Get-CIVStage（五档分期）
+ [+] 无缺口无证据 → 阴性 90ms
+ [+] 缺口存在但无活动证据 → 潜伏期 34ms
+ [+] 小缺口 + 有证据 → 急性期 19ms
+ [+] 指数跌破 75 → 免疫缺陷期 48ms
+ [+] 指数跌破 40 或关键资产 ≥3 → 免疫崩溃期 75ms
+Describing Test-CIVEradication（以剿为柱：四道门槛）
+ [+] 未抚过 → 不剿 75ms
+ [+] 证据不足（<2 条）→ 不剿 21ms
+ [+] 白名单不健康 → fail-closed 26ms
+ [+] 系统关键进程 → 禁区 18ms
+ [+] 系统目录 → 不剿 33ms
+ [+] 路径含引号 → 拒绝（防命令注入） 60ms
+ [+] 四道全过 → 允许剿 32ms
+Describing New-CIVPlan（先抚后剿 / 抚为主 / 剿为柱）
+ [+] 首轮只抚：剿为空、且明确说明原因 211ms
+ [+] 第二轮有重复证据 → 生成剿 + 追击 80ms
+ [+] 关键资产优先修（敌进我退），非关键走扰动 34ms
+ [+] 机会性感染先冻结，不当场杀 37ms
+ [+] 白名单不健康时，即使抚了多轮也不剿 37ms
+ [+] 可疑路径的镜像被拦在处置之外 28ms
+Describing Get-CIVCommands（动作 → 命令，只翻译不执行）
+ [+] 每类修复动作都有命令，且不含占位符 81ms
+ [+] 修复实时防护 = 把开关拨回 False 29ms
+ [+] 剿的命令必须同时含取证、隔离与终止 18ms
+ [+] 未知动作以注释形式暴露，不静默丢弃 25ms
+ [+] 退守复用游击战引擎（不重复实现） 20ms
+Describing Deploy-All：静态幂等契约
+ [+] 脚本可被 PowerShell Parser 无错解析 98ms
+ [+] 无参数（部署入口不接受参数，避免误用） 20ms
+ [+] 创建目录一律带 -Force（重复执行不报错） 78ms
+ [+] 注册计划任务走"覆盖"语义（schtasks /Create ... /F 或 Register-ScheduledTask -Force） 50ms
+ [+] 结束进程前做"多进程互拉"防护（Stop-Process -Force 存在） 14ms
+ [+] 不包含"删除整个 C:\Ops"这类破坏性指令 14ms
+ [+] 写入的白名单/加载脚本是确定性内容（无随机数、无时间戳参与内容） 37ms
+ [+] 部署产物清单里有 Load-Immunity.ps1 与 immune-tolerance.json（核心依赖） 18ms
+Describing Deny-360Install：SRP 拒绝规则生成
+ [+] 脚本存在且可解析 72ms
+ [+] 规则包含 360 默认安装目录 77ms
+ [+] 规则包含用户桌面/下载目录的通配模式 51ms
+ [+] 规则数量足够（>= 10 条）且无重复 40ms
+ [+] 不得把华硕 IOMap64.sys 列入拒绝规则（防止误伤华硕驱动） 45ms
+Describing Remove-360Leftovers：清理边界正确
+ [+] 服务键清单不包含 IOMap（华硕驱动） 60ms
+ [+] 保护名单包含 IOMap64.sys 与用户下载目录 20ms
+ [+] 包含两阶段开关（PreReboot / PostReboot） 21ms
+Describing Watch-360Return：回归测试（哨兵不得禁用自己）
+ [+] 任务过滤器排除 Aegis* 自身任务 56ms
+ [+] 过滤器仍能匹配真实的 360 任务模式 22ms
+Describing Demo-Aegis：免疫耐受深度计数
+ [+] Count-Rules 只统计规则条目，不计 label 74ms
+ [+] 对空对象返回 0 27ms
+Describing Add-ImmuneTolerance：预览与写盘边界
+ [+] 预览不写盘，且输出含"预览" 630ms
+ [+] 新增后 JSON 包含该进程，且只在指定分类 443ms
+ [+] 重复新增是幂等的（不重复写入） 869ms
+ [+] 撤销后从名单移除 950ms
+ [+] 撤销一个不存在的进程：不报错、不改文件 573ms
+ [+] 非法进程名（路径穿越/通配符）被参数校验拒绝 684ms
+ [+] 不存在的分类被拒绝（退出码非 0） 682ms
+ [+] 白名单文件不存在时明确报错（不静默创建） 479ms
+Describing Uninstall-Aegis：预览不产生副作用
+ [+] 声明了 -Confirm / -RemoveFiles / -KeepBackup 参数（静态契约） 46ms
+ [+] 不加 -Confirm 时退出码 0、输出含预览、计划任务数量不变 3.53s
+ [+] -RemoveFiles 但不加 -Confirm 时仍不删文件 2.02s
+ [+] 预览分支出现在任何破坏性调用之前（静态顺序契约） 23ms
+Describing Verify-SysmonIntegrity：解析与参数契约
+ [+] 脚本存在 89ms
+ [+] 脚本能被 Parser 无错解析 20ms
+ [+] 声明 -Init 与 -Quiet 参数 32ms
+Describing Verify-SysmonIntegrity：Sysmon64.exe 系统路径回退
+ [+] 源码含 $sysBinary = Join-Path $env:WINDIR 'Sysmon64.exe' 回退分支 62ms
+ [+] 回退仅在仓库副本不存在时触发（-not Test-Path $script:BinaryPath） 17ms
+ [+] 回退分支用 Test-Path 校验后才覆盖 $script:BinaryPath 15ms
+ [+] AST 中存在两次 $script:BinaryPath 赋值，第二次取值 $sysBinary 55ms
+ [+] 顺序契约：BinaryPath 赋值在 $sysBinary 回退之前 23ms
+ [+] AST 顺序：$sysBinary 赋值位于首个 $script:BinaryPath 赋值之后 55ms
+Describing Load-Immunity：白名单加载与匹配（核心逻辑）
+ [+] 文件可解析且无语法错误 115ms
+ [+] 缺失文件时返回空结构（不报错） 47ms
+ [+] 能加载真实 immune-tolerance.json（>= 90 条规则） 41ms
+ [+] 进程名匹配不区分大小写 44ms
+ [+] 硬路径精确匹配（不区分大小写） 22ms
+ [+] 路径前缀匹配（区分边界） 33ms
+ [+] 命令行通配匹配 25ms
+ [+] 禁区目标：进程名命中 25ms
+ [+] 禁区目标：系统关键路径始终命中 25ms
+Describing Guardian：进程判定谓词
+ [+] 高风险目录：TEMPFILE 与 AppData 判为 true 117ms
+ [+] 高风险目录：System32 / Program Files 判为 false 35ms
+ [+] 高风险目录：空路径返回 false（不误杀） 30ms
+ [+] 系统目录判定：System32 与 SysWOW64 为 true，其它为 false 50ms
+ [+] Test-ShouldKill：无路径 → 不杀 69ms
+ [+] Test-ShouldKill：系统目录 → 不杀 62ms
+ [+] Test-ShouldKill：不存在的高风险路径 → 判为可疑（Kill=true） 58ms
+Describing Deep-Cleaner：受保护路径判定
+ [+] 用户目录受保护 123ms
+ [+] 系统目录受保护 23ms
+ [+] 临时目录例外（允许清理） 26ms
+ [+] 普通数据盘不受保护 16ms
+Describing AI-CAP：回执哈希链纯函数
+ [+] 规范化 JSON：键按名称升序 85ms
+ [+] 规范化 JSON：嵌套对象同样排序 38ms
+ [+] 哈希稳定：同内容两次一致，且形如 sha256:64位 110ms
+ [+] 哈希敏感：改一个字段即变化 37ms
+ [+] Get-LastHash：文件不存在时返回全零链头 35ms
+ [+] 真实回执台账可被哈希链验证（调用脚本 -Mode Verify） 803ms
+Describing Rotate-Canaries：随机源
+ [+] 结果落在 [Min, Max] 闭区间内 125ms
+ [+] Min=Max 时固定返回该值 24ms
+ [+] 多次调用不恒定（随机性） 29ms
+Describing New-Sbom：排除规则与版本解析
+ [+] 排除清单含 sbom.json 与 docs/ci/ 79ms
+ [+] 版本号从 CHANGELOG 解析为 v 前缀三段式 38ms
+ [+] 不存在的根目录返回 unknown（不抛异常） 26ms
+Describing Verify-SysmonIntegrity：哈希工具函数
+ [+] 存在文件返回 64 位十六进制哈希 88ms
+ [+] 不存在文件返回空串（不抛异常） 18ms
+ [+] 空路径返回空串 31ms
+Describing Scan-PromptInjection：提示词注入扫描（只读脚本）
+ [+] 恶意指令被识别并返回非零码 437ms
+ [+] 正常文本返回 0（不误报） 381ms
+Describing 危险脚本的安全契约（静态检查）
+ [+] Guerrilla-Response 提供可逆阶段 RestoreNetwork 66ms
+ [+] Deep-Cleaner 默认预览，需 -Execute 才删除 28ms
+ [+] Add-ImmuneTolerance 提供 -Preview 与 -Undo 37ms
+ [+] Deploy-All 声明幂等（可重复运行） 18ms
+ [+] 存在独立卸载脚本 Uninstall-Aegis.ps1（默认预览） 20ms
+ [+] 清理脚本在删除前先备份（reg export） 19ms
+ [+] 拦截脚本提供 -Revert 撤销通道 19ms
+Describing Release.ps1：一键发布
+ [+] 脚本存在且可解析；声明关键参数 89ms
+ [+] 包含三道安全闸：工作区不干净拒绝 / tag 已存在拒绝 / 版本必须递增 16ms
+ [+] 必须先有发布说明文档才允许发布 16ms
+ [+] 版本格式非法时快速失败（不修改任何东西） 508ms
+ [+] 会生成 Release 正文并打印 SHA256 44ms
+Describing Report-AutoRespond.ps1：自动查杀观察报告
+ [+] 脚本存在且可解析；声明 Days/Json/LogFile 参数 81ms
+ [+] 日志不存在时输出 0 事件且退出码 0（只读，不报错） 626ms
+ [+] 能从合成日志统计总数/规则/结果，并写出 JSON 733ms
+ [+] 含"误报判断标准"提示（便于观察期人工核对） 16ms
+Describing Test-SelfHardening：只读审计工具
+ [+] 脚本存在且可被 Parser 解析 87ms
+ [+] 声明了 -OpsRoot / -OutFile / -Quiet 参数 31ms
+ [+] 不包含任何修改系统的命令（AST 只读契约） 81ms
+ [+] 运行后输出 JSON，含 10 项检查与 verdict 7.18s
+Describing Harden-Self：默认干跑，-Apply 才修改
+ [+] 脚本可解析；声明 -Apply 与各分项开关 57ms
+ [+] 默认（不加 -Apply）不改变 C:\Ops 的 ACL 3.22s
+ [+] 干跑输出包含"预览，不执行" 3.74s
+ [+] ACL 修复使用"根设继承 + 只 reset 子项"的安全顺序 38ms
+Describing 自身加固文档
+ [+] 存在 docs/自身加固基线.md 且覆盖 10 项 53ms
+Describing Fix-OpsAccess：UAC 后写权限修复工具
+ [+] 脚本存在且可解析；声明关键参数 81ms
+ [+] 默认只诊断（不修改 ACL） 545ms
+ [+] GrantCurrentUser 不加 -Apply 时只预览 419ms
+Describing 重启后检查清单文档
+ [+] 存在 docs/重启后检查清单.md 且覆盖 UAC 与 C:\Ops 写权限 96ms
+Describing Sysmon 规则引擎：命中检测
+ [+] R1：Office 派生 PowerShell 应命中 218ms
+ [+] R1：正常 explorer 启动记事本不应命中 24ms
+ [+] R2：编码命令行应命中 31ms
+ [+] R3：下载执行应命中 27ms
+ [+] R4：计划任务创建应命中 32ms
+ [+] R5：Startup 目录落盘 exe 应命中 33ms
+ [+] R5：开发临时目录落盘应被上下文白名单放行 33ms
+ [+] R6：非系统进程连非常规端口应命中 25ms
+ [+] R7：从临时目录加载 DLL 应命中 26ms
+ [+] R8：关闭防火墙应命中 22ms
+ [+] R9：清除事件日志应命中 25ms
+ [+] R10：删除卷影副本应命中 22ms
+ [+] R11：账号侦察应命中 24ms
+ [+] R12：凭据转储工具应命中 89ms
+ [+] R13：远程执行应命中 27ms
+ [+] R14：白名单程序代理执行应命中 22ms
+ [+] R14：WPS 反注册自身壳扩展（qingnse64.dll）不应命中 20ms
+ [+] R15：隐藏属性/时间戳伪装应命中 25ms
+ [+] R16：注册表 Run 键写入应命中 22ms
+ [+] R16：Winlogon Shell 篡改应命中 18ms
+ [+] R16：普通注册表写入不应命中 23ms
+Describing 免疫耐受（白名单压制）
+ [+] 白名单内的进程名应被压制，不产生告警 39ms
+ [+] 白名单外的高危行为不应被压制 21ms
+Describing 速率限制（防刷屏）
+ [+] 同一父进程 5 分钟内超过 10 次应进入静默 78ms
+Describing 注入与篡改检测（R17–R19）
+ [+] R17：临时目录进程向 lsass 注入远程线程应命中 53ms
+ [+] R17：系统组件之间不告警 25ms
+ [+] R18：非系统进程读取 lsass 内存应命中 34ms
+ [+] R18：系统服务访问 lsass 不告警 23ms
+ [+] R19：进程映像被替换应命中 28ms
+ [+] R19：普通进程创建不告警 20ms
+Describing R2 白名单盲区回归（2026-11-14）
+ [+] Aegis 计划任务 powershell -File C:\Ops\... 带 WindowStyle Hidden 时不告警 79ms
+ [+] Aegis 脚本路径使用正斜杠时同样不告警 18ms
+ [+] 仓库 immune-tolerance.json 已移除 powershell 进程名并登记受管脚本模式 33ms
+ [+] 标准路径 powershell 编码命令行必须命中 R2（不再被白名单吞掉） 55ms
+ [+] 标准路径 powershell -w hidden（非项目脚本）必须命中 R2 71ms
+ [+] 标准路径 powershell 的动态执行特征必须命中 R2 42ms
+ [+] 非标准路径的 powershell.exe 不按进程名放行 64ms
+ [+] 旧式 processNames 含 powershell 的白名单也不再按名字吞事件 20ms
+ [+] 标准路径 powershell 的普通管理命令不压制但也不误报 111ms
+ [+] 标准路径 powershell 执行 C:\Ops 之外的脚本不被放行 39ms
+ [+] R1：Office 派生 powershell 在真实白名单下仍命中 41ms
+ [+] R3：非白名单进程下载执行仍命中 35ms
+ [+] R8：非白名单进程关闭防火墙仍命中 34ms
+ [+] R16：Run 键写入在真实白名单下仍命中 36ms
+ [+] R2：400 字符填充后 -EncodedCommand 仍命中（P0 截断回归） 33ms
+Describing 采集路径契约（2026-11-27：R17–R19 在 -Once 下不可达的回归）
+ [+] 不在按模式各自硬编码 Id 列表（防再次漂移） 42ms
+ [+] -Once 的采集批次包含 8/10/25（R17–R19 依赖），且与核心事件分开限额 65ms
+ [+] -IncludeImageLoad 才把事件 7 追加进采集（R7 的开关） 25ms
+ [+] -Once 与 -Follow 都调用统一采集入口，而不是各写一份查询 18ms
+Describing ConvertFrom-SysmonEventData（事件标准化纯函数）
+ [+] 进程创建事件：Image / ParentImage / CommandLine 正确映射 66ms
+ [+] CmdScan 使用完整命令行（P0：不再截断 400，防填充绕过） 22ms
+ [+] 存储用 CommandLine 截断到 600 字符并加标记 21ms
+ [+] 短命令行不截断（原样保留） 23ms
+ [+] 注册表事件：TargetObject 与 Details 映射 20ms
+ [+] 注入相关字段：SourceImage / TargetImage / GrantedAccess / TamperType 映射 27ms
+ [+] 空数据不抛异常，字段为空 17ms
+ [+] Data 为 $null 时按空表处理（不崩溃） 30ms
+Describing Test-ImmuneSuppressed（免疫耐受匹配）
+ [+] 进程名命中（不区分大小写） 34ms
+ [+] 路径前缀命中（不区分大小写） 16ms
+ [+] 命令行正则命中 15ms
+ [+] 完全无关事件不命中 17ms
+ [+] 空事件不命中（防误放行） 15ms
+Describing Get-R16Pattern（注册表自启正则表）
+ [+] Run 键命中 35ms
+ [+] RunOnce 键命中 18ms
+ [+] Winlogon Shell（无尾随反斜杠）命中 17ms
+ [+] Winlogon Userinit 命中 21ms
+ [+] IFEO Debugger 劫持命中 18ms
+ [+] 普通注册表键不命中 15ms
+ [+] Winlogon 下无关子键不命中 20ms
+Describing Test-RateLimited（速率限制键隔离）
+ [+] 不同父进程互不影响（键隔离） 41ms
+ [+] 阈值内不静默（前 10 条放行） 19ms
+Describing Get-ImmuneTolerance（结构契约）
+ [+] 返回对象含 processNames / paths / cmdlinePatterns 三个集合 50ms
+ [+] 白名单内容为字符串数组（不混入对象） 30ms
+Describing Get-RandomInt（金丝雀随机源）
+ [+] 函数定义可被提取（存在性守卫） 53ms
+ [+] 100 次取值全部落在 [Min, Max] 区间内 49ms
+ [+] Min = Max 时恒等于该值（边界包含） 27ms
+ [+] 多次取值不恒定（随机源有效） 30ms
+Describing Get-ProcessTreeIds（进程树展开）
+ [+] 函数定义可被提取（存在性守卫） 41ms
+ [+] 返回值包含根 PID 本身 170ms
+ [+] 当前进程树至少包含 1 个节点 139ms
+ [+] 不存在的 PID 只返回根节点且不抛异常 162ms
+ [+] 递归有效：自己拉起的子进程出现在进程树中 1.49s
+Describing CIV-Retro 非感染性模拟器（逆转录/整合/潜伏/再激活）
+ [+] 护栏1：无沙箱标记时拒绝运行（退出码 2），且不产生 artifacts 842ms
+ [+] 护栏2：配置 HMAC 签名被篡改时中止（退出码 3），且不执行模拟动作 1.44s
+ [+] 护栏2b：配置内容被修改（签名不再匹配）时中止（退出码 3） 1.31s
+ [+] 设计性致命 BUG：到达最大运行时间后无条件自毁（退出码 124） 2.15s
+ [+] 整合：只写沙箱 artifacts 内的虚拟基因组（签名记录，不碰系统位置） 2.34s
+ [+] 逆转录可逆：dna.b64 用测试密钥异或后可还原 RNA 种子原始字节 1.6s
+ [+] 潜伏与再激活：默认只潜伏；-Reactivate 才表达并消耗潜伏库 4.19s
+ [+] 签名校验：-Verify 通过；篡改 genome 记录后 -Verify 失败（退出码 3） 3.87s
+ [+] 静态断言：无网络 / 无注册表-服务-驱动-引导修改 / 无自我复制能力 77ms
+ [+] 清理：-Cleanup 只删除自有 artifacts，保留 marker/config/密钥/种子 2.75s
+ [+] 非测试目录：-TestMode 指向非临时目录时立即拒绝（退出码 2），且不写任何文件 369ms
+ [+] 日志：正常结束留下启动/逆转录/整合/潜伏/边界声明留痕 2.21s
+ [+] 清理完整性：测试结束不残留临时沙箱，仓库目录无动态产物 43ms
+Tests completed in 101.23s
+Passed: 254 Failed: 0 Skipped: 0 Pending: 0 Inconclusive: 0
+
+结果：通过 254 / 失败 0 / 跳过 0

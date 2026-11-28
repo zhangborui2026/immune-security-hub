@@ -1,0 +1,17 @@
+﻿  PASS  Word 派生 PowerShell（应命中 R1）
+  PASS  编码命令行（应命中 R2）
+  PASS  下载执行（应命中 R3）
+  PASS  持久化注册（应命中 R4）
+  PASS  Startup 目录落盘 exe（应命中 R5）
+  PASS  开发机 Temp 落盘（应被上下文白名单放行）
+  PASS  非常规端口外联（应命中 R6）
+  PASS  白名单压制（不应命中）
+  PASS  正常办公行为（不应命中）
+  PASS  注册表 Run 键写入（应命中 R16）
+  PASS  Winlogon Shell 篡改（应命中 R16）
+  PASS  普通注册表写入（不应命中）
+  PASS  远程线程注入到 lsass（应命中 R17）
+  PASS  可疑进程读取 lsass（应命中 R18）
+  PASS  进程映像被替换（应命中 R19）
+  PASS  系统组件访问 lsass（不应命中）
+自测结果：16 通过 / 0 失败（共 16 项）

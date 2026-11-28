@@ -4,11 +4,12 @@
 不含赛事/介绍信息，用于日常展示与对外介绍。
 """
 import os
+
 from pptx import Presentation
-from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
 
 BONE = RGBColor(0xF3, 0xED, 0xE4)
 INK = RGBColor(0x1F, 0x29, 0x33)
@@ -112,7 +113,10 @@ def notes(slide, txt):
 s = prs.slides.add_slide(BLANK)
 bg(s, INK)
 band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(4.62), SW, Inches(0.05))
-band.fill.solid(); band.fill.fore_color.rgb = COPPER; band.line.fill.background(); band.shadow.inherit = False
+band.fill.solid()
+band.fill.fore_color.rgb = COPPER
+band.line.fill.background()
+band.shadow.inherit = False
 pic(s, 'logo-white.png', Inches(0.9), Inches(0.55), h=Inches(0.52))
 text(s, Inches(0.92), Inches(1.28), Inches(9), Inches(0.35),
      '开源 · Apache-2.0 · v1.4.6 · 2026-11-08', 13, color=RGBColor(0xC9, 0xB9, 0xA6))
@@ -127,7 +131,8 @@ text(s, Inches(0.92), Inches(5.05), Inches(11), Inches(1.2),
 notes(s, '开场：一句话——给电脑装一套免疫系统：分层、特异、自愈、有记忆、可审计。')
 
 # ---------------- S2 一句话 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '一句话讲清它是什么', '个人与小团队可自托管、可审计、可回滚的终端安全体系')
 card(s, Inches(0.7), Inches(1.75), Inches(3.85), Inches(2.25))
 text(s, Inches(1.0), Inches(1.98), Inches(3.3), Inches(1.9),
@@ -151,7 +156,8 @@ text(s, Inches(0.72), Inches(4.5), Inches(11.9), Inches(1.9),
 notes(s, '强调边界：不是杀毒引擎、不承诺对抗 root 级对手、默认不自动处置。')
 
 # ---------------- S3 痛点 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '它解决什么问题：三个真实痛点', '个人开发者与小团队，长期在"裸奔"和"装个免费杀软"之间')
 rows = [
     ('太吵：误报淹没真信号', '开发目录天天"可疑"，告警等于噪音', '免疫耐受白名单 + 上下文降噪：实测 2,000 事件 → 0 告警（压制 1,505 条）'),
@@ -168,7 +174,8 @@ for a, b, c in rows:
 notes(s, '三个痛点对应三个能力：白名单/降噪、可审计、可回滚。')
 
 # ---------------- S4 设计灵感 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '设计灵感：照抄生物免疫的调节结构', '不是修辞比喻，而是结构同构')
 pic(s, 'immune-network.png', Inches(0.7), Inches(1.72), w=Inches(7.5))
 text(s, Inches(8.45), Inches(1.85), Inches(4.2), Inches(3.6),
@@ -181,7 +188,8 @@ text(s, Inches(8.45), Inches(1.85), Inches(4.2), Inches(3.6),
 notes(s, '映射关系要讲清：不是比喻，是结构同构。')
 
 # ---------------- S5 架构 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '架构：1 个内核 + N 个适配器', '统一事件与告警格式，检测逻辑与平台差异解耦')
 boxes = [
     ('控制面', 'Web 控制台 127.0.0.1:8808\nCLI core/cli.py（仅标准库）'),
@@ -203,7 +211,8 @@ text(s, Inches(0.72), Inches(4.45), Inches(11.9), Inches(1.8),
 notes(s, '讲清"1 内核 + N 适配器"的复用价值。')
 
 # ---------------- S6 核心能力 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '核心能力', '每一项都有对应的测试与证据')
 caps = [
     ('行为检测', '19 条规则 / 23 项 ATT&CK'), ('免疫耐受', '统一白名单 + 生命周期'),
@@ -222,7 +231,8 @@ for i, (a, b) in enumerate(caps):
 notes(s, '八项能力，逐项有测试与证据；重点突出自动查杀与跨平台。')
 
 # ---------------- S7 控制台 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '真实界面：控制台总览', '状态卡 / 趋势 / 最近事件 / 进程 / 守护进程 / 计划任务')
 pic(s, 'console.png', Inches(0.7), Inches(1.7), h=Inches(4.9))
 text(s, Inches(8.6), Inches(1.9), Inches(4.1), Inches(4.2),
@@ -235,7 +245,8 @@ text(s, Inches(8.6), Inches(1.9), Inches(4.1), Inches(4.2),
 notes(s, '控制台是唯一界面：状态、告警、进程、白名单、日志、一键体检。')
 
 # ---------------- S8 检测与降噪 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '检测与降噪：报得准，才有人看', '同一台机器、同一条命令：2,000 事件 → 0 告警')
 pic(s, 'console-noise-zero.png', Inches(0.7), Inches(1.75), w=Inches(7.2))
 text(s, Inches(8.2), Inches(1.9), Inches(4.5), Inches(4.0),
@@ -248,7 +259,8 @@ text(s, Inches(8.2), Inches(1.9), Inches(4.5), Inches(4.0),
 notes(s, '降噪是"能不能用"的关键：开发机上没有降噪，安全工具会被卸载。')
 
 # ---------------- S9 自动查杀 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '自动查杀：先控制 → 询问 → 同意后查杀', '病毒/木马要处置，但不能"发现即蛮力 taskkill"')
 steps = [
     ('① 先控制', '展开整棵进程树 → 全部挂起\n（现场冻结，防互拉/继续破坏）\n导出进程与网络取证快照'),
@@ -269,7 +281,8 @@ text(s, Inches(0.72), Inches(4.55), Inches(11.9), Inches(1.9),
 notes(s, '这是用户明确要求的流程：先控制、再问人、同意后查杀；默认关闭。')
 
 # ---------------- S10 自身加固 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '自身加固：安全工具先管好自己', '一次授权只读渗透测试 → 10 项自检 → 本机 9/10 通过')
 checks = [
     ('C:\\Ops ACL', 'Everyone:F → 仅管理员/SYSTEM 可写'), ('UAC', 'EnableLUA=1（重启生效）'),
@@ -293,7 +306,8 @@ text(s, Inches(0.72), Inches(4.5), Inches(11.9), Inches(1.5),
 notes(s, '自身加固是"安全工具自身必须安全"的落地；报告不公开，只公开脱敏检查项。')
 
 # ---------------- S11 证据 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '可核验证据', '每一格都能在仓库里点开验证')
 rows = [
     ('自动化测试', '619 项全绿（Pester 170 + Python 449）+ 自测 16 项'),
@@ -312,7 +326,8 @@ for a, b in rows:
 notes(s, '证据是可信度的核心：619 测试、CI、双跑、E2E、24h 压测、性能。')
 
 # ---------------- S12 平台 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '平台支持（如实标注）', '未真机验证的平台不写"已验证"')
 rows = [
     ('Windows 11', 'Tier 1', 'Sysmon', '✅ 真机验证（双跑差异 0 + E2E）'),
@@ -332,7 +347,8 @@ for a, b, c, d in rows:
 notes(s, 'macOS/Android/FreeBSD 明确标注未真机验证；不伪造"已验证"。')
 
 # ---------------- S13 快速开始 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '快速开始：3 步跑起来', '装完检查 4 个数字；日常只用 3 个动作')
 cmds = [
     ('① 拿到程序', 'git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\\Ops'),
@@ -353,7 +369,8 @@ text(s, Inches(0.72), Inches(4.85), Inches(11.9), Inches(1.6),
 notes(s, '强调 3 步安装与 4 个检查数字；日常只需 3 个动作。')
 
 # ---------------- S14 边界与路线 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '边界与下一步（先说清做不到什么）', '诚实标注边界，比夸大能力更可信')
 left = [
     ('不是杀毒引擎', '没有病毒库，只看行为；对白加黑/合法签名可能放过（也因此减少误杀）'),
@@ -380,7 +397,8 @@ text(s, Inches(7.1), Inches(1.95), Inches(5.3), Inches(3.0),
 notes(s, '边界与下一步：日志留存是 24h 压测暴露的第一限制项。')
 
 # ---------------- S15 结尾 ----------------
-s = prs.slides.add_slide(BLANK); bg(s, INK)
+s = prs.slides.add_slide(BLANK)
+bg(s, INK)
 text(s, Inches(0.9), Inches(1.5), Inches(11.5), Inches(0.6), 'Aegis-Immune', 40, bold=True, color=BONE)
 text(s, Inches(0.92), Inches(2.45), Inches(11.5), Inches(0.6),
      '给电脑装一套"免疫系统"——看得见、拦得住、能恢复、不动你的东西。', 22, color=COPPER)

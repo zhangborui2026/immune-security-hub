@@ -14,8 +14,8 @@ from datetime import datetime
 src, sample, unit, out = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 sys.path.insert(0, src)
 
-from adapters.linux import LinuxAdapter   # noqa: E402
-from core import receipts, rules          # noqa: E402
+from adapters.linux import LinuxAdapter
+from core import receipts, rules
 
 SUMMARY = os.path.join(out, 'summary.txt')
 RESULT_JSON = os.path.join(out, 'e2e-result.json')
@@ -29,7 +29,7 @@ def check(name, ok, detail=''):
 
 def run(cmd):
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=False)
         text = (proc.stdout or '').strip()
         return text.splitlines()[0] if text else 'unknown'
     except Exception as exc:  # pragma: no cover - 环境异常
@@ -54,7 +54,7 @@ def short(value, limit=300):
 before = state(unit)
 sample_lines = 0
 try:
-    with open(sample, 'r', encoding='utf-8', errors='replace') as handle:
+    with open(sample, encoding='utf-8', errors='replace') as handle:
         sample_lines = sum(1 for _ in handle)
 except OSError:
     sample_lines = 0
@@ -109,7 +109,7 @@ receipt_core_ok = len(events) > 0 and bool(r3_trigger) and bool(trigger_events)
 if receipt_core_ok:
     old = []
     if os.path.isfile(os.path.join(out, 'receipts.jsonl')):
-        with open(os.path.join(out, 'receipts.jsonl'), 'r', encoding='utf-8') as handle:
+        with open(os.path.join(out, 'receipts.jsonl'), encoding='utf-8') as handle:
             old = [line for line in handle.read().splitlines() if line.strip()]
 
     evidence = (
@@ -140,9 +140,9 @@ if receipt_core_ok:
     }
     receipt_line = receipts.append_receipt(old, receipt)
     with open(os.path.join(out, 'receipts.jsonl'), 'w', encoding='utf-8') as handle:
-        handle.write('\n'.join(old + [receipt_line]) + '\n')
+        handle.write('\n'.join([*old, receipt_line]) + '\n')
 
-    chain = receipts.verify_chain(old + [receipt_line])
+    chain = receipts.verify_chain([*old, receipt_line])
     parsed = json.loads(receipt_line)
     receipt_hash = parsed.get('hash', '')
     receipt_prev = parsed.get('prev_hash', '')
@@ -153,7 +153,7 @@ if receipt_core_ok:
 
     # 负向验证：复制一份，篡改最后一条的 outcome/evidence，哈希必须对不上
     tampered_lines = []
-    for idx, line in enumerate(old + [receipt_line]):
+    for idx, line in enumerate([*old, receipt_line]):
         obj = json.loads(line)
         if idx == len(old):
             obj['outcome'] = 'executed'

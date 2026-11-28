@@ -6,9 +6,9 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 from datetime import datetime
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, List, Optional
 
 SCHEMA_EVENT = 'aegis-event/v1'
 SCHEMA_ALERT = 'aegis-alert/v1'
@@ -83,7 +83,7 @@ class Event:
         return d
 
     @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> 'Event':
+    def from_dict(cls, d: Dict[str, Any]) -> Event:
         d = dict(d or {})
         return cls(
             event_type=d.get('event_type', EVENT_OTHER),
@@ -99,7 +99,7 @@ class Event:
         )
 
     @classmethod
-    def from_json(cls, line: str) -> 'Event':
+    def from_json(cls, line: str) -> Event:
         return cls.from_dict(json.loads(line))
 
 
@@ -131,7 +131,7 @@ class Alert:
         return json.dumps(self.to_dict(), ensure_ascii=False, separators=(',', ':'))
 
     @classmethod
-    def from_dict(cls, d: Dict[str, Any]) -> 'Alert':
+    def from_dict(cls, d: Dict[str, Any]) -> Alert:
         d = dict(d or {})
         d.pop('schema', None)
         known = set(cls.__dataclass_fields__.keys()) - {'schema'}

@@ -19,17 +19,21 @@ auto_update_sg.py
 5. 仅支持 IPv4（当前上下文为公网 IPv4）。
 """
 
+import json
+import logging
 import os
 import re
 import sys
-import json
 import time
-import logging
 
 import requests
 from aliyunsdkcore.client import AcsClient
-from aliyunsdkecs.request.v20140526.DescribeSecurityGroupAttributeRequest import DescribeSecurityGroupAttributeRequest
-from aliyunsdkecs.request.v20140526.AuthorizeSecurityGroupRequest import AuthorizeSecurityGroupRequest
+from aliyunsdkecs.request.v20140526.AuthorizeSecurityGroupRequest import (
+    AuthorizeSecurityGroupRequest,
+)
+from aliyunsdkecs.request.v20140526.DescribeSecurityGroupAttributeRequest import (
+    DescribeSecurityGroupAttributeRequest,
+)
 from aliyunsdkecs.request.v20140526.RevokeSecurityGroupRequest import RevokeSecurityGroupRequest
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -75,9 +79,9 @@ logger = setup_logger()
 def load_env(path):
     env = {}
     if os.path.exists(path):
-        with open(path, 'r', encoding='utf-8') as f:
-            for line in f:
-                line = line.strip()
+        with open(path, encoding='utf-8') as f:
+            for raw_line in f:
+                line = raw_line.strip()
                 if not line or line.startswith('#') or '=' not in line:
                     continue
                 key, val = line.split('=', 1)
@@ -108,7 +112,7 @@ def get_config():
     try:
         port = int(env.get('ALLOWED_PORT', '22'))
     except ValueError:
-        raise ValueError("ALLOWED_PORT 必须是数字，当前值: " + repr(env.get('ALLOWED_PORT')))
+        raise ValueError("ALLOWED_PORT 必须是数字，当前值: " + repr(env.get('ALLOWED_PORT'))) from None
     if not (1 <= port <= 65535):
         raise ValueError("ALLOWED_PORT 超出范围: " + str(port))
     return {
@@ -146,7 +150,7 @@ def get_public_ip():
 
 def read_current_ip():
     if os.path.exists(IP_FILE):
-        with open(IP_FILE, 'r', encoding='utf-8') as f:
+        with open(IP_FILE, encoding='utf-8') as f:
             return f.read().strip()
     return None
 
@@ -277,7 +281,7 @@ def main():
     logger.info('检测到公网 IP 变化：%s -> %s（region=%s, sg=%s, port=%d）',
                 old_ip or '(无记录)', new_ip, cfg['region_id'], cfg['sg_id'], cfg['port'])
 
-    if new_ip == '0.0.0.0' or '/' in new_ip:
+    if new_ip == '0.0.0.0' or '/' in new_ip:  # noqa: S104 - 字符串比较，不是监听地址
         logger.error('异常公网 IP %r，已中止，不触碰安全组。', new_ip)
         return 1
 

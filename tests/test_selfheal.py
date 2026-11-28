@@ -10,7 +10,6 @@
   · 失败重试（第一次失败第二次成功）
   · 已经是 active 时不做任何动作
 """
-import io
 import os
 import sys
 import unittest
@@ -19,7 +18,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adapters.linux import selfheal
 from adapters.linux.selfheal import HealResult, SystemdSelfHeal, validate_unit
 
 

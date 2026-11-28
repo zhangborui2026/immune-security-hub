@@ -16,7 +16,7 @@
 import argparse
 import os
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 import paramiko
@@ -93,7 +93,7 @@ def main() -> int:
     print(f"拉取日报到 {LOCAL_REPORTS}")
     try:
         downloaded = pull_reports(args.days)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"[错误] {exc}", file=sys.stderr)
         return 1
     print(f"完成，共拉取 {downloaded} 个文件")

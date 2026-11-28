@@ -24,9 +24,9 @@ from datetime import date
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
-from pptx.util import Inches, Pt, Emu
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
+from pptx.enum.text import PP_ALIGN
+from pptx.util import Inches, Pt
 
 ROOT = r"C:\Ops"
 MONTH = os.environ.get("AEGIS_MONTH", "2026-11")
@@ -43,7 +43,7 @@ GREEN = RGBColor(0x2F, 0x6B, 0x4F)
 
 
 def load_json(path):
-    with open(path, "r", encoding="utf-8-sig") as fh:
+    with open(path, encoding="utf-8-sig") as fh:
         return json.load(fh)
 
 
@@ -68,9 +68,9 @@ def daily_events():
 
 def r360_by_day():
     counts = Counter()
-    with open(r"C:\Logs\Sysmon-Alerts.jsonl", "r", encoding="utf-8-sig", errors="replace") as fh:
-        for line in fh:
-            line = line.strip()
+    with open(r"C:\Logs\Sysmon-Alerts.jsonl", encoding="utf-8-sig", errors="replace") as fh:
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -86,9 +86,9 @@ def auto_records():
     rows = []
     path = r"C:\Logs\AutoRespond.jsonl"
     if os.path.exists(path):
-        with open(path, "r", encoding="utf-8-sig", errors="replace") as fh:
-            for line in fh:
-                line = line.strip()
+        with open(path, encoding="utf-8-sig", errors="replace") as fh:
+            for raw_line in fh:
+                line = raw_line.strip()
                 if not line:
                     continue
                 try:
@@ -216,7 +216,10 @@ def hbar_chart(slide, left, top, width, height, categories, values, color=ORANGE
     return chart
 
 
-def note(slide, txt, top=Inches(6.35)):
+NOTE_TOP = Inches(6.35)
+
+
+def note(slide, txt, top=NOTE_TOP):
     bar(slide, Inches(0.7), top, Inches(0.06), Inches(0.55), RED)
     text(slide, Inches(0.9), top, Inches(11.6), Inches(0.6), txt, 9, False, GRAY)
 
@@ -224,7 +227,7 @@ def note(slide, txt, top=Inches(6.35)):
 # ---------------------------------------------------------------- 主流程
 def main():
     server = server_month()
-    local = local_month()
+    local_month()
     daily = daily_events()
     r360 = r360_by_day()
     actions = auto_records()
