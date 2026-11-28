@@ -62,8 +62,8 @@ def _read_jsonl(path: str):
         return []
     rows = []
     with open(path, encoding="utf-8", errors="replace") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -159,6 +159,7 @@ def git_changes(repo: str, since: str) -> list:
         out = subprocess.run(
             [GIT, "-C", repo, "log", "--since", since, "--pretty=format:%h %s", "--", "computer/immune-tolerance.json"],
             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15,
+            check=False,
         )
         return [line for line in (out.stdout or "").splitlines() if line.strip()][:10]
     except (OSError, subprocess.SubprocessError):
@@ -327,7 +328,11 @@ def build_report(target: date, repo: str = r"C:\Ops") -> dict:
 
 def render_html(report: dict) -> str:
     """把日报渲染成 HTML（用于生成 PDF）。"""
-    a = report["alerts"]; r = report["respond"]; h = report["hardening"]; t = report["tolerance"]; s = report["server_honeypot"]
+    a = report["alerts"]
+    r = report["respond"]
+    h = report["hardening"]
+    t = report["tolerance"]
+    s = report["server_honeypot"]
     def table(rows, cols):
         out = ["<table><tr>" + "".join("<th>%s</th>" % c for c in cols) + "</tr>"]
         for item in rows:
@@ -390,7 +395,7 @@ def write_pdf(html: str, path: str) -> bool:
         subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
                         "--user-data-dir=" + profile, "--print-to-pdf=" + out_pdf,
                         "--no-pdf-header-footer", "file:///" + tmp_html.replace("\\", "/")],
-                       capture_output=True, timeout=90)
+                       capture_output=True, timeout=90, check=False)
         for _ in range(60):
             if os.path.exists(out_pdf) and os.path.getsize(out_pdf) > 0:
                 shutil.copyfile(out_pdf, path)
@@ -547,7 +552,8 @@ def main(argv=None) -> int:
     print("")
     print("摘要（%s）：" % target.isoformat())
     report = build_report(target, repo=args.repo)
-    a = report["alerts"]; r = report["respond"]
+    a = report["alerts"]
+    r = report["respond"]
     print("  告警 %d 条（high %d）；自动查杀 %d 次；待确认 %d；服务器日报 %s" % (
         a["total"], a["high"], r["total"], r["pending"],
         "已获取" if report["server_honeypot"].get("available") else "未获取"))

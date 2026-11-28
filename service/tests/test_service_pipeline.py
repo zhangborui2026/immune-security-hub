@@ -18,7 +18,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List, Optional
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -95,7 +95,7 @@ class _FakeHealer:
     def check_sysmon(self, *, config_path: str = '', expected_digest: str = '') -> Any:
         class Status:
             ok = True
-            problems: List[str] = []
+            problems: ClassVar[List[str]] = []
 
         return Status()
 

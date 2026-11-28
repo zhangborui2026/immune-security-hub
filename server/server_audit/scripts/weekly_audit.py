@@ -66,7 +66,7 @@ RISK_LEVELS = {"低", "中", "高", "严重"}
 
 def _get_requests():
     """延迟导入 requests，允许模块级 import 不依赖 requests。"""
-    global _requests
+    global _requests  # noqa: PLW0603 - 延迟导入缓存，避免模块级硬依赖 requests
     if _requests is None:
         import requests as _r
 
@@ -144,8 +144,8 @@ def _read_chain_samples(
     if not os.path.exists(chain_path):
         return [], 0
     with open(chain_path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:

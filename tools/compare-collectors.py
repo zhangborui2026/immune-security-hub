@@ -190,7 +190,7 @@ def _run_powershell(
         resolved = list(arguments)
         resolved[collector_argument_index] = str(candidate)
         command = [POWERSHELL, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', str(script_path), *resolved]
-        completed = subprocess.run(command, capture_output=True, timeout=300)
+        completed = subprocess.run(command, capture_output=True, timeout=300, check=False)
         stdout = completed.stdout.decode('utf-8', 'replace')
         stderr = completed.stderr.decode('utf-8', 'replace')
         if completed.returncode == 0:

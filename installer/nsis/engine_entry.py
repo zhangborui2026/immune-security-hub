@@ -620,14 +620,14 @@ def list_v2_tasks() -> List[str]:
     引号，也要去掉前导 ``\\`` 才能做前缀判断；返回的名字保留原样，删除时直接回传。
     """
     try:
-        proc = subprocess.run(['schtasks', '/query', '/fo', 'csv', '/nh'],
+        proc = subprocess.run(['schtasks', '/query', '/fo', 'csv', '/nh'],  # noqa: S607 - 系统自带工具，按 PATH 短名调用
                               capture_output=True, check=False, timeout=60)
     except (OSError, subprocess.SubprocessError):
         return []
     text = _decode_console(proc.stdout or b'')
     names: List[str] = []
-    for line in text.splitlines():
-        line = line.strip()
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
         if not line.startswith('"'):
             continue
         name = line[1:].split('","', 1)[0].strip()
@@ -638,7 +638,7 @@ def list_v2_tasks() -> List[str]:
 
 def delete_scheduled_task(name: str) -> bool:
     """删除一个计划任务（``schtasks /delete /f``）。"""
-    proc = subprocess.run(['schtasks', '/delete', '/tn', name, '/f'],
+    proc = subprocess.run(['schtasks', '/delete', '/tn', name, '/f'],  # noqa: S607 - 系统自带工具，按 PATH 短名调用
                           capture_output=True, check=False, timeout=60)
     return proc.returncode == 0
 

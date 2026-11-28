@@ -62,7 +62,7 @@ def run_once(python: str, pytest_args: List[str], timeout: int) -> Dict[str, obj
     started = time.perf_counter()
     completed = subprocess.run(
         command, cwd=str(ROOT), capture_output=True, text=True,
-        encoding='utf-8', errors='replace', timeout=timeout)
+        encoding='utf-8', errors='replace', timeout=timeout, check=False)
     elapsed = time.perf_counter() - started
     output = (completed.stdout or '') + (completed.stderr or '')
     counts = _counts(output)

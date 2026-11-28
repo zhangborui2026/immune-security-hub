@@ -12,7 +12,7 @@ import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any, Dict
+from typing import Any, ClassVar, Dict
 
 import pytest
 
@@ -136,7 +136,7 @@ class TestConsoleService:
 
         class FakeModule:
             TOKEN: Any = None
-            LOG_ALLOW: Dict[str, str] = {'console.log': 'old'}
+            LOG_ALLOW: ClassVar[Dict[str, str]] = {'console.log': 'old'}
 
             @staticmethod
             def init_paths(ops_root: str, data_dir: str) -> None:

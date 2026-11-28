@@ -80,8 +80,8 @@ def load_env(path):
     env = {}
     if os.path.exists(path):
         with open(path, encoding='utf-8') as f:
-            for line in f:
-                line = line.strip()
+            for raw_line in f:
+                line = raw_line.strip()
                 if not line or line.startswith('#') or '=' not in line:
                     continue
                 key, val = line.split('=', 1)
@@ -112,7 +112,7 @@ def get_config():
     try:
         port = int(env.get('ALLOWED_PORT', '22'))
     except ValueError:
-        raise ValueError("ALLOWED_PORT 必须是数字，当前值: " + repr(env.get('ALLOWED_PORT')))
+        raise ValueError("ALLOWED_PORT 必须是数字，当前值: " + repr(env.get('ALLOWED_PORT'))) from None
     if not (1 <= port <= 65535):
         raise ValueError("ALLOWED_PORT 超出范围: " + str(port))
     return {
@@ -281,7 +281,7 @@ def main():
     logger.info('检测到公网 IP 变化：%s -> %s（region=%s, sg=%s, port=%d）',
                 old_ip or '(无记录)', new_ip, cfg['region_id'], cfg['sg_id'], cfg['port'])
 
-    if new_ip == '0.0.0.0' or '/' in new_ip:
+    if new_ip == '0.0.0.0' or '/' in new_ip:  # noqa: S104 - 字符串比较，不是监听地址
         logger.error('异常公网 IP %r，已中止，不触碰安全组。', new_ip)
         return 1
 

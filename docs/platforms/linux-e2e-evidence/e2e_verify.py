@@ -29,7 +29,7 @@ def check(name, ok, detail=''):
 
 def run(cmd):
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=10, check=False)
         text = (proc.stdout or '').strip()
         return text.splitlines()[0] if text else 'unknown'
     except Exception as exc:  # pragma: no cover - 环境异常

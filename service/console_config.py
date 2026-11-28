@@ -56,7 +56,7 @@ CONSOLE_API = 'AegisConsole/2.0'
 #: 文件 schema 版本。
 CONSOLE_SCHEMA = 1
 #: 令牌来源覆盖环境变量（仅供开发/演练；安装后的服务只认文件）。
-CONSOLE_TOKEN_FILE_ENV = 'AEGIS_CONSOLE_TOKEN_FILE'
+CONSOLE_TOKEN_FILE_ENV = 'AEGIS_CONSOLE_TOKEN_FILE'  # noqa: S105 - 环境变量名，非密钥字面量
 #: 数据目录/布局覆盖（与 service.paths 的 AEGIS_HOME 不冲突）。
 CONSOLE_OPS_ROOT_ENV = 'AEGIS_OPS_ROOT'
 #: v1 生产目录：只读参考，**绝不写入**。

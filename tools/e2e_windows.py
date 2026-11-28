@@ -31,7 +31,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 from adapters.windows import WindowsAdapter  # noqa: E402
-from core import (
+from core import (  # noqa: E402 - 必须在 sys.path 注入后导入
     receipts,
     rules,
 )
@@ -83,7 +83,7 @@ def main(argv=None) -> int:
     # ---- 1) 触发一条真实事件（R3 特征：curl + URL）----
     started = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.timedelta(seconds=2)
     trigger_start = dt.datetime.now()
-    proc = subprocess.run(TRIGGER_ARGS, capture_output=True, timeout=10)
+    proc = subprocess.run(TRIGGER_ARGS, capture_output=True, timeout=10, check=False)
     pid = None
     try:
         pid = int(proc.args and 0) or None

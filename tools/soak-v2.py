@@ -462,7 +462,7 @@ def run_ps_replay(script_path: Path, batch_path: Path, out_dir: Path, *,
     if with_immune:
         command.append('-WithImmune')
     started = time.monotonic()
-    completed = subprocess.run(command, capture_output=True, cwd=str(OPS_ROOT), timeout=1800)
+    completed = subprocess.run(command, capture_output=True, cwd=str(OPS_ROOT), timeout=1800, check=False)
     elapsed_ms = int((time.monotonic() - started) * 1000)
     stdout = completed.stdout.decode('utf-8', 'replace')
     stderr = completed.stderr.decode('utf-8', 'replace')
@@ -482,8 +482,8 @@ def run_ps_replay(script_path: Path, batch_path: Path, out_dir: Path, *,
     immune_hits, _ = read_jsonl(immune_out)
     suppressed_ids = set()
     if suppressed_out.is_file():
-        for line in suppressed_out.read_text(encoding='utf-8-sig', errors='replace').splitlines():
-            line = line.strip()
+        for raw_line in suppressed_out.read_text(encoding='utf-8-sig', errors='replace').splitlines():
+            line = raw_line.strip()
             if line:
                 suppressed_ids.add(int(line))
     return {
@@ -1419,7 +1419,7 @@ def _ps_version() -> str:
         completed = subprocess.run(
             [POWERSHELL, '-NoProfile', '-NonInteractive', '-Command',
              '$PSVersionTable.PSVersion.ToString()'],
-            capture_output=True, timeout=60,
+            capture_output=True, timeout=60, check=False,
         )
         return completed.stdout.decode('utf-8', 'replace').strip()
     except (OSError, subprocess.SubprocessError):

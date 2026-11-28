@@ -243,7 +243,7 @@ print(json.dumps({'timings_ms': timings, 'engine_ms': engine_ms}))
 def _redos_probe() -> dict:
     completed = subprocess.run(
         [sys.executable, '-c', _REDOS_CHILD], cwd=str(ROOT),
-        capture_output=True, text=True, timeout=180)
+        capture_output=True, text=True, timeout=180, check=False)
     assert completed.returncode == 0, 'ReDoS 子进程失败:\n%s\n%s' % (
         completed.stdout, completed.stderr)
     return json.loads(completed.stdout.strip().splitlines()[-1])

@@ -338,18 +338,18 @@ def load_config_file(path: str) -> Dict[str, Any]:
         with open(path, encoding='utf-8-sig') as handle:
             text = handle.read()
     except OSError as exc:
-        raise ConfigError('配置文件读取失败：%s（%s）' % (path, exc))
+        raise ConfigError('配置文件读取失败：%s（%s）' % (path, exc)) from exc
     if path.lower().endswith('.json') or text.lstrip().startswith('{'):
         try:
             data = json.loads(text)
         except ValueError as exc:
-            raise ConfigError('配置文件 JSON 解析失败：%s（%s）' % (path, exc))
+            raise ConfigError('配置文件 JSON 解析失败：%s（%s）' % (path, exc)) from exc
         if not isinstance(data, dict):
             raise ConfigError('配置文件 JSON 顶层不是对象：%s' % path)
         return dict(data)
     values: Dict[str, Any] = {}
-    for line in text.splitlines():
-        line = line.strip()
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
         if not line or line.startswith('#') or '=' not in line:
             continue
         key, _, value = line.partition('=')

@@ -121,7 +121,7 @@ class FakeSchtasksRunner:
         if args[0] == 'schtasks.exe':
             verb = args[1]
             if verb == '/create':
-                return _completed(args, self.create_rc, '' if not self.create_rc else '')
+                return _completed(args, self.create_rc, '')
             if verb == '/run':
                 if self.on_run is not None and self.run_rc == 0:
                     self.on_run()

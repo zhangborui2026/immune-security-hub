@@ -117,8 +117,8 @@ def read_alerts(path: Path) -> List[Dict[str, Any]]:
     bad = 0
     if not path.is_file():
         return records
-    for line in path.read_text(encoding='utf-8').splitlines():
-        line = line.strip()
+    for raw_line in path.read_text(encoding='utf-8').splitlines():
+        line = raw_line.strip()
         if not line:
             continue
         try:

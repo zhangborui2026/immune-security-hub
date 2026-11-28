@@ -535,7 +535,7 @@ def _run_sysmon_cmdscan_boundaries(tmp_path) -> Dict[int, Dict[str, Any]]:
     proc = subprocess.run(
         [powershell, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
          '-Command', script],
-        capture_output=True, text=True, timeout=180)
+        capture_output=True, text=True, timeout=180, check=False)
     assert proc.returncode == 0, 'PowerShell 失败:\n%s\n%s' % (proc.stdout, proc.stderr)
     with open(out_file, encoding='utf-8-sig') as f:
         data = json.load(f)

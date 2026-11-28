@@ -79,8 +79,8 @@ def iter_chain(chain_path: str):
     if not os.path.exists(chain_path):
         return
     with open(chain_path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -337,8 +337,8 @@ def push_feishu(text: str) -> bool:
     """复用 weekly_audit 的 webhook 通知；先注入 .env 环境变量再导入。"""
     env_path = "/opt/opencanary/.env"
     with open(env_path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
             key, _, value = line.partition("=")

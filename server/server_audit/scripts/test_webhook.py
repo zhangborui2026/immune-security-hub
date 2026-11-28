@@ -12,8 +12,8 @@ sys.path.insert(0, "/opt/opencanary/scripts")
 
 ENV_PATH = "/opt/opencanary/.env"
 with open(ENV_PATH, encoding="utf-8") as fh:
-    for line in fh:
-        line = line.strip()
+    for raw_line in fh:
+        line = raw_line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")

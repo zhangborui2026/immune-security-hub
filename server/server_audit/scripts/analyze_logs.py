@@ -67,8 +67,8 @@ def read_new_chain_events():
     events = []
     with open(CHAIN_FILE, encoding="utf-8") as fh:
         fh.seek(pos)
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:

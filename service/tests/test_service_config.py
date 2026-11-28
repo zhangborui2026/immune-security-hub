@@ -7,6 +7,7 @@ import logging
 import sys
 import tempfile
 import unittest
+from dataclasses import FrozenInstanceError
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -186,7 +187,7 @@ class TestRollback(unittest.TestCase):
 
     def test_engine_config_is_immutable(self):
         config = EngineConfig()
-        with self.assertRaises(Exception):
+        with self.assertRaises(FrozenInstanceError):
             config.poll_seconds = 1.0  # type: ignore[misc]
 
 

@@ -69,8 +69,8 @@ def daily_events():
 def r360_by_day():
     counts = Counter()
     with open(r"C:\Logs\Sysmon-Alerts.jsonl", encoding="utf-8-sig", errors="replace") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -87,8 +87,8 @@ def auto_records():
     path = r"C:\Logs\AutoRespond.jsonl"
     if os.path.exists(path):
         with open(path, encoding="utf-8-sig", errors="replace") as fh:
-            for line in fh:
-                line = line.strip()
+            for raw_line in fh:
+                line = raw_line.strip()
                 if not line:
                     continue
                 try:
@@ -216,7 +216,10 @@ def hbar_chart(slide, left, top, width, height, categories, values, color=ORANGE
     return chart
 
 
-def note(slide, txt, top=Inches(6.35)):
+NOTE_TOP = Inches(6.35)
+
+
+def note(slide, txt, top=NOTE_TOP):
     bar(slide, Inches(0.7), top, Inches(0.06), Inches(0.55), RED)
     text(slide, Inches(0.9), top, Inches(11.6), Inches(0.6), txt, 9, False, GRAY)
 

@@ -109,7 +109,10 @@ def notes(slide, txt):
 s = prs.slides.add_slide(BLANK)
 bg(s, INK)
 band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(4.62), SW, Inches(0.05))
-band.fill.solid(); band.fill.fore_color.rgb = COPPER; band.line.fill.background(); band.shadow.inherit = False
+band.fill.solid()
+band.fill.fore_color.rgb = COPPER
+band.line.fill.background()
+band.shadow.inherit = False
 pic(s, 'logo-white.png', Inches(0.9), Inches(0.55), h=Inches(0.52))
 text(s, Inches(0.92), Inches(1.28), Inches(8), Inches(0.35),
      '第四届开放原子大赛 · 2026 开源行业解决方案创新赛', 13, color=RGBColor(0xC9, 0xB9, 0xA6))
@@ -123,7 +126,8 @@ text(s, Inches(0.92), Inches(5.05), Inches(11.4), Inches(0.9),
 notes(s, '开场：各位评委好，我是张博睿。今天我汇报的是一套个人与小团队真正用得起的免疫型安全中台——Aegis-Immune。')
 
 # ---------------- S2 一句话 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '一句话讲清它是什么', '零授权费 · 可审计 · 可回滚的个人级安全中枢')
 text(s, Inches(0.84), Inches(1.72), Inches(11.6), Inches(1.8),
      ['让一台普通电脑与一台普通云主机，具备「分层防御、特异识别、自愈与记忆」的免疫能力。',
@@ -140,7 +144,8 @@ text(s, Inches(0.84), Inches(6.25), Inches(11.6), Inches(0.5),
 notes(s, '重点是：这不是一个概念，是我自己每天在用的系统。数字都能现场打开控制台核对。')
 
 # ---------------- S3 痛点 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '为什么现有安全产品覆盖不到这类用户', '产业空白：个人开发者与小团队，长期处在"裸奔"和"装个免费杀软"之间')
 pains = [
     ('功能过重', '完整 EDR 动辄数百 MB，常驻多个驱动与服务，个人电脑难以承受'),
@@ -162,7 +167,8 @@ text(s, Inches(1.12), Inches(4.62), Inches(11.0), Inches(1.0),
 notes(s, '产业价值就在这个空白里：不是和巨头抢企业市场，而是服务被忽略的长尾用户。')
 
 # ---------------- S4 方案 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '方案：双沙箱免疫安全中枢', '物理隔离、各司其职、单点失败不扩散')
 card(s, Inches(0.84), Inches(1.95), Inches(5.3), Inches(3.1), fill=RGBColor(0xF8, 0xF2, 0xEA), border=COPPER)
 text(s, Inches(1.1), Inches(2.18), Inches(4.8), Inches(0.45), 'computer 沙箱（本地 PC）', 19, bold=True, color=RGBColor(0x8A, 0x4B, 0x22))
@@ -175,7 +181,10 @@ text(s, Inches(7.46), Inches(2.72), Inches(4.8), Inches(2.2),
      'OpenCanary 蜜罐诱捕\n攻击日报与溯源\n服务器脚本审计\n威胁情报沉淀',
      14, color=RGBColor(0x3A, 0x46, 0x52), line_spacing=1.65)
 arrow = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(6.34), Inches(3.35), Inches(0.72), Inches(0.34))
-arrow.fill.solid(); arrow.fill.fore_color.rgb = COPPER; arrow.line.fill.background(); arrow.shadow.inherit = False
+arrow.fill.solid()
+arrow.fill.fore_color.rgb = COPPER
+arrow.line.fill.background()
+arrow.shadow.inherit = False
 text(s, Inches(6.05), Inches(3.75), Inches(1.3), Inches(0.4), 'WireGuard\n单向日志', 10, color=MUTED, align=PP_ALIGN.CENTER, line_spacing=1.2)
 text(s, Inches(0.84), Inches(5.35), Inches(11.6), Inches(1.2),
      [('设计取舍：', {'bold': True, 'size': 15, 'color': COPPER}),
@@ -184,7 +193,8 @@ text(s, Inches(0.84), Inches(5.35), Inches(11.6), Inches(1.2),
 notes(s, '这里不要讲代码，讲结构：两边互不依赖。评委记住"物理隔离"四个字就够了。')
 
 # ---------------- S5 创新性 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '创新性：五处别人没这么做的设计', '每一条都对应一个真实痛点，而不是功能堆砌')
 rows = [
     ('① 免疫耐受作为一等公民', '白名单收敛为唯一 JSON 清单 + 生命周期工具，加白一条命令、可预览、可回滚', '解决误杀'),
@@ -194,7 +204,7 @@ rows = [
     ('⑤ 双沙箱物理隔离', '本地与云端互不依赖，仅单向回传日志，单点失败不扩散', '降低系统性风险'),
 ]
 y = Inches(1.9)
-for i, (t, d, v) in enumerate(rows):
+for _i, (t, d, v) in enumerate(rows):
     card(s, Inches(0.84), y, Inches(11.6), Inches(0.88))
     text(s, Inches(1.08), y + Inches(0.16), Inches(3.5), Inches(0.4), t, 16, bold=True, color=COPPER)
     text(s, Inches(4.55), y + Inches(0.16), Inches(6.2), Inches(0.6), d, 12.5, color=RGBColor(0x3A, 0x46, 0x52), line_spacing=1.3)
@@ -203,7 +213,8 @@ for i, (t, d, v) in enumerate(rows):
 notes(s, '这一页是决赛重点：五条创新，每条后面都跟一个"解决了什么"。评委问创新点就背这五句。')
 
 # ---------------- S6 免疫网络图 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '架构灵感：照抄生物免疫的三层调节', '不是比喻修辞，而是真实的结构同构')
 pic(s, 'immune-network.png', Inches(2.17), Inches(1.40), w=Inches(9.0))
 text(s, Inches(0.84), Inches(6.58), Inches(11.6), Inches(0.45),
@@ -212,7 +223,8 @@ text(s, Inches(0.84), Inches(6.58), Inches(11.6), Inches(0.45),
 notes(s, '这一页是视觉锤。可以引用："我退回了高中生物课本——生物系统经过亿万年选择，是最高效、最稳定的防御机制。"')
 
 # ---------------- S7 落地验证 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '落地验证：已经在真实环境跑了', 'Windows 11 本机 + 阿里云 ECS，均为真实部署而非演示环境')
 card(s, Inches(0.84), Inches(1.9), Inches(5.0), Inches(4.45), fill=WHITE)
 pic(s, 'console-crop.png', Inches(1.02), Inches(2.10), w=Inches(4.64))
@@ -232,7 +244,8 @@ for t, d in facts:
 notes(s, '决赛最看重"产业价值落地"。这一页就是证据链：真任务、真服务、真事件、真提交。')
 
 # ---------------- S8 生产就绪度自评 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '生产就绪度自评：TRL 4–5（技术验证阶段）', '不是产品，是一个边界清晰、路径可验收的原型')
 card(s, Inches(0.84), Inches(1.72), Inches(5.75), Inches(3.55), fill=RGBColor(0xFB, 0xEF, 0xE6), border=RGBColor(0xEB, 0xCB, 0xAE))
 text(s, Inches(1.08), Inches(1.92), Inches(5.3), Inches(0.4), '三条结构性上限（不可通过优化消除）', 14, bold=True, color=COPPER)
@@ -244,7 +257,10 @@ limits = [
 y = Inches(2.42)
 for t, d in limits:
     shp = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1.08), y + Inches(0.08), Inches(0.05), Inches(0.55))
-    shp.fill.solid(); shp.fill.fore_color.rgb = COPPER; shp.line.fill.background(); shp.shadow.inherit = False
+    shp.fill.solid()
+    shp.fill.fore_color.rgb = COPPER
+    shp.line.fill.background()
+    shp.shadow.inherit = False
     text(s, Inches(1.26), y, Inches(5.1), Inches(0.3), t, 13, bold=True, color=RGBColor(0x8A, 0x4B, 0x22))
     text(s, Inches(1.26), y + Inches(0.3), Inches(5.1), Inches(0.5), d, 11, color=RGBColor(0x3A, 0x46, 0x52))
     y += Inches(0.92)
@@ -273,13 +289,15 @@ text(s, Inches(1.1), Inches(5.68), Inches(11.1), Inches(1.05),
 notes(s, '这一页是防守页：评委还没来得及质疑，我先量化承认边界。重点讲"我知道差什么、差多少、怎么补"，而不是解释为什么现在不完整。TRL 4–5 是诚实的自我评级。')
 
 # ---------------- S9 红队推演 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '红队推演：我可以被打穿的地方', '以定向 APT 视角攻击自己——知道自己会在哪里漏，才是安全能力')
 pic(s, 'redteam-paths.png', Inches(1.97), Inches(1.40), w=Inches(9.4))
 notes(s, '这一页是"杀手页"：评委问"你的系统有什么漏洞"时直接翻到这里。要点：脚本小子会绕道，定向 APT 会攻击检测链的上游；我推演了 5 条路径，4 条已加固，4 项没做的我明确写进路线图，不假装不存在。')
 
 # ---------------- S10 工程化：测试抓 Bug ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '工程化：测试抓出一个「永远匹配不上」的规则', '有人问“单元测试呢” —— 补 33 个用例，红了 1 条，牵出 1 个真实盲区')
 
 card(s, Inches(0.9), Inches(1.78), Inches(6.0), Inches(1.72), fill=CARD, border=COPPER)
@@ -305,10 +323,10 @@ text(s, Inches(7.36), Inches(2.3), Inches(4.9), Inches(1.1),
      '→ 不做，写进「诚实清单」', 12, color=INK, line_spacing=1.4)
 
 x = 7.12
-for n, l in [('143', '测试全绿\n53 → 143'), ('3', '生产代码\n改动行数'), ('1', '真实规则 Bug\n被抓出'), ('2%', '主动放弃的\n覆盖率')]:
+for n, lbl in [('143', '测试全绿\n53 → 143'), ('3', '生产代码\n改动行数'), ('1', '真实规则 Bug\n被抓出'), ('2%', '主动放弃的\n覆盖率')]:
     card(s, Inches(x), Inches(3.62), Inches(1.22), Inches(1.62), fill=INK, border=INK)
     text(s, Inches(x), Inches(3.8), Inches(1.22), Inches(0.5), n, 28, bold=True, color=COPPER, align=PP_ALIGN.CENTER)
-    text(s, Inches(x + 0.04), Inches(4.38), Inches(1.14), Inches(0.8), l, 10, color=BONE, align=PP_ALIGN.CENTER, line_spacing=1.15)
+    text(s, Inches(x + 0.04), Inches(4.38), Inches(1.14), Inches(0.8), lbl, 10, color=BONE, align=PP_ALIGN.CENTER, line_spacing=1.15)
     x += 1.37
 
 text(s, Inches(0.9), Inches(5.5), Inches(11.6), Inches(0.5),
@@ -317,7 +335,8 @@ text(s, Inches(0.9), Inches(5.95), Inches(11.6), Inches(0.4), '同一个同学�
 notes(s, '这一页讲“翻车现场”。评委最愿意听的不是“我的系统多完美”，而是“我踩了什么坑、怎么用工程手段填上”。① 单测抓出 R16 IFEO 正则永不匹配（真实检测盲区，覆盖 T1547.001 的 IFEO 劫持）；② 补测用“源码提取法”：从源码文本截取函数定义、在测试作用域跑，生产代码零改动，因此行为等价是构造性保证；③ 主动放弃 Wallpaper-Guard 的覆盖率——它每 2 分钟运行、依赖系统状态，为 +2% 去动已交卷的常驻脚本不值得。')
 
 # ---------------- S11 实测：我自己打了自己一拳 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '实测：我自己执行了一次 IFEO 劫持', '时间是 2026-11-01 12:06——不是演示数据，是日志原文')
 
 pic(s, 'console-r16-alert.png', Inches(0.95), Inches(1.62), w=Inches(7.55))
@@ -342,7 +361,8 @@ text(s, Inches(0.95), Inches(6.28), Inches(11.5), Inches(0.7),
 notes(s, '这一页是“自己打自己”的实测证据：评审最认这种东西——不是 PPT 画的架构图，而是“我真的执行了一次 IFEO 劫持，我的系统把它记下来了”。注意三点：① Defender 先报（说明是真实攻击手法）；② Aegis 独立捕获（不依赖 Defender）；③ 顺手发现 Sysmon 漏采 IFEO，补上后才真正生效——这就是“检测链要闭环”的意义。左侧上四条 R2 是修复白名单加载前的自我噪声，正好说明降噪的价值。')
 
 # ---------------- S10 产业价值 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '产业价值：谁会用、为什么用', '零授权费 + 复用现有硬件 + 一条命令部署')
 users = [
     ('个人开发者 / 独立创客', '代码、密钥、财务资料都在一台机器上，买不起也不敢装重型 EDR'),
@@ -364,7 +384,8 @@ text(s, Inches(1.12), Inches(4.65), Inches(11.0), Inches(1.5),
 notes(s, '决赛评委看产业价值：讲清楚"买不起"和"装不上"这两个门槛怎么被拆掉。')
 
 # ---------------- S9 开源治理 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '开源治理：可持续，而不是一次性作品', 'Apache-2.0 · 语义化版本 · 完整治理文件 · 文档齐全')
 items = [
     ('许可证', 'Apache-2.0，含 LICENSE / NOTICE，商业使用与二次开发均无障碍'),
@@ -383,7 +404,8 @@ notes(s, '开源治理是评分项：主动讲清楚许可、治理结构、版�
 text(s, Inches(0.95), Inches(6.75), Inches(11.4), Inches(0.35), '源与成品分离：视频场景 HTML / 旁白稿 / 构建手册与作品介绍源全部入库，成品不入库——判断标准「删了能不能再生」', 10, color=MUTED)
 
 # ---------------- S10 演进 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '演进路线：从"我自己用"到"大家一起用"', '三步走，每步都可验证')
 stages = [
     ('已发布 v1.4.3', ['19 条规则 / 23 项 ATT&CK 技术', 'Web 控制台与事件驱动检测', '红队推演 + 23 项 Pester 测试']),
@@ -402,7 +424,8 @@ text(s, Inches(0.84), Inches(5.85), Inches(11.6), Inches(0.6),
 notes(s, '长期发展也是评分项：给可验证的路线，不要画大饼。')
 
 # ---------------- S11 演示 ----------------
-s = prs.slides.add_slide(BLANK); bg(s, INK)
+s = prs.slides.add_slide(BLANK)
+bg(s, INK)
 text(s, Inches(0.92), Inches(1.15), Inches(11.4), Inches(0.7), '现场演示与材料', 34, bold=True, color=BONE)
 demo = [
     ('代码仓库', 'gitee.com/zhangborui_2026/immune-security-hub'),
@@ -420,7 +443,8 @@ text(s, Inches(0.95), Inches(6.45), Inches(11.4), Inches(0.5),
 notes(s, '这一页留一句关键：可离线演示。现场断网也不影响。')
 
 # ---------------- S12 自我校准：领先在哪 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 title(s, '自我校准：我领先在哪，不领先在哪', '有朋友说"你做的的是领先的"——拆开看，只在交叉点上成立')
 
 card(s, Inches(0.9), Inches(1.72), Inches(3.85), Inches(3.05), fill=RGBColor(0xE9, 0xF3, 0xF0), border=TEAL)
@@ -443,14 +467,18 @@ text(s, Inches(0.9), Inches(5.0), Inches(11.5), Inches(0.5),
 notes(s, '这一页回答"你凭什么说领先"。策略是主动拆解：先讲真领先的四条（都在"个人可部署 + 可核验"这个交叉点），再讲四类不领先（内核/学术/生产/生态），最后给"意识证据"。评委听完会觉得这个人没有自我膨胀——而"知道自己弱在哪"本身就是稀缺能力。')
 
 # ---------------- S12 结语 ----------------
-s = prs.slides.add_slide(BLANK); bg(s)
+s = prs.slides.add_slide(BLANK)
+bg(s)
 text(s, Inches(0.92), Inches(1.5), Inches(11.4), Inches(2.4),
      [('"生物系统经过亿万年的自然选择，', {'size': 30, 'color': INK}),
       ('是最高效、最稳定的防御机制。"', {'size': 30, 'color': INK}),
       ('Aegis-Immune 把这套机制，做成了可审计、可回滚的工程。', {'size': 22, 'color': COPPER})],
      bold=False, line_spacing=1.6)
 line = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.95), Inches(4.75), Inches(2.4), Inches(0.06))
-line.fill.solid(); line.fill.fore_color.rgb = COPPER; line.line.fill.background(); line.shadow.inherit = False
+line.fill.solid()
+line.fill.fore_color.rgb = COPPER
+line.line.fill.background()
+line.shadow.inherit = False
 text(s, Inches(0.95), Inches(5.05), Inches(11.4), Inches(1.4),
      ['分层 · 特异 · 自愈 · 有记忆', '感谢各位评委，欢迎提问。'], 18, color=MUTED, line_spacing=1.7)
 text(s, Inches(1.6), Inches(6.55), Inches(10.2), Inches(0.4), '致谢「雪豹（陈卓）」三件事：一句「单元测试呢」（当时 62 项、现 143 项测试，并抓出 IFEO 盲区）· 两次追问「设计蓝图」（命名越界 + "最多算愿景"→ 已正名设计蓝图）· 点 Star。亦感谢「蒋平」（1993·吉大机械）——TrueFellow/IAAP 作者：他管方向，本项目管动作。', 9, color=COPPER)

@@ -13,8 +13,8 @@ def read_events(path: str) -> Iterator[Event]:
     if not os.path.isfile(path):
         return
     with open(path, encoding='utf-8-sig', errors='replace') as f:
-        for line in f:
-            line = line.strip()
+        for raw_line in f:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -41,8 +41,8 @@ def read_alerts(path: str, limit: int = 50) -> List[Alert]:
     with open(path, encoding='utf-8-sig', errors='replace') as f:
         lines = f.readlines()[-limit * 2:]
     out: List[Alert] = []
-    for line in lines:
-        line = line.strip()
+    for raw_line in lines:
+        line = raw_line.strip()
         if not line:
             continue
         try:

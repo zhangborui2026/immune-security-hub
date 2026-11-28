@@ -82,8 +82,8 @@ def read_new_events(
         pos = 0  # 日志被截断或轮转
     with open(raw_path, encoding="utf-8", errors="replace") as fh:
         fh.seek(pos)
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -118,8 +118,8 @@ def read_head(chain_path: str) -> Tuple[int, str]:
         return -1, ""
     last: Optional[Dict[str, Any]] = None
     with open(chain_path, encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if line:
                 last = json.loads(line)
     if last is None:
@@ -160,8 +160,8 @@ def verify_chain_file(
     expected_seq = GENESIS_SEQ
     count = 0
     with open(chain_path, encoding="utf-8") as fh:
-        for lineno, line in enumerate(fh, start=1):
-            line = line.strip()
+        for lineno, raw_line in enumerate(fh, start=1):
+            line = raw_line.strip()
             if not line:
                 continue
             try:
