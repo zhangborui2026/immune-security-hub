@@ -128,3 +128,6 @@ tests/civ-retro/artifacts/
 desktop/node_modules/
 desktop/test/artifacts/
 desktop/dist/
+
+# S6 打包中间产物（PyInstaller work/dist、stage、selftest 目录）
+.s6-build/
