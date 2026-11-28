@@ -265,7 +265,8 @@ def posture_from_dict(data: Dict[str, Any]) -> List[Asset]:
     """
     if not isinstance(data, dict):
         return [a.with_state(None) for a in IMMUNE_ASSETS]
-    raw = data.get('assets') if isinstance(data.get('assets'), dict) else data
+    assets = data.get('assets')
+    raw: Dict[str, Any] = assets if isinstance(assets, dict) else data
     out: List[Asset] = []
     for spec in IMMUNE_ASSETS:
         item = raw.get(spec.id)

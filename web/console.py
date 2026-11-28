@@ -62,7 +62,7 @@ def log(msg):
 
 
 def init_paths(ops_root, data_dir=None):
-    global OPS, DATA_DIR
+    global OPS, DATA_DIR  # noqa: PLW0603 - 模块级单例，由 init_paths 在启动时注入
     OPS = ops_root or DEFAULT_OPS
     DATA_DIR = data_dir or (os.path.join(OPS, 'web', 'data') if os.path.isdir(OPS) else os.path.join(HERE, 'data'))
     try:
@@ -93,7 +93,7 @@ def run_ps(args, timeout=240):
     prefer = 'gbk' if (args and args[0] == '-File') else 'utf-8'
     cmd = [PS, '-NoProfile', '-ExecutionPolicy', 'Bypass', *args]
     try:
-        p = subprocess.run(cmd, capture_output=True, timeout=timeout,
+        p = subprocess.run(cmd, capture_output=True, timeout=timeout, check=False,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         return p.returncode, _decode((p.stdout or b'') + (p.stderr or b''), prefer).strip()
     except subprocess.TimeoutExpired:
@@ -105,7 +105,7 @@ def run_ps(args, timeout=240):
 # ---------------- data ----------------
 #: /api/status 的短 TTL 缓存：Get-Status.ps1 单次约 4 秒（已从 26 秒优化），
 #: 前端轮询/多标签页不应每次都重启 PowerShell（2026-11-07 性能优化）。
-STATUS_CACHE = {'ts': 0.0, 'data': None}
+STATUS_CACHE: Dict[str, Any] = {'ts': 0.0, 'data': None}
 STATUS_TTL = 8.0
 
 
@@ -175,8 +175,8 @@ def read_alerts(limit=50):
     try:
         with open(ALERT_LOG, encoding='utf-8', errors='replace') as f:
             lines = f.readlines()[-limit * 2:]
-        for ln in lines:
-            ln = ln.strip()
+        for raw_ln in lines:
+            ln = raw_ln.strip()
             if not ln:
                 continue
             try:
@@ -465,8 +465,8 @@ def pacify_civ(client_ip, payload, runner=None):
             failed.append({'key': action.key, 'command': '',
                            'error': '命令翻译失败：%s' % e})
             continue
-        for cmd in commands:
-            cmd = str(cmd or '')
+        for raw_cmd in commands:
+            cmd = str(raw_cmd or '')
             if not cmd.strip() or cmd.lstrip().startswith('#'):
                 continue
             if _civ_command_forbidden(cmd):
@@ -634,7 +634,7 @@ _PROC_NAME_MAX = 64
 
 def _taskkill(args: List[str]) -> Tuple[int, str]:
     """直接调用 taskkill（参数数组，shell=False），不经过任何 shell 拼接。"""
-    p = subprocess.run(['taskkill.exe', *args], capture_output=True, timeout=60,
+    p = subprocess.run(['taskkill.exe', *args], capture_output=True, timeout=60, check=False,  # noqa: S607 - 系统自带工具，按 PATH 短名调用
                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     raw = (p.stdout or b'') + (p.stderr or b'')
     return p.returncode, _decode(raw, 'gbk')
@@ -656,14 +656,14 @@ def _proc_image_name(pid: int) -> str:
     """
     try:
         p = subprocess.run(
-            ['tasklist.exe', '/FI', 'PID eq %d' % int(pid), '/FO', 'CSV', '/NH'],
-            capture_output=True, timeout=20,
+            ['tasklist.exe', '/FI', 'PID eq %d' % int(pid), '/FO', 'CSV', '/NH'],  # noqa: S607 - 系统自带工具，按 PATH 短名调用
+            capture_output=True, timeout=20, check=False,
             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     except Exception:
         return ''
     raw = _decode((p.stdout or b'') + (p.stderr or b''), 'gbk')
-    for line in raw.splitlines():
-        line = line.strip()
+    for raw_line in raw.splitlines():
+        line = raw_line.strip()
         if not line.startswith('"'):
             continue
         try:
@@ -1403,7 +1403,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global TOKEN
+    global TOKEN  # noqa: PLW0603 - 模块级单例，由 main() 在启动时注入
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', type=int, default=8808)
     ap.add_argument('--host', default='127.0.0.1')

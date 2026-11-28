@@ -111,8 +111,8 @@ def normalize_sysmon_event(data: Optional[Mapping[str, Any]],
     * ``CommandLine``（展示字段）= 超过 600 字符时截断并追加
       ``...[truncated]``（第 551-553 行）。
     """
-    data: Mapping[str, Any] = data or {}
-    cmd = _as_str(data.get('CommandLine'))
+    fields: Mapping[str, Any] = data or {}
+    cmd = _as_str(fields.get('CommandLine'))
     if len(cmd) > COMMAND_LINE_STORE_LIMIT:
         cmd_store = cmd[:COMMAND_LINE_STORE_LIMIT] + _STORE_TRUNCATED_SUFFIX
     else:
@@ -127,7 +127,7 @@ def normalize_sysmon_event(data: Optional[Mapping[str, Any]],
     for ps_name, py_name in _FIELD_MAP.items():
         if py_name in kwargs:
             continue
-        kwargs[py_name] = _as_str(data.get(ps_name))
+        kwargs[py_name] = _as_str(fields.get(ps_name))
     return SysmonEvent(**kwargs)
 
 

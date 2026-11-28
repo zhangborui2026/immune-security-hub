@@ -151,8 +151,8 @@ def _hash_at(lines: List[str], total: int) -> Optional[str]:
 
 
 def _first_hash(lines: Iterable[str]) -> str:
-    for line in lines:
-        line = (line or '').strip()
+    for raw_line in lines:
+        line = (raw_line or '').strip()
         if not line:
             continue
         try:
@@ -165,8 +165,11 @@ def _first_hash(lines: Iterable[str]) -> str:
 
 
 def _anchor_matches(record: Dict[str, Any], lines: List[str]) -> bool:
+    raw_total = record.get('total')
+    if raw_total is None:
+        return False
     try:
-        total = int(record.get('total'))
+        total = int(raw_total)
     except (TypeError, ValueError):
         return False
     head = str(record.get('head_hash') or '')
