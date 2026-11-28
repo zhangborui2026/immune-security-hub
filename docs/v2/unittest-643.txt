@@ -1,0 +1,31 @@
+﻿python.exe : ..........................................................................................................
+.......................................................................................................................
+.......................................................................................................................
+..............................................usage: aegis heal [-h] --unit UNIT [--attempts ATTEMPTS] [--execute]
+所在位置 行:1 字符: 412
++ ... ttest ---'; & C:\Tools\Miniconda3\python.exe -m unittest discover -s  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..................TS] [--execute]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                  [--confirm CONFIRM] [--json]
+aegis heal: error: the following arguments are required: --unit
+.usage: aegis detect [-h] --events EVENTS [--json] [--allow-empty]
+aegis detect: error: the following arguments are required: --events
+.usage: aegis [-h] [--version] {detect,verify-receipts,heal} ...
+aegis: error: the following arguments are required: command
+............................................C:\Ops-wt\S8\tests\test_console.py:257: ResourceWarning: unclosed file <_io
+.TextIOWrapper name='C:\\Ops-wt\\S8\\web\\console.py' mode='r' encoding='utf-8'>
+  src = io.open(CONSOLE, encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......................................................................................................................
+........................................................................................
+----------------------------------------------------------------------
+Ran 643 tests in 10.667s
+
+OK
+aegis core 0.1.0
+[ERROR] �������۹����ݽ���ʧ�ܣ��ļ�=D:\Temp\tmpib771s6d\2026-11-11\2026-11-11.json��ԭ��=JSON ����ʧ��: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[ERROR] �������۹����ݽ���ʧ�ܣ��ļ�=D:\Temp\tmp1hilgrlw\2026-11-12\2026-11-12.json��ȱʧ�ֶ�: unique_ips, top_ips, by_port
+[ERROR] �������۹����ݽ���ʧ�ܣ��ļ�=D:\Temp\tmpcffvdxl0\2026-11-11\2026-11-11.json��ԭ��=JSON ����ʧ��: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[ERROR] �������۹����ݽ���ʧ�ܣ��ļ�=D:\Temp\tmpea7eiexm\2026-11-12\2026-11-12.json��ȱʧ�ֶ�: unique_ips, top_ips, by_port
