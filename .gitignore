@@ -1,4 +1,4 @@
-﻿# ===== 运行日志 =====
+# ===== 运行日志 =====
 *.log
 *.log.old
 **/logs/
@@ -123,3 +123,8 @@ tests/civ-retro/artifacts/
 # 服务器日报/月报归档：允许月报 PDF 入库（其余 PDF 仍按默认忽略）
 !server/攻击日报/月报/
 !server/攻击日报/月报/*.pdf
+
+# Electron 桌面壳（S5）
+desktop/node_modules/
+desktop/test/artifacts/
+desktop/dist/

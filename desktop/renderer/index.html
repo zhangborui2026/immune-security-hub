@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Aegis-Immune · 控制与调度中心</title>
+<link rel="icon" href="/assets/favicon.ico">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="/assets/aegis-icon.svg" alt="logo">
+  <div>
+    <h1>Aegis-Immune · 控制与调度中心</h1>
+    <div class="sub">IMMUNE SECURITY HUB · DESKTOP CONSOLE v2</div>
+  </div>
+  <div class="right">
+    <div>主机 <b id="h-host">-</b></div>
+    <div>时间 <b id="h-time">-</b></div>
+    <div class="header-actions">
+      <span id="svc-indicator" class="pill warn">服务检测中…</span>
+      <button id="btn-refresh" type="button">刷新</button>
+    </div>
+  </div>
+</header>
+<div class="banner" id="banner"></div>
+
+<div class="grid">
+  <div class="card"><div class="k">CPU</div><div class="v"><span id="m-cpu">-</span><small>%</small></div><div class="bar"><i id="m-cpu-bar"></i></div></div>
+  <div class="card"><div class="k">内存</div><div class="v"><span id="m-mem">-</span><small>%</small></div><div class="bar"><i id="m-mem-bar"></i></div><div class="note" id="m-mem-note">-</div></div>
+  <div class="card"><div class="k">C 盘</div><div class="v"><span id="m-disk">-</span><small>%</small></div><div class="bar"><i id="m-disk-bar"></i></div><div class="note" id="m-disk-note">-</div></div>
+  <div class="card"><div class="k">进程数</div><div class="v" id="m-procs">-</div></div>
+  <div class="card"><div class="k">守护进程</div><div class="v" id="m-daemon">-</div><div class="note" id="m-daemon-note">-</div></div>
+  <div class="card"><div class="k">计划任务</div><div class="v" id="m-task">-</div><div class="note">8 项核心任务</div></div>
+  <div class="card"><div class="k">WatchdogSvc</div><div class="v" id="m-svc">-</div><div class="note">服务级自愈</div></div>
+  <div class="card"><div class="k">免疫耐受</div><div class="v" id="m-immune">-</div><div class="note" id="m-immune-note">-</div></div>
+</div>
+
+<div class="two">
+  <div>
+    <h2>趋势（近 40 次采样）</h2>
+    <div class="card"><canvas id="spark" width="600" height="60"></canvas><div class="note">铜色 = CPU，墨色 = 内存</div></div>
+  </div>
+  <div>
+    <h2>最近事件</h2>
+    <table><tbody id="t-events"></tbody></table>
+  </div>
+</div>
+
+<h2>进程（按内存排序，可搜索）</h2>
+<div class="row mb">
+  <input id="pq" class="w240" placeholder="搜索进程名或路径">
+  <button id="btn-proc-search" type="button">搜索</button>
+  <button id="btn-proc-clear" type="button">清空</button>
+  <span class="note">查杀受保护进程会被拒绝</span>
+</div>
+<div class="scroll-y"><table><thead><tr><th>进程</th><th>PID</th><th>内存 MB</th><th>路径</th><th>操作</th></tr></thead><tbody id="t-procs"></tbody></table></div>
+
+<h2>守护进程与服务</h2>
+<table><thead><tr><th>名称</th><th>状态</th><th>PID</th><th>操作</th></tr></thead><tbody id="t-daemon"></tbody></table>
+
+<h2>计划任务</h2>
+<table><thead><tr><th>任务</th><th>状态</th><th>上次</th><th>下次</th><th>结果</th><th>操作</th></tr></thead><tbody id="t-task"></tbody></table>
+
+<div class="two">
+  <div>
+    <h2>免疫耐受（白名单）</h2>
+    <table><tbody id="t-immune"></tbody></table>
+    <div class="row mt10">
+      <input id="im-name" class="w180" placeholder="进程名（不带 .exe）">
+      <select id="im-cat">
+        <option>systemBaseline</option><option>edrSelf</option><option>dshHost</option>
+        <option>networkComponents</option><option>devTools</option><option>inputMethodBrowser</option>
+      </select>
+      <button id="btn-immune-add" class="primary" type="button">加白</button>
+      <button id="btn-immune-preview" type="button">预览</button>
+      <button id="btn-immune-undo" class="danger" type="button">回滚</button>
+    </div>
+    <div class="note">加白 = 写 JSON + git commit + 重启 Guardian/PopupBlocker。</div>
+  </div>
+  <div>
+    <h2>实用动作</h2>
+    <div class="row">
+      <button id="btn-fim" type="button">完整性校验</button>
+      <button id="btn-deepclean" type="button">清理预览</button>
+      <button id="btn-report" type="button">导出状态报告</button>
+    </div>
+    <div class="row mt8">
+      <input id="g-target" class="w150" placeholder="诱饵基名（可空）">
+      <button id="btn-guerrilla-harass" type="button">认知欺骗</button>
+      <button id="btn-guerrilla-retreat" type="button">现场快照</button>
+    </div>
+    <div class="note">报告写入控制台 data\reports\，可作为巡检留痕。</div>
+  </div>
+</div>
+
+<h2>执行输出</h2>
+<pre id="out">（等待操作…）</pre>
+
+<h2>事件驱动告警（Sysmon）</h2>
+<div class="row mb">
+  <button id="btn-sysmon-once" type="button">运行检测（近 30 分钟）</button>
+  <button id="btn-alerts-refresh" type="button">刷新</button>
+  <span class="note" id="alert-note">-</span>
+</div>
+<table><thead><tr><th class="col-time">时间</th><th class="col-level">等级</th><th class="col-rule">规则</th><th class="col-technique">ATT&amp;CK</th><th>详情</th></tr></thead><tbody id="t-alerts"></tbody></table>
+
+<h2>CIV 免疫诊断（只读）</h2>
+<div class="row mb">
+  <button id="btn-civ-refresh" type="button">重新诊断</button>
+  <button id="btn-civ-pacify" class="primary" type="button" disabled>执行抚（无损修复）</button>
+  <span class="note" id="civ-note">只读诊断 · 仅「抚」；「剿」只能人工在 PowerShell 执行</span>
+</div>
+<table><thead><tr><th class="col-rule">分期</th><th class="col-time">免疫指数</th><th class="col-technique">缺口</th><th class="col-technique">活动毒株</th><th>证据数 / 备注</th></tr></thead>
+<tbody id="civ-summary"><tr><td colspan="5" class="note">点击「重新诊断」读取免疫姿态…</td></tr></tbody></table>
+<div class="two mt12">
+  <div>
+    <table><thead><tr><th>免疫资产</th><th>层</th><th>状态</th><th>证据</th></tr></thead><tbody id="civ-assets"></tbody></table>
+  </div>
+  <div>
+    <table><thead><tr><th>计划动作（抚）</th><th>理由</th></tr></thead><tbody id="civ-actions"></tbody></table>
+    <div class="note" id="civ-blocked">-</div>
+  </div>
+</div>
+<pre id="civ-out">（尚未诊断）</pre>
+
+<h2>日志</h2>
+<div class="row mb">
+  <select id="log-name">
+    <option>Guardian.log</option><option>Watchdog.log</option><option>ImmuneToleranceFIM.log</option>
+    <option>Aegis-Guerrilla.log</option><option>DeepCleaner.log</option><option>console.log</option>
+  </select>
+  <input id="log-kw" class="w180" placeholder="关键字过滤（可空）">
+  <button id="btn-log-read" type="button">读取</button>
+</div>
+<pre id="log">（选择日志后读取）</pre>
+
+<footer>Aegis-Immune <span id="foot-version">v2.0.0</span> · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
+</div>
+
+<div class="overlay" id="service-overlay" hidden>
+  <div class="overlay-card" role="alertdialog" aria-labelledby="svc-title">
+    <h3 id="svc-title">控制台服务不可用</h3>
+    <p id="svc-message" class="mono"></p>
+    <dl class="svc-meta">
+      <dt>控制台地址</dt><dd id="svc-url">-</dd>
+      <dt>HTTP 状态</dt><dd id="svc-http">-</dd>
+      <dt>服务版本</dt><dd id="svc-server">-</dd>
+      <dt>期望 API</dt><dd id="svc-expected">-</dd>
+      <dt>检测时间</dt><dd id="svc-checked">-</dd>
+    </dl>
+    <pre id="svc-hint"></pre>
+    <div class="row">
+      <button id="btn-svc-retry" class="primary" type="button">重新检测</button>
+      <button id="btn-svc-reload" type="button">刷新数据</button>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
