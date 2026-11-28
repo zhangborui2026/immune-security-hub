@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from collector import NormalizedEvent, PS_FIELD_ORDER, TIMESTAMP_FORMAT, read_events  # noqa: E402
+from collector import PS_FIELD_ORDER, TIMESTAMP_FORMAT, NormalizedEvent, read_events  # noqa: E402
 from collector.normalize import normalize_event_data, parse_event_xml  # noqa: E402
 
 #: PS 5.1（本机没有 pwsh 7）；找不到时回退到 PATH 上的 powershell.exe。
@@ -189,10 +189,7 @@ def _run_powershell(
     for candidate in ps_collector_candidates():
         resolved = list(arguments)
         resolved[collector_argument_index] = str(candidate)
-        command = [
-            POWERSHELL, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass',
-            '-File', str(script_path),
-        ] + resolved
+        command = [POWERSHELL, '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', str(script_path), *resolved]
         completed = subprocess.run(command, capture_output=True, timeout=300)
         stdout = completed.stdout.decode('utf-8', 'replace')
         stderr = completed.stderr.decode('utf-8', 'replace')

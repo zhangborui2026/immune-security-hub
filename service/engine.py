@@ -24,14 +24,23 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from collector.models import NormalizedEvent
 from core import policy, rules_win
 from core.models import Tolerance
 from core.rules_win import RuleHit, SysmonEvent
-from collector.models import NormalizedEvent
 
 from . import policy_adapter
-from .alerts import (Alert, AlertCounters, AlertSink, AlertSinkError, KIND_DETECTION,
-                     KIND_SELFHEAL, make_selfheal_alert, now_text, process_session_id)
+from .alerts import (
+    KIND_DETECTION,
+    KIND_SELFHEAL,
+    Alert,
+    AlertCounters,
+    AlertSink,
+    AlertSinkError,
+    make_selfheal_alert,
+    now_text,
+    process_session_id,
+)
 from .config import EngineConfig, check_and_rollback
 from .paths import Layout
 from .selfheal import ServiceHealer
@@ -225,7 +234,7 @@ def to_rules_event(event: NormalizedEvent) -> SysmonEvent:
     )
 
 
-def _default_stream_factory(engine: 'Engine') -> Callable[[threading.Event], Any]:
+def _default_stream_factory(engine: Engine) -> Callable[[threading.Event], Any]:
     """默认采集流：实时订阅 Sysmon 通道（延迟导入 pywin32 相关模块）。"""
     def factory(stop_event: threading.Event) -> Any:
         """返回 ``collector.sysmon.subscribe`` 的实时事件生成器。"""
@@ -281,7 +290,7 @@ class Engine:
         self._clock = clock
         self._session_id = process_session_id() if session_id is None else int(session_id)
 
-        self._queue: 'queue.Queue[Any]' = queue.Queue()
+        self._queue: queue.Queue[Any] = queue.Queue()
         self._producer: Optional[threading.Thread] = None
         self._producer_opened = False
         self._backoff = INITIAL_BACKOFF_SECONDS

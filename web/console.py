@@ -21,7 +21,7 @@ import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Dict, List, Optional, Tuple
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import parse_qs, urlparse
 
 # ---------------- paths / config ----------------
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -89,9 +89,9 @@ def _decode(raw, prefer):
 def run_ps(args, timeout=240):
     # -Command 调用需先强制 UTF-8 输出，否则中文进程名/日志会乱码
     if args and args[0] == '-Command' and len(args) > 1:
-        args = ['-Command', "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;" + str(args[1])] + list(args[2:])
+        args = ['-Command', "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;" + str(args[1]), *list(args[2:])]
     prefer = 'gbk' if (args and args[0] == '-File') else 'utf-8'
-    cmd = [PS, '-NoProfile', '-ExecutionPolicy', 'Bypass'] + args
+    cmd = [PS, '-NoProfile', '-ExecutionPolicy', 'Bypass', *args]
     try:
         p = subprocess.run(cmd, capture_output=True, timeout=timeout,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
@@ -121,7 +121,7 @@ def get_status(force: bool = False):
     if code != 0 or not os.path.isfile(out_file):
         return {'error': 'status failed', 'detail': out[-2000:], 'opsRoot': OPS, 'opsFound': os.path.isdir(OPS)}
     try:
-        with open(out_file, 'r', encoding='utf-8') as f:
+        with open(out_file, encoding='utf-8') as f:
             data = json.load(f)
         STATUS_CACHE['ts'] = time.time()
         STATUS_CACHE['data'] = data
@@ -155,7 +155,7 @@ def read_log(name, lines=200, keyword=''):
     if not path or not os.path.isfile(path):
         return '（日志不存在：%s）' % name
     try:
-        with open(path, 'r', encoding='utf-8', errors='replace') as f:
+        with open(path, encoding='utf-8', errors='replace') as f:
             data = f.readlines()
         if keyword:
             data = [x for x in data if keyword.lower() in x.lower()]
@@ -173,7 +173,7 @@ def read_alerts(limit=50):
         return {'items': [], 'hint': '告警日志不存在：尚未运行检测，或本机未安装 Sysmon'}
     items = []
     try:
-        with open(ALERT_LOG, 'r', encoding='utf-8', errors='replace') as f:
+        with open(ALERT_LOG, encoding='utf-8', errors='replace') as f:
             lines = f.readlines()[-limit * 2:]
         for ln in lines:
             ln = ln.strip()
@@ -194,7 +194,7 @@ def read_tolerance():
     p = computer('immune-tolerance.json')
     if not os.path.isfile(p):
         return {'error': '免疫耐受清单不存在（未连接或未部署）', 'path': p}
-    with open(p, 'r', encoding='utf-8-sig') as f:
+    with open(p, encoding='utf-8-sig') as f:
         return json.load(f)
 
 
@@ -267,7 +267,7 @@ def _civ_alert_objects(limit=200):
 
 def _civ_read_rounds():
     try:
-        with open(CIV_STATE_PATH, 'r', encoding='utf-8-sig') as f:
+        with open(CIV_STATE_PATH, encoding='utf-8-sig') as f:
             return int(json.load(f).get('rounds') or 0)
     except Exception:
         return 0
@@ -279,7 +279,7 @@ def _civ_save_state(rounds, event, detail):
         os.makedirs(os.path.dirname(CIV_STATE_PATH), exist_ok=True)
         prev = {}
         try:
-            with open(CIV_STATE_PATH, 'r', encoding='utf-8-sig') as f:
+            with open(CIV_STATE_PATH, encoding='utf-8-sig') as f:
                 prev = json.load(f)
         except Exception:
             prev = {}
@@ -309,7 +309,7 @@ def _civ_write_receipt(client_ip, diag, executed, failed, rounds_before, rounds_
         os.makedirs(os.path.dirname(CIV_RECEIPT_LOG), exist_ok=True)
         lines = []
         if os.path.isfile(CIV_RECEIPT_LOG):
-            with open(CIV_RECEIPT_LOG, 'r', encoding='utf-8') as f:
+            with open(CIV_RECEIPT_LOG, encoding='utf-8') as f:
                 lines = [ln.rstrip('\n') for ln in f if ln.strip()]
         receipt = {
             'receipt_id': 'civ-pacify-%d' % int(time.time()),
@@ -634,7 +634,7 @@ _PROC_NAME_MAX = 64
 
 def _taskkill(args: List[str]) -> Tuple[int, str]:
     """直接调用 taskkill（参数数组，shell=False），不经过任何 shell 拼接。"""
-    p = subprocess.run(['taskkill.exe'] + args, capture_output=True, timeout=60,
+    p = subprocess.run(['taskkill.exe', *args], capture_output=True, timeout=60,
                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     raw = (p.stdout or b'') + (p.stderr or b'')
     return p.returncode, _decode(raw, 'gbk')

@@ -51,9 +51,9 @@ from .sysmon import (
 
 __all__ = [
     'CHANNEL',
-    'CORE_EVENT_IDS',
     'COMMANDLINE_STORE_LIMIT',
     'COMMANDLINE_TRUNCATION_MARKER',
+    'CORE_EVENT_IDS',
     'IMAGE_LOAD_EVENT_ID',
     'INJECTION_EVENT_IDS',
     'PS_FIELD_ORDER',

@@ -77,11 +77,11 @@ def _get_requests():
 # ── 脱敏（复用 P1 sanitize 模块） ──
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "."))
 try:
-    from sanitize import sanitize_obj  # noqa: E402
+    from sanitize import sanitize_obj
 except ImportError:  # pragma: no cover
     # 若 scripts/ 不在 sys.path，尝试绝对路径
     sys.path.insert(0, "/opt/opencanary/scripts")
-    from sanitize import sanitize_obj  # noqa: E402
+    from sanitize import sanitize_obj
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -143,7 +143,7 @@ def _read_chain_samples(
     raw_events: List[Dict[str, Any]] = []
     if not os.path.exists(chain_path):
         return [], 0
-    with open(chain_path, "r", encoding="utf-8") as fh:
+    with open(chain_path, encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
             if not line:
@@ -359,7 +359,7 @@ def call_deepseek(data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         inc_call()
         audit = parse_audit_response(text)
         return audit
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"DeepSeek API error: {exc}", file=sys.stderr)
         return None
 
@@ -486,7 +486,7 @@ def _notify_text(text: str) -> bool:
         except ValueError:
             pass
         return True
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"[webhook] send error: {exc}", file=sys.stderr)
         return False
 

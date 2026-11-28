@@ -19,8 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adapters.windows import sysmon          # noqa: E402
-from core import rules                        # noqa: E402
+from adapters.windows import sysmon  # noqa: E402
+from core import rules  # noqa: E402
 
 PORTABLE = {'R1', 'R2', 'R3', 'R6', 'R16'}
 
@@ -35,7 +35,7 @@ def read_text(path: str) -> str:
     return raw.decode('utf-8', 'replace')
 
 
-def main(argv: List[str] = None) -> int:
+def main(argv: List[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument('--xml', required=True)
     ap.add_argument('--json', action='store_true')

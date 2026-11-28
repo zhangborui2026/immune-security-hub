@@ -300,7 +300,7 @@ def test_p0_2_valid_same_origin_reaches_dispatch(tmp_path):
 
 
 def test_p0_2_get_api_requires_token_but_static_page_is_public(tmp_path):
-    with console_server(tmp_path) as (c, port):
+    with console_server(tmp_path) as (_c, port):
         code, _ = _http(port, 'GET', '/api/alerts?limit=1')
         assert code == 401
         code, body = _http(port, 'GET', '/')

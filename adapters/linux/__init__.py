@@ -28,8 +28,8 @@ from .auditd import (
 
 __all__ = [
     'DEFAULT_AUDIT_LOG',
-    'LinuxAdapter',
     'AuditRecord',
+    'LinuxAdapter',
     'decode_hex',
     'decode_proctitle',
     'parse_events',
@@ -41,4 +41,4 @@ __all__ = [
 
 from .selfheal import HealResult, SystemdSelfHeal, validate_unit
 
-__all__ = list(globals().get('__all__', [])) + ['HealResult', 'SystemdSelfHeal', 'validate_unit']
+__all__ = [*list(globals().get('__all__', [])), 'HealResult', 'SystemdSelfHeal', 'validate_unit']

@@ -31,7 +31,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from collector import (  # noqa: E402
+from collector import (
     CORE_EVENT_IDS,
     IMAGE_LOAD_EVENT_ID,
     INJECTION_EVENT_IDS,
@@ -45,11 +45,11 @@ from collector import (  # noqa: E402
     build_xpath_query,
     event_ids,
 )
-from collector.models import (  # noqa: E402
+from collector.models import (
     COMMANDLINE_STORE_LIMIT,
     COMMANDLINE_TRUNCATION_MARKER,
 )
-from collector.normalize import (  # noqa: E402
+from collector.normalize import (
     normalize_event_data,
     parse_event_xml,
     truncate_command_line,

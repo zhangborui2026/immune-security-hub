@@ -21,8 +21,14 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 from service import ENGINE_SERVICE_NAME, WATCHDOG_SERVICE_NAME
-from service.config import (ConfigError, EngineConfig, config_digest, default_config,
-                            load_config_file, write_config_file)
+from service.config import (
+    ConfigError,
+    EngineConfig,
+    config_digest,
+    default_config,
+    load_config_file,
+    write_config_file,
+)
 from service.host import is_admin
 from service.logging_util import build_logger
 from service.paths import Layout

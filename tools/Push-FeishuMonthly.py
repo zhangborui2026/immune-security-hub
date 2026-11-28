@@ -89,7 +89,7 @@ def read_json_report(path: str) -> Tuple[Dict[str, Any], str]:
     if not os.path.isfile(path):
         return {}, '文件不存在：%s' % path
     try:
-        with open(path, 'r', encoding='utf-8-sig') as handle:
+        with open(path, encoding='utf-8-sig') as handle:
             data = json.load(handle)
     except (OSError, ValueError) as exc:
         return {}, '读取/解析失败：%s' % exc
@@ -106,7 +106,7 @@ def _as_int(value: Any, default: int = 0) -> int:
 
 
 def _fmt_int(value: Any) -> str:
-    return '{:,}'.format(_as_int(value))
+    return f'{_as_int(value):,}'
 
 
 def _pick(mapping: Dict[str, Any], keys: Sequence[str]) -> str:
@@ -335,7 +335,7 @@ def load_config_file(path: str) -> Dict[str, Any]:
     if not os.path.isfile(path):
         raise ConfigError('配置文件不存在：%s' % path)
     try:
-        with open(path, 'r', encoding='utf-8-sig') as handle:
+        with open(path, encoding='utf-8-sig') as handle:
             text = handle.read()
     except OSError as exc:
         raise ConfigError('配置文件读取失败：%s（%s）' % (path, exc))
@@ -449,7 +449,7 @@ def send_webhook(url: str, payload: Dict[str, Any], secret: str = '',
     except urllib.error.HTTPError as exc:
         try:
             raw = exc.read().decode('utf-8', 'replace')
-        except Exception:  # noqa: BLE001 - 读取错误响应体失败不覆盖原始错误
+        except Exception:  # 读取错误响应体失败不覆盖原始错误
             raw = ''
         return {'ok': False, 'status': exc.code, 'body': raw,
                 'error': 'HTTP %s' % exc.code}

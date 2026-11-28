@@ -11,7 +11,7 @@ import time
 sys.path.insert(0, "/opt/opencanary/scripts")
 
 ENV_PATH = "/opt/opencanary/.env"
-with open(ENV_PATH, "r", encoding="utf-8") as fh:
+with open(ENV_PATH, encoding="utf-8") as fh:
     for line in fh:
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:

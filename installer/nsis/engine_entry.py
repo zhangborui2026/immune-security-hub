@@ -139,7 +139,7 @@ def _layout(home: Optional[str] = None) -> Any:
 
 def _pywin32() -> Tuple[Any, Any, Any]:
     """延迟导入 pywin32（未安装时给出可读错误）。"""
-    import servicemanager  # noqa: F401  # 仅确认可用
+    import servicemanager  # 仅确认可用
     import win32service
     import win32serviceutil
     return win32service, win32serviceutil, servicemanager
@@ -234,7 +234,7 @@ def health_checks(home: Optional[str] = None) -> Dict[str, Any]:
     def check(name: str, func: Any) -> None:
         try:
             detail = func()
-        except Exception as exc:  # noqa: BLE001 - 自检要把异常收成结果
+        except Exception as exc:  # 自检要把异常收成结果
             checks.append({'name': name, 'ok': False, 'detail': '%s: %s'
                            % (type(exc).__name__, exc)})
         else:
@@ -303,8 +303,8 @@ def health_checks(home: Optional[str] = None) -> Dict[str, Any]:
 # --------------------------------------------------------------------------- 安装
 def _ensure_config(layout: Any, logger: Any, sysmon_xml: Optional[str]) -> Dict[str, Any]:
     """确保配置与基线存在（保留已有合法配置，不覆盖用户调参）。"""
-    from service.config import ConfigError, config_digest, load_config_file, write_config_file
     from installer.install import build_install_config
+    from service.config import ConfigError, config_digest, load_config_file, write_config_file
 
     config = build_install_config(layout, sysmon_xml=sysmon_xml, logger=logger)
     actions: List[str] = []
@@ -375,8 +375,8 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
 
     幂等：重复安装只更新 SCM 配置，不删除重建（避免打断正在采集的引擎）。
     """
-    from service.paths import ENGINE_EXE_NAME
     from installer.services import Pywin32Backend, specs
+    from service.paths import ENGINE_EXE_NAME
 
     layout = _layout(home)
     exe = Path(sys.executable).resolve()
@@ -435,7 +435,7 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
     # 2) 配置 + 基线
     try:
         config_info = _ensure_config(layout, logger, sysmon_xml)
-    except Exception as exc:  # noqa: BLE001 - 配置失败必须让安装失败
+    except Exception as exc:  # 配置失败必须让安装失败
         step('config', False, '配置准备失败：%r' % (exc,))
         return result
     result['config'] = config_info
@@ -461,7 +461,7 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
             backend.stop(engine_spec.name)
             step('service-stop-old', True, '旧服务已停止（state=%s）'
                  % backend.query_state(engine_spec.name))
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             step('service-stop-old', False, '停止旧服务失败：%r' % (exc,))
             return result
 
@@ -474,7 +474,7 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
             engine_spec.name, action, '存在旧服务' if existed else '新注册'))
         backend.set_recovery(engine_spec.name)
         step('service-recovery', True, '失败恢复动作 5/10/30 秒，reset=86400 秒')
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         step('service-register', False, '注册服务失败：%r' % (exc,))
         return result
 
@@ -482,7 +482,7 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
     if start:
         try:
             backend.start(engine_spec.name)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             step('service-start', False, '启动失败：%r' % (exc,))
             return result
         state = backend.query_state(engine_spec.name)
@@ -733,7 +733,7 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
             continue
         try:
             backend.delete(name)
-        except Exception as exc:  # noqa: BLE001 - 卸载失败必须让调用方看到
+        except Exception as exc:  # 卸载失败必须让调用方看到
             step('service-delete:%s' % name, False, '删除服务失败：%r' % (exc,))
             continue
         state = backend.query_state(name)

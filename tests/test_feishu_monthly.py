@@ -18,7 +18,6 @@ import importlib.util
 import io
 import json
 import os
-import sys
 import tempfile
 import unittest
 import urllib.error
@@ -113,7 +112,7 @@ class _TempDirMixin(unittest.TestCase):
 
     def write(self, name, content):
         path = os.path.join(self.tmp, name)
-        with io.open(path, 'w', encoding='utf-8', newline='\n') as handle:
+        with open(path, 'w', encoding='utf-8', newline='\n') as handle:
             handle.write(content)
         return path
 

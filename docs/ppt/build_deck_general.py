@@ -4,11 +4,12 @@
 不含赛事/介绍信息，用于日常展示与对外介绍。
 """
 import os
+
 from pptx import Presentation
-from pptx.util import Inches, Pt, Emu
 from pptx.dml.color import RGBColor
-from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Inches, Pt
 
 BONE = RGBColor(0xF3, 0xED, 0xE4)
 INK = RGBColor(0x1F, 0x29, 0x33)

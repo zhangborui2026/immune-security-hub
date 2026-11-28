@@ -25,7 +25,7 @@ _MATCH_KEYS: Tuple[str, ...] = ('rule', 'ts', 'image', 'cmd', 'target')
 
 def load_json(path: str) -> Any:
     """读取 JSON（兼容 PowerShell 写出的 UTF-8 BOM）。"""
-    with open(path, 'r', encoding='utf-8-sig') as fh:
+    with open(path, encoding='utf-8-sig') as fh:
         return json.load(fh)
 
 
@@ -64,12 +64,12 @@ def _diff_matches(base: Sequence[Mapping[str, Any]],
     problems: List[str] = []
     if len(base) != len(cand):
         problems.append('  命中条数: 基线=%d 候选=%d' % (len(base), len(cand)))
-    for index, (b_item, c_item) in enumerate(zip(base, cand)):
+    for index, (b_item, c_item) in enumerate(zip(base, cand, strict=False)):
         b = _match_tuple(b_item)
         c = _match_tuple(c_item)
         if b != c:
             problems.append('  第 %d 条命中不一致:' % (index + 1))
-            for key, old, new in zip(_MATCH_KEYS, b, c):
+            for key, old, new in zip(_MATCH_KEYS, b, c, strict=False):
                 if old != new:
                     problems.append('    %s: 基线=%r 候选=%r' % (key, old, new))
     return problems

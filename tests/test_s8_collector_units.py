@@ -20,10 +20,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from collector import sysmon  # noqa: E402
-from collector.models import NormalizedEvent  # noqa: E402
-from collector.normalize import RawEvent  # noqa: E402
-from collector.sysmon import CollectedEvent  # noqa: E402
+from collector import sysmon
+from collector.models import NormalizedEvent
+from collector.normalize import RawEvent
+from collector.sysmon import CollectedEvent
 
 CHANNEL = 'Microsoft-Windows-Sysmon/Operational'
 NO_MORE = 259
@@ -50,7 +50,7 @@ class FakeHandle:
         self.render_error = render_error
         self.closed = False
 
-    def Close(self) -> None:  # noqa: N802 - 镜像 pywin32 接口
+    def Close(self) -> None:  # 镜像 pywin32 接口
         self.closed = True
 
 
@@ -61,7 +61,7 @@ class FakeQuery:
         self.closed = False
         self.queries: List[Any] = []
 
-    def Close(self) -> None:  # noqa: N802 - 镜像 pywin32 接口
+    def Close(self) -> None:  # 镜像 pywin32 接口
         self.closed = True
 
 
@@ -69,7 +69,7 @@ class FakeSignal:
     def __init__(self) -> None:
         self.closed = False
 
-    def Close(self) -> None:  # noqa: N802
+    def Close(self) -> None:
         self.closed = True
 
 
@@ -93,14 +93,14 @@ class FakeWin32EvtLog:
         self.query_args: List[Any] = []
         self.subscribe_kwargs: Dict[str, Any] = {}
 
-    def EvtQuery(self, channel: str, flags: int, xpath: str) -> FakeQuery:  # noqa: N802
+    def EvtQuery(self, channel: str, flags: int, xpath: str) -> FakeQuery:
         self.query_args = [channel, flags, xpath]
         if self.query_error is not None:
             raise self.query_error
         self.query = FakeQuery(self.batches, self.next_error)
         return self.query
 
-    def EvtNext(self, query: FakeQuery, want: int, flags: int) -> List[FakeHandle]:  # noqa: N802
+    def EvtNext(self, query: FakeQuery, want: int, flags: int) -> List[FakeHandle]:
         if self.batches:
             item = self.batches.pop(0)
             if isinstance(item, FakeWinError):
@@ -110,13 +110,13 @@ class FakeWin32EvtLog:
             raise self.next_error
         return []
 
-    def EvtRender(self, handle: FakeHandle, flag: int) -> str:  # noqa: N802
+    def EvtRender(self, handle: FakeHandle, flag: int) -> str:
         self.render_calls += 1
         if handle.render_error is not None:
             raise handle.render_error
         return handle.xml
 
-    def EvtSubscribe(self, **kwargs: Any) -> FakeQuery:  # noqa: N802
+    def EvtSubscribe(self, **kwargs: Any) -> FakeQuery:
         self.subscribe_kwargs = kwargs
         if self.subscribe_error is not None:
             raise self.subscribe_error
@@ -129,7 +129,7 @@ class FakeWin32Event:
     def __init__(self) -> None:
         self.signals: List[FakeSignal] = []
 
-    def CreateEvent(self, *args: Any, **kwargs: Any) -> FakeSignal:  # noqa: N802
+    def CreateEvent(self, *args: Any, **kwargs: Any) -> FakeSignal:
         signal = FakeSignal()
         self.signals.append(signal)
         return signal
@@ -326,8 +326,7 @@ def test_read_batch_filters_and_dedupes(monkeypatch: pytest.MonkeyPatch) -> None
 
     def fake_iter(xpath: str, **kwargs: Any) -> Iterator[RawEvent]:
         seen.update({'xpath': xpath, **kwargs})
-        for raw in raws:
-            yield raw
+        yield from raws
 
     monkeypatch.setattr(sysmon, '_iter_query', fake_iter)
     selected = sysmon._read_batch(

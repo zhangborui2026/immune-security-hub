@@ -143,7 +143,7 @@ class ConsoleConfig:
         return self.to_dict(include_token=False)
 
     @classmethod
-    def from_dict(cls, data: Any, *, source: str = 'file') -> 'ConsoleConfig':
+    def from_dict(cls, data: Any, *, source: str = 'file') -> ConsoleConfig:
         """严格解析并校验字段（越界即报错，不静默纠正）。"""
         if not isinstance(data, dict):
             raise ConsoleConfigError('console.json 顶层必须是对象')

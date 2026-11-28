@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core import receipts  # noqa: E402
+from core import receipts
 
 
 def _chain(count: int = 2, action: str = 'unit') -> List[str]:

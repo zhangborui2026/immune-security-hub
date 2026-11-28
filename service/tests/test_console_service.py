@@ -20,10 +20,10 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import CONSOLE_SERVICE_NAME  # noqa: E402
-from service import console_config as cc  # noqa: E402
-from service import console_service as cs  # noqa: E402
-from service.paths import Layout  # noqa: E402
+from service import CONSOLE_SERVICE_NAME
+from service import console_config as cc
+from service import console_service as cs
+from service.paths import Layout
 
 
 def _layout(tmp_path: Path) -> Layout:

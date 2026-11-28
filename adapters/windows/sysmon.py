@@ -25,7 +25,7 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional, Union
+from typing import Any, Dict, Iterable, Iterator, List, Mapping, Optional
 
 from core.models import (
     EVENT_FILE_CREATE,
@@ -267,7 +267,7 @@ def _iter_jsonl_lines(lines: Iterable[str]) -> Iterator[Event]:
             yield event
 
 
-def iter_jsonl(source: Union[str, os.PathLike, Iterable[str]]) -> Iterator[Event]:
+def iter_jsonl(source: str | os.PathLike | Iterable[str]) -> Iterator[Event]:
     """批量解析 JSONL。
 
     `source` 可以是文件路径（不存在时静默返回空）或任意按行迭代对象（文件句柄/列表）。
@@ -277,9 +277,8 @@ def iter_jsonl(source: Union[str, os.PathLike, Iterable[str]]) -> Iterator[Event
         path = os.fspath(source)
         if not os.path.isfile(path):
             return
-        with open(path, 'r', encoding='utf-8-sig', errors='replace') as handle:
-            for event in _iter_jsonl_lines(handle):
-                yield event
+        with open(path, encoding='utf-8-sig', errors='replace') as handle:
+            yield from _iter_jsonl_lines(handle)
         return
     yield from _iter_jsonl_lines(source)
 

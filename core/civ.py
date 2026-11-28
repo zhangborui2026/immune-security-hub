@@ -127,7 +127,7 @@ class Asset:
     healthy: Optional[bool] = None
     evidence: str = ''
 
-    def with_state(self, healthy: Optional[bool], evidence: str = '') -> 'Asset':
+    def with_state(self, healthy: Optional[bool], evidence: str = '') -> Asset:
         return Asset(self.id, self.name, self.layer, self.weight, self.critical,
                      self.strain, self.probe, self.repair, healthy, evidence)
 
@@ -581,7 +581,7 @@ class Diagnosis:
 
     @property
     def cd4_percent(self) -> int:
-        return int(round(100.0 * self.cd4 / self.weight_total)) if self.weight_total else 0
+        return round(100.0 * self.cd4 / self.weight_total) if self.weight_total else 0
 
     def asset(self, asset_id: str) -> Optional[Asset]:
         for a in self.assets:
@@ -626,7 +626,7 @@ def diagnose(posture: Optional[Iterable[Any]] = None,
     unknown = [a for a in assets if a.healthy is None]
     weight_total = sum(a.weight for a in assets)
     healthy_weight = sum(a.weight for a in assets if a.healthy is not False)
-    index = int(round(100.0 * healthy_weight / weight_total)) if weight_total else 0
+    index = round(100.0 * healthy_weight / weight_total) if weight_total else 0
     critical_broken = sum(1 for a in broken if a.critical)
 
     evidence: List[Evidence] = []

@@ -22,8 +22,8 @@ import json
 import os
 import subprocess
 import sys
-from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta, timezone
+from collections import Counter
+from datetime import date, datetime, timedelta
 
 ALERTS = r"C:\Logs\Sysmon-Alerts.jsonl"
 RESPOND = r"C:\Logs\AutoRespond.jsonl"
@@ -61,7 +61,7 @@ def _read_jsonl(path: str):
     if not os.path.exists(path):
         return []
     rows = []
-    with open(path, "r", encoding="utf-8", errors="replace") as fh:
+    with open(path, encoding="utf-8", errors="replace") as fh:
         for line in fh:
             line = line.strip()
             if not line:
@@ -101,7 +101,7 @@ def collect_respond(start: datetime, end: datetime) -> dict:
     pending_path = r"C:\Logs\AutoRespond-pending.json"
     if os.path.exists(pending_path):
         try:
-            with open(pending_path, "r", encoding="utf-8-sig") as fh:
+            with open(pending_path, encoding="utf-8-sig") as fh:
                 data = json.load(fh)
             pending = len(data) if isinstance(data, list) else 1
         except (OSError, json.JSONDecodeError):
@@ -124,7 +124,7 @@ def latest_hardening() -> dict:
         return {"available": False}
     path = max(files, key=os.path.getmtime)
     try:
-        with open(path, "r", encoding="utf-8-sig") as fh:
+        with open(path, encoding="utf-8-sig") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError):
         return {"available": False}
@@ -144,7 +144,7 @@ def tolerance_summary() -> dict:
     if not os.path.exists(TOLERANCE):
         return {"available": False}
     try:
-        with open(TOLERANCE, "r", encoding="utf-8-sig") as fh:
+        with open(TOLERANCE, encoding="utf-8-sig") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError):
         return {"available": False}
@@ -225,9 +225,9 @@ def load_server_day(day: date) -> dict:
             "date": day.isoformat(), "errors": [], "missing": [],
             "message": "当天服务器日报不存在（服务器端未生成或未拉取）",
         }
-    errors, missing = [], []
+    _errors, missing = [], []
     try:
-        with open(path, "r", encoding="utf-8-sig") as fh:
+        with open(path, encoding="utf-8-sig") as fh:
             data = json.load(fh)
     except (OSError, json.JSONDecodeError) as exc:
         msg = "JSON 解析失败: %s" % exc

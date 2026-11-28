@@ -398,7 +398,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out-dir", default=OUT_DIR)
     args = parser.parse_args(argv)
 
-    first_day, last_day, days = month_range(args.month)
+    _first_day, _last_day, days = month_range(args.month)
     os.makedirs(args.out_dir, exist_ok=True)
     server = build_server_monthly(days)
     server["month"] = args.month

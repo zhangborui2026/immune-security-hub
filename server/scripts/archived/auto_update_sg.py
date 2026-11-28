@@ -19,17 +19,21 @@ auto_update_sg.py
 5. 仅支持 IPv4（当前上下文为公网 IPv4）。
 """
 
+import json
+import logging
 import os
 import re
 import sys
-import json
 import time
-import logging
 
 import requests
 from aliyunsdkcore.client import AcsClient
-from aliyunsdkecs.request.v20140526.DescribeSecurityGroupAttributeRequest import DescribeSecurityGroupAttributeRequest
-from aliyunsdkecs.request.v20140526.AuthorizeSecurityGroupRequest import AuthorizeSecurityGroupRequest
+from aliyunsdkecs.request.v20140526.AuthorizeSecurityGroupRequest import (
+    AuthorizeSecurityGroupRequest,
+)
+from aliyunsdkecs.request.v20140526.DescribeSecurityGroupAttributeRequest import (
+    DescribeSecurityGroupAttributeRequest,
+)
 from aliyunsdkecs.request.v20140526.RevokeSecurityGroupRequest import RevokeSecurityGroupRequest
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -75,7 +79,7 @@ logger = setup_logger()
 def load_env(path):
     env = {}
     if os.path.exists(path):
-        with open(path, 'r', encoding='utf-8') as f:
+        with open(path, encoding='utf-8') as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith('#') or '=' not in line:
@@ -146,7 +150,7 @@ def get_public_ip():
 
 def read_current_ip():
     if os.path.exists(IP_FILE):
-        with open(IP_FILE, 'r', encoding='utf-8') as f:
+        with open(IP_FILE, encoding='utf-8') as f:
             return f.read().strip()
     return None
 

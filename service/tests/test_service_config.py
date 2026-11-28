@@ -13,9 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import config as cfg_mod  # noqa: E402
-from service.config import ConfigError, EngineConfig  # noqa: E402
-from service.paths import Layout  # noqa: E402
+from service import config as cfg_mod
+from service.config import ConfigError, EngineConfig
+from service.paths import Layout
 
 
 def _logger() -> logging.Logger:

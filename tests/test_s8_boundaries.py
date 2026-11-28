@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from collector.normalize import CollectorParseError, parse_event_xml  # noqa: E402
-from core import rules_win  # noqa: E402
-from core.rules_win import SysmonEvent  # noqa: E402
+from collector.normalize import CollectorParseError, parse_event_xml
+from core import rules_win
+from core.rules_win import SysmonEvent
 
 MIB = 1_000_000
 
@@ -314,8 +314,8 @@ def test_none_mapping_and_non_string_values_are_safe() -> None:
     '<Event><System>',
     '<root><System/></root>',
     '<Event><EventData><Data Name="CommandLine">x</Data></EventData></Event>',
-    '<Event><System><EventID>not-an-int</EventID>'
-    '<TimeCreated SystemTime="2026-11-28T00:00:00Z"/></System></Event>',
+    ('<Event><System><EventID>not-an-int</EventID>'
+    '<TimeCreated SystemTime="2026-11-28T00:00:00Z"/></System></Event>'),
     '',
 ])
 def test_invalid_xml_raises_controlled_error(bad_xml: str) -> None:

@@ -34,8 +34,8 @@ from .openbsm import (
 __all__ = [
     'DEFAULT_AUDIT_DIR',
     'DEFAULT_AUDIT_LOG',
-    'MacOSAdapter',
     'AuditRecord',
+    'MacOSAdapter',
     'parse_events',
     'parse_records',
     'parse_socket',

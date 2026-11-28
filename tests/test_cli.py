@@ -7,7 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout, redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -32,7 +32,7 @@ class CliTestBase(unittest.TestCase):
         return code, out.getvalue(), err.getvalue()
 
     def write_events(self, events):
-        with io.open(self.events, 'w', encoding='utf-8', newline='\n') as f:
+        with open(self.events, 'w', encoding='utf-8', newline='\n') as f:
             for e in events:
                 f.write(json.dumps(e.to_dict(), ensure_ascii=False) + '\n')
 
@@ -87,7 +87,7 @@ class TestCliVerifyReceipts(CliTestBase):
         lines = []
         for i in range(n):
             lines.append(receipts.append_receipt(lines, {'receipt_id': 'cap-%d' % i, 'decision': 'Allow'}))
-        with io.open(self.receipts, 'w', encoding='utf-8', newline='\n') as f:
+        with open(self.receipts, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(lines) + '\n')
 
     def test_valid_chain_returns_zero(self):
@@ -99,12 +99,12 @@ class TestCliVerifyReceipts(CliTestBase):
 
     def test_tampered_chain_returns_one(self):
         self._write_chain(2)
-        with io.open(self.receipts, 'r', encoding='utf-8') as f:
+        with open(self.receipts, encoding='utf-8') as f:
             lines = f.read().splitlines()
         obj = json.loads(lines[0])
         obj['decision'] = 'Deny'
         lines[0] = json.dumps(obj, ensure_ascii=False)
-        with io.open(self.receipts, 'w', encoding='utf-8', newline='\n') as f:
+        with open(self.receipts, 'w', encoding='utf-8', newline='\n') as f:
             f.write('\n'.join(lines) + '\n')
         code, out, _ = self.run_cli(['verify-receipts', '--file', self.receipts])
         self.assertEqual(code, 1)

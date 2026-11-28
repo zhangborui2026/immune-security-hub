@@ -25,6 +25,13 @@
 """
 from __future__ import annotations
 
+from .adapter import (
+    DEFAULT_ADB,
+    DEFAULT_MAX_DUMPSYS_PACKAGES,
+    DEFAULT_TIMEOUT,
+    DEVICE_SETTING_KEYS,
+    AndroidAdapter,
+)
 from .adb import (
     HIGH_RISK_PERMISSIONS,
     RISK_LABELS,
@@ -45,26 +52,19 @@ from .adb import (
     parse_settings_text,
     risky_packages,
 )
-from .adapter import (
-    DEFAULT_ADB,
-    DEFAULT_MAX_DUMPSYS_PACKAGES,
-    DEFAULT_TIMEOUT,
-    DEVICE_SETTING_KEYS,
-    AndroidAdapter,
-)
 
 __all__ = [
-    'AndroidAdapter',
     'DEFAULT_ADB',
     'DEFAULT_MAX_DUMPSYS_PACKAGES',
     'DEFAULT_TIMEOUT',
     'DEVICE_SETTING_KEYS',
-    'DeviceAdmin',
     'HIGH_RISK_PERMISSIONS',
-    'PackageInfo',
     'RISK_LABELS',
-    'RiskFinding',
     'TRUSTED_INSTALLERS',
+    'AndroidAdapter',
+    'DeviceAdmin',
+    'PackageInfo',
+    'RiskFinding',
     'artifact_kind_from_name',
     'guess_artifact_kind',
     'highest_level',

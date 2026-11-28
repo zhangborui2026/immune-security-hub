@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core import rules_win  # noqa: E402
+from core import rules_win
 
 #: rule → (event_id, 正样本字段, 期望 detail 原文)
 #: 期望 detail 直接取自 core.rules_win._detail_for（逐字镜像 PS detail scriptblock）。

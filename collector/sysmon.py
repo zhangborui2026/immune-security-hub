@@ -31,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, NoReturn, Optional, Sequence, Tuple
 
-from .models import NormalizedEvent, TIMESTAMP_FORMAT
+from .models import TIMESTAMP_FORMAT, NormalizedEvent
 from .normalize import CollectorParseError, RawEvent, normalize_event_data, parse_event_xml
 
 LOGGER = logging.getLogger('collector.sysmon')
@@ -61,11 +61,10 @@ DEFAULT_WATERMARK_PATH = Path(
 
 _WIN32_IMPORT_ERROR: Optional[BaseException] = None
 try:  # pywin32 只在 Windows 上可用；缺失时给出明确错误而不是 ImportError 栈。
-    import winerror
-
     import pywintypes
     import win32event
     import win32evtlog
+    import winerror
 except ImportError as exc:  # pragma: no cover - 非 Windows 平台
     winerror = None  # type: ignore[assignment]
     pywintypes = None  # type: ignore[assignment]
@@ -134,7 +133,7 @@ def event_ids(include_image_load: bool = False) -> Tuple[int, ...]:
     """
     ids: Tuple[int, ...] = CORE_EVENT_IDS + INJECTION_EVENT_IDS
     if include_image_load:
-        ids = ids + (IMAGE_LOAD_EVENT_ID,)
+        ids = (*ids, IMAGE_LOAD_EVENT_ID)
     return tuple(sorted(set(ids)))
 
 
@@ -325,7 +324,7 @@ def read_events(
     injection_cap = injection_max_events if since is not None else incremental_max_events
     injection_ids: Tuple[int, ...] = INJECTION_EVENT_IDS
     if include_image_load:
-        injection_ids = injection_ids + (IMAGE_LOAD_EVENT_ID,)
+        injection_ids = (*injection_ids, IMAGE_LOAD_EVENT_ID)
 
     merged: Dict[int, CollectedEvent] = {}
     batches: Tuple[Tuple[Sequence[int], int], ...] = (
@@ -450,7 +449,7 @@ class Watermark:
     updated_at: str = ''
 
     @classmethod
-    def load(cls, path: Path | str) -> 'Watermark':
+    def load(cls, path: Path | str) -> Watermark:
         """读取水位文件；文件不存在返回水位 0，损坏抛 :class:`WatermarkError`。"""
         watermark_path = Path(path)
         if not watermark_path.exists():

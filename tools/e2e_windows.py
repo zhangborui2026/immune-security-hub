@@ -30,9 +30,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adapters.windows import WindowsAdapter      # noqa: E402
-from core import receipts                        # noqa: E402
-from core import rules                           # noqa: E402
+from adapters.windows import WindowsAdapter  # noqa: E402
+from core import (
+    receipts,
+    rules,
+)
 
 TRIGGER_URL = 'http://127.0.0.1:1/x.sh'
 TRIGGER_ARGS = ['curl.exe', '-s', '--connect-timeout', '1', '--max-time', '1', TRIGGER_URL]
@@ -65,7 +67,7 @@ def main(argv=None) -> int:
         print('非 Windows 平台：Windows E2E 需要真实 Sysmon，跳过（退出码 2）')
         return 2
 
-    stamp = dt.datetime.now().strftime('%Y%m%d_%H%M%S')
+    dt.datetime.now().strftime('%Y%m%d_%H%M%S')
     out_dir = args.out or os.path.join(ROOT, 'docs', 'platforms', 'windows-e2e-evidence')
     os.makedirs(out_dir, exist_ok=True)
     rec = Recorder()

@@ -34,10 +34,10 @@ from adapters.android import adb as android_adb
 
 SAMPLE_PM_LIST = [
     'package:/system/priv-app/Settings/Settings.apk=com.android.settings installer=null',
-    'package:/data/app/~~abc==/com.example.chat-xyz==/base.apk='
-    'com.example.chat installer=com.android.vending',
-    'package:/data/app/~~def==/com.example.sideload-uvw==/base.apk='
-    'com.example.sideload installer=com.example.unknownstore',
+    ('package:/data/app/~~abc==/com.example.chat-xyz==/base.apk='
+    'com.example.chat installer=com.android.vending'),
+    ('package:/data/app/~~def==/com.example.sideload-uvw==/base.apk='
+    'com.example.sideload installer=com.example.unknownstore'),
     'package:/data/app/~~ghi==/com.example.risk-123==/base.apk=com.example.risk',
 ]
 
@@ -150,7 +150,7 @@ def _fake_adb_run(calls, fail_pm=False, fail_dumpsys=False):
 
 
 def _write_lines(path, lines):
-    with io.open(path, 'w', encoding='utf-8', newline='\n') as handle:
+    with open(path, 'w', encoding='utf-8', newline='\n') as handle:
         handle.write('\n'.join(lines) + '\n')
 
 
@@ -457,10 +457,7 @@ class RiskJudgmentTest(unittest.TestCase):
         self.assertEqual(findings, [])
 
     def test_findings_sorted_and_serializable(self):
-        packages = self._packages([
-            'package:/data/app/x==/com.b-a==/base.apk=com.b installer=com.evil',
-            'package:/data/app/x==/com.a-a==/base.apk=com.a']
-            + ['package:/system/app/S.apk=com.s'])
+        packages = self._packages(['package:/data/app/x==/com.b-a==/base.apk=com.b installer=com.evil', 'package:/data/app/x==/com.a-a==/base.apk=com.a', 'package:/system/app/S.apk=com.s'])
         findings = android_adb.risky_packages(packages)
         self.assertEqual([f.subject for f in findings], ['com.a', 'com.b'])
         for finding in findings:
@@ -690,7 +687,7 @@ class OfflineReplayTest(unittest.TestCase):
         _write_lines(os.path.join(directory, 'extra-junk.txt'), ['!!! not adb output'])
         # 在 pm 列表里混入畸形行
         _write_lines(os.path.join(directory, 'pm-list.txt'),
-                     SAMPLE_PM_LIST + ['garbage line', 'package:'])
+                     [*SAMPLE_PM_LIST, 'garbage line', 'package:'])
         events = AndroidAdapter(host='h').collect(directory)
         self.assertEqual(len(events), 9)
 
@@ -733,7 +730,7 @@ class LiveCollectTest(unittest.TestCase):
         self.assertTrue(all(event.target['collect_source'] == 'live'
                             for event in events))
         # 所有 adb 调用都走参数数组 + shell=False + 超时
-        for args, kwargs in calls:
+        for _args, kwargs in calls:
             self.assertFalse(kwargs.get('shell'))
             self.assertIn('timeout', kwargs)
         # 多设备/指定设备时通过 -s <serial> 选择设备

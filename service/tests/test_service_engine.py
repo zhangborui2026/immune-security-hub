@@ -16,13 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from collector.models import NormalizedEvent  # noqa: E402
-from core.rules_win import RuleHit, SysmonEvent  # noqa: E402
-from collector.sysmon import CollectedEvent  # noqa: E402
-from service import config as cfg_mod  # noqa: E402
-from service.alerts import AlertSink, AlertSinkError, KIND_SELFHEAL, process_session_id  # noqa: E402
-from service.engine import (Engine, EngineStats, rule_field_contract, to_rules_event)  # noqa: E402
-from service.paths import Layout  # noqa: E402
+from collector.models import NormalizedEvent
+from collector.sysmon import CollectedEvent
+from core.rules_win import RuleHit, SysmonEvent
+from service import config as cfg_mod
+from service.alerts import KIND_SELFHEAL, AlertSink, AlertSinkError, process_session_id
+from service.engine import Engine, EngineStats, rule_field_contract, to_rules_event
+from service.paths import Layout
 
 
 def _logger() -> logging.Logger:

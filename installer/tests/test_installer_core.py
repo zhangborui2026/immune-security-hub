@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from service import ENGINE_SERVICE_NAME, WATCHDOG_SERVICE_NAME  # noqa: E402
-from service.paths import Layout  # noqa: E402
-from installer import runtime, services  # noqa: E402
+from installer import runtime, services
+from service import ENGINE_SERVICE_NAME, WATCHDOG_SERVICE_NAME
+from service.paths import Layout
 
 
 class TestRuntimeHelpers(unittest.TestCase):
