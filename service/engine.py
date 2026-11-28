@@ -19,12 +19,13 @@ import json
 import os
 import queue
 import threading
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-from core import rules_win
+from core import policy, rules_win
+from core.models import Tolerance
 from core.rules_win import RuleHit, SysmonEvent
 from collector.models import NormalizedEvent
 
@@ -41,6 +42,126 @@ MAX_BACKOFF_SECONDS = 30.0
 QUEUE_POLL_SECONDS = 0.5
 #: 心跳文件结构版本。
 HEARTBEAT_SCHEMA = 'aegis-engine-heartbeat/v1'
+
+# ---- 告警链路常量（逐字对齐 v1 Sysmon-Collector.ps1，行号见各常量注释）----
+#: 免疫耐受白名单刷新周期（秒）。PS 第 761 行：每 30 次轮询（2 秒/次）≈ 60 秒刷新一次。
+TOLERANCE_REFRESH_SECONDS = 60.0
+#: 速率限制窗口（分钟）。PS 第 214 行 ``$script:RateWindowMinutes``。
+RATE_WINDOW_MINUTES = 5
+#: 速率限制阈值（超过才静默，即第 11 次触发）。PS 第 215 行 ``$script:RateThreshold``。
+RATE_THRESHOLD = 10
+#: 只有这些脚本宿主才让「高置信 R2」优先于白名单。PS 第 494 行 ``$scriptHosts``。
+SCRIPT_HOSTS = frozenset(('powershell', 'pwsh', 'cmd', 'mshta', 'wscript', 'cscript'))
+#: 首次越阈摘要的规则名后缀与 detail 文案。PS 第 624-625 行，逐字照抄。
+RATE_SUMMARY_RULE_SUFFIX = '（已进入静默模式）'
+RATE_SUMMARY_DETAIL = ('同一维度 %d 分钟内命中超过 %d 次，判定为正常开发行为，转入静默'
+                       % (RATE_WINDOW_MINUTES, RATE_THRESHOLD))
+
+
+def _path_leaf(path: str) -> str:
+    """等价 ``[System.IO.Path]::GetFileName``（只取最后一段）。"""
+    raw = str(path or '')
+    cut = max(raw.rfind('\\'), raw.rfind('/'))
+    return raw[cut + 1:] if cut >= 0 else raw
+
+
+def _path_stem(path: str) -> str:
+    """等价 ``[System.IO.Path]::GetFileNameWithoutExtension``。"""
+    name = _path_leaf(path)
+    dot = name.rfind('.')
+    return name[:dot] if dot > 0 else name
+
+
+def _target_directory(target: str) -> str:
+    """等价 ``[System.IO.Path]::GetDirectoryName`` 中「取目录」的结果。
+
+    只看分隔符，不解析根：``C:\\a\\b.exe`` → ``C:\\a``，``b.exe`` → ``''``。
+    仅剩盘符根（``C:\\b.exe``）时按 .NET 口径返回 ``C:\\``。
+    """
+    raw = str(target or '')
+    slash = max(raw.rfind('\\'), raw.rfind('/'))
+    if slash < 0:
+        return ''
+    directory = raw[:slash]
+    if not directory:
+        return raw[slash]
+    if len(directory) == 2 and directory[1] == ':':
+        return directory + raw[slash]
+    return directory
+
+
+def rate_key(alert: Alert, *, parent: str = '', target: str = '') -> str:
+    """速率限制维度 key。PS 第 599-607 行：**parent → target 的目录 → image**。
+
+    :param alert: 待判定告警（只用 ``rule`` / ``image``）
+    :param parent: 事件的父进程镜像（PS ``$Alert.parent``）
+    :param target: 事件的目标文件（PS ``$Alert.target`` = TargetFilename 或 ImageLoaded）
+    """
+    rule = alert.rule or ''
+    if parent:
+        return rule + '|parent:' + parent
+    if target:
+        directory = _target_directory(target)
+        if directory:
+            return rule + '|dir:' + directory
+        return rule + '|target:' + target
+    return rule + '|image:' + (alert.image or '')
+
+
+@dataclass(frozen=True)
+class RateDecision:
+    """一次速率限制判定的结果。
+
+    :param limited: 本条第 11 次及以后（PS ``$script:Stats.rateLimited++`` 的条件）
+    :param mute: 整条抑制（同 key 已出现过摘要）
+    :param summary: 首次越阈时替换写入的摘要告警
+    """
+
+    limited: bool = False
+    mute: bool = False
+    summary: Optional[Alert] = None
+
+
+class RateLimiter:
+    """PS ``Test-RateLimited``（第 585-632 行）的等价实现。
+
+    · ``low`` 级别不参与限速（低危本身不刷屏）；
+    · 滑窗桶按维度累计，剔除 ``now - t > 窗口`` 的项，然后计入本条；
+    · 桶内数量 **> 阈值**（第 11 次）时：首次输出一条摘要（level→low、
+      ruleName 追加后缀、detail 用固定文案），之后同 key **永久静默**
+      （v1 ``RateMuted`` 从不重置——既有行为，照抄，不"修好"）。
+    """
+
+    def __init__(self, threshold: int = RATE_THRESHOLD,
+                 window_seconds: float = RATE_WINDOW_MINUTES * 60.0) -> None:
+        self.threshold = int(threshold)
+        self.window_seconds = float(window_seconds)
+        self._buckets: Dict[str, List[float]] = {}
+        self._muted: Dict[str, bool] = {}
+
+    def check(self, alert: Alert, *, parent: str = '', target: str = '',
+              now: float) -> RateDecision:
+        """判定一条告警是否应限速。
+
+        :param now: 单调时钟秒数（引擎注入的 ``clock``，单测可传任意基准）
+        """
+        if str(alert.level or '').lower() == 'low':
+            return RateDecision()
+        key = rate_key(alert, parent=parent, target=target)
+        bucket = self._buckets.setdefault(key, [])
+        bucket[:] = [stamp for stamp in bucket if now - stamp <= self.window_seconds]
+        bucket.append(now)
+        if len(bucket) > self.threshold:
+            if not self._muted.get(key):
+                self._muted[key] = True
+                return RateDecision(limited=True, summary=replace(
+                    alert,
+                    level='low',
+                    rule_name=(alert.rule_name or '') + RATE_SUMMARY_RULE_SUFFIX,
+                    detail=RATE_SUMMARY_DETAIL,
+                ))
+            return RateDecision(limited=True, mute=True)
+        return RateDecision()
 
 
 @dataclass
@@ -127,6 +248,10 @@ class Engine:
     :param evaluator: 规则评估函数（单测注入假规则）
     :param clock: 单调时钟（单测注入假时钟）
     :param session_id: 覆盖会话号（默认调用 Win32 API 真实取）
+    :param tolerance_path: 免疫耐受白名单路径（默认 ``<repo>/computer/immune-tolerance.json``）
+    :param tolerance_refresh_seconds: 白名单刷新周期（秒，默认 60，对齐 PS 轮询 2s×30）
+    :param tolerance_enabled: ``False`` 等价 v1 回放时传 ``$null`` 免疫：不加载、不压制
+    :param rate_limiter: 速率限制器（单测可注入固定窗口/阈值的实例）
     """
 
     def __init__(self, layout: Layout, config: EngineConfig, *,
@@ -136,7 +261,11 @@ class Engine:
                  stream_factory: Optional[Callable[[threading.Event], Any]] = None,
                  evaluator: Optional[Callable[[Any], List[RuleHit]]] = None,
                  clock: Optional[Callable[[], float]] = None,
-                 session_id: Optional[int] = None) -> None:
+                 session_id: Optional[int] = None,
+                 tolerance_path: Optional[str] = None,
+                 tolerance_refresh_seconds: float = TOLERANCE_REFRESH_SECONDS,
+                 tolerance_enabled: bool = True,
+                 rate_limiter: Optional[RateLimiter] = None) -> None:
         self.layout = layout
         self.config = config
         self.logger = logger
@@ -159,6 +288,15 @@ class Engine:
         self._counters = AlertCounters()
         self._last_sysmon_signature = ''
 
+        # 免疫耐受：懒加载（首次事件/run 时读盘），刷新失败保留上一份。
+        self._tolerance_path = str(
+            tolerance_path or (Path(layout.repo_root) / 'computer' / 'immune-tolerance.json'))
+        self._tolerance_refresh_seconds = float(tolerance_refresh_seconds)
+        self._tolerance_enabled = bool(tolerance_enabled)
+        self._tolerance: Optional[Tolerance] = None
+        self._tolerance_loaded = False
+        self._rate_limiter = rate_limiter or RateLimiter()
+
     # ------------------------------------------------------------ 主循环
     def run(self, stop_event: Optional[threading.Event] = None,
             max_events: int = 0) -> EngineStats:
@@ -173,10 +311,12 @@ class Engine:
         stats.updated_at = stats.started_at
         self._log('info', '引擎启动：repo=%s home=%s session_id=%s alerts=%s',
                   self.layout.repo_root, self.layout.home, self._session_id, self.sink.path)
+        self._ensure_tolerance()
         self._write_heartbeat(stats, 'running')
 
         next_heartbeat = self._clock() + self.config.heartbeat_seconds
         next_check = self._clock() + self.config.self_check_seconds
+        next_tolerance = self._clock() + self._tolerance_refresh_seconds
         try:
             while not stop.is_set():
                 if max_events and stats.events >= max_events:
@@ -192,6 +332,9 @@ class Engine:
                     self._handle(item, stats)
 
                 now = self._clock()
+                if now >= next_tolerance:
+                    self._load_tolerance()
+                    next_tolerance = now + self._tolerance_refresh_seconds
                 if now >= next_check:
                     self._run_self_check(stats)
                     next_check = self._clock() + self.config.self_check_seconds
@@ -273,11 +416,18 @@ class Engine:
 
     # ------------------------------------------------------------ 事件/告警
     def _handle(self, collected: Any, stats: EngineStats) -> None:
-        """处理一条采集事件：跑规则、落告警。"""
+        """处理一条采集事件：先过免疫耐受（事件级），再跑规则、落告警。"""
         stats.events += 1
         stats.last_event_at = now_text()
         stats.updated_at = stats.last_event_at
+        if self._is_suppressed(collected.event):
+            # PS Invoke-RuleEngine 第 500-503 行：白名单命中时整条事件不产生任何命中。
+            self._counters.note_suppressed()
+            return
         hits = self._evaluator(collected)
+        event = collected.event
+        # PS 第 524 行：Alert.target = TargetFilename，缺失时回退 ImageLoaded。
+        target = event.target_filename or event.image_loaded
         for hit in hits:
             alert = Alert(
                 kind=KIND_DETECTION,
@@ -295,10 +445,23 @@ class Engine:
                 command_line=collected.event.command_line,
                 user=collected.event.user,
             )
-            self._emit(alert, stats)
+            self._emit(alert, stats, parent=event.parent_image, target=target)
 
-    def _emit(self, alert: Alert, stats: EngineStats) -> None:
-        """写一条告警；写入失败记 ERROR 并计数（不中断检测）。"""
+    def _emit(self, alert: Alert, stats: EngineStats, *, parent: str = '',
+              target: str = '') -> None:
+        """写一条告警；写盘**之前**先过速率限制。
+
+        对应 PS ``Write-Alert``（第 633-641 行）：一进门先 ``Test-RateLimited``——
+        被静默的整条丢弃；首次越阈改写为摘要（level→low）；其余照写。
+        """
+        decision = self._rate_limiter.check(
+            alert, parent=parent, target=target, now=self._clock())
+        if decision.limited:
+            self._counters.note_rate_limited()
+        if decision.mute:
+            return
+        if decision.summary is not None:
+            alert = decision.summary
         try:
             self.sink.write(alert)
         except AlertSinkError as exc:
@@ -309,6 +472,64 @@ class Engine:
         self._counters.add(alert)
         if alert.kind == KIND_SELFHEAL:
             self._log('warning', '自愈告警：%s — %s', alert.action, alert.detail)
+
+    # ------------------------------------------------------------ 免疫耐受
+    def _ensure_tolerance(self) -> None:
+        """首次使用前加载白名单（懒加载，便于单测直接调用 ``_handle``）。"""
+        if not self._tolerance_loaded:
+            self._load_tolerance()
+
+    def _load_tolerance(self) -> None:
+        """加载/刷新白名单。**失败保留上一份并记日志**，绝不静默变成空白名单。
+
+        降级口径以 PS ``Get-ImmuneTolerance``（第 69-100 行）为准：读取失败时
+        返回空表并继续检测（检测侧 fail-open：不压制；动作侧另由 ``is_forbidden``
+        与 ``require_healthy`` fail-closed）。因此首次加载即不可信时按空表继续，
+        已有可用白名单时刷新失败则保留上一份。
+        """
+        self._tolerance_loaded = True
+        if not self._tolerance_enabled:
+            self._tolerance = None
+            return
+        try:
+            loaded = policy.load_tolerance(self._tolerance_path)
+        except Exception as exc:  # 白名单异常不得中断检测（PS 第 94-96 行 catch）
+            self._log('error', '白名单加载异常（保留上一份）：%s（%r）',
+                      self._tolerance_path, exc)
+            return
+        previous = self._tolerance
+        if loaded.status != 'ok':
+            self._log('warning', '白名单不可信（status=%s）：%s；%s',
+                      loaded.status, loaded.error or '文件缺失或不可读',
+                      '保留上一份' if previous is not None else '按空表继续检测（不压制）')
+            if previous is None:
+                self._tolerance = loaded
+            return
+        self._tolerance = loaded
+        if previous is None or previous.degraded:
+            self._log('info', '免疫耐受已加载：%d 条规则（source=%s）',
+                      loaded.count, loaded.source)
+
+    def _is_suppressed(self, event: NormalizedEvent) -> bool:
+        """PS ``Invoke-RuleEngine`` 第 487-503 行：事件级免疫耐受压制。
+
+        · ``$null`` 免疫（``tolerance_enabled=False``）→ 不压制；
+        · 脚本宿主的**高置信 R2**（``-EncodedCommand`` / ``FromBase64String`` /
+          ``IEX(`` / ``Invoke-Expression`` / ``::Load(``）优先于白名单，不压制；
+        · 其余按 ``core.policy.is_tolerated``（进程名 / 路径 / 命令行）判定，
+          命中即整条事件丢弃（返回空命中）。
+        """
+        self._ensure_tolerance()
+        tolerance = self._tolerance
+        if tolerance is None:
+            return False
+        image = event.image or ''
+        leaf = _path_stem(image).lower()
+        if leaf in SCRIPT_HOSTS and rules_win.test_r2_signature(
+                to_rules_event(event), strong_only=True):
+            return False
+        return bool(policy.is_tolerated(tolerance, process_name=leaf, path=image,
+                                        command_line=event.command_line or ''))
 
     # ------------------------------------------------------------ 自检/心跳
     def _run_self_check(self, stats: EngineStats) -> None:
