@@ -88,6 +88,17 @@ class FakeTaskRunner:
     def __call__(self, args: Sequence[str], env: Optional[Dict[str, str]] = None
                  ) -> subprocess.CompletedProcess:
         self.calls.append((list(args), dict(env or {})))
+        if args[0] == 'schtasks.exe':
+            # S17：实现改为 schtasks.exe；fake 按同一协议应答（首列带前导反斜杠）。
+            verb = args[1]
+            if verb == '/query':
+                return _completed(args, 0, '\n'.join(
+                    '"\\%s","Ready","N/A"' % name for name in self.names))
+            if verb == '/delete':
+                target = args[args.index('/tn') + 1] if '/tn' in args else ''
+                self.names = [name for name in self.names if name != target]
+                return _completed(args, 0, '')
+            return _completed(args, 1, '', 'unexpected verb')
         script = args[-1]
         if 'Select-Object -ExpandProperty TaskName' in script:
             return _completed(args, 0, '\n'.join(self.names))
@@ -127,7 +138,13 @@ class FakeSchtasksRunner:
                     self.on_run()
                 return _completed(args, self.run_rc)
             if verb == '/delete':
+                target = args[args.index('/tn') + 1] if '/tn' in args else ''
+                self.names = [name for name in self.names if name != target]
                 return _completed(args, self.delete_rc)
+            if verb == '/query':
+                # S17：tasks.list_own_tasks 已改为 schtasks 查询。
+                return _completed(args, 0, '\n'.join(
+                    '"\\%s","Ready","N/A"' % name for name in self.names))
             return _completed(args, 1, '', 'unexpected verb')
         script = args[-1]
         if 'Select-Object -ExpandProperty TaskName' in script:
@@ -172,8 +189,8 @@ class TestTaskHelpers(unittest.TestCase):
         actions = tasks.cleanup_own_tasks(runner=runner)
         self.assertEqual([action.name for action in actions],
                          ['AegisV2R2Probe', 'AegisV2Foo'])
-        deleted = [env.get('AEGIS_TASK_NAME') for _, env in runner.calls
-                   if env.get('AEGIS_TASK_NAME')]
+        deleted = [args[args.index('/tn') + 1] for args, _ in runner.calls
+                   if args[0] == 'schtasks.exe' and args[1] == '/delete']
         self.assertEqual(deleted, ['AegisV2R2Probe', 'AegisV2Foo'])
         self.assertEqual(runner.names, [])
 
@@ -333,8 +350,8 @@ class TestUninstall(Base):
                 self.layout, backend=backend, task_runner=task_runner,
                 healer=FakeHealer(), logger=_logger())
         self.assertTrue(result.ok, result.errors)
-        cleaned = [env.get('AEGIS_TASK_NAME') for _, env in task_runner.calls
-                   if env.get('AEGIS_TASK_NAME')]
+        cleaned = [args[args.index('/tn') + 1] for args, _ in task_runner.calls
+                   if args[0] == 'schtasks.exe' and args[1] == '/delete']
         self.assertEqual(cleaned, ['AegisV2R2Probe'])
 
     def test_sysmon_not_running_fails_final_check(self):
@@ -381,7 +398,9 @@ class TestProbeSession0(Base):
         self.assertEqual(result.alert['rule'], 'R2')
         self.assertEqual(result.alert['user'], 'NT AUTHORITY\\SYSTEM')
         verbs = [args[1] for args, _ in runner.calls if args[0] == 'schtasks.exe']
-        self.assertEqual(verbs, ['/create', '/run', '/delete'])
+        # S17 起清理后复核改走 schtasks /query（不再是对 PowerShell 的调用）。
+        self.assertEqual(verbs[:3], ['/create', '/run', '/delete'])
+        self.assertEqual(verbs[3:], ['/query'])
         created = next(args for args, _ in runner.calls if args[0] == 'schtasks.exe')
         self.assertIn('/ru', created)
         self.assertEqual(created[created.index('/ru') + 1], 'SYSTEM')
