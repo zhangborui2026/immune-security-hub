@@ -1,4 +1,4 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
     一次提权跑完 Aegis-Immune v2 的全部环境查验（S3/S6/S8 共用，见任务书附录 B）。
@@ -13,13 +13,17 @@
       5. 引擎心跳（pid / session_id / state）与告警文件条数
       6. 8808 端口监听（应只有 127.0.0.1）
       7. 宿主版本：AegisEngine.exe <entry> --version
-      8. -RunTests 时跑 pytest -m "not requires_admin" 并落盘输出
+      8. -RunTests 时跑 L1/L2；-RunCoverage 跑覆盖率门槛；-RunFlaky 跑 20 次一致性检查
 
     产物默认写到 installer\artifacts\（受「只改 service/ installer/ tools/verify-elevated.ps1」
     的约束限制，未写入 docs\v2\）；S8 需要归档到 docs\v2 时用 -OutDir docs\v2。
 
 .PARAMETER RunTests
-    额外跑无特权单元测试（pytest -m "not requires_admin"）。
+    额外跑测试：L1（pytest -m "not requires_admin"）与 L2（pytest -m "requires_admin"）。
+.PARAMETER RunCoverage
+    额外跑覆盖率门槛：pytest -m "not requires_admin" --cov=. --cov-report=term-missing --cov-fail-under=85。
+.PARAMETER RunFlaky
+    额外跑 20 次全量一致性检查：tools\flaky-check.py --runs 20。
 .PARAMETER OutDir
     结果目录，默认 <仓库>\installer\artifacts。
 .PARAMETER RepoRoot
@@ -33,6 +37,8 @@
 [CmdletBinding()]
 param(
     [switch]$RunTests,
+    [switch]$RunCoverage,
+    [switch]$RunFlaky,
     [string]$OutDir = '',
     [string]$RepoRoot = '',
     [string]$Python = ''
@@ -82,7 +88,10 @@ $results = [ordered]@{
     AlertLines    = 0
     Listen        = @()
     EngineVersion = ''
+    L1Pytest      = 'SKIPPED'
     L2Pytest      = 'SKIPPED'
+    Coverage      = 'SKIPPED'
+    Flaky         = 'SKIPPED'
 }
 
 Write-Step '0/8 管理员与路径'
@@ -186,24 +195,64 @@ if ((Test-Path $hostExe) -and (Test-Path $entry)) {
     Write-Bad ('宿主或入口不存在：' + $hostExe)
 }
 
-# ---------------- 8. 可选测试 ----------------
+# ---------------- 8. 可选测试（S8 总验收） ----------------
 if ($RunTests) {
-    Write-Step '8/8 无特权单元测试（pytest -m "not requires_admin"）'
-    $pytestLog = Join-Path $OutDir 'pytest-L2.txt'
+    Write-Step '8/8 S8·L1 无特权单元测试（pytest -m "not requires_admin"）'
+    $l1Log = Join-Path $OutDir 'pytest-L1.txt'
     Push-Location $RepoRoot
     try {
-        # 只跑本项目的三个测试目录：仓库里 server/server_audit/scripts/test_webhook.py
-        # 是 Linux 专用探针脚本（读 /opt/opencanary/.env），从根目录裸跑 pytest 会在
-        # collection 阶段直接报错，与本产品无关，不能用它判定 v2 是否绿。
-        & $Python -m pytest tests service/tests installer/tests -m 'not requires_admin' -q --strict-markers 2>&1 |
-            Tee-Object -FilePath $pytestLog | Select-Object -Last 15
+        # S8 已新增 pytest.ini（testpaths = tests service/tests installer/tests），
+        # 裸跑 pytest 不会再收集 server/server_audit/scripts/test_webhook.py（Linux 专用）。
+        & $Python -m pytest -m 'not requires_admin' -q --strict-markers 2>&1 |
+            Tee-Object -FilePath $l1Log | Select-Object -Last 15
+        $results.L1Pytest = if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL(' + $LASTEXITCODE + ')' }
+    } finally {
+        Pop-Location
+    }
+    if ($results.L1Pytest -eq 'PASS') { Write-Ok 'L1 pytest PASS' } else { Write-Bad ('L1 pytest ' + $results.L1Pytest) }
+
+    Write-Step '8/8 S8·L2 提权契约测试（pytest -m "requires_admin"）'
+    $l2Log = Join-Path $OutDir 'pytest-L2.txt'
+    Push-Location $RepoRoot
+    try {
+        & $Python -m pytest -m 'requires_admin' -q --strict-markers 2>&1 |
+            Tee-Object -FilePath $l2Log | Select-Object -Last 15
         $results.L2Pytest = if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL(' + $LASTEXITCODE + ')' }
     } finally {
         Pop-Location
     }
-    if ($results.L2Pytest -eq 'PASS') { Write-Ok 'pytest PASS' } else { Write-Bad ('pytest ' + $results.L2Pytest) }
+    if ($results.L2Pytest -eq 'PASS') { Write-Ok 'L2 pytest PASS' } else { Write-Bad ('L2 pytest ' + $results.L2Pytest) }
 } else {
     Write-Step '8/8 跳过单元测试（未传 -RunTests）'
+}
+
+if ($RunCoverage) {
+    Write-Step '8/8 S8·覆盖率门槛（--cov-fail-under=85）'
+    $coverageLog = Join-Path $OutDir 'coverage.txt'
+    Push-Location $RepoRoot
+    try {
+        & $Python -m pytest -m 'not requires_admin' -q --strict-markers `
+            --cov=. --cov-report=term-missing --cov-fail-under=85 2>&1 |
+            Tee-Object -FilePath $coverageLog | Select-Object -Last 25
+        $results.Coverage = if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL(' + $LASTEXITCODE + ')' }
+    } finally {
+        Pop-Location
+    }
+    if ($results.Coverage -eq 'PASS') { Write-Ok '覆盖率 PASS' } else { Write-Bad ('覆盖率 ' + $results.Coverage) }
+}
+
+if ($RunFlaky) {
+    Write-Step '8/8 S8·flaky 20 次一致性检查'
+    $flakyLog = Join-Path $OutDir 'flaky-check.txt'
+    Push-Location $RepoRoot
+    try {
+        & $Python 'tools\flaky-check.py' --runs 20 --report (Join-Path $OutDir 'flaky-check.json') 2>&1 |
+            Tee-Object -FilePath $flakyLog | Select-Object -Last 25
+        $results.Flaky = if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL(' + $LASTEXITCODE + ')' }
+    } finally {
+        Pop-Location
+    }
+    if ($results.Flaky -eq 'PASS') { Write-Ok 'flaky PASS' } else { Write-Bad ('flaky ' + $results.Flaky) }
 }
 
 # ---------------- 落盘 ----------------
@@ -222,7 +271,10 @@ if ($results.Recovery.Count -eq 0) { $bad += 'recovery' }
 if ($results.SysmonService -ne 'Running') { $bad += 'sysmonService' }
 if ($results.SysmonChannel -ne 'OK') { $bad += 'sysmonChannel' }
 if ($results.OwnTasks.Count -ne 0) { $bad += 'ownTasks' }
-if ($results.L2Pytest -ne 'PASS' -and $results.L2Pytest -ne 'SKIPPED') { $bad += 'pytest' }
+if (($results.L1Pytest -ne 'PASS') -and ($results.L1Pytest -ne 'SKIPPED')) { $bad += 'pytest-L1' }
+if (($results.L2Pytest -ne 'PASS') -and ($results.L2Pytest -ne 'SKIPPED')) { $bad += 'pytest-L2' }
+if (($results.Coverage -ne 'PASS') -and ($results.Coverage -ne 'SKIPPED')) { $bad += 'coverage' }
+if (($results.Flaky -ne 'PASS') -and ($results.Flaky -ne 'SKIPPED')) { $bad += 'flaky' }
 if ($bad.Count -gt 0) {
     Write-Bad ('存在问题项：' + ($bad -join ', '))
     exit 1

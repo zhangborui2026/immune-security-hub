@@ -1,0 +1,373 @@
+{
+  "tool": "flaky-check",
+  "runs": 20,
+  "consistent": true,
+  "reference_signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+  "distinct_signatures": [
+    "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0"
+  ],
+  "mismatched_runs": [],
+  "pytest_args": [],
+  "results": [
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 34.11,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.95s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 34.4,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 33.46s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 31.78,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 30.94s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 35.19,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 34.14s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 32.69,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 31.80s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 35.19,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 34.20s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 36.8,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 35.69s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 35.51,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 34.41s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 34.75,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 33.83s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.16,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.26s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.16,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.23s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.0,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.10s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 34.6,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 33.63s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.95,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.92s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 36.96,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 35.83s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 36.03,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 34.93s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 35.15,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 34.08s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.54,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.39s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.44,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.43s"
+      ]
+    },
+    {
+      "returncode": 0,
+      "counts": {
+        "passed": 994,
+        "failed": 0,
+        "skipped": 0,
+        "subtests": 20,
+        "deselected": 0,
+        "errors": 0
+      },
+      "signature": "rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0",
+      "duration_seconds": 33.43,
+      "output_tail": [
+        "........................................................................ [ 99%]",
+        "......                                                                   [100%]",
+        "994 passed, 20 subtests passed in 32.50s"
+      ]
+    }
+  ]
+}

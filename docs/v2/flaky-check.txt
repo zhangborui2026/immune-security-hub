@@ -1,0 +1,26 @@
+[run 01/20] OK         34.11s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 02/20] OK         34.40s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 03/20] OK         31.78s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 04/20] OK         35.19s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 05/20] OK         32.69s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 06/20] OK         35.19s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 07/20] OK         36.80s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 08/20] OK         35.51s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 09/20] OK         34.75s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 10/20] OK         33.16s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 11/20] OK         33.16s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 12/20] OK         33.00s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 13/20] OK         34.60s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 14/20] OK         33.95s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 15/20] OK         36.96s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 16/20] OK         36.03s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 17/20] OK         35.15s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 18/20] OK         33.54s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 19/20] OK         33.44s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 20/20] OK         33.43s  rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+
+========================================================================
+FLAKY CHECK: 20/20 一致
+基准签名: rc=0 passed=994 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+========================================================================
+JSON 报告: C:\Ops-wt\S8\docs\v2\flaky-check.json
