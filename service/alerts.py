@@ -143,10 +143,17 @@ class AlertSink:
 
 @dataclass
 class AlertCounters:
-    """进程内告警计数（心跳与验收报告用）。"""
+    """进程内告警计数（心跳与验收报告用）。
+
+    ``suppressed`` / ``rate_limited`` 对齐 v1 ``$script:Stats`` 的
+    ``suppressed`` / ``rateLimited``：前者是免疫耐受压制掉的**事件**数，
+    后者是速率限制拦下的**告警**数（含首次越阈写出摘要的那一条）。
+    """
 
     detection: int = field(default=0)
     selfheal: int = field(default=0)
+    suppressed: int = field(default=0)
+    rate_limited: int = field(default=0)
 
     def add(self, alert: Alert) -> None:
         """按类别累加。"""
@@ -155,9 +162,22 @@ class AlertCounters:
         else:
             self.detection += 1
 
+    def note_suppressed(self) -> None:
+        """累加一次免疫耐受压制（整条事件被丢弃）。"""
+        self.suppressed += 1
+
+    def note_rate_limited(self) -> None:
+        """累加一次速率限制命中（第 11 次及以后，含写出摘要的那一次）。"""
+        self.rate_limited += 1
+
     def to_dict(self) -> Dict[str, int]:
-        """转字典。"""
-        return {'detection': self.detection, 'selfheal': self.selfheal}
+        """转字典（心跳 JSON 直接内嵌）。"""
+        return {
+            'detection': self.detection,
+            'selfheal': self.selfheal,
+            'suppressed': self.suppressed,
+            'rate_limited': self.rate_limited,
+        }
 
 
 def make_selfheal_alert(*, action: str, detail: str, session_id: int, pid: int,
