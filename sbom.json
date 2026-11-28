@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.0",
-    "commit":  "f52a24a3b7bc545aa897e5b6850f0aaecf06119e",
-    "generated_at":  "2026-11-28T20:16:52+08:00",
+    "commit":  "000e0734199655058bd95a34dc1cb8c7a2ee6fe9",
+    "generated_at":  "2026-11-28T20:21:47+08:00",
     "algorithm":  "SHA256",
     "file_count":  532,
     "excluded":  [
@@ -459,8 +459,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  47246,
-                      "sha256":  "A4DBE424D00870017C6DC7B70D40C5A495B385D26F2388B8F9DC4162F47EA9AC"
+                      "size":  47249,
+                      "sha256":  "1E56B868C7DABC7E97590FC5085D2106178E4B5933F45B575ADF5A4897C4AD04"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -2244,8 +2244,8 @@
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
-                      "size":  23139,
-                      "sha256":  "B4D84B4CB2734FA81DC1543DB61E7281363975937298310D936E92F25C04FE57"
+                      "size":  23142,
+                      "sha256":  "F26871D97C8B5477F187EA29F11EED12F38AD6B814BD1559D5DFB710B694AA78"
                   },
                   {
                       "path":  "tests/Unit.Tests.ps1",
@@ -2644,8 +2644,8 @@
                   },
                   {
                       "path":  "tools/verify-elevated.ps1",
-                      "size":  13710,
-                      "sha256":  "2A4379BC13885BF98BEBF5E6D76C123A29B6940465B16926E84E5BAC7C836473"
+                      "size":  13713,
+                      "sha256":  "F9BF2E1652D1E97AC4E740518367CDF14EDD6DF46A35B6393AF7C7BFD800A61E"
                   },
                   {
                       "path":  "tools/verify_android.sh",
