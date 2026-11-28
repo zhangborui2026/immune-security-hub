@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.0",
-    "commit":  "431e3cdf69cd296d0ffdafedb63f67ccd6c293fa",
-    "generated_at":  "2026-11-28T19:22:00+08:00",
+    "commit":  "99dab038a6ad65ca271fb936873994f21ba1025c",
+    "generated_at":  "2026-11-28T19:25:31+08:00",
     "algorithm":  "SHA256",
-    "file_count":  528,
+    "file_count":  530,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -32,6 +32,11 @@
                      ],
     "note":  "零第三方 .NET/Python 运行时依赖；控制台使用 Python 标准库；检测器为 PowerShell 5.1 + .NET",
     "files":  [
+                  {
+                      "path":  ".coverage",
+                      "size":  77824,
+                      "sha256":  "800AC0B194AA310EA47029C9DABF27365F5BDE144B7719321B18EC9B06F4CED1"
+                  },
                   {
                       "path":  ".editorconfig",
                       "size":  563,
@@ -753,6 +758,11 @@
                       "sha256":  "96343D235EED398677DD664AB64AAEA2214340670AA92DD69E382047261DBFBB"
                   },
                   {
+                      "path":  "docs/RELEASE-NOTES-v2.0.0.md",
+                      "size":  11173,
+                      "sha256":  "197FF44814D712577AD4245C0C56A4216171414EEF5C91D2250FF635168A823D"
+                  },
+                  {
                       "path":  "docs/RELEASE-PROCESS.md",
                       "size":  4502,
                       "sha256":  "E156F95F87FDE1A88AD3BADB3E37DBF9019C8DA96B9807ACF54868872332FDB7"
@@ -1139,8 +1149,8 @@
                   },
                   {
                       "path":  "docs/v2/Aegis-Immune-v2-报告.pdf",
-                      "size":  1570581,
-                      "sha256":  "941BEEE9F2D3B6B6985A683B8C9E33AD0C929DFEB558D2B60F9EA89FB972567C"
+                      "size":  1570601,
+                      "sha256":  "019A09D1B7919193248E4F7BFA5478FEE79C19C2AC2D307C87DAEE15EF959A1C"
                   },
                   {
                       "path":  "docs/v2/STATUS.md",
@@ -1179,8 +1189,8 @@
                   },
                   {
                       "path":  "docs/v2/coverage.txt",
-                      "size":  16286,
-                      "sha256":  "A4A00FB98DD601EE07BD6E08BC7CE78FB272D856E55457FF091B2FD33D68C3A8"
+                      "size":  17394,
+                      "sha256":  "54DBC88861DA132262F0F6D670CFF467BE46D5F6E2A07982815C93A5CAD03B6D"
                   },
                   {
                       "path":  "docs/v2/findings.md",
@@ -1220,12 +1230,12 @@
                   {
                       "path":  "docs/v2/pytest-L1.txt",
                       "size":  1414,
-                      "sha256":  "25AE4EE6448B26DBC9D48E02D3BDB9C1AF209B578CBCF36789ECF3E78DC3A961"
+                      "sha256":  "BBDD51C6542393FE73F4FEB5A748284357DAA471F7FB1162F63D12E90FB1AE3F"
                   },
                   {
                       "path":  "docs/v2/pytest-L2.txt",
                       "size":  117,
-                      "sha256":  "D44AE435E180053020922456E07B7A6083B0D3ED7ED098063A2A6830F0165FC1"
+                      "sha256":  "BC0A8A476B3E957D83F7CFE57341D5924EB56D4CCA44881FDB835BA943F0FEA3"
                   },
                   {
                       "path":  "docs/v2/pytest-random-order.txt",
@@ -1245,7 +1255,7 @@
                   {
                       "path":  "docs/v2/report.html",
                       "size":  81906,
-                      "sha256":  "319C10AFBAA30AC02EF4D6FB828687ED0A6A5BF423F76614914DB32154BFD48E"
+                      "sha256":  "8DD4998D80274CECA733BA04C097A92F93A3300A6A5153783C0FCE0D1AC0B908"
                   },
                   {
                       "path":  "docs/v2/ruff-classic.txt",
@@ -1254,8 +1264,8 @@
                   },
                   {
                       "path":  "docs/v2/ruff-final.txt",
-                      "size":  20,
-                      "sha256":  "A4443AFDCFB6D7363ADB285762515CCF7CF50473B1A05C20C1A50F6BED4D26B0"
+                      "size":  19,
+                      "sha256":  "82B3E6A6C090A57601D22943BD23FCA9218D1031DBE5A7B754092F9A156B4F18"
                   },
                   {
                       "path":  "docs/v2/rule-matrix.md",
@@ -1334,8 +1344,8 @@
                   },
                   {
                       "path":  "docs/v2/unittest-final.txt",
-                      "size":  2311,
-                      "sha256":  "58891A9CE0955E5EC3484E23142A6DA77B9088AA57EFF3C41D76E8F726E78661"
+                      "size":  2292,
+                      "sha256":  "6BDD6D9989AFBAE4C38E86F4FFDA4304985DF5538B3277517F352824476B5FE4"
                   },
                   {
                       "path":  "docs/video-src/build-notes.md",

@@ -1,169 +1,177 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.13.11, pytest-9.0.2, pluggy-1.5.0
 Test order randomisation NOT enabled. Enable with --random-order or --random-order-bucket=<bucket_type>
-rootdir: C:\Ops-wt\integration
+rootdir: C:\Ops-final
 configfile: pytest.ini
 testpaths: tests, service/tests, installer/tests
 plugins: anyio-4.14.2, asyncio-1.3.0, cov-7.1.0, random-order-1.2.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
-collected 1090 items / 7 deselected / 1083 selected
+collected 1190 items / 7 deselected / 1183 selected
 
 tests\test_adapter_android.py .......................................... [  3%]
 ................................                                         [  6%]
-tests\test_adapter_freebsd.py .......................................... [ 10%]
-..............................                                           [ 13%]
-tests\test_adapter_linux.py ............................................ [ 17%]
-........................                                                 [ 19%]
-tests\test_adapter_macos.py ............................................ [ 23%]
-.                                                                        [ 23%]
-tests\test_adapter_windows.py .......................................... [ 27%]
-.................                                                        [ 29%]
-tests\test_civ.py ...................................................... [ 34%]
-........                                                                 [ 35%]
-tests\test_cli.py .................                                      [ 36%]
-tests\test_collector_contract.py ...........................             [ 39%]
-tests\test_console.py ..............................                     [ 41%]
-tests\test_console_civ.py ..................                             [ 43%]
-tests\test_console_http.py ................                              [ 45%]
-tests\test_console_security.py .....................                     [ 46%]
-tests\test_core.py ..................................................... [ 51%]
-...........                                                              [ 52%]
-tests\test_daily_report.py ..............                                [ 54%]
-tests\test_feishu_monthly.py ............................                [ 56%]
-tests\test_linux_retention.py ..............................             [ 59%]
-tests\test_rules_v2.py ......................................            [ 63%]
-tests\test_s13_policy_adapter.py ..............................          [ 65%]
-tests\test_s8_boundaries.py .................................            [ 68%]
+tests\test_adapter_freebsd.py .......................................... [  9%]
+..............................                                           [ 12%]
+tests\test_adapter_linux.py ............................................ [ 16%]
+........................                                                 [ 18%]
+tests\test_adapter_macos.py ............................................ [ 21%]
+.                                                                        [ 21%]
+tests\test_adapter_windows.py .......................................... [ 25%]
+.................                                                        [ 26%]
+tests\test_civ.py ...................................................... [ 31%]
+........                                                                 [ 32%]
+tests\test_civ_encoding.py ......................................        [ 35%]
+tests\test_civ_probes.py ......................................          [ 38%]
+tests\test_cli.py .................                                      [ 39%]
+tests\test_collector_contract.py ...........................             [ 42%]
+tests\test_console.py ..............................                     [ 44%]
+tests\test_console_civ.py ..................                             [ 46%]
+tests\test_console_http.py ................                              [ 47%]
+tests\test_console_security.py .....................                     [ 49%]
+tests\test_core.py ..................................................... [ 53%]
+...........                                                              [ 54%]
+tests\test_daily_report.py ..............                                [ 56%]
+tests\test_feishu_monthly.py ............................                [ 58%]
+tests\test_linux_retention.py ..............................             [ 60%]
+tests\test_rules_v2.py ......................................            [ 64%]
+tests\test_s13_policy_adapter.py ..............................          [ 66%]
+tests\test_s8_boundaries.py .................................            [ 69%]
 tests\test_s8_collector_units.py ....................................... [ 72%]
                                                                          [ 72%]
 tests\test_s8_console_units.py ......................................... [ 76%]
                                                                          [ 76%]
 tests\test_s8_p0.py ..........                                           [ 77%]
-tests\test_s8_receipts_units.py ....................                     [ 79%]
+tests\test_s8_receipts_units.py ....................                     [ 78%]
 tests\test_s8_replay.py ...                                              [ 79%]
 tests\test_s8_rule_matrix.py ...                                         [ 79%]
-tests\test_selfheal.py ...................                               [ 81%]
-service\tests\test_console_service.py .....................              [ 83%]
+tests\test_selfheal.py ...................                               [ 80%]
+tests\test_version_alignment.py ...                                      [ 81%]
+service\tests\test_console_service.py .....................              [ 82%]
 service\tests\test_s13_suppression.py .......                            [ 83%]
 service\tests\test_service_config.py ......................              [ 85%]
-service\tests\test_service_engine.py .............                       [ 87%]
-service\tests\test_service_pipeline.py ..................                [ 88%]
-service\tests\test_service_selfheal.py .........................         [ 91%]
-installer\tests\test_installer_acceptance.py ........................... [ 93%]
-...........                                                              [ 94%]
-installer\tests\test_installer_console.py ....................           [ 96%]
-installer\tests\test_installer_core.py ................                  [ 97%]
-installer\tests\test_installer_uninstall.py ......................       [100%]
+service\tests\test_service_engine.py .............                       [ 86%]
+service\tests\test_service_pipeline.py ..................                [ 87%]
+service\tests\test_service_selfheal.py .........................         [ 90%]
+installer\tests\test_installer_acceptance.py ........................... [ 92%]
+...........                                                              [ 93%]
+installer\tests\test_installer_console.py ....................           [ 95%]
+installer\tests\test_installer_core.py ................                  [ 96%]
+installer\tests\test_installer_tasks_schtasks.py ....................    [ 98%]
+installer\tests\test_installer_uninstall.py .......................      [100%]
 
 =============================== tests coverage ================================
 ______________ coverage: platform win32, python 3.13.11-final-0 _______________
 
-Name                                           Stmts   Miss  Cover   Missing
-----------------------------------------------------------------------------
-adapters\android\__init__.py                       5      0   100%
-adapters\android\adapter.py                      331     69    79%   157-158, 169-171, 181-183, 188-189, 191-192, 208-210, 215-216, 225-227, 229-230, 236-238, 248, 251, 254, 256, 283-284, 315-316, 321-322, 332-333, 342, 351, 461-463, 483-484, 491-492, 501, 567, 620-631, 639-650
-adapters\android\adb.py                          280     12    96%   151, 166, 189, 244, 250, 312, 345, 425, 456, 495, 629, 634
-adapters\freebsd\__init__.py                       6      0   100%
-adapters\freebsd\adapter.py                      210     49    77%   63, 135-136, 152-153, 158, 162-163, 169-171, 177, 189, 191, 203-206, 215-216, 225-242, 254-255, 257, 309, 311, 318, 356, 359, 361, 364-365, 378-380, 382
-adapters\freebsd\audit.py                        147     11    93%   100, 103-104, 157, 160, 202-204, 209, 271, 325
-adapters\linux\__init__.py                         6      0   100%
-adapters\linux\adapter.py                        154     18    88%   85, 92, 101-102, 159-161, 297-306, 311
-adapters\linux\auditd.py                         281     24    91%   115, 118-119, 126, 143, 159, 166-167, 169, 177-178, 189, 230-231, 254, 256-257, 286, 321, 343-344, 347-348, 405
-adapters\linux\retention.py                      184     13    93%   100-101, 103, 173-174, 185, 237-238, 286, 354-357, 410
-adapters\linux\selfheal.py                        94      2    98%   37, 86
-adapters\macos\__init__.py                         5      0   100%
-adapters\macos\adapter.py                        173     70    60%   105, 111-112, 121-123, 128, 132-134, 138-152, 156-177, 185-196, 241-248, 254, 290, 293, 295, 298-299, 312-314, 316
-adapters\macos\openbsm.py                        291     11    96%   122, 190, 227, 230, 298, 301, 305-306, 356, 487, 514
-adapters\windows\__init__.py                       5      0   100%
-adapters\windows\adapter.py                      134     10    93%   69, 79-80, 155-156, 158, 189, 217, 244, 263
-adapters\windows\civ.py                          113     38    66%   35, 45-50, 54-57, 61-66, 70-73, 81-90, 160-161, 165-168, 320
-adapters\windows\sysmon.py                       293     32    89%   86-92, 94, 101, 147-148, 154, 161, 164, 171, 200, 203-204, 215, 240, 283, 290, 305-308, 314, 317, 328, 349, 365, 372
-collector\__init__.py                              5      0   100%
-collector\__main__.py                              5      0   100%
-collector\models.py                               57      0   100%
-collector\normalize.py                           102      1    99%   151
-collector\sysmon.py                              311      2    99%   206, 622
-core\__init__.py                                   3      0   100%
-core\civ.py                                      489     32    93%   176, 267, 274, 288, 297, 303, 329, 370, 372, 374, 390, 408-409, 412, 414, 426, 428, 492, 500-501, 523, 588-591, 837, 864, 891, 929-941
-core\cli.py                                       79      2    97%   74, 113
-core\models.py                                   122      2    98%   165, 193
-core\policy.py                                    54      2    96%   36, 87
-core\receipts.py                                 231      0   100%
-core\rules.py                                     62      3    95%   69, 120-121
-core\rules_win.py                                330      0   100%
-core\store.py                                     42      5    88%   19, 40, 47, 50-51
-installer\__init__.py                              2      0   100%
-installer\__main__.py                             85     85     0%   7-137
-installer\acceptance.py                          413     82    80%   167-168, 172, 199, 234-249, 302-303, 313-316, 346, 349, 367-368, 372-373, 385, 400-402, 456-458, 498-499, 507-508, 512-513, 517-518, 526-528, 534, 541-559, 565-569, 577-578, 589, 621-627, 641, 654, 658
-installer\console.py                             268     94    65%   107-129, 133-153, 159, 189, 222-223, 225, 229, 235, 276-277, 287-288, 290, 308-333, 337-360, 403-404, 439-442, 451-454, 459-460, 465-466, 493-496, 503
-installer\install.py                             157     45    71%   58, 76, 90, 120-122, 175-177, 182, 190-191, 195-196, 199-201, 211-212, 215-217, 222-224, 233-235, 239, 245-247, 268-288
-installer\probe_session0.py                      148     27    82%   66, 83, 123, 126-128, 132, 134, 153, 158-159, 181-182, 214, 239-244, 251-253, 256, 261-263
-installer\runtime.py                             154     68    56%   118-119, 156-160, 166-174, 189-250, 255-261, 279, 287-289, 300, 316-317, 321-322
-installer\services.py                            194    103    47%   132-133, 139-144, 149, 154-166, 170-185, 190-208, 212-224, 229-250, 254-262, 266-277, 281-289, 294-302
-installer\tasks.py                                41      5    88%   52, 66-69
-installer\tests\__init__.py                        0      0   100%
-installer\tests\test_installer_acceptance.py     286      2    99%   18, 456
-installer\tests\test_installer_console.py        186      1    99%   18
-installer\tests\test_installer_core.py           141      4    97%   13, 97-98, 196
-installer\tests\test_installer_uninstall.py      287      7    98%   21, 73-74, 98, 131, 135, 454
-installer\uninstall.py                           109     20    82%   48, 64, 108, 122-124, 132-134, 143, 153-154, 171-172, 179-180, 191-192, 204-205
-service\__init__.py                                8      0   100%
-service\__main__.py                               91     91     0%   7-155
-service\alerts.py                                 88      6    93%   98, 101-102, 132, 139-140
-service\config.py                                176     19    89%   93, 108, 125, 127, 140-141, 151, 161, 218, 305-308, 313-315, 330-331, 336
-service\console_config.py                         91     11    88%   79, 102-106, 149, 158-159, 188-189
-service\console_service.py                       236    135    43%   36, 102, 107-109, 120-121, 127-128, 157-158, 163-168, 187, 197, 201, 238-263, 274-277, 281, 285-287, 291-292, 296-302, 309-349, 354-370, 375-403, 407
-service\engine.py                                353     32    91%   97, 99, 239-246, 288-289, 369, 375-376, 397, 405, 414, 424-425, 506-509, 556-557, 605-607, 616-617, 627-628, 630, 645, 648-649
-service\host.py                                   51     23    55%   24-25, 33-40, 48, 62, 67-69, 76, 81-86, 91
-service\logging_util.py                           28     18    36%   36-56, 61-62
-service\paths.py                                  92     17    82%   39, 119, 134, 139, 181-197
-service\policy_adapter.py                        118      5    96%   125-126, 213, 223-224
-service\selfheal.py                              194     26    87%   104, 127, 182-184, 194, 217, 230, 245, 255-259, 287-288, 314, 320, 348, 352-355, 368-370, 378-379
-service\tests\__init__.py                          1      0   100%
-service\tests\test_console_service.py            157      1    99%   21
-service\tests\test_s13_suppression.py             77      1    99%   21
-service\tests\test_service_config.py             155      2    99%   15, 195
-service\tests\test_service_engine.py             160      3    98%   17, 155, 238
-service\tests\test_service_pipeline.py           265      2    99%   26, 428
-service\tests\test_service_selfheal.py           217      3    99%   14, 58, 305
-service\version.py                                17      5    71%   22-23, 30-32
-service\watchdog.py                               80     12    85%   43, 66-67, 89, 97-98, 125, 129, 140-141, 149-150
-service\watchdog_service.py                       91     91     0%   11-138
-service\winservice.py                             97     97     0%   25-171
-tests\test_adapter_android.py                    511      3    99%   25, 148, 918
-tests\test_adapter_freebsd.py                    448      4    99%   32, 551-552, 699
-tests\test_adapter_linux.py                      459      6    99%   22, 419, 437, 522, 563, 573
-tests\test_adapter_macos.py                      296      3    99%   23, 427, 453
-tests\test_adapter_windows.py                    414      4    99%   23, 127-128, 664
-tests\test_civ.py                                337      2    99%   20, 500
-tests\test_cli.py                                150      3    98%   14, 121, 140
-tests\test_collector_contract.py                 246     10    96%   32, 123, 411, 425, 427, 442-445, 459
-tests\test_console.py                            190      7    96%   33, 49-53, 260
-tests\test_console_civ.py                        243      3    99%   22, 113, 348
-tests\test_console_http.py                       156     11    93%   40, 78, 80, 89-90, 97-101, 176
-tests\test_console_security.py                   343      3    99%   373, 377, 543
-tests\test_core.py                               327      4    99%   17, 95, 350, 408
-tests\test_daily_report.py                       102      2    98%   12, 76
-tests\test_feishu_monthly.py                     259      1    99%   414
-tests\test_linux_retention.py                    206      3    99%   21, 263, 306
-tests\test_rules_v2.py                           168      3    98%   25, 230, 390
-tests\test_s8_boundaries.py                      159      1    99%   27
-tests\test_s8_collector_units.py                 375      4    99%   21, 110, 152, 526
-tests\test_s8_console_units.py                   535      1    99%   821
-tests\test_s8_l2_admin.py                         42     30    29%   31, 36-40, 45-61, 67-71, 76-84
-tests\test_s8_p0.py                              208      3    99%   91-93
-tests\test_s8_receipts_units.py                  145      1    99%   19
-tests\test_s8_replay.py                           26      1    96%   15
-tests\test_s8_rule_matrix.py                      47      2    96%   24, 186
-tests\test_s13_policy_adapter.py                 134      1    99%   22
-tests\test_selfheal.py                           125      3    98%   19, 41, 190
-tools\AttackMonthlyReport.py                     265    203    23%   30, 44-49, 70-71, 74-78, 90-93, 95-96, 116-132, 145, 150-154, 158-171, 175-189, 193-226, 230-258, 262-283, 321-366, 370-395, 399-443, 447
-tools\DailyReport.py                             389    201    48%   54, 56, 62, 68, 71-72, 97-109, 119-133, 144-154, 158-166, 188, 193-196, 242-244, 280-304, 308-316, 331-354, 376-412, 469, 475-477, 484-495, 497-503, 511, 523-560, 564
-tools\Push-FeishuMonthly.py                      372     51    86%   88, 97, 135, 143-151, 159-160, 183-184, 194, 198, 215, 219, 223, 232, 243, 340-341, 345-346, 348, 379, 405, 410-412, 452-453, 456-457, 463-464, 472-473, 497, 558-560, 562-563, 583, 604-608, 612
-tools\compare-collectors.py                      203     83    59%   42, 157, 162, 164, 200, 205, 217, 220-221, 223, 237-253, 279, 284, 322-323, 328-329, 336-338, 340-342, 347-351, 355-356, 368-372, 385-396, 407-427, 437-448, 458-481, 485
-tools\replay.py                                  118     34    71%   27, 48, 51, 59-62, 66, 73, 86, 97-99, 107, 121, 148-149, 162-167, 172-185, 189
-web\console.py                                   733     37    95%   30, 91-102, 181, 252-253, 263-264, 338, 671-672, 694, 726-727, 733-734, 1263-1264, 1276, 1326-1327, 1360-1361, 1385-1386, 1400-1401, 1453
-----------------------------------------------------------------------------
-TOTAL                                          18649   2279    88%
-Required test coverage of 85% reached. Total coverage: 87.78%
-===================== 1083 passed, 7 deselected in 37.50s =====================
+Name                                               Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------
+adapters\android\__init__.py                           5      0   100%
+adapters\android\adapter.py                          331     69    79%   157-158, 169-171, 181-183, 188-189, 191-192, 208-210, 215-216, 225-227, 229-230, 236-238, 248, 251, 254, 256, 283-284, 315-316, 321-322, 332-333, 342, 351, 461-463, 483-484, 491-492, 501, 567, 620-631, 639-650
+adapters\android\adb.py                              280     12    96%   151, 166, 189, 244, 250, 312, 345, 425, 456, 495, 629, 634
+adapters\freebsd\__init__.py                           6      0   100%
+adapters\freebsd\adapter.py                          210     49    77%   63, 135-136, 152-153, 158, 162-163, 169-171, 177, 189, 191, 203-206, 215-216, 225-242, 254-255, 257, 309, 311, 318, 356, 359, 361, 364-365, 378-380, 382
+adapters\freebsd\audit.py                            147     11    93%   100, 103-104, 157, 160, 202-204, 209, 271, 325
+adapters\linux\__init__.py                             6      0   100%
+adapters\linux\adapter.py                            154     18    88%   85, 92, 101-102, 159-161, 297-306, 311
+adapters\linux\auditd.py                             281     24    91%   115, 118-119, 126, 143, 159, 166-167, 169, 177-178, 189, 230-231, 254, 256-257, 286, 321, 343-344, 347-348, 405
+adapters\linux\retention.py                          184     13    93%   100-101, 103, 173-174, 185, 237-238, 286, 354-357, 410
+adapters\linux\selfheal.py                            94      2    98%   37, 86
+adapters\macos\__init__.py                             5      0   100%
+adapters\macos\adapter.py                            173     70    60%   105, 111-112, 121-123, 128, 132-134, 138-152, 156-177, 185-196, 241-248, 254, 290, 293, 295, 298-299, 312-314, 316
+adapters\macos\openbsm.py                            291     11    96%   122, 190, 227, 230, 298, 301, 305-306, 356, 487, 514
+adapters\windows\__init__.py                           5      0   100%
+adapters\windows\adapter.py                          134     10    93%   69, 79-80, 155-156, 158, 189, 217, 244, 263
+adapters\windows\civ.py                              315     15    95%   61, 78, 136, 163, 231, 234-235, 243-244, 247, 320, 361, 489-490, 668
+adapters\windows\sysmon.py                           293     32    89%   86-92, 94, 101, 147-148, 154, 161, 164, 171, 200, 203-204, 215, 240, 283, 290, 305-308, 314, 317, 328, 349, 365, 372
+collector\__init__.py                                  5      0   100%
+collector\__main__.py                                  5      0   100%
+collector\models.py                                   57      0   100%
+collector\normalize.py                               102      1    99%   151
+collector\sysmon.py                                  311      2    99%   206, 622
+core\__init__.py                                       3      0   100%
+core\civ.py                                          489     32    93%   176, 267, 274, 288, 297, 303, 329, 370, 372, 374, 390, 408-409, 412, 414, 426, 428, 492, 500-501, 523, 588-591, 837, 864, 891, 929-941
+core\cli.py                                           79      2    97%   74, 113
+core\models.py                                       122      2    98%   165, 193
+core\policy.py                                        54      2    96%   36, 87
+core\receipts.py                                     231      0   100%
+core\rules.py                                         62      3    95%   69, 120-121
+core\rules_win.py                                    330      0   100%
+core\store.py                                         42      5    88%   19, 40, 47, 50-51
+installer\__init__.py                                  2      0   100%
+installer\__main__.py                                 85     85     0%   7-137
+installer\acceptance.py                              413     82    80%   167-168, 172, 199, 234-249, 302-303, 313-316, 346, 349, 367-368, 372-373, 385, 400-402, 456-458, 498-499, 507-508, 512-513, 517-518, 526-528, 534, 541-559, 565-569, 577-578, 589, 621-627, 641, 654, 658
+installer\console.py                                 268     94    65%   107-129, 133-153, 159, 189, 222-223, 225, 229, 235, 276-277, 287-288, 290, 308-333, 337-360, 403-404, 439-442, 451-454, 459-460, 465-466, 493-496, 503
+installer\install.py                                 157     45    71%   58, 76, 90, 120-122, 175-177, 182, 190-191, 195-196, 199-201, 211-212, 215-217, 222-224, 233-235, 239, 245-247, 268-288
+installer\probe_session0.py                          148     27    82%   66, 83, 123, 126-128, 132, 134, 153, 158-159, 181-182, 214, 239-244, 251-253, 256, 261-263
+installer\runtime.py                                 154     68    56%   118-119, 156-160, 166-174, 189-250, 255-261, 279, 287-289, 300, 316-317, 321-322
+installer\services.py                                194    103    47%   132-133, 139-144, 149, 154-166, 170-185, 190-208, 212-224, 229-250, 254-262, 266-277, 281-289, 294-302
+installer\tasks.py                                    85      5    94%   65, 108, 131-132, 134
+installer\tests\__init__.py                            0      0   100%
+installer\tests\test_installer_acceptance.py         286      2    99%   18, 456
+installer\tests\test_installer_console.py            186      1    99%   18
+installer\tests\test_installer_core.py               141      4    97%   13, 97-98, 196
+installer\tests\test_installer_tasks_schtasks.py     145      3    98%   23, 58, 207
+installer\tests\test_installer_uninstall.py          315     18    94%   21, 73-74, 101-109, 148-152, 491
+installer\uninstall.py                               115     22    81%   48, 64, 108, 122-124, 132-134, 143, 154-155, 164-165, 182-183, 190-191, 202-203, 215-216
+service\__init__.py                                    8      0   100%
+service\__main__.py                                   91     91     0%   7-155
+service\alerts.py                                     88      6    93%   98, 101-102, 132, 139-140
+service\config.py                                    176     19    89%   93, 108, 125, 127, 140-141, 151, 161, 218, 305-308, 313-315, 330-331, 336
+service\console_config.py                             91     11    88%   79, 102-106, 149, 158-159, 188-189
+service\console_service.py                           236    135    43%   36, 102, 107-109, 120-121, 127-128, 157-158, 163-168, 187, 197, 201, 238-263, 274-277, 281, 285-287, 291-292, 296-302, 309-349, 354-370, 375-403, 407
+service\engine.py                                    353     32    91%   97, 99, 239-246, 288-289, 369, 375-376, 397, 405, 414, 424-425, 506-509, 556-557, 605-607, 616-617, 627-628, 630, 645, 648-649
+service\host.py                                       51     23    55%   24-25, 33-40, 48, 62, 67-69, 76, 81-86, 91
+service\logging_util.py                               28     18    36%   36-56, 61-62
+service\paths.py                                      92     17    82%   39, 119, 134, 139, 181-197
+service\policy_adapter.py                            118      5    96%   125-126, 213, 223-224
+service\selfheal.py                                  194     26    87%   104, 127, 182-184, 194, 217, 230, 245, 255-259, 287-288, 314, 320, 348, 352-355, 368-370, 378-379
+service\tests\__init__.py                              1      0   100%
+service\tests\test_console_service.py                157      1    99%   21
+service\tests\test_s13_suppression.py                 77      1    99%   21
+service\tests\test_service_config.py                 155      2    99%   15, 195
+service\tests\test_service_engine.py                 160      3    98%   17, 155, 238
+service\tests\test_service_pipeline.py               265      2    99%   26, 428
+service\tests\test_service_selfheal.py               217      3    99%   14, 58, 305
+service\version.py                                    17      5    71%   22-23, 30-32
+service\watchdog.py                                   80     12    85%   43, 66-67, 89, 97-98, 125, 129, 140-141, 149-150
+service\watchdog_service.py                           91     91     0%   11-138
+service\winservice.py                                 97     97     0%   25-171
+tests\test_adapter_android.py                        511      3    99%   25, 148, 918
+tests\test_adapter_freebsd.py                        448      4    99%   32, 551-552, 699
+tests\test_adapter_linux.py                          459      6    99%   22, 419, 437, 522, 563, 573
+tests\test_adapter_macos.py                          296      3    99%   23, 427, 453
+tests\test_adapter_windows.py                        414      4    99%   23, 127-128, 664
+tests\test_civ.py                                    337      2    99%   20, 500
+tests\test_civ_encoding.py                           239      3    99%   41, 353, 413
+tests\test_civ_probes.py                             180      2    99%   27, 363
+tests\test_cli.py                                    150      3    98%   14, 121, 140
+tests\test_collector_contract.py                     246     10    96%   32, 123, 411, 425, 427, 442-445, 459
+tests\test_console.py                                190      7    96%   33, 49-53, 260
+tests\test_console_civ.py                            243      3    99%   22, 113, 348
+tests\test_console_http.py                           156     11    93%   40, 78, 80, 89-90, 97-101, 176
+tests\test_console_security.py                       343      3    99%   373, 377, 543
+tests\test_core.py                                   327      4    99%   17, 95, 350, 408
+tests\test_daily_report.py                           102      2    98%   12, 76
+tests\test_feishu_monthly.py                         259      1    99%   414
+tests\test_linux_retention.py                        206      3    99%   21, 263, 306
+tests\test_rules_v2.py                               168      3    98%   25, 230, 390
+tests\test_s8_boundaries.py                          163      2    99%   28, 328
+tests\test_s8_collector_units.py                     375      4    99%   21, 110, 152, 526
+tests\test_s8_console_units.py                       535      1    99%   821
+tests\test_s8_l2_admin.py                             42     30    29%   36, 41-45, 50-66, 72-76, 81-89
+tests\test_s8_p0.py                                  208      3    99%   91-93
+tests\test_s8_receipts_units.py                      145      1    99%   19
+tests\test_s8_replay.py                               26      1    96%   15
+tests\test_s8_rule_matrix.py                          47      2    96%   24, 186
+tests\test_s13_policy_adapter.py                     134      1    99%   22
+tests\test_selfheal.py                               125      3    98%   19, 41, 190
+tests\test_version_alignment.py                       37      0   100%
+tools\AttackMonthlyReport.py                         265    203    23%   30, 44-49, 70-71, 74-78, 90-93, 95-96, 116-132, 145, 150-154, 158-171, 175-189, 193-226, 230-258, 262-283, 321-366, 370-395, 399-443, 447
+tools\DailyReport.py                                 389    201    48%   54, 56, 62, 68, 71-72, 97-109, 119-133, 144-154, 158-166, 188, 193-196, 242-244, 280-304, 308-316, 331-354, 376-412, 469, 475-477, 484-495, 497-503, 511, 523-560, 564
+tools\Push-FeishuMonthly.py                          372     51    86%   88, 97, 135, 143-151, 159-160, 183-184, 194, 198, 215, 219, 223, 232, 243, 340-341, 345-346, 348, 379, 405, 410-412, 452-453, 456-457, 463-464, 472-473, 497, 558-560, 562-563, 583, 604-608, 612
+tools\compare-collectors.py                          203     83    59%   42, 157, 162, 164, 200, 205, 217, 220-221, 223, 237-253, 279, 284, 322-323, 328-329, 336-338, 340-342, 347-351, 355-356, 368-372, 385-396, 407-427, 437-448, 458-481, 485
+tools\replay.py                                      118     34    71%   27, 48, 51, 59-62, 66, 73, 86, 97-99, 107, 121, 148-149, 162-167, 172-185, 189
+web\console.py                                       733     37    95%   30, 91-102, 181, 252-253, 263-264, 338, 671-672, 694, 726-727, 733-734, 1263-1264, 1276, 1326-1327, 1360-1361, 1385-1386, 1400-1401, 1453
+--------------------------------------------------------------------------------
+TOTAL                                              19534   2278    88%
+Required test coverage of 85% reached. Total coverage: 88.34%
+===================== 1183 passed, 7 deselected in 43.47s =====================
