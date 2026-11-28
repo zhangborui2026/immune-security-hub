@@ -8,6 +8,7 @@
 - **P0-A 日志归档**：新增 `tools/Sync-LogArchive.ps1` 与 `AegisLogArchive` 任务，每小时把 auditd / OpenCanary 日志增量 gzip 归档到本地 Windows（`C:\Logs\archive\aegis`），保留 7 天并生成 SHA256 manifest；不改服务器 auditd 配置、不重启采集。
 - **P1-A 外部锚定**：新增 `tools/Sync-AiCapAnchor.ps1` 与 `AegisAnchorSync` 任务，每小时从服务器拉取 AI-CAP 链头，写入本地 Windows 第二信任域（`C:\Logs\anchors`），HMAC-SHA256 签名，链头回退/重复 seq 告警。
 - `tools/Install-ArchiveTasks.ps1`：幂等注册上述两个任务（Administrator + S4U，避免 SYSTEM 读取用户 SSH 私钥失败）。
+- **自动验收**：`tools/Test-ArchiveAcceptance.ps1` + `AegisAcceptanceCheck`（每天 09:00）检查任务健康、7 天归档覆盖、manifest 哈希、锚点 HMAC/单调性，输出 `C:\Logs\acceptance\archive-acceptance-*.md/json`；未满 7 天标记 PENDING，不静默通过。
 
 ## [v2.0.0] - 2026-11-28
 

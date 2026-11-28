@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.0",
-    "commit":  "9ca260f3ce0b266db35853159f99a3ed15a0fb7f",
-    "generated_at":  "2026-11-29T00:27:06+08:00",
+    "commit":  "341af4b6f1a73a639f9014d5882a709dc5ba6560",
+    "generated_at":  "2026-11-29T00:38:41+08:00",
     "algorithm":  "SHA256",
-    "file_count":  535,
+    "file_count":  536,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  40905,
-                      "sha256":  "9E79F96A291FEDA0958FCD195F8AABC2BB2C9D1B694F8D70E0029303DAF8E821"
+                      "size":  41193,
+                      "sha256":  "5CC30B22FB6F1BD0C0D291959E482FD795A6DEF81678AFE3D359AF20455604DD"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -1156,6 +1156,11 @@
                       "path":  "docs/v2/Aegis-Immune-v2-报告.pdf",
                       "size":  1570601,
                       "sha256":  "019A09D1B7919193248E4F7BFA5478FEE79C19C2AC2D307C87DAEE15EF959A1C"
+                  },
+                  {
+                      "path":  "docs/v2/P1B-OSS-外部锚定配置清单.md",
+                      "size":  4379,
+                      "sha256":  "3FB9ED8E23BCC63225CC7D153749A13DBE95F74917A37C27340F48ED8EBDC455"
                   },
                   {
                       "path":  "docs/v2/STATUS.md",
@@ -2484,8 +2489,8 @@
                   },
                   {
                       "path":  "tools/Install-ArchiveTasks.ps1",
-                      "size":  1606,
-                      "sha256":  "93B3E0CF171B71ACF63B80CE4FEBB0A68CCEC9F22CF6CF520A9C5B5FB8B3BE0F"
+                      "size":  1900,
+                      "sha256":  "174C9AB0B82D5F76CB2FDAF0BDDE15F550E195F4AC2CFC04F8F01039DDAD92C5"
                   },
                   {
                       "path":  "tools/Install-RepoAutomation.ps1",
