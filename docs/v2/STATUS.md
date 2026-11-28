@@ -30,11 +30,18 @@ v2 的**检测内核**（采集 / 19 条规则 / 白名单压制 / 速率限制 
 | S13 耐受语义适配器 | ✅ | `v2-S13-policy` `ac8a7da` | 逐行复刻 `Test-ImmuneSuppressed`；与 PS **活体对照 7/7 + 7/7** |
 | S12 静态门禁 | ✅ | `v2-S12-lint` `ffd7830` | `ruff` **3085 → 0**；`mypy` **12 → 0**；97 文件改动、回放仍 PASS |
 | S14 图标重制 | ✅ | `v2-S14-icons` `5b8c37c` | 去白底 + 4× 超采样 + ICO 补齐 7 档 |
-| S9 最终报告 | ⬜ 进行中 | — | 本表即其数据源之一 |
+| S15 CIV 编码修复 | 🔧 进行中 | `v2-S15-civ-encoding` | CIV 只读诊断在 cp936 locale 下乱码（已复现，修复中） |
+| S9 最终报告 | ✅ | `v2-S9-report` `826d2c5` | **23 页 PDF / 1.44 MiB / SHA256 `CE6A47EB…FEB4`**；文字可搜索（R17 ×11、CHAIN_ANCHOR_MISMATCH ×1）；13 条残余风险 |
 
 ---
 
-## 3. 最终门禁（在集成树 `f10f590` 上实测）
+## 3. 最终门禁（在最终集成树 `826d2c5` 上实测）
+
+> **口径说明（防止读者对不上数）**：
+> 本表是**最终树**（含 S9 报告、S12 lint 之后的 `826d2c5`）的实测值。
+> `docs/v2/test-report.md` 是 **S8 阶段的快照**（当时树为 `bfcefca`，unittest 643、pytest 1005），
+> `lint-report.md` 是 **S12 阶段**的快照（1083 / 673）。
+> 三份文件数字不同是**阶段不同**，不是矛盾；**以本节为准**。
 
 ```
 unittest discover -s tests -p "test_*.py"        Ran 673 tests ... OK              exit 0
@@ -131,8 +138,8 @@ SHA256  7BDBDB6C4513910CDE6A1D2D5AFCE72F3380282934B7BF4788C33E46CE624E0C
 ## 7. 分支清单（PR 目标请设为 `v2`，不是 `main`）
 
 `v2-s0-baseline` · `v2-S1-collector` · `v2-S2-rules` · `v2-S3-service` · `v2-S4-security` ·
-`v2-S5-shell` · `v2-S6-package` · `v2-S7-soak` · `v2-S8-tests` · `v2-S9-report`（进行中）·
-`v2-S10-pipeline` · `v2-S11-console` · `v2-S12-lint` · `v2-S13-policy` · `v2-S14-icons`
+`v2-S5-shell` · `v2-S6-package` · `v2-S7-soak` · `v2-S8-tests` · `v2-S9-report` ·
+`v2-S10-pipeline` · `v2-S11-console` · `v2-S12-lint` · `v2-S13-policy` · `v2-S14-icons` · `v2-S15-civ-encoding`
 
 ## 8. 本机当前状态
 
