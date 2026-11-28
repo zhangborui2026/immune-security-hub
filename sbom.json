@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.0",
-    "commit":  "14798f6b3d7f5a308e06da37533bff674c815458",
-    "generated_at":  "2026-11-29T00:12:41+08:00",
+    "commit":  "662846c6f4761e13bc09e97671c3c2e4be7129b6",
+    "generated_at":  "2026-11-29T00:26:18+08:00",
     "algorithm":  "SHA256",
-    "file_count":  532,
+    "file_count":  535,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -2483,6 +2483,11 @@
                       "sha256":  "9BA000A2FDA4D955C2CAC3C7373B8EC381537E63A778AC8062ACE0CF50EA899A"
                   },
                   {
+                      "path":  "tools/Install-ArchiveTasks.ps1",
+                      "size":  1606,
+                      "sha256":  "93B3E0CF171B71ACF63B80CE4FEBB0A68CCEC9F22CF6CF520A9C5B5FB8B3BE0F"
+                  },
+                  {
                       "path":  "tools/Install-RepoAutomation.ps1",
                       "size":  3405,
                       "sha256":  "356D407AB078E9D276B8CB5453F41D783D9405F29DD47954BFA65D85372CF4DF"
@@ -2521,6 +2526,16 @@
                       "path":  "tools/Run-Local-CI.ps1",
                       "size":  9158,
                       "sha256":  "2EF133E4E68F953880A4DF79D165481C6F9CA7ABFC6656934DC0700C070405F7"
+                  },
+                  {
+                      "path":  "tools/Sync-AiCapAnchor.ps1",
+                      "size":  4408,
+                      "sha256":  "5B60871282FD849C994AAA4C68A73277B8E74A1C368343B3F81CFA3D72240A73"
+                  },
+                  {
+                      "path":  "tools/Sync-LogArchive.ps1",
+                      "size":  7778,
+                      "sha256":  "EBDCAAC6B3240986259A2BDC76E93111ED97E0B561C95BFE401E19CAE2878CF3"
                   },
                   {
                       "path":  "tools/Test-AttackTechniques.ps1",

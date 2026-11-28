@@ -64,10 +64,18 @@ function Save-State($state) {
 
 $state = @{ files = @{}; rotated = @{} }
 if (Test-Path -LiteralPath $StateFile) {
-    try { $state = Get-Content -LiteralPath $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json } catch { $state = @{ files = @{}; rotated = @{} } }
+    try {
+        $raw = Get-Content -LiteralPath $StateFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($p in @($raw.files.PSObject.Properties)) {
+            $state.files[$p.Name] = @{ inode = [string]$p.Value.inode; offset = [int64]$p.Value.offset }
+        }
+        foreach ($p in @($raw.rotated.PSObject.Properties)) {
+            $state.rotated[$p.Name] = [string]$p.Value
+        }
+    } catch {
+        $state = @{ files = @{}; rotated = @{} }
+    }
 }
-if (-not $state.files) { $state | Add-Member -NotePropertyName files -NotePropertyValue @{} -Force }
-if (-not $state.rotated) { $state | Add-Member -NotePropertyName rotated -NotePropertyValue @{} -Force }
 
 $targets = @(
     @{ name = 'opencanary'; remote = '/opt/opencanary/logs/security_events.jsonl'; prefix = 'opencanary' },
@@ -79,7 +87,7 @@ try {
         $st = Get-RemoteStat $t.remote
         if (-not $st) { Write-Log ('文件不存在/无权限: ' + $t.remote) 'warn'; continue }
         $key = $t.name
-        $old = $state.files.$key
+        $old = $state.files[$key]
         $offset = 0
         if ($old -and $old.inode -eq $st.inode -and $st.size -ge [int64]$old.offset) {
             $offset = [int64]$old.offset
@@ -101,22 +109,27 @@ try {
             $daily = Get-DailyArchive $t.prefix
             Add-GzipChunk $daily $tmp
             Remove-Item $tmp -ErrorAction SilentlyContinue
-            $state.files.$key = [ordered]@{ inode = $st.inode; offset = $st.size; updated = (Get-Date).ToString('o') }
+            $state.files[$key] = [ordered]@{ inode = $st.inode; offset = $st.size; updated = (Get-Date).ToString('o') }
             Write-Log ('archived ' + $key + ' bytes=' + ($st.size - $offset) + ' -> ' + (Split-Path $daily -Leaf))
+        }
+
+        # 即使本次没有新数据，也要把 baseline/当前 offset 落盘，否则每次都会重新 baseline
+        if (-not $state.files.ContainsKey($key)) {
+            $state.files[$key] = [ordered]@{ inode = $st.inode; offset = $offset; updated = (Get-Date).ToString('o') }
         }
 
         # audit 轮转文件：首次出现时完整归档
         if ($t.name -eq 'audit') {
             $list = Invoke-Remote "ls -1 /var/log/audit/audit.log.* 2>/dev/null"
             foreach ($rf in @($list -split "`n" | Where-Object { $_ -match '/var/log/audit/audit\.log\.' })) {
-                if (-not $rf -or $state.rotated.PSObject.Properties.Name -contains $rf) { continue }
+                if (-not $rf -or $state.rotated.ContainsKey($rf)) { continue }
                 $tmp = Join-Path $env:TEMP ('aegis-rot-' + [guid]::NewGuid().ToString('N') + '.gz')
                 $cmd = ("gzip -c '{0}'" -f $rf)
                 $sshArgs = @('-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', '-o', 'StrictHostKeyChecking=accept-new', '-i', $SshKey, $Server, $cmd)
                 $p = Start-Process -FilePath $sshExe -ArgumentList $sshArgs -RedirectStandardOutput $tmp -Wait -PassThru -ErrorAction SilentlyContinue
                 if ($p.ExitCode -eq 0 -and (Test-Path $tmp)) {
                     Add-GzipChunk (Get-DailyArchive 'audit') $tmp
-                    $state.rotated | Add-Member -NotePropertyName $rf -NotePropertyValue (Get-Date).ToString('o') -Force
+                    $state.rotated[$rf] = (Get-Date).ToString('o')
                     Write-Log ('archived rotated ' + $rf)
                 }
                 Remove-Item $tmp -ErrorAction SilentlyContinue
