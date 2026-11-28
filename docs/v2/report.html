@@ -1,0 +1,593 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aegis-Immune v2 重构验收报告</title><style>
+@page { size: A4; margin: 18mm 16mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  margin: 0; color: #1d232a;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  font-size: 9.3pt; line-height: 1.52;
+}
+code, pre, .mono { font-family: Consolas, "Courier New", monospace; }
+h1 {
+  break-before: page; page-break-before: always;
+  font-size: 16.5pt; margin: 0 0 4mm 0; padding-bottom: 2.2mm;
+  border-bottom: 2.2px solid #8a4b2a; color: #2a1a12;
+  letter-spacing: .2px;
+}
+h2 { font-size: 11.6pt; margin: 5.5mm 0 2mm; color: #6f3b21;
+     border-left: 3.4px solid #c98a5b; padding-left: 2.6mm; }
+h3 { font-size: 10.2pt; margin: 4mm 0 1.6mm; color: #333; }
+p { margin: 1.6mm 0; }
+ul, ol { margin: 1.6mm 0; padding-left: 5.5mm; }
+li { margin: .65mm 0; }
+strong { color: #1a120c; }
+a { color: #8a4b2a; text-decoration: none; }
+table { border-collapse: collapse; width: 100%; margin: 2.4mm 0 3.2mm;
+        font-size: 8.2pt; table-layout: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th, td { border: 1px solid #cfd4d9; padding: 1.5mm 1.8mm; vertical-align: top;
+         text-align: left; overflow-wrap: anywhere; word-break: break-word; }
+th { background: #f3ece5; color: #3a2418; font-weight: 700; }
+tbody tr:nth-child(even) td { background: #fbfaf8; }
+table.compact { font-size: 7.35pt; }
+table.compact th, table.compact td { padding: 1mm 1.2mm; }
+table.tiny { font-size: 6.7pt; }
+table.tiny th, table.tiny td { padding: .8mm 1mm; }
+.nw { white-space: nowrap; }
+code { background: #f2f3f4; border: 1px solid #e2e4e6; border-radius: 2px;
+       padding: 0 .55mm; font-size: 8.2pt; }
+pre {
+  background: #f7f7f5; border: 1px solid #e0e0dc; border-left: 3px solid #b9a08f;
+  padding: 2mm 2.6mm; margin: 2mm 0 3mm; font-size: 7.35pt; line-height: 1.38;
+  white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-all;
+  break-inside: avoid; page-break-inside: avoid;
+}
+pre.diagram { font-size: 7.1pt; background: #fbfaf8; border-left-color: #8a4b2a; }
+.card { border: 1px solid #d8d3cd; border-left: 3.5px solid #8a4b2a;
+        background: #fdfcfb; padding: 2.4mm 3mm; margin: 2.5mm 0;
+        break-inside: avoid; page-break-inside: avoid; }
+.card-title { font-weight: 700; color: #6f3b21; margin-bottom: 1.2mm; font-size: 9.4pt; }
+.grid { display: flex; gap: 3mm; flex-wrap: wrap; }
+.grid .card { flex: 1 1 46%; }
+.kpis { display: flex; flex-wrap: wrap; gap: 2.4mm; margin: 3mm 0; }
+.kpi { flex: 1 1 22%; border: 1px solid #ddd6cf; background: #faf8f5;
+       padding: 2.2mm; text-align: center; break-inside: avoid; }
+.kpi .v { font-size: 15pt; font-weight: 700; color: #8a4b2a; line-height: 1.2; }
+.kpi .l { font-size: 7.6pt; color: #5b6770; margin-top: .6mm; }
+.cover { height: 252mm; display: flex; flex-direction: column; justify-content: center;
+         break-after: page; page-break-after: always; }
+.cover .rule { height: 3.2mm; background: linear-gradient(90deg,#8a4b2a,#c98a5b,#e6cbb5); margin: 4mm 0 6mm; }
+.cover .eyebrow { color: #8a4b2a; letter-spacing: 3px; font-size: 9pt; }
+.cover h1.title { break-before: auto; page-break-before: auto; border: 0; font-size: 31pt;
+                  line-height: 1.25; margin: 2mm 0; color: #24160f; padding: 0; }
+.cover .subtitle { font-size: 13pt; color: #5b6770; margin-bottom: 6mm; }
+.cover .meta { font-size: 9.4pt; color: #333; }
+.cover .meta td { border: 0; padding: .7mm 3mm .7mm 0; background: transparent !important; }
+.cover .foot { margin-top: 12mm; font-size: 8pt; color: #6b7280; border-top: 1px solid #d9d9d9; padding-top: 3mm; }
+.toc { break-before: page; page-break-before: always; }
+.toc h2 { border: 0; font-size: 19pt; color: #24160f; padding: 0; margin: 0 0 1mm; }
+.toc .hint { color: #6b7280; font-size: 8.6pt; margin-bottom: 5mm; }
+.toc ol { list-style: none; padding: 0; counter-reset: toc; }
+.toc li { border-bottom: 1px dashed #d8d8d8; padding: 2.1mm 0; font-size: 10.4pt; }
+.toc li .no { display: inline-block; width: 12mm; color: #8a4b2a; font-weight: 700; }
+.toc li .sub { color: #6b7280; font-size: 8.4pt; margin-left: 12mm; }
+.note { background: #f6f1eb; border: 1px solid #e3d6c9; padding: 2.2mm 3mm;
+        margin: 2.5mm 0; font-size: 8.4pt; break-inside: avoid; }
+.warn { background: #fdf3ef; border: 1px solid #e7c3b4; border-left: 3.5px solid #b5482a;
+        padding: 2.2mm 3mm; margin: 2.5mm 0; font-size: 8.4pt; break-inside: avoid; }
+.ok { color: #1f6f43; font-weight: 700; }
+.risk { color: #a33b20; font-weight: 700; }
+.small { font-size: 7.9pt; color: #5b6770; }
+.src { font-family: Consolas, "Courier New", monospace; font-size: 7.3pt; color: #4b5563; }
+.chapter-intro { color: #4b5563; }
+.signoff { margin-top: 6mm; border-top: 1px solid #d9d9d9; padding-top: 3mm; font-size: 8.4pt; color: #4b5563; }
+</style></head><body>
+<div class="cover">
+  <div class="eyebrow">AEGIS-IMMUNE · V2 REFACTOR · FINAL REPORT</div>
+  <h1 class="title">Aegis-Immune v2<br>重构验收报告</h1>
+  <div class="rule"></div>
+  <div class="subtitle">双沙箱免疫安全中枢 · 检测内核 / 服务化 / 接口加固 / 控制台数据通路</div>
+  <table class="meta">
+    <tr><td>报告生成</td><td>2026-11-28 17:32（Asia/Shanghai）</td></tr>
+    <tr><td>代码基线</td><td><code>7e9a00e</code> · 分支 <code>v2-S9-report</code>（基线 <code>5777741</code>）</td></tr>
+    <tr><td>关键结论</td><td>19 条规则等价迁移 · 回放 24 命中零差异 · 673 unittest + 1083+7 pytest 全绿 · 覆盖率 87.78%</td></tr>
+    <tr><td>数据来源</td><td>全部数字由 <code>tools/build-report.py</code> 从 <code>docs/v2/</code> 证据文件解析，未手敲</td></tr>
+    <tr><td>文本形态</td><td>HTML → Chrome 无头打印，文字可选中、可搜索（非截图）</td></tr>
+  </table>
+  <div class="kpis">
+    <div class="kpi"><div class="v">19</div><div class="l">检测规则</div></div>
+    <div class="kpi"><div class="v">24/24</div><div class="l">回放命中（v1/v2）</div></div>
+    <div class="kpi"><div class="v">673+1083+7</div><div class="l">unittest + pytest</div></div>
+    <div class="kpi"><div class="v">87.78%</div><div class="l">总覆盖率（门槛 85%）</div></div>
+  </div>
+  <div class="foot">
+    本报告如实区分“已实测”“单测覆盖”“未执行”。第 8 章逐条列出 13 项已知未完成项与残余风险，
+    未用“通过”掩盖未做之事。报告不依赖外部网络、CDN 或图片，离线可完整渲染。
+  </div>
+</div>
+<div class="toc">
+  <h2>目录</h2>
+  <div class="hint">页码不是验收项；章节顺序与任务卡 S9 一致。正文所有表格均可跨页重复表头。</div>
+  <ol><li><span class="no">1</span>摘要<div class="sub">做了什么 · v1→v2 关键变化 · 一句话结论</div></li><li><span class="no">2</span>架构<div class="sub">进程与权限模型 · 实际部署形态 · 信任边界</div></li><li><span class="no">3</span>检测能力<div class="sub">19 条规则 × Sysmon 事件 × ATT&amp;CK · 真机可达性</div></li><li><span class="no">4</span>等价性证明<div class="sub">回放 by_rule 对比 · 差异逐条说明 · S7 双跑</div></li><li><span class="no">5</span>测试证据<div class="sub">pytest 原文 · 覆盖率 · 正负样本 · 4 个 P0 反向验证</div></li><li><span class="no">6</span>性能与资源<div class="sub">启动耗时 · 内存占用 · 事件吞吐</div></li><li><span class="no">7</span>安装与卸载<div class="sub">体积构成 · 会话隔离 · 卸载三项检查</div></li><li><span class="no">8</span>已知未完成项与残余风险<div class="sub">13 条，逐条如实列出</div></li><li><span class="no">9</span>附录<div class="sub">复现步骤 · 每个数字 ↔ 源文件对应关系</div></li></ol>
+  <h2 style="margin-top:8mm">阅读须知</h2>
+  <div class="note">
+    <b>数字口径</b>：正文所有数字由构建脚本从 <code>docs/v2/</code> 下的证据文件解析；
+    附录 9.2 给出“数字 ↔ 源文件”对照。若上游证据更新，重新执行构建即可同步，脚本内没有手写实测值。<br>
+    <b>诚实边界</b>：单测通过 ≠ 真机可达；回放等价 ≠ 生产告警条数一致（后者见 4.3 的 Tier B 观测）；
+    安装包可构建 ≠ 已在干净机验证。第 8 章的未完成项必须与“通过”分开阅读。
+  </div>
+</div>
+<section>
+<h1>1 · 摘要</h1>
+<p class="chapter-intro">本报告是 Aegis-Immune v2 重构项目的收尾交付物。它回答三个问题：
+<b>做了什么</b>、<b>v1→v2 是否等价</b>、<b>哪些事还没做</b>。</p>
+
+<h2>1.1 做了什么</h2>
+<p>在不改动 v1 生产检测语义的前提下，把检测内核从 PowerShell 迁移到 Python，并补齐服务化、
+接口加固、告警链路、控制台数据通路、静态门禁与打包链路。19 条规则的判定条件、正则、端口集合、
+名单与告警文案逐字保持；13 条已知绕过中 12 条保持绕过，
+1 条因 P0-4 取消截断后按预期命中。
+交付物包括可安装的 Windows 服务、Electron 外壳、独立控制台服务，以及本报告所引用的全套可复现证据文件。</p>
+
+<h2>1.2 最终门禁（全部为最终集成树实测）</h2>
+<table class="compact"><thead><tr><th>门禁 / 套件</th><th>实测结果</th><th>判据</th></tr></thead><tbody><tr><td>unittest（v1 基线 → v2）</td><td>616 → 673</td><td>只增不减，+57</td></tr><tr><td>pytest L1 + L3</td><td>1083 passed，7 deselected</td><td>0 failed / 0 skipped，20 subtests</td></tr><tr><td>pytest L2（需管理员）</td><td>7 passed</td><td>0 failed / 0 skipped</td></tr><tr><td>回放（41 事件）</td><td>24 → 24 命中</td><td>by_rule 逐字一致</td></tr><tr><td>总覆盖率</td><td>87.78%</td><td>门槛 85%</td></tr><tr><td>静态门禁</td><td>ruff 0 / mypy 0</td><td>All checks passed!；Success: no issues found in 15 source files</td></tr><tr><td>flaky 连跑</td><td>20/20</td><td>签名一致</td></tr></tbody></table>
+
+<h2>1.3 v1 → v2 的关键变化</h2>
+<table class="compact"><thead><tr><th>层面</th><th>v1</th><th>v2</th></tr></thead><tbody><tr><td>采集层</td><td>PowerShell 轮询 <code>-Once</code> / <code>-Follow</code></td><td>Python <code>EvtSubscribe</code> 实时订阅，8 类事件契约测试</td></tr><tr><td>规则层</td><td><code>Sysmon-Collector.ps1</code> 内联正则</td><td><code>core/rules_win.py</code> 逐行镜像，19 条规则 + 26 个正则常量</td></tr><tr><td>服务化</td><td>计划任务 + 守护脚本</td><td><code>AegisEngine</code> Windows 服务（AUTO_START / LocalSystem / Session 0）</td></tr><tr><td>接口层</td><td>无认证、CSRF 可跨站</td><td>Token + Origin + Content-Type 三重校验，4 个 P0 修复</td></tr><tr><td>控制台</td><td>安装包不含数据通路</td><td><code>AegisConsole</code> 独立服务 + Electron DOM 端到端 7/7</td></tr><tr><td>告警链路</td><td>无耐受压制 / 速率限制</td><td>S10 接入 policy 适配器，摘掉后 6 项测试变红</td></tr><tr><td>静态门禁</td><td>ruff 3085 / mypy 12</td><td>显式 <code>ruff.toml</code> + 97 文件清理，回放仍 PASS</td></tr></tbody></table>
+
+<h2>1.4 一句话结论</h2>
+<div class="card "><div class="card-title">结论</div><p><b>检测内核已等价迁移并通过验收</b>：同一批 41 个 Sysmon 事件在 v1 与 v2 上均命中 24 次，<code>by_rule</code> 逐字一致、<code>matches</code> 逐条一致；673 项 unittest、1083 项 pytest（L1+L3）与 7 项管理员契约全绿，总覆盖率 87.78%（门槛 85%）；静态门禁 ruff/mypy 均为 0。</p><p>但“检测内核等价”不等于“产品已在真实攻击面上验证完毕”。第 8 章列出的 13 项未完成项中，R7/R17/R19 真机不可达、24h 长稳未跑、干净机未验证属于<b>验收前提缺失</b>，必须与“通过”分开阅读。</p></div>
+</section>
+<section>
+<h1>2 · 架构</h1>
+<p class="chapter-intro">v2 的硬约束是：引擎不是 Electron 的子进程，UI 不继承引擎权限，
+权限只在安装时申请一次。因此实际形态是“两个 Session 0 服务 + 一个普通用户会话 UI”。</p>
+
+<h2>2.1 进程与权限模型（实际部署形态）</h2>
+<pre class="diagram">┌──────────────────────────────────────────────────────────────────────┐
+│ 用户会话（普通权限，可登录/锁屏）                                      │
+│   Aegis-Immune.exe（Electron 壳）                                     │
+│     ├─ 只读看板 / 告警浏览 / 证据链 / 受控操作                          │
+│     └─ HTTP 127.0.0.1:8808 + X-Aegis-Token（不继承引擎权限）            │
+└───────────────────────────┬──────────────────────────────────────────┘
+                            │ 本机回环 + 令牌（console.json，Users 可读）
+┌───────────────────────────▼──────────────────────────────────────────┐
+│ Session 0（无人登录也在跑）                                            │
+│   AegisConsole 服务（AegisEngine.exe --console-service）               │
+│     LocalSystem · AUTO_START · 127.0.0.1:8808                         │
+│                            │ 读取 JSONL / 状态文件                     │
+│   AegisEngine 服务（AegisEngine.exe）                                  │
+│     LocalSystem · AUTO_START · SCM 恢复策略                            │
+│     ├─ EvtSubscribe 订阅 Microsoft-Windows-Sysmon/Operational         │
+│     ├─ 19 条规则引擎（core/rules_win.py）                              │
+│     ├─ 心跳 / 自检自愈 / 配置基线回滚                                   │
+│     ├─ AI-CAP 收据链（含外部锚点）                                     │
+│     └─ 告警 JSONL（C:\ProgramData\Aegis-Immune\...）                   │
+└───────────────────────────▲──────────────────────────────────────────┘
+                            │ 事件通道（只读）
+                     Sysmon64 服务（LocalSystem）</pre>
+<div class="note">
+  <b>与任务书原图的差异（如实标注）</b>：任务书 §3.2 把 HTTP 服务端画在 <code>AegisEngine</code> 内部。
+  实施中发现引擎没有内置 HTTP 接口（F7），人工决策 D2 改为把 <code>web/console.py</code> 打成
+  <b>独立服务 <code>AegisConsole</code></b>，与引擎分进程。看板的数据通路因此是
+  “UI → AegisConsole → 引擎产物”，而不是“UI → 引擎”。这不是架构降级，而是把原图中不存在的一格补实。
+</div>
+
+<h2>2.2 三条设计理由（不可协商）</h2>
+<ol>
+  <li><b>引擎不能是 UI 的子进程</b>：关闭 Electron 窗口后防护必须继续；用户未登录时也必须工作。
+      由 SCM 以 <code>LocalSystem</code> 起在 Session 0，生命周期与登录会话解耦。</li>
+  <li><b>UI 不继承引擎权限</b>：Electron 以普通用户运行，只通过回环 HTTP + Token 访问接口。
+      UI 被 XSS 拿下时，攻击面止步于接口层，不会直接获得 LocalSystem。</li>
+  <li><b>权限只在安装时申请一次</b>：不每次启动弹 UAC，也不用“最高权限计划任务”绕过 UAC。</li>
+</ol>
+
+<h2>2.3 实测的服务与进程</h2>
+<div class="card "><div class="card-title">采集时间：2026-11-28T17:10:19（只读查询，未停任何服务）</div><table class="compact"><colgroup><col style="width:14%"><col style="width:10%"><col style="width:12%"><col style="width:12%"><col style="width:52%"></colgroup><thead><tr><th class="nw">服务</th><th class="nw">状态</th><th class="nw">启动类型</th><th class="nw">账户</th><th>二进制路径</th></tr></thead><tbody><tr><td class="nw">AegisEngine</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td>&quot;C:\Program Files\Aegis-Immune\resources\engine\AegisEngine.exe&quot;</td></tr><tr><td class="nw">AegisConsole</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td>&quot;C:\Program Files\Aegis-Immune\resources\engine\AegisEngine.exe&quot; --console-service</td></tr><tr><td class="nw">AegisWatchdog</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td>&quot;C:\ProgramData\Aegis-Immune\engine\AegisWatchdog.exe&quot; &quot;C:\Ops-wt\S3\service\watchdog_service.py&quot;</td></tr><tr><td class="nw">Sysmon64</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td>C:\WINDOWS\Sysmon64.exe</td></tr></tbody></table></div>
+<table class="compact"><colgroup><col style="width:19%"><col style="width:8%"><col style="width:17%"><col style="width:9%"><col style="width:21%"><col style="width:12%"></colgroup><thead><tr><th class="nw">进程</th><th class="nw">PID</th><th>角色</th><th class="nw">Session</th><th class="nw">账户</th><th>工作集</th></tr></thead><tbody><tr><td class="nw">AegisEngine.exe</td><td class="nw">9288</td><td>控制台服务</td><td class="nw">0</td><td class="nw">NT AUTHORITY\SYSTEM</td><td>38.23 MiB</td></tr><tr><td class="nw">AegisEngine.exe</td><td class="nw">18996</td><td>引擎服务</td><td class="nw">0</td><td class="nw">NT AUTHORITY\SYSTEM</td><td>33.57 MiB</td></tr><tr><td class="nw">AegisWatchdog.exe</td><td class="nw">20764</td><td>开发期看门狗（S3）</td><td class="nw">0</td><td class="nw">NT AUTHORITY\SYSTEM</td><td>11.96 MiB</td></tr></tbody></table>
+<p class="small">数据源：<span class="src">docs/v2/report-facts.json</span>（由
+<code>tools/collect-report-facts.py</code> 只读采集）。三个 Aegis 进程的 Session 均为 0，
+账户均为 <code>NT AUTHORITY\SYSTEM</code>，证明服务化与登录会话隔离已实际生效。</p>
+
+<h2>2.4 自愈与生命周期</h2>
+<ul>
+  <li>SCM 恢复策略：服务异常退出后由 Windows 服务控制管理器按恢复动作重启；
+      S3 实测强杀后 <b>10.2s</b> 恢复（<span class="src">docs/v2/STATUS.md</span>）。</li>
+  <li>配置基线：启动时校验配置，漂移自动回滚（S3）；看门狗另有禁用标记，避免卸载时与 SCM “抢拉”引擎。</li>
+  <li>卸载顺序：先写看门狗禁用标记 → 停/删看门狗 → 停/删引擎 → （Sysmon 受红线保护，默认跳过）→ 清本体系计划任务 → 删宿主目录。</li>
+</ul>
+
+<h2>2.5 信任边界（必须与第 8 章一起读）</h2>
+<div class="warn">
+  当前令牌模型是<b>本机单用户信任模型</b>：<code>console.json</code> 对 <code>Users</code> 可读，
+  能登录本机的人即可调用接口；不是跨用户隔离。安装包未签名，SmartScreen 会提示未知发布者。
+  两项均已列入第 8 章残余风险（第 9、10 条）。
+</div>
+</section>
+<section>
+<h1>3 · 检测能力</h1>
+<p class="chapter-intro">检测面由 19 条规则覆盖 8 类 Sysmon 事件与 23 个 ATT&CK 技术点。
+本章同时给出“规则声明”和“真机可达性”两列事实——两者不是一回事。</p>
+
+<h2>3.1 19 条规则 × Sysmon 事件 × ATT&CK</h2>
+<table class="compact"><colgroup><col style="width:9%"><col style="width:10%"><col style="width:18%"><col style="width:63%"></colgroup><thead><tr><th>规则</th><th>Sysmon 事件</th><th>ATT&amp;CK</th><th>判定摘要</th></tr></thead><tbody><tr><td>R1</td><td>1</td><td>T1059.001 / T1566</td><td>父进程属 Office/脚本宿主，子进程属脚本解释器</td></tr><tr><td>R2</td><td>1</td><td>T1059.001 / T1027</td><td><code>-enc</code> / <code>FromBase64String</code> / <code>IEX(</code> / <code>-w hidden</code> 等 7 个串</td></tr><tr><td>R3</td><td>1</td><td>T1105 / T1071</td><td><code>DownloadString</code> / <code>certutil -urlcache</code> / <code>bitsadmin</code> / <code>curl http</code></td></tr><tr><td>R4</td><td>1</td><td>T1053.005 / T1547.001</td><td><code>schtasks /create</code>、<code>sc create</code>、<code>reg add …\Run</code></td></tr><tr><td>R5</td><td>11</td><td>T1547.001</td><td>敏感目录 + 可执行扩展名落盘</td></tr><tr><td>R6</td><td>3</td><td>T1041 / T1571</td><td>9 个固定端口 + 进程名黑名单（不含 system/svchost/lsass/services）</td></tr><tr><td>R7</td><td>7</td><td>T1055</td><td><code>Temp</code> / <code>Downloads</code> 下 DLL 加载</td></tr><tr><td>R8</td><td>1</td><td>T1562.001</td><td><code>Set-MpPreference -Disable</code>、<code>netsh advfirewall … off</code></td></tr><tr><td>R9</td><td>1</td><td>T1070.001</td><td><code>wevtutil cl</code>、<code>Clear-EventLog</code></td></tr><tr><td>R10</td><td>1</td><td>T1490</td><td><code>vssadmin delete shadows</code> 等</td></tr><tr><td>R11</td><td>1</td><td>T1087 / T1033</td><td><code>net user</code> / <code>whoami /priv</code> / <code>nltest</code> / <code>dsquery</code></td></tr><tr><td>R12</td><td>1</td><td>T1003.001</td><td><code>procdump.*lsass</code> / <code>mimikatz</code> / <code>MiniDumpWriteDump</code></td></tr><tr><td>R13</td><td>1</td><td>T1021 / T1569.002</td><td><code>psexec</code> / <code>wmic /node:</code> / <code>sc \\</code> / <code>Enter-PSSession</code></td></tr><tr><td>R14</td><td>1</td><td>T1218</td><td><code>regsvr32 /i:scrobj</code> / <code>mshta http</code> / <code>wmic process call create</code></td></tr><tr><td>R15</td><td>1</td><td>T1564.001 / T1070.006</td><td><code>attrib +h +s</code>、<code>SetFileTime</code></td></tr><tr><td>R16</td><td>13</td><td>T1547.001</td><td>注册表自启动路径正则（Run/RunOnce/Winlogon/IFEO）</td></tr><tr><td>R17</td><td>8</td><td>T1055.002</td><td>源在 Temp/Downloads，或目标属 lsass/winlogon/services/csrss</td></tr><tr><td>R18</td><td>10</td><td>T1003.001</td><td>目标 lsass + <code>GrantedAccess</code> 正则 <code>0x1410/0x1010/0x10$</code></td></tr><tr><td>R19</td><td>25</td><td>T1055.012</td><td><code>TamperType</code> 含 replaced / locked for access</td></tr></tbody></table>
+<p class="small">数据源：<span class="src">docs/v2/TASKBOOK.md</span> §2.3。必须订阅的事件集合为
+<code>1,3,7,8,10,11,13,25</code>；少一个，对应规则永久不可达。</p>
+
+<h2>3.2 ATT&CK 覆盖统计</h2>
+<p>上表去重后共 <b>23</b> 个 ATT&CK 技术点：
+<span class="mono">T1003.001、T1021、T1027、T1033、T1041、T1053.005、T1055、T1055.002、T1055.012、T1059.001、T1070.001、T1070.006、T1071、T1087、T1105、T1218、T1490、T1547.001、T1562.001、T1564.001、T1566、T1569.002、T1571</span>。</p>
+
+<h2>3.3 真机事件通道可达性（关键事实）</h2>
+<div class="warn">
+  <b>不是所有规则都在真机上活着。</b>本机 Sysmon 配置让事件 7 / 8 / 25 的产出为 0 条，
+  因此 <b>R7、R17、R19</b> 只有合成事件与回放证据，
+  <b>从未在真机上端到端触发过</b>。这是 v1 遗留缺陷（F4），修复排 v3。
+</div>
+<table class="compact"><thead><tr><th>事件 ID</th><th>通道实测条数</th><th>判定</th></tr></thead><tbody><tr><td>1</td><td>36379</td><td>已订阅</td></tr><tr><td>3</td><td>19995</td><td>已订阅</td></tr><tr><td>7</td><td>0</td><td>通道 0 条</td></tr><tr><td>8</td><td>0</td><td>通道 0 条</td></tr><tr><td>10</td><td>1047</td><td>已订阅</td></tr><tr><td>11</td><td>18241</td><td>已订阅</td></tr><tr><td>13</td><td>1</td><td>已订阅</td></tr><tr><td>25</td><td>0</td><td>通道 0 条</td></tr></tbody></table>
+<div class="card "><div class="card-title">不可达规则清单（与第 8 章第 1 条对应）</div><table class="compact"><thead><tr><th>规则</th><th>依赖事件</th><th>ATT&amp;CK</th><th>判定摘要</th><th>真机状态</th></tr></thead><tbody><tr><td>R7</td><td>7</td><td>T1055</td><td><code>Temp</code> / <code>Downloads</code> 下 DLL 加载</td><td>不可达（事件 0 条）</td></tr><tr><td>R17</td><td>8</td><td>T1055.002</td><td>源在 Temp/Downloads，或目标属 lsass/winlogon/services/csrss</td><td>不可达（事件 0 条）</td></tr><tr><td>R19</td><td>25</td><td>T1055.012</td><td><code>TamperType</code> 含 replaced / locked for access</td><td>不可达（事件 0 条）</td></tr></tbody></table></div>
+<p class="small">数据源：<span class="src">docs/v2/findings.md</span> F4 的
+<code>{"counts":{&quot;1&quot;:36379,&quot;3&quot;:19995,&quot;7&quot;:0,&quot;8&quot;:0,&quot;10&quot;:1047,&quot;11&quot;:18241,&quot;13&quot;:1,&quot;25&quot;:0}}</code>
+实测输出（只读读通道）。事件 10（lsass 访问）可达，R18 正常。</p>
+
+<h2>3.4 规则实现与 v1 的对应关系</h2>
+<ul>
+  <li>实现文件：<code>core/rules_win.py</code>，逐行镜像 v1 <code>computer/Sysmon-Collector.ps1</code> 的 <code>$script:Rules</code>。</li>
+  <li>26 个正则常量与 PS 源码逐字节相同（S2 证据）；判定条件、端口集合、名单、告警文案未改。</li>
+  <li>13 条已知绕过中，12 条保持绕过；依赖 400 字符截断的 1 条因 P0-4 修复改为命中（见 4.2）。</li>
+  <li>边界：<code>CmdScan</code> 400 之后仍全量扫描；19 条规则各 1 MB 最坏输入单规则 &lt; 100 ms（见 6.4）。</li>
+</ul>
+</section>
+<section>
+<h1>4 · 等价性证明</h1>
+<p class="chapter-intro">等价性用三层证据：<b>回放逐事件对比</b>（规则层）、
+<b>32 分钟双跑</b>（同一批真实事件）、<b>静态清理后的回放回归</b>（证明 97 文件改动没动语义）。</p>
+
+<h2>4.1 回放：41 个事件、19 条规则、24 次命中</h2>
+<p>同一份 <code>tests/fixtures/sysmon-evasion-cases.xml</code> 分别喂给 v1 基线（<code>95606f2</code>）
+与 v2 <code>core.rules_win</code>，逐事件比较 <code>by_rule</code> 与 <code>matches</code>。</p>
+<div class="kpis">
+  <div class="kpi"><div class="v">41</div><div class="l">回放事件数</div></div>
+  <div class="kpi"><div class="v">24</div><div class="l">v1 命中</div></div>
+  <div class="kpi"><div class="v">24</div><div class="l">v2 命中</div></div>
+  <div class="kpi"><div class="v">0</div><div class="l">by_rule 差异总数</div></div>
+</div>
+<table class="compact"><colgroup><col style="width:25%"><col style="width:25%"><col style="width:25%"><col style="width:25%"></colgroup><thead><tr><th>规则</th><th>v1 基线</th><th>v2</th><th>差异</th></tr></thead><tbody><tr><td>R1</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R2</td><td>3</td><td>3</td><td>0</td></tr><tr><td>R3</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R4</td><td>2</td><td>2</td><td>0</td></tr><tr><td>R5</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R6</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R7</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R8</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R9</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R10</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R11</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R12</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R13</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R14</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R15</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R16</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R17</td><td>3</td><td>3</td><td>0</td></tr><tr><td>R18</td><td>1</td><td>1</td><td>0</td></tr><tr><td>R19</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<table class="compact">
+  <thead><tr><th>比对项</th><th>基线</th><th>v2</th><th>结论</th></tr></thead>
+  <tbody>
+    <tr><td>事件数</td><td>41</td><td>41</td><td>OK</td></tr>
+    <tr><td>命中总数</td><td>24</td><td>24</td><td>一致</td></tr>
+    <tr><td><code>by_rule</code></td><td>19 条</td><td>19 条</td><td><span class="ok">逐字一致</span></td></tr>
+    <tr><td><code>matches</code></td><td>24 条</td><td>24 条</td><td><span class="ok">逐条一致</span></td></tr>
+  </tbody>
+</table>
+<p><b>结论</b>：<code>by_rule</code> 差异总数 0，
+<code>matches</code> 逐条一致。
+数据源：<span class="src">docs/v2/baseline/replay.json</span> 与
+<span class="src">docs/v2/replay-v2.json</span>。</p>
+
+<h2>4.2 差异逐条说明</h2>
+<table class="compact"><thead><tr><th>类别</th><th>条数</th><th>说明</th></tr></thead><tbody><tr><td><code>by_rule</code> 差异</td><td>0</td><td>19 条规则全部一致，无差异可逐条列</td></tr><tr><td>R2 命中 3 次</td><td>3</td><td>其中 1 条来自 P0-4：取消 400 字符截断后，超长命令行的 <code>-enc</code> 进入判定窗口；基线同样为 3</td></tr><tr><td>13 条绕过样本</td><td>12 保持绕过</td><td>1 条依赖 400 字符截断的样本因 P0-4 改为命中；这是预期差异，不是回归</td></tr><tr><td>静态清理后回归</td><td>97 文件</td><td>S12 改动后重跑回放，<code>by_rule</code> 与 <code>matches</code> 仍逐条一致</td></tr></tbody></table>
+
+<h2>4.3 S7 双跑：同一批真实事件，规则层零差异</h2>
+<p>2026-11-28T15:17:10 → 2026-11-28T15:49:10，实际运行 <b>32 分钟</b>
+（<b>不是 24 小时</b>），7 个对比周期共消费
+<b>28,311</b> 个真实 Sysmon 事件。v1 与 v2 均以“无白名单、无限速”的规则层口径喂同一批事件。</p>
+<div class="kpis">
+  <div class="kpi"><div class="v">153</div><div class="l">v1 告警</div></div>
+  <div class="kpi"><div class="v">153</div><div class="l">v2 告警</div></div>
+  <div class="kpi"><div class="v">0</div><div class="l">差异条数</div></div>
+  <div class="kpi"><div class="v">0.0000%</div><div class="l">差异率（判据 ≤ 1%）</div></div>
+</div>
+<table class="compact"><thead><tr><th>规则</th><th>名称</th><th>v1</th><th>v2</th><th>差</th></tr></thead><tbody><tr><td>R2</td><td>编码或混淆的命令行</td><td>28</td><td>28</td><td>0</td></tr><tr><td>R6</td><td>非常规端口外联</td><td>8</td><td>8</td><td>0</td></tr><tr><td>R13</td><td>远程执行与横向移动</td><td>6</td><td>6</td><td>0</td></tr><tr><td>R16</td><td>注册表自启动写入</td><td>2</td><td>2</td><td>0</td></tr><tr><td>R17</td><td>远程线程注入</td><td>109</td><td>109</td><td>0</td></tr></tbody></table>
+<p><b>Tier A 结论</b>：153 vs 153，差异
+0（0.0000%），逐条逐字段零差异。
+覆盖时长 1915 秒 / 运行 1920 秒，
+未覆盖 5 秒（运行末尾保护带）。</p>
+
+<h3>4.3.1 逐周期明细</h3>
+<table class="tiny"><thead><tr><th>周期</th><th>窗口起</th><th>窗口止</th><th>事件数</th><th>v1</th><th>v2</th><th>差异</th><th>事件/秒</th></tr></thead><tbody><tr><td>1</td><td>2026-11-28T15:17:10</td><td>2026-11-28T15:22:05</td><td>5217</td><td>29</td><td>29</td><td>0</td><td>17.7</td></tr><tr><td>2</td><td>2026-11-28T15:22:05</td><td>2026-11-28T15:27:00</td><td>1262</td><td>5</td><td>5</td><td>0</td><td>4.3</td></tr><tr><td>3</td><td>2026-11-28T15:27:00</td><td>2026-11-28T15:31:55</td><td>2628</td><td>10</td><td>10</td><td>0</td><td>8.9</td></tr><tr><td>4</td><td>2026-11-28T15:31:55</td><td>2026-11-28T15:36:50</td><td>7357</td><td>42</td><td>42</td><td>0</td><td>24.9</td></tr><tr><td>5</td><td>2026-11-28T15:36:50</td><td>2026-11-28T15:41:45</td><td>9877</td><td>62</td><td>62</td><td>0</td><td>33.5</td></tr><tr><td>6</td><td>2026-11-28T15:41:45</td><td>2026-11-28T15:46:40</td><td>1336</td><td>3</td><td>3</td><td>0</td><td>4.5</td></tr><tr><td>7</td><td>2026-11-28T15:46:40</td><td>2026-11-28T15:49:05</td><td>634</td><td>2</td><td>2</td><td>0</td><td>4.4</td></tr></tbody></table>
+
+<h3>4.3.2 Tier B 生产口径（仅观测，不计入 1% 验收）</h3>
+<div class="warn">
+  Tier B 走真实生产路径：v1 带白名单 + 速率限制 + 每轮采集上限；v2 侧这两项能力在 S7 时尚未接入（S10 已补）。
+  因此 Tier B 的差异是<b>能力差异</b>，不是规则判定差异：
+  v1 告警 <b>29</b> 条，v2 <b>154</b> 条，
+  仅 v2 侧多出 <b>125</b> 条。归因如下：
+</div>
+<table class="compact"><thead><tr><th>类别</th><th>含义</th><th>条数</th></tr></thead><tbody><tr><td>A</td><td>v1 免疫耐受压制</td><td>24</td></tr><tr><td>B</td><td>v1 未采集到 / 速率抑制</td><td>98</td></tr><tr><td>C</td><td>边界时差</td><td>3</td></tr><tr><td>D</td><td>v2 遗漏（必须查）</td><td>0</td></tr><tr><td>E</td><td>v1 崩溃→重启空洞</td><td>0</td></tr></tbody></table>
+<p class="small">v1 <code>-Follow</code> 在本次运行中提前退出 <b>3</b> 次，
+均由 <code>Image="&lt;unknown process&gt;"</code> 触发 <code>GetFileNameWithoutExtension</code> 的
+非法路径字符异常（v1 既有缺陷），已全部自动重启；这些空洞内没有产生告警，故 E 类为
+0。数据源：<span class="src">docs/v2/soak-report.md</span>。</p>
+
+<h2>4.4 为什么“等价”仍不等于“生产告警条数一致”</h2>
+<div class="note">
+  规则层等价回答的是“给定同一事件，是否作出同一判定”。
+  生产告警条数还取决于<b>是否采到事件</b>（v1 <code>-Follow</code> 实测覆盖率仅 8.8%–38.9%）、
+  白名单压制、速率限制与调度窗口。S7 把后者单列为 Tier B 观测并归因，没有用它冒充等价性证据。
+</div>
+
+<h2>4.5 回放命令与输出原文</h2>
+<p>下面的输出来自最终集成树上的实际执行（同时被 S12 用来证明 97 文件静态清理未改变检测语义）：</p>
+<pre>$ python tools/replay.py --xml tests/fixtures/sysmon-evasion-cases.xml --out docs/v2/replay-v2.json
+$ python tools/diff-replay.py docs/v2/baseline/replay.json docs/v2/replay-v2.json
+
+events: 基线=41 候选=41 OK
+by_rule 基线: R1:1,R2:3,R3:1,R4:2,R5:1,R6:1,R7:1,R8:1,R9:1,R10:1,R11:1,R12:1,R13:1,R14:1,R15:1,R16:1,R17:3,R18:1,R19:1
+by_rule 候选: R1:1,R2:3,R3:1,R4:2,R5:1,R6:1,R7:1,R8:1,R9:1,R10:1,R11:1,R12:1,R13:1,R14:1,R15:1,R16:1,R17:3,R18:1,R19:1
+by_rule: 完全一致
+by_rule 合计: 基线=24 候选=24
+matches: 基线=24 候选=24 逐条一致
+RESULT: PASS</pre>
+<p class="small">数据源：<span class="src">docs/v2/lint-report.md</span> §8.6
+（输出原文，未改写）。本报告另由构建脚本逐字段比较两份 JSON，结论与工具一致。</p>
+</section>
+<section>
+<h1>5 · 测试证据</h1>
+<p class="chapter-intro">本章保留命令输出原文，不做“美化”。所有套件均在最终集成树
+（S12 静态清理之后）重跑，skipped 为 0。</p>
+
+<h2>5.1 套件总览</h2>
+<table class="compact"><thead><tr><th>套件</th><th>命令</th><th>结果</th><th>耗时</th></tr></thead><tbody><tr><td>unittest</td><td>unittest discover -s tests -p &quot;test_*.py&quot;</td><td>Ran 673 tests · OK</td><td>9.731s</td></tr><tr><td>pytest L1+L3</td><td>pytest -m &quot;not requires_admin&quot; -q --strict-markers</td><td>1083 passed · 7 deselected · 20 subtests</td><td>37.85s</td></tr><tr><td>pytest L2</td><td>pytest -m &quot;requires_admin&quot; -q --strict-markers</td><td>7 passed · 1083 deselected</td><td>0.84s</td></tr><tr><td>覆盖率</td><td>pytest ... --cov=. --cov-report=term-missing --cov-fail-under=85</td><td>TOTAL 87.78%（门槛 85%）</td><td>同 L1</td></tr><tr><td>flaky</td><td>全量连跑 20 次</td><td>20/20 一致</td><td>—</td></tr><tr><td>乱序</td><td>pytest --random-order（记录快照）</td><td>994 passed · 20 subtests</td><td>42.81s</td></tr><tr><td>静态门禁</td><td>ruff check . / mypy core collector web</td><td>0 / 0</td><td>—</td></tr><tr><td>回放</td><td>replay + diff-replay</td><td>24/24 逐条一致</td><td>—</td></tr></tbody></table>
+
+<h2>5.2 pytest 输出原文</h2>
+<h3>5.2.1 L1 + L3（无特权 / 无标记 + 回放）</h3>
+<pre>.................................................... [  4%]
+........................................................................ [ 11%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 31%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+........................................................................ [ 51%]
+........................................................................ [ 57%]
+........................................................................ [ 64%]
+........................................................................ [ 71%]
+........................................................................ [ 77%]
+........................................................................ [ 84%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+.......................                                                  [100%]
+1083 passed, 7 deselected, 20 subtests passed in 37.85s</pre>
+
+<h3>5.2.2 L2（<code>requires_admin</code>）</h3>
+<pre>.......                                                                  [100%]
+7 passed, 1083 deselected in 0.84s</pre>
+
+<h3>5.2.3 unittest 汇总原文（节选）</h3>
+<pre>Ran 673 tests in 9.731s
+
+OK</pre>
+
+<h2>5.3 覆盖率</h2>
+<div class="kpis">
+  <div class="kpi"><div class="v">100%</div><div class="l">core/rules_win.py（门槛 ≥95%）</div></div>
+  <div class="kpi"><div class="v">100%</div><div class="l">core/receipts.py（门槛 ≥95%）</div></div>
+  <div class="kpi"><div class="v">99–100%</div><div class="l">collector/（门槛 ≥85%）</div></div>
+  <div class="kpi"><div class="v">95%</div><div class="l">web/console.py（门槛 ≥85%）</div></div>
+  <div class="kpi"><div class="v">87.78%</div><div class="l">TOTAL（门槛 85%）</div></div>
+</div>
+<p>下表为生产模块覆盖率（已省略 <code>tests/</code>、<code>tools/</code> 行；完整
+103 行见 <span class="src">docs/v2/coverage.txt</span>）。
+TOTAL 原始行：<code>TOTAL 18649 语句 / 2279 未覆盖
+/ 88%（四舍五入），精确值 87.78%</code>。</p>
+<table class="tiny"><thead><tr><th>模块</th><th>语句</th><th>未覆盖</th><th>覆盖率</th></tr></thead><tbody><tr><td>adapters/android/__init__.py</td><td>5</td><td>0</td><td>100%</td></tr><tr><td>adapters/android/adapter.py</td><td>331</td><td>69</td><td>79%</td></tr><tr><td>adapters/android/adb.py</td><td>280</td><td>12</td><td>96%</td></tr><tr><td>adapters/freebsd/__init__.py</td><td>6</td><td>0</td><td>100%</td></tr><tr><td>adapters/freebsd/adapter.py</td><td>210</td><td>49</td><td>77%</td></tr><tr><td>adapters/freebsd/audit.py</td><td>147</td><td>11</td><td>93%</td></tr><tr><td>adapters/linux/__init__.py</td><td>6</td><td>0</td><td>100%</td></tr><tr><td>adapters/linux/adapter.py</td><td>154</td><td>18</td><td>88%</td></tr><tr><td>adapters/linux/auditd.py</td><td>281</td><td>24</td><td>91%</td></tr><tr><td>adapters/linux/retention.py</td><td>184</td><td>13</td><td>93%</td></tr><tr><td>adapters/linux/selfheal.py</td><td>94</td><td>2</td><td>98%</td></tr><tr><td>adapters/macos/__init__.py</td><td>5</td><td>0</td><td>100%</td></tr><tr><td>adapters/macos/adapter.py</td><td>173</td><td>70</td><td>60%</td></tr><tr><td>adapters/macos/openbsm.py</td><td>291</td><td>11</td><td>96%</td></tr><tr><td>adapters/windows/__init__.py</td><td>5</td><td>0</td><td>100%</td></tr><tr><td>adapters/windows/adapter.py</td><td>134</td><td>10</td><td>93%</td></tr><tr><td>adapters/windows/civ.py</td><td>113</td><td>38</td><td>66%</td></tr><tr><td>adapters/windows/sysmon.py</td><td>293</td><td>32</td><td>89%</td></tr><tr><td>collector/__init__.py</td><td>5</td><td>0</td><td>100%</td></tr><tr><td>collector/__main__.py</td><td>5</td><td>0</td><td>100%</td></tr><tr><td>collector/models.py</td><td>57</td><td>0</td><td>100%</td></tr><tr><td>collector/normalize.py</td><td>102</td><td>1</td><td>99%</td></tr><tr><td>collector/sysmon.py</td><td>311</td><td>2</td><td>99%</td></tr><tr><td>core/__init__.py</td><td>3</td><td>0</td><td>100%</td></tr><tr><td>core/civ.py</td><td>489</td><td>32</td><td>93%</td></tr><tr><td>core/cli.py</td><td>79</td><td>2</td><td>97%</td></tr><tr><td>core/models.py</td><td>122</td><td>2</td><td>98%</td></tr><tr><td>core/policy.py</td><td>54</td><td>2</td><td>96%</td></tr><tr><td>core/receipts.py</td><td>231</td><td>0</td><td>100%</td></tr><tr><td>core/rules.py</td><td>62</td><td>3</td><td>95%</td></tr><tr><td>core/rules_win.py</td><td>330</td><td>0</td><td>100%</td></tr><tr><td>core/store.py</td><td>42</td><td>5</td><td>88%</td></tr><tr><td>installer/__init__.py</td><td>2</td><td>0</td><td>100%</td></tr><tr><td>installer/__main__.py</td><td>85</td><td>85</td><td>0%</td></tr><tr><td>installer/acceptance.py</td><td>413</td><td>82</td><td>80%</td></tr><tr><td>installer/console.py</td><td>268</td><td>94</td><td>65%</td></tr><tr><td>installer/install.py</td><td>157</td><td>45</td><td>71%</td></tr><tr><td>installer/probe_session0.py</td><td>148</td><td>27</td><td>82%</td></tr><tr><td>installer/runtime.py</td><td>154</td><td>68</td><td>56%</td></tr><tr><td>installer/services.py</td><td>194</td><td>103</td><td>47%</td></tr><tr><td>installer/tasks.py</td><td>41</td><td>5</td><td>88%</td></tr><tr><td>installer/uninstall.py</td><td>109</td><td>20</td><td>82%</td></tr><tr><td>service/__init__.py</td><td>8</td><td>0</td><td>100%</td></tr><tr><td>service/__main__.py</td><td>91</td><td>91</td><td>0%</td></tr><tr><td>service/alerts.py</td><td>88</td><td>6</td><td>93%</td></tr><tr><td>service/config.py</td><td>176</td><td>19</td><td>89%</td></tr><tr><td>service/console_config.py</td><td>91</td><td>11</td><td>88%</td></tr><tr><td>service/console_service.py</td><td>236</td><td>135</td><td>43%</td></tr><tr><td>service/engine.py</td><td>353</td><td>32</td><td>91%</td></tr><tr><td>service/host.py</td><td>51</td><td>23</td><td>55%</td></tr><tr><td>service/logging_util.py</td><td>28</td><td>18</td><td>36%</td></tr><tr><td>service/paths.py</td><td>92</td><td>17</td><td>82%</td></tr><tr><td>service/policy_adapter.py</td><td>118</td><td>5</td><td>96%</td></tr><tr><td>service/selfheal.py</td><td>194</td><td>26</td><td>87%</td></tr><tr><td>service/version.py</td><td>17</td><td>5</td><td>71%</td></tr><tr><td>service/watchdog.py</td><td>80</td><td>12</td><td>85%</td></tr><tr><td>service/watchdog_service.py</td><td>91</td><td>91</td><td>0%</td></tr><tr><td>service/winservice.py</td><td>97</td><td>97</td><td>0%</td></tr><tr><td>web/console.py</td><td>733</td><td>37</td><td>95%</td></tr></tbody></table>
+
+<h2>5.4 19 条规则正 / 负样本矩阵</h2>
+<p>每条规则 1 正样本 + 1 负样本，<b>负样本只改一个条件</b>，由
+<code>test_each_negative_differs_by_exactly_one_condition</code> 强制校验。</p>
+<table class="tiny"><colgroup><col style="width:5%"><col style="width:5%"><col style="width:30%"><col style="width:30%"><col style="width:30%"></colgroup><thead><tr><th>规则</th><th>事件</th><th>正样本（应命中）</th><th>负样本（应不命中）</th><th>负样本差在哪一个条件</th></tr></thead><tbody><tr><td>R1</td><td>1</td><td><code>WINWORD.EXE</code> → <code>powershell.exe</code>（命中）</td><td>同子进程，父进程改成 <code>explorer.exe</code></td><td>父进程从 Office 改成 explorer</td></tr><tr><td>R2</td><td>1</td><td><code>powershell -nop -enc SQBFAFgA</code>（命中）</td><td><code>powershell -File C:\Ops\x.ps1</code></td><td>去掉 <code>-enc</code>，改成普通脚本文件</td></tr><tr><td>R3</td><td>1</td><td><code>certutil -urlcache -f http://…/payload.exe</code>（命中）</td><td><code>certutil -decode a.b64 a.exe</code></td><td>去掉 <code>-urlcache</code>，改成 base64 解码</td></tr><tr><td>R4</td><td>1</td><td><code>reg add HKLM\…\CurrentVersion\Run /v Updater</code>（命中）</td><td><code>reg add HKLM\SOFTWARE\Vendor /v Name</code></td><td>注册表路径不含 <code>\Run</code></td></tr><tr><td>R5</td><td>11</td><td><code>…\Start Menu\Programs\Startup\evil.exe</code>（命中）</td><td>同一路径，扩展名改成 <code>.txt</code></td><td>扩展名从 <code>.exe</code> 改成 <code>.txt</code>（非可执行）</td></tr><tr><td>R6</td><td>3</td><td>非系统进程 <code>a.exe</code> → <code>198.51.100.9:4444</code>（命中）</td><td>同一连接，端口改成 <code>443</code></td><td>端口不在非常规端口集合内</td></tr><tr><td>R7</td><td>7</td><td><code>C:\Users\u\AppData\Local\Temp\evil.dll</code>（命中）</td><td><code>C:\Program Files\App\evil.dll</code></td><td>加载路径不在 Temp/Downloads</td></tr><tr><td>R8</td><td>1</td><td><code>Set-MpPreference -DisableRealtimeMonitoring $true</code>（命中）</td><td><code>Set-MpPreference -EnableRealtimeMonitoring $true</code></td><td><code>-Disable</code> 改成 <code>-Enable</code></td></tr><tr><td>R9</td><td>1</td><td><code>wevtutil cl Security</code>（命中）</td><td><code>wevtutil qe Security /c:5</code></td><td><code>cl</code>（清日志）改成 <code>qe</code>（查询）</td></tr><tr><td>R10</td><td>1</td><td><code>vssadmin delete shadows /all /quiet</code>（命中）</td><td><code>vssadmin list shadows</code></td><td><code>delete</code> 改成 <code>list</code></td></tr><tr><td>R11</td><td>1</td><td><code>whoami /priv</code>（命中）</td><td><code>whoami</code></td><td>去掉 <code>/priv</code> 参数</td></tr><tr><td>R12</td><td>1</td><td><code>procdump64.exe -ma lsass.exe …</code>（命中）</td><td><code>procdump64.exe -ma notepad.exe …</code></td><td>转储目标从 lsass 改成 notepad</td></tr><tr><td>R13</td><td>1</td><td><code>winrs -r:server01 cmd.exe /c whoami</code>（命中）</td><td><code>winrs server01 cmd.exe /c whoami</code></td><td>去掉远程参数 <code>-r:</code></td></tr><tr><td>R14</td><td>1</td><td><code>mshta http://198.51.100.7/a.hta</code>（命中）</td><td><code>mshta C:\Users\Public\local.hta</code></td><td>远程 URL 改成本地文件</td></tr><tr><td>R15</td><td>1</td><td><code>attrib +h +s backdoor.exe</code>（命中）</td><td><code>attrib +h backdoor.exe</code></td><td>去掉 <code>+s</code>（系统属性）</td></tr><tr><td>R16</td><td>13</td><td><code>HKCU\…\CurrentVersion\Run\Updater</code>（命中）</td><td><code>HKCU\…\CurrentVersion\RunX\Updater</code></td><td><code>Run</code> 改成 <code>RunX</code>（非自启动位）</td></tr><tr><td>R17</td><td>8</td><td>临时目录进程 → <code>lsass.exe</code>（命中）</td><td>同来源 → <code>notepad.exe</code></td><td>目标不是高价值进程，且来源不在临时目录</td></tr><tr><td>R18</td><td>10</td><td>非系统进程读 lsass，<code>GrantedAccess=0x1410</code>（命中）</td><td>同一事件，<code>GrantedAccess=0x1000</code></td><td>无读取/查询权限位</td></tr><tr><td>R19</td><td>25</td><td><code>Type=Image is replaced</code>（命中）</td><td><code>Type=Image is modified</code></td><td>篡改类型不在 <code>replaced/locked/…</code> 关键词表</td></tr></tbody></table>
+<p><b>结果：19/19 行正样本命中、负样本不命中</b>；另由
+<code>test_positive_and_negative_for_all_19_rules</code> 一次性复核 38 组断言。
+数据源：<span class="src">docs/v2/rule-matrix.md</span>。</p>
+
+<h3>5.4.1 五组边界用例</h3>
+<table class="compact"><thead><tr><th>#</th><th>组</th><th>覆盖</th><th>结果</th></tr></thead><tbody><tr><td>1</td><td>CmdScan 长度</td><td>399 / 400 / 401 / 4096 / 1 MB</td><td>5 个参数化用例全过（P0-4 回归）</td></tr><tr><td>2</td><td>GrantedAccess</td><td>0x1410 命中；0x1000 不命中；大小写等价</td><td>与任务书 0x143a 冲突，如实记录（见 8.13）</td></tr><tr><td>3</td><td>端口集合</td><td>集合内 9 个命中 / 集合外 13 个不命中 / 边界 21/22、11211/11212</td><td>全过</td></tr><tr><td>4</td><td>ReDoS</td><td>19 条规则各 1 MB 最坏输入，单规则 &lt; 100 ms</td><td>R3≈79–88 ms，全引擎 &lt; 2 s</td></tr><tr><td>5</td><td>脏数据</td><td>空 CommandLine / None / 非字符串 / 5 种非法 XML</td><td>规则层不抛未捕获异常；XML 层抛可捕获异常</td></tr></tbody></table>
+
+<h2>5.5 4 个 P0 的反向验证（回滚 → 变红 → 还原）</h2>
+<p>目的：证明 P0 用例不是恒真式。做法：把每个 P0 的修复<b>临时</b>改回旧实现，跑对应用例，
+记录变红原文，再 <code>git checkout</code> 还原；回滚代码从未提交。
+其中 P0-3（哈希链外部锚定）在修复版本下拒绝被篡改的链并返回
+<code>CHAIN_ANCHOR_MISMATCH</code>；回滚后同一输入被误判为 <code>CHAIN_OK</code>，
+这正是下面第 3 组变红证据要证明的事。</p>
+<table class="compact"><thead><tr><th>P0</th><th>回滚文件</th><th>被验证用例</th><th>结果</th></tr></thead><tbody><tr><td>P0-1</td><td><code>web/console.py</code> <code>act_proc_kill</code></td><td>2 条（直接调用 + HTTP）</td><td>✅ 2 failed</td></tr><tr><td>P0-2</td><td><code>web/console.py</code> <code>_origin_ok</code> / <code>_json_content_type</code></td><td>1 条（跨站 + 非 JSON + URL token + 无 token）</td><td>✅ 1 failed</td></tr><tr><td>P0-3</td><td><code>core/receipts.py</code> <code>_check_anchor</code></td><td>2 条（整链重算 / 删尾）</td><td>✅ 2 failed</td></tr><tr><td>P0-4</td><td><code>collector/normalize.py</code> <code>normalize_event_data</code></td><td>1 条（401/4096/1MB）</td><td>✅ 1 failed</td></tr></tbody></table>
+<div class="card"><div class="card-title">P0-1 · 回滚后变红证据</div><p class="small">文件：<code>web/console.py</code> <code>act_proc_kill</code>；恢复：<code>git checkout -- web/console.py</code></p><pre>tests/test_s8_p0.py::test_p0_1_injection_name_rejected_and_no_file_side_effect
+tests/test_s8_p0.py::test_p0_1_http_action_injection_has_no_side_effect</pre><p class="small">原始失败断言：<code>P0-1：注入 payload 落地了文件 D:\Temp\pytest-of-Administrator\pytest-75\test_p0_1_injection_name_rejec0\pwned.txt</code>；失败用例数 <b>2</b>。回滚从未提交，恢复后 <code>git diff</code> 为空。</p></div><div class="card"><div class="card-title">P0-2 · 回滚后变红证据</div><p class="small">文件：<code>web/console.py</code> <code>_origin_ok</code> / <code>_json_content_type</code>；恢复：<code>git checkout -- web/console.py</code></p><pre>tests/test_s8_p0.py::test_p0_2_cross_site_and_non_json_never_reach_dispatch</pre><p class="small">原始失败断言：<code>P0-2：跨站请求到达了 dispatch</code>；失败用例数 <b>1</b>。回滚从未提交，恢复后 <code>git diff</code> 为空。</p></div><div class="card"><div class="card-title">P0-3 · 回滚后变红证据</div><p class="small">文件：<code>core/receipts.py</code> <code>_check_anchor</code>；恢复：<code>git checkout -- core/receipts.py</code></p><pre>tests/test_s8_p0.py::test_p0_3_full_rechain_detected_by_anchor_without_side_effect
+tests/test_s8_p0.py::test_p0_3_deleted_tail_detected_by_anchor</pre><p class="small">原始失败断言：<code>assert True is False</code>；失败用例数 <b>2</b>。回滚从未提交，恢复后 <code>git diff</code> 为空。</p></div><div class="card"><div class="card-title">P0-4 · 回滚后变红证据</div><p class="small">文件：<code>collector/normalize.py</code> <code>normalize_event_data</code>；恢复：<code>git checkout -- collector/normalize.py</code></p><pre>tests/test_s8_p0.py::test_p0_4_cmdscan_full_scan_via_collector</pre><p class="small">原始失败断言：<code>assert 400 == 415</code>；失败用例数 <b>1</b>。回滚从未提交，恢复后 <code>git diff</code> 为空。</p></div>
+
+<h2>5.6 flaky 与乱序</h2>
+<p>全量连跑 <b>20</b> 次，声明一致率
+<code>20/20</code>，失败的运行数
+<b>0</b>。</p>
+<table class="tiny"><thead><tr><th>#</th><th>状态</th><th>耗时(s)</th><th>passed</th><th>failed</th><th>skipped</th></tr></thead><tbody><tr><td>1</td><td>OK</td><td>34.78</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>2</td><td>OK</td><td>34.15</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>3</td><td>OK</td><td>33.64</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>4</td><td>OK</td><td>32.10</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>5</td><td>OK</td><td>32.31</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>6</td><td>OK</td><td>33.41</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>7</td><td>OK</td><td>33.53</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>8</td><td>OK</td><td>32.05</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>9</td><td>OK</td><td>32.45</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>10</td><td>OK</td><td>33.68</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>11</td><td>OK</td><td>33.45</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>12</td><td>OK</td><td>35.81</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>13</td><td>OK</td><td>37.00</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>14</td><td>OK</td><td>36.70</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>15</td><td>OK</td><td>36.24</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>16</td><td>OK</td><td>35.68</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>17</td><td>OK</td><td>35.86</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>18</td><td>OK</td><td>36.63</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>19</td><td>OK</td><td>37.51</td><td>1090</td><td>0</td><td>0</td></tr><tr><td>20</td><td>OK</td><td>38.33</td><td>1090</td><td>0</td><td>0</td></tr></tbody></table>
+<p>乱序运行（记录快照）：<b>994</b> passed / 20 subtests，
+耗时 42.81s。该快照早于最终新增用例，故数量低于最终 L1；这里保留原始数字，不混用。</p>
+
+<h2>5.7 与 v1 基线对比（测试数只增不减）</h2>
+<table class="compact"><thead><tr><th>套件</th><th>v1 基线</th><th>v2 最终</th><th>变化</th></tr></thead><tbody><tr><td>Python unittest</td><td>616</td><td>673</td><td>+57</td></tr><tr><td>pytest（L1+L3 / L2）</td><td>—</td><td>1083 + 7</td><td>新增</td></tr><tr><td>Pester</td><td>254</td><td>254（未在 v2 树重跑）</td><td>±0</td></tr><tr><td>规则自测</td><td>16/16</td><td>未变（v1 侧基线）</td><td>—</td></tr><tr><td>回放命中</td><td>24</td><td>24</td><td>±0</td></tr></tbody></table>
+<p class="small">Pester 未重跑的原因见 8.7：worktree 的 <code>.ps1</code> 会被 AMSI 拦截，且 v1 Pester 测的是 <code>.ps1</code>。
+本报告不把“未重跑”写成“通过”。</p>
+</section>
+<section>
+<h1>6 · 性能与资源</h1>
+<p class="chapter-intro">本章只报有原始采样的数字，并标明测量口径。没有把“进程能启动”写成“性能达标”。</p>
+
+<h2>6.1 启动耗时</h2>
+<p>测量对象：已安装的 <code>C:\Program Files\Aegis-Immune\resources\engine\AegisEngine.exe</code>，参数 <code>--version</code>，
+冷进程启动 5 次（每次独立进程，含 PyInstaller 运行时加载）。</p>
+<table class="compact"><thead><tr><th>第 N 次</th><th>耗时 (ms)</th></tr></thead><tbody><tr><td>1</td><td>123.4</td></tr><tr><td>2</td><td>123.1</td></tr><tr><td>3</td><td>118.8</td></tr><tr><td>4</td><td>119.1</td></tr><tr><td>5</td><td>120.2</td></tr></tbody></table>
+<p>最小 <b>118.8 ms</b> / 中位 <b>120.2 ms</b> /
+最大 <b>123.4 ms</b>，均值 120.9 ms。
+版本输出：<code>Aegis-Immune 2.0.0 (v2 packaged engine)</code>。</p>
+<div class="note">
+  <b>口径说明</b>：这是“打包引擎可执行文件冷启动到打印版本”的耗时，<b>不等于</b>服务完整初始化
+  （订阅事件通道 + 加载配置 + 首轮规则）的耗时。后者没有独立采样，不在此编造。
+</div>
+
+<h2>6.2 内存占用</h2>
+<p>当前运行进程（工作集 / 私有字节，采集时间 2026-11-28T17:10:19）：</p>
+<table class="compact"><thead><tr><th>进程</th><th>角色</th><th>PID</th><th>工作集 (MiB)</th><th>私有字节 (MiB)</th></tr></thead><tbody><tr><td>AegisEngine.exe</td><td>控制台服务</td><td>9288</td><td>38.23</td><td>24.35</td></tr><tr><td>AegisEngine.exe</td><td>引擎服务</td><td>18996</td><td>33.57</td><td>20.39</td></tr><tr><td>AegisWatchdog.exe</td><td>开发期看门狗</td><td>20764</td><td>11.96</td><td>16.95</td></tr></tbody></table>
+<p>长稳口径（S7，32 分钟）：v2 worker 起始
+<b>34.64 MB</b>、峰值 <b>34.64 MB</b>、
+结束 <b>16.21 MB</b>；稳态段增长 <b>0.5%</b>。
+v1 对照（同报告）：起始 106.2 MB、峰值 106.2 MB、
+结束 90.49 MB、稳态段增长 29.16%。</p>
+<div class="note">
+  v1 侧在 32 分钟内被自动重启 <b>3</b> 次，其“起始/结束”分属不同进程实例；
+  v2 侧“起始→结束”为负是启动阶段 arena 释回（RSS 回落）。泄漏判据请只看<b>稳态段</b>，
+  且 24h 未跑（第 8 章第 2 条）。
+</div>
+
+<h2>6.3 事件吞吐</h2>
+<p>32 分钟双跑共消费 <b>28,311</b> 个事件，已覆盖
+1915 秒，端到端平均
+<b>14.78 事件/秒</b>；峰值周期为第 5 周期，
+9877 事件 / 295 秒 = <b>33.48 事件/秒</b>。</p>
+<table class="compact"><thead><tr><th>周期</th><th>事件数</th><th>窗口秒数</th><th>事件/秒</th></tr></thead><tbody><tr><td>1</td><td>5217</td><td>295</td><td>17.68</td></tr><tr><td>2</td><td>1262</td><td>295</td><td>4.28</td></tr><tr><td>3</td><td>2628</td><td>295</td><td>8.91</td></tr><tr><td>4</td><td>7357</td><td>295</td><td>24.94</td></tr><tr><td>5</td><td>9877</td><td>295</td><td>33.48</td></tr><tr><td>6</td><td>1336</td><td>295</td><td>4.53</td></tr><tr><td>7</td><td>634</td><td>145</td><td>4.37</td></tr></tbody></table>
+<p>同窗口内规则层产出 153 条告警（v1）与 153 条（v2），
+告警率约 0.5404%。</p>
+
+<h2>6.4 规则引擎的时延上限</h2>
+<ul>
+  <li>ReDoS 边界：19 条规则各 1 MB 最坏输入，单规则断言 &lt; 100 ms；干净子进程实测 R3≈79–88 ms（其余更低）。</li>
+  <li>全引擎 1 MB 输入 &lt; 2 s（S8 边界用例断言）。</li>
+  <li><code>CmdScan</code> 取消 400 字符截断后，401 / 4096 / 1 MB 输入均全量进入判定（P0-4）。</li>
+</ul>
+<p class="small">数据源：<span class="src">docs/v2/rule-matrix.md</span> 边界表、
+<span class="src">docs/v2/soak-report.md</span> §4/§7/§9、
+<span class="src">docs/v2/report-facts.json</span> 的启动采样与进程内存。</p>
+
+<h2>6.5 资源基线小结</h2>
+<table class="compact"><thead><tr><th>指标</th><th>实测值</th><th>口径 / 限制</th></tr></thead><tbody><tr><td>引擎冷启动（中位）</td><td>120.2 ms</td><td>已安装 exe + --version，5 次中位</td></tr><tr><td>控制台服务工作集</td><td>38.23 MiB</td><td>当前实时采样</td></tr><tr><td>引擎服务工作集</td><td>33.57 MiB</td><td>当前实时采样</td></tr><tr><td>长稳 v2 峰值工作集</td><td>34.64 MiB</td><td>32 分钟双跑</td></tr><tr><td>长稳 v2 稳态增长</td><td>0.5%</td><td>自第 2 个采样点</td></tr><tr><td>端到端事件吞吐</td><td>14.78 事件/秒</td><td>28311 事件 / 1915 秒</td></tr><tr><td>峰值周期吞吐</td><td>33.48 事件/秒</td><td>第 5 周期 / 295 秒</td></tr><tr><td>单规则最坏输入</td><td>79–88 ms</td><td>1 MB 输入，断言 &lt; 100 ms</td></tr><tr><td>全引擎 1 MB 输入</td><td>&lt; 2 s</td><td>S8 边界用例断言</td></tr><tr><td>服务强杀恢复</td><td>10.2 s</td><td>SCM 恢复策略实测</td></tr></tbody></table>
+<div class="warn">
+  <b>没有测的项，不写成“达标”</b>：CPU 占用、磁盘 I/O、完整服务初始化耗时（订阅通道 + 首轮规则）
+  没有独立采样；24 小时长稳未跑（第 8 章第 2 条）；上表是“已采样到的资源基线”，不是容量规划结论。
+</div>
+</section>
+<section>
+<h1>7 · 安装与卸载</h1>
+<p class="chapter-intro">安装链路已验证到“装完服务在跑、看板读到真实数据、图标无白底”；
+卸载链路实现并用单测覆盖，但<b>三项真机检查没有执行</b>——本机是生产环境，红线不允许停检测源。</p>
+
+<h2>7.1 安装包与安装体积</h2>
+<div class="kpis">
+  <div class="kpi"><div class="v">116.96</div><div class="l">安装包（MiB）</div></div>
+  <div class="kpi"><div class="v">333.7</div><div class="l">安装后（MiB）</div></div>
+  <div class="kpi"><div class="v">122</div><div class="l">安装文件数</div></div>
+  <div class="kpi"><div class="v">3</div><div class="l">运行的 Aegis 服务</div></div>
+</div>
+<table class="compact">
+  <thead><tr><th>项</th><th>值</th><th>来源</th></tr></thead>
+  <tbody>
+    <tr><td>安装包</td><td><code>C:\Ops-wt\integration\dist\Aegis-Immune-Setup-2.0.0.exe</code></td><td>report-facts.json</td></tr>
+    <tr><td>安装包字节</td><td>122641924</td><td>report-facts.json</td></tr>
+    <tr><td>SHA256</td><td><code class="src">7BDBDB6C4513910CDE6A1D2D5AFCE72F3380282934B7BF4788C33E46CE624E0C</code></td><td>report-facts.json；与 STATUS.md §4 一致</td></tr>
+    <tr><td>安装后字节</td><td>349911875</td><td>report-facts.json</td></tr>
+  </tbody>
+</table>
+<p class="small">SHA256 与 <span class="src">docs/v2/STATUS.md</span> §4 的
+<code>7BDBDB6C4513910CDE6A1D2D5AFCE72F3380282934B7BF4788C33E46CE624E0C</code> 逐字相同；体积与 STATUS 的 117.0 MiB 一致。</p>
+
+<h2>7.2 体积构成（Top 10）</h2>
+<table class="compact"><thead><tr><th>路径（相对安装根）</th><th>MiB</th></tr></thead><tbody><tr><td>Aegis-Immune.exe</td><td>238.8</td></tr><tr><td>dxcompiler.dll</td><td>24.6</td></tr><tr><td>resources.pak</td><td>12.8</td></tr><tr><td>icudtl.dat</td><td>10.3</td></tr><tr><td>resources\engine\_internal\python313.dll</td><td>6.8</td></tr><tr><td>LICENSES.chromium.html</td><td>5.4</td></tr><tr><td>vk_swiftshader.dll</td><td>5.2</td></tr><tr><td>resources\engine\_internal\libcrypto-3-x64.dll</td><td>5.1</td></tr><tr><td>d3dcompiler_47.dll</td><td>4.5</td></tr><tr><td>resources\engine\AegisEngine.exe</td><td>3.5</td></tr></tbody></table>
+<p>主因是 Electron 单体 <code>Aegis-Immune.exe</code> 约 238.8 MiB，与打包配置无关；
+已裁 locales 55→2，节省 47.7 MiB（<span class="src">docs/v2/findings.md</span> F8）。
+要压到 200 MB 量级只能降 Electron 大版本，属产品选型决策，v2 未做。</p>
+
+<h2>7.3 会话隔离（实测）</h2>
+<table class="compact"><colgroup><col style="width:20%"><col style="width:16%"><col style="width:18%"><col style="width:26%"><col style="width:20%"></colgroup><thead><tr><th class="nw">服务</th><th class="nw">状态</th><th class="nw">启动类型</th><th class="nw">账户</th><th class="nw">PID</th></tr></thead><tbody><tr><td class="nw">AegisEngine</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td class="nw">18996</td></tr><tr><td class="nw">AegisConsole</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td class="nw">9288</td></tr><tr><td class="nw">AegisWatchdog</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td class="nw">20764</td></tr><tr><td class="nw">Sysmon64</td><td class="nw">RUNNING</td><td class="nw">AUTO_START</td><td class="nw">LocalSystem</td><td class="nw">4252</td></tr></tbody></table>
+<ul>
+  <li>三个 Aegis 进程的 <code>SessionId</code> 均为 <b>0</b>，账户为 <code>NT AUTHORITY\SYSTEM</code>（见 2.3 表）。</li>
+  <li><code>AegisConsole</code> 与 <code>AegisEngine</code> 共用同一个 exe，靠 <code>--console-service</code> 区分；
+      进程映像名相同，排障时需看命令行（已列入第 8 章第 8 条）。</li>
+  <li>Electron UI 运行在用户会话，不继承 LocalSystem；通过回环 + Token 访问 <code>AegisConsole</code>。</li>
+</ul>
+
+<h2>7.4 卸载设计与三项检查</h2>
+<p>卸载顺序（<code>installer/uninstall.py</code>）：写看门狗禁用标记 → 停/删看门狗 → 停/删引擎 →
+（Sysmon 卸载受红线保护，默认 <code>skipped</code>）→ 只清 <code>AegisV2*</code> 计划任务 →
+删宿主目录（数据目录默认保留）。</p>
+<table class="compact"><thead><tr><th>#</th><th>检查命令</th><th>期望</th><th>当前状态</th></tr></thead><tbody><tr><td>1</td><td>sc.exe query AegisEngine</td><td>1060（服务不存在）</td><td>未执行卸载；服务仍 RUNNING</td></tr><tr><td>2</td><td>schtasks /query /fo LIST | Select-String &quot;Aegis&quot;</td><td>应为空</td><td>未执行卸载；当前 12 个 v1 任务，0 个 AegisV2</td></tr><tr><td>3</td><td>sysmon64.exe -c</td><td>应报未安装</td><td>未执行；Sysmon64 仍 RUNNING（红线：不得让检测失明）</td></tr></tbody></table>
+<div class="warn">
+  <b>诚实结论</b>：三项检查<b>没有在真机上执行</b>。本机是 v1 生产环境且 Sysmon/Aegis 服务全程在跑，
+  卸载（尤其 <code>sysmon64 -u</code>）是红线操作。卸载编排由
+  <code>installer/tests/test_installer_uninstall.py</code>（22 个用例）覆盖，并做过 dry-run 代码路径验证；
+  S6 曾观察到服务删除后查询返回 1060（<span class="src">docs/v2/STATUS.md</span> §2）。
+  这不等于“卸载三项检查通过”，故列入第 8 章第 4 条。
+</div>
+
+<h2>7.5 当前计划任务（未动 v1）</h2>
+<p class="small">共 12 个 <code>Aegis*</code> 任务，其中 <code>AegisV2*</code>
+0 个。清单：Aegis360Sentinel、AegisAutoRespond、AegisAutoRespondReport、AegisBaselineDaily、AegisDailyReport、AegisMonthlyRefresh、AegisMonthlyReport、AegisRepoCI、AegisSysmonDetect、AegisSysmonIntegrity、AegisThreatIntel、AegisWallpaperGuard。</p>
+<p class="small">数据源：<span class="src">docs/v2/report-facts.json</span>（只读 <code>schtasks /query</code>）。</p>
+
+<h2>7.6 安装 / 卸载验收矩阵</h2>
+<table class="compact"><thead><tr><th>验收项</th><th>结果</th><th>证据 / 限制</th></tr></thead><tbody><tr><td>AegisEngine / AegisConsole 服务在跑</td><td>3 个 Aegis 服务 RUNNING</td><td>report-facts.json</td></tr><tr><td>启动类型 / 账户</td><td>AUTO_START / LocalSystem</td><td>report-facts.json；sc qc</td></tr><tr><td>Session 0 隔离</td><td>所有 Aegis 进程 Session=0</td><td>report-facts.json；ProcessIdToSessionId</td></tr><tr><td>安装包体积 / SHA256</td><td>116.96 MiB / 7BDBDB6C4513…</td><td>report-facts.json 与 STATUS.md §4 一致</td></tr><tr><td>看板数据通路（DOM）</td><td>7/7 PASS</td><td>STATUS.md §4 端到端断言</td></tr><tr><td>图标无白底 / ICO 档位</td><td>alpha=0 / 7 档</td><td>STATUS.md §4</td></tr><tr><td>卸载编排单测</td><td>22 个用例</td><td>installer/tests/test_installer_uninstall.py</td></tr><tr><td>卸载三项真机检查</td><td>&lt;span class=&quot;risk&quot;&gt;未执行&lt;/span&gt;</td><td>红线：不得停本机检测源（第 8 章第 4 条）</td></tr></tbody></table>
+<p class="small">前七项有文件或实测支撑；最后一项明确为“未执行”，不计入通过项。</p>
+</section>
+<section>
+<h1>8 · 已知未完成项与残余风险</h1>
+<p class="chapter-intro">本章逐字来自 <span class="src">docs/v2/STATUS.md</span> §6，
+共 <b>13</b> 条，<b>一条未删</b>。它们与“已通过”的项目同等重要：一份不写未完成项的报告
+会被当成“全部完成”的证据使用。</p>
+<div class="warn">
+  <b>使用限制</b>：第 1、2、3、4 条属于<b>验收前提缺失</b>（真机不可达 / 时间不足 / 无干净机 / 红线禁止），
+  不是“后续优化”。在这些前提补齐前，v2 的结论应表述为
+  “检测内核在可观测范围内等价”，而不是“生产环境全量验证通过”。
+</div>
+<ol class="risk-list">
+<li><strong>R7 / R17 / R19 无端到端活体验证</strong>（F4，人工决策 D1 = 认账）：本机 Sysmon 配置不产出事件 7/8/25，<br>三条规则只有合成事件 + 回放证据。修复排 v3。</li><li><strong>24 小时长稳未跑</strong>（S7）：只跑了 32 分钟，规则层差异 0；24h 需在收敛后重跑。</li><li><strong>干净 Windows 装机未验证</strong>（F5）：本机是 v1 生产环境，无第二台干净 Windows。</li><li><strong>Sysmon 卸载未在真机执行</strong>：只实现代码 + dry-run 验证（红线：不能停本机检测源）。</li><li><strong><code>ruff</code> 的规则集是本项目显式选择的</strong>：<code>BLE001</code>(71) / <code>S110</code>(16) / <code>S112</code>(7) / <code>S603</code>(33) /<br><code>UP031</code>(1089) 等<strong>被 ignore 并逐条写了理由</strong>（见 <code>ruff.toml</code> 与 <code>lint-report.md</code>）。<br>即&quot;0 error&quot;是<strong>在已声明的规则集下</strong>成立，不等于&quot;所有 ruff 规则全通过&quot;。</li><li><strong><code>mypy</code> 只覆盖 <code>core collector web</code></strong>：<code>tests/tools/service/installer/adapters</code> 未纳入。</li><li><strong>PTester/Pester 254 未在 v2 树上重跑</strong>：worktree 的 <code>.ps1</code> 被 AMSI 拦截（F3），且 v1 的 Pester 测的是 <code>.ps1</code>。</li><li><strong><code>AegisConsole</code> 与 <code>AegisEngine</code> 共用同一个 exe</strong>（靠 <code>--console-service</code> 区分），进程映像名相同。</li><li><strong>令牌为本机单用户信任模型</strong>：<code>Users</code> 可读 <code>console.json</code>，能登录本机者即可调接口；不是跨用户隔离。</li><li><strong>安装包未签名</strong>：SmartScreen 会提示未知发布者。</li><li><strong>S5 桌面自检有测试竞态</strong>：<code>m-procs</code> 偶发一次 NaN（重跑 35/35），属自检脚本时序问题。</li><li><strong><code>AegisWatchdog</code> 仍是 S3 开发期服务</strong>，指向 <code>C:\Ops-wt\S3</code>；安装包不含它（任务书只要求 <code>AegisEngine</code>）。</li><li><strong>任务书 S8.2 与 v1 实现冲突</strong>：要求 <code>GrantedAccess=0x143a</code> 命中，但 v1 源码与 v2 逐字实现均不命中；<br>S8 按「v1 等价」锁定实际行为，未改语义。</li>
+</ol>
+<h2>8.1 残余风险的集中表述</h2>
+<table class="compact"><thead><tr><th>类别</th><th>条目</th><th>影响</th></tr></thead><tbody><tr><td>真机可达性</td><td>第 1 条（R7/R17/R19）</td><td>三条规则只有合成事件 + 回放证据，生产有效性未证明</td></tr><tr><td>时间维度</td><td>第 2 条（24h 未跑）</td><td>只有 32 分钟；长稳/泄漏结论受限</td></tr><tr><td>环境维度</td><td>第 3、4 条（干净机、Sysmon 卸载）</td><td>装机与卸载的真机路径未端到端验证</td></tr><tr><td>门禁口径</td><td>第 5、6、7 条（ruff 规则集、mypy 范围、Pester）</td><td>“0 error”是在已声明范围内成立</td></tr><tr><td>信任模型</td><td>第 9、10 条（令牌、签名）</td><td>本机单用户信任；SmartScreen 会提示未知发布者</td></tr><tr><td>产品一致性</td><td>第 8、11、12、13 条</td><td>服务映像名相同、桌面自检竞态、开发期看门狗、0x143a 语义冲突</td></tr></tbody></table>
+<p class="signoff">本章不提供“建议忽略”的措辞。每条都有对应的证据文件或代码位置；
+修复排期属于 v3 的产品决策，不在 S9 范围内。</p>
+</section>
+<section>
+<h1>9 · 附录</h1>
+<p class="chapter-intro">本附录保证“别人照着重跑能得到同样的数字”，并给出每个数字的源文件归属。</p>
+
+<h2>9.1 复现步骤（在仓库根目录，管理员终端）</h2>
+<pre># 1) 环境（本机事实，见 findings.md F1）
+#    Python 必须用绝对路径；PATH 上的 python 是 Store 空壳
+$py = &#x27;C:\Tools\Miniconda3\python.exe&#x27;
+$git = &#x27;C:\Tools\Git\cmd\git.exe&#x27;
+
+# 2) 测试证据（本报告第 5 章）
+&amp; $py -m unittest discover -s tests -p &quot;test_*.py&quot;
+&amp; $py -m pytest -m &quot;not requires_admin&quot; -q --strict-markers
+&amp; $py -m pytest -m &quot;requires_admin&quot; -q --strict-markers
+&amp; $py -m pytest -m &quot;not requires_admin&quot; -q --strict-markers --cov=. --cov-report=term-missing --cov-fail-under=85
+
+# 3) 等价性证据（第 4 章）
+&amp; $py tools/replay.py --xml tests/fixtures/sysmon-evasion-cases.xml --out docs/v2/replay-v2.json
+&amp; $py tools/diff-replay.py docs/v2/baseline/replay.json docs/v2/replay-v2.json
+
+# 4) 静态门禁（第 1/5 章）
+&amp; $py -m ruff check .
+&amp; $py -m mypy core collector web
+
+# 5) 重新采集运行时事实（只读；第 2/6/7 章）
+&amp; $py tools/collect-report-facts.py
+
+# 6) 一条命令生成报告（HTML → PDF）
+&amp; $py tools/build-report.py</pre>
+<div class="note">
+  第 2–4 步是重跑证据；只重生成 PDF 时执行第 5（可选）与第 6 步即可。
+  构建脚本会在 PDF 生成后自动做页数 / 体积 / 文本可搜索性断言。
+</div>
+
+<h2>9.2 数字 ↔ 源文件对照</h2>
+<table class="compact"><thead><tr><th>指标</th><th>报告中的值</th><th>源文件</th><th>提取位置 / 方式</th></tr></thead><tbody><tr><td>unittest 数量</td><td>673</td><td>docs/v2/unittest-final.txt</td><td>Ran N tests ... OK</td></tr><tr><td>pytest L1 数量</td><td>1083</td><td>docs/v2/pytest-L1.txt</td><td>汇总行</td></tr><tr><td>pytest L2 数量</td><td>7</td><td>docs/v2/pytest-L2.txt</td><td>汇总行</td></tr><tr><td>覆盖率 TOTAL</td><td>87.78%</td><td>docs/v2/coverage.txt</td><td>Total coverage 行</td></tr><tr><td>rules_win 覆盖率</td><td>100%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>receipts 覆盖率</td><td>100%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>collector 覆盖率</td><td>99–100%</td><td>docs/v2/coverage.txt</td><td>模块行 min/max</td></tr><tr><td>web 覆盖率</td><td>95%</td><td>docs/v2/coverage.txt</td><td>模块行</td></tr><tr><td>回放命中 / 规则条数</td><td>24 / 19</td><td>docs/v2/replay-v2.json</td><td>matches / by_rule</td></tr><tr><td>回放差异总数</td><td>0</td><td>baseline/replay.json + replay-v2.json</td><td>by_rule 差值求和</td></tr><tr><td>S7 告警差异</td><td>0（0.0000%）</td><td>docs/v2/soak-report.md</td><td>§0 / §4</td></tr><tr><td>S7 事件总数</td><td>28,311</td><td>docs/v2/soak-report.md</td><td>§4 消费事件总数</td></tr><tr><td>S7 内存</td><td>v2 34.64→16.21 MB</td><td>docs/v2/soak-report.md</td><td>§9 内存表</td></tr><tr><td>启动耗时</td><td>120.2 ms（中位）</td><td>docs/v2/report-facts.json</td><td>startup.samples_ms</td></tr><tr><td>当前工作集</td><td>38.23 MiB</td><td>docs/v2/report-facts.json</td><td>processes[].rss_mb</td></tr><tr><td>安装包体积 / SHA</td><td>117.0 MiB / 7BDBDB6C4513…</td><td>docs/v2/STATUS.md §4；report-facts.json</td><td>两处一致</td></tr><tr><td>安装后体积</td><td>333.7 MiB</td><td>docs/v2/report-facts.json</td><td>install.mib</td></tr><tr><td>Session 隔离</td><td>Session 0 / SYSTEM</td><td>docs/v2/report-facts.json</td><td>processes[].session_id</td></tr><tr><td>flaky 一致率</td><td>20/20</td><td>docs/v2/flaky-check.txt</td><td>逐行统计</td></tr><tr><td>ruff / mypy</td><td>0 / 0</td><td>docs/v2/ruff-final.txt；mypy-final.txt</td><td>原文</td></tr><tr><td>残余风险条数</td><td>13</td><td>docs/v2/STATUS.md §6</td><td>编号 1–13</td></tr></tbody></table>
+
+<h2>9.3 交付物清单</h2>
+<table class="compact"><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>tools/build-report.py</code></td><td>本报告构建器：解析证据 → 单文件 HTML → Chrome 打印 PDF → 自检</td></tr><tr><td><code>tools/collect-report-facts.py</code></td><td>只读采集运行时事实（服务/进程/体积/启动/任务）</td></tr><tr><td><code>docs/v2/report.html</code></td><td>单文件 HTML（CSS 内联、无 CDN、无外部图片）</td></tr><tr><td><code>docs/v2/Aegis-Immune-v2-报告.pdf</code></td><td>最终 PDF（文字可选中、可搜索）</td></tr><tr><td><code>docs/v2/report-facts.json</code></td><td>本报告第 2/6/7 章的运行时事实快照</td></tr></tbody></table>
+
+<h2>9.4 阶段与提交索引</h2>
+<table class="tiny"><thead><tr><th>阶段</th><th>状态</th><th>分支 / commit</th><th>关键证据</th></tr></thead><tbody><tr><td>S0 基线冻结</td><td>✅</td><td><code>v2-s0-baseline</code></td><td><code>616 OK</code> / <code>254 Pester</code> / <code>16 自测</code> / <code>41 事件 24 命中</code></td></tr><tr><td>S1 采集层</td><td>✅</td><td><code>v2-S1-collector</code> <code>8be3227</code></td><td>实时 60s 与 PS 版 <strong>1549/1549 逐字段零差异</strong>；离线回放 41/41，8 类事件全覆盖</td></tr><tr><td>S2 规则层</td><td>✅</td><td><code>v2-S2-rules</code> <code>728120e</code></td><td><code>by_rule</code> 与基线<strong>逐字一致</strong>；26 个正则常量与 PS 源码逐字节相同</td></tr><tr><td>S3 服务化</td><td>✅</td><td><code>v2-S3-service</code> <code>ccf94dc</code></td><td>AUTO_START/LocalSystem；强杀后 <strong>10.2s</strong> 恢复；Session 0 产生 R2 告警；配置漂移自动回滚</td></tr><tr><td>S4 接口加固</td><td>✅</td><td><code>v2-S4-security</code> <code>7be52d0</code></td><td>四个 P0 各有用例；21 项安全测试全过</td></tr><tr><td>S5 Electron 壳</td><td>✅</td><td><code>v2-S5-shell</code> <code>65528ce</code></td><td>安全自检 <strong>35/35</strong>；nodeIntegration/contextIsolation/CSP/XSS 全实测</td></tr><tr><td>S6 打包</td><td>✅</td><td><code>v2-S6-package</code> <code>5bf1393</code></td><td>服务改为稳定安装路径，消除 worktree 依赖；卸载 1060 干净</td></tr><tr><td>S7 双跑长稳</td><td>⚠️ 32 分钟试跑</td><td><code>v2-S7-soak</code> <code>dd5c148</code></td><td><strong>Tier A 规则层 153 vs 153，差异 0（0.0000%）</strong>；24h 未跑</td></tr><tr><td>S8 测试总验收</td><td>✅</td><td><code>v2-S8-tests</code> <code>bfcefca</code></td><td>覆盖率 88%；19×正负矩阵全 ✅；四个 P0 正反向双证据；flaky 20/20</td></tr><tr><td>S10 告警链路补全</td><td>✅</td><td><code>v2-S10-pipeline</code> <code>b7c975b</code></td><td>耐受压制 + 速率限制接入；摘掉 policy → <strong>6 项测试变红</strong></td></tr><tr><td>S11 控制台数据通路</td><td>✅</td><td><code>v2-S11-console</code> <code>5eb7fe4</code></td><td><code>AegisConsole</code> 服务；装完后 <strong>DOM 断言读到真实数据 7/7</strong></td></tr><tr><td>S13 耐受语义适配器</td><td>✅</td><td><code>v2-S13-policy</code> <code>ac8a7da</code></td><td>逐行复刻 <code>Test-ImmuneSuppressed</code>；与 PS <strong>活体对照 7/7 + 7/7</strong></td></tr><tr><td>S12 静态门禁</td><td>✅</td><td><code>v2-S12-lint</code> <code>ffd7830</code></td><td><code>ruff</code> <strong>3085 → 0</strong>；<code>mypy</code> <strong>12 → 0</strong>；97 文件改动、回放仍 PASS</td></tr><tr><td>S14 图标重制</td><td>✅</td><td><code>v2-S14-icons</code> <code>5b8c37c</code></td><td>去白底 + 4× 超采样 + ICO 补齐 7 档</td></tr></tbody></table>
+<p class="small">本表由构建脚本从 <span class="src">docs/v2/STATUS.md</span> §2 直接解析，
+数字与状态未在脚本里重抄。完整分支清单与合并目标见 STATUS.md §7；S9 自身不写入该表。</p>
+</section></body></html>
