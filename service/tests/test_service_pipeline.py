@@ -7,7 +7,7 @@
 * 速率限制 —— ``Test-RateLimited`` 第 585-632 行 + ``Write-Alert`` 第 633-641 行；
 * 白名单轮询 —— ``Invoke-Follow`` 第 761 行（2 秒 × 30 ≈ 60 秒）。
 
-其中「engine 必须经过 core.policy」用 ``unittest.mock`` 监视，链路被摘掉时立即变红。
+其中「engine 必须经过 service.policy_adapter」用 ``unittest.mock`` 监视，链路被摘掉时立即变红。
 """
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ from collector.sysmon import CollectedEvent  # noqa: E402
 from core import policy  # noqa: E402
 from core.rules_win import RuleHit  # noqa: E402
 from service import config as cfg_mod  # noqa: E402
+from service import policy_adapter  # noqa: E402
 from service.alerts import Alert, AlertCounters, AlertSink  # noqa: E402
 from service.engine import (RATE_SUMMARY_DETAIL, RATE_SUMMARY_RULE_SUFFIX,  # noqa: E402
                             TOLERANCE_REFRESH_SECONDS, Engine, EngineStats,
@@ -142,12 +143,13 @@ class PipelineBase(unittest.TestCase):
 
 class TestToleranceSuppression(PipelineBase):
     def test_null_immunity_does_not_suppress(self) -> None:
-        """``$null`` 免疫（等价回放口径）→ 不压制，也不得去查 policy。"""
+        """``$null`` 免疫（等价回放口径）→ 不压制，也不得去查适配器。"""
         event = _event(image=r'C:\Program Files\Microsoft VS Code\Code.exe',
                        command_line='Code.exe --disable-gpu')
         evaluator = mock.Mock(return_value=[_hit()])
         engine = self._engine(evaluator=evaluator, tolerance_enabled=False)
-        with mock.patch.object(policy, 'is_tolerated', wraps=policy.is_tolerated) as spy:
+        with mock.patch.object(policy_adapter, 'is_suppressed',
+                               wraps=policy_adapter.is_suppressed) as spy:
             engine._handle(event, EngineStats())
         evaluator.assert_called_once()
         self.assertEqual(spy.call_count, 0)
@@ -201,7 +203,7 @@ class TestToleranceSuppression(PipelineBase):
         self.assertEqual(engine._counters.suppressed, 1)
 
     def test_path_and_command_line_whitelist_are_honored(self) -> None:
-        """白名单的路径前缀与命令行模式同样生效（复用 core.policy.is_tolerated）。"""
+        """白名单的路径前缀与命令行模式同样生效（经 S13 适配器 = Test-ImmuneSuppressed）。"""
         self.tolerance_path = self._write_tolerance({'categories': {
             'devTools': {
                 'pathPrefixes': ['D:\\Work\\'],
@@ -360,18 +362,20 @@ class TestRateLimiterSemantics(unittest.TestCase):
 
 
 # ======================================================================
-# C. 链路接线：engine 必须经过 core.policy + 计数器进心跳
+# C. 链路接线：engine 必须经过 S13 免疫耐受适配器 + 计数器进心跳
 # ======================================================================
 
 class TestPolicyWiring(PipelineBase):
     def test_engine_consults_policy_on_every_event(self) -> None:
         events = [_event(event_id=1), _event(event_id=2), _event(event_id=3)]
         engine = self._engine(evaluator=lambda collected: [], events=events)
-        with mock.patch.object(policy, 'is_tolerated', wraps=policy.is_tolerated) as spy:
+        with mock.patch.object(policy_adapter, 'is_suppressed',
+                               wraps=policy_adapter.is_suppressed) as spy:
             stats = engine.run(max_events=3)
         self.assertEqual(stats.events, 3)
         self.assertEqual(spy.call_count, 3,
-                         '每个事件都必须经过 core.policy.is_tolerated（链路被摘掉即变红）')
+                         '每个事件都必须经过 service.policy_adapter.is_suppressed'
+                         '（链路被摘掉即变红）')
 
     def test_suppressed_alert_never_reaches_sink(self) -> None:
         events = [_event(image=r'C:\Program Files\Microsoft VS Code\Code.exe',

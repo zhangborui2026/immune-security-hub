@@ -29,6 +29,7 @@ from core.models import Tolerance
 from core.rules_win import RuleHit, SysmonEvent
 from collector.models import NormalizedEvent
 
+from . import policy_adapter
 from .alerts import (Alert, AlertCounters, AlertSink, AlertSinkError, KIND_DETECTION,
                      KIND_SELFHEAL, make_selfheal_alert, now_text, process_session_id)
 from .config import EngineConfig, check_and_rollback
@@ -516,7 +517,8 @@ class Engine:
         · ``$null`` 免疫（``tolerance_enabled=False``）→ 不压制；
         · 脚本宿主的**高置信 R2**（``-EncodedCommand`` / ``FromBase64String`` /
           ``IEX(`` / ``Invoke-Expression`` / ``::Load(``）优先于白名单，不压制；
-        · 其余按 ``core.policy.is_tolerated``（进程名 / 路径 / 命令行）判定，
+        · 其余交给 :func:`service.policy_adapter.is_suppressed`
+          （= v1 ``Test-ImmuneSuppressed`` 语义：powershell/pwsh 不按进程名整体放行），
           命中即整条事件丢弃（返回空命中）。
         """
         self._ensure_tolerance()
@@ -528,8 +530,7 @@ class Engine:
         if leaf in SCRIPT_HOSTS and rules_win.test_r2_signature(
                 to_rules_event(event), strong_only=True):
             return False
-        return bool(policy.is_tolerated(tolerance, process_name=leaf, path=image,
-                                        command_line=event.command_line or ''))
+        return policy_adapter.is_suppressed(event, tolerance)
 
     # ------------------------------------------------------------ 自检/心跳
     def _run_self_check(self, stats: EngineStats) -> None:
