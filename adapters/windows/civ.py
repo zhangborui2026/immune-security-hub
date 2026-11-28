@@ -20,7 +20,7 @@ import os
 import re
 import shutil
 import subprocess
-from typing import Any, Callable, Dict, List, Optional, Sequence
+from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 from core.civ import IMMUNE_ASSETS, Action, Asset, posture_from_dict
 
@@ -147,14 +147,52 @@ def _check_shadows(text: str) -> Optional[bool]:
     return True
 
 
+#: 「未跟踪」在 ``git status --porcelain`` 行首的标记。
+_GIT_UNTRACKED_CODE = '??'
+#: evidence 里最多列出的路径条数（其余只保留计数，避免撑爆单行证据）。
+_GIT_PATH_SAMPLE = 3
+
+
+def _git_status_entries(text: str) -> Tuple[List[str], List[str]]:
+    """把 ``git status --porcelain`` 输出分成「已跟踪改动」与「未跟踪」两类路径。"""
+    tracked: List[str] = []
+    untracked: List[str] = []
+    for raw in (text or '').splitlines():
+        line = raw.rstrip()
+        if not line.strip() or line.startswith('##'):
+            continue
+        code = line[:2]
+        path = line[3:].strip() if len(line) > 3 else ''
+        entry = path or line.strip()
+        if code == _GIT_UNTRACKED_CODE:
+            untracked.append(entry)
+        else:
+            tracked.append(entry)
+    return tracked, untracked
+
+
 def _check_clean_git(text: str) -> Optional[bool]:
+    """「已跟踪内容与基线一致 = 健康」；未跟踪的运行期产物**不影响**健康判定。"""
     if _decode_failed(text):
         return None            # 乱码既不能证明干净，也不能证明有改动
-    t = (text or '').strip()
-    if not t:
-        return True
-    return not any(line.strip() for line in t.splitlines()
-                   if not line.startswith('##'))
+    tracked, _untracked = _git_status_entries(text)
+    return not tracked
+
+
+def _git_drift_evidence(text: str) -> str:
+    """把两类漂移压成一行情报：``已跟踪改动 N 处 / 未跟踪 M 处``（附前几条路径）。
+
+    未跟踪条目从「健康判据」降级为「情报」：不判失效，但必须**看得见**。
+    """
+    tracked, untracked = _git_status_entries(text)
+    parts = ['已跟踪改动 %d 处 / 未跟踪 %d 处' % (len(tracked), len(untracked))]
+    if tracked:
+        parts.append('已跟踪：' + '、'.join(tracked[:_GIT_PATH_SAMPLE])
+                     + ('…' if len(tracked) > _GIT_PATH_SAMPLE else ''))
+    if untracked:
+        parts.append('未跟踪：' + '、'.join(untracked[:_GIT_PATH_SAMPLE])
+                     + ('…' if len(untracked) > _GIT_PATH_SAMPLE else ''))
+    return '；'.join(parts)
 
 
 # ---------------------------------------------------------------- git 定位（不依赖 PATH）
@@ -412,14 +450,18 @@ PROBES: Dict[str, Dict[str, Any]] = {
     },
     'integrity': {
         # git 不在 PATH 时由 ``resolve`` 换成定位到的绝对路径（标准安装路径/注册表）。
-        # ``--untracked-files=no``：完整性基线 = **已跟踪** 内容与 Git 一致；部署副本
-        # C:\Ops 由运行中的服务持续产生未跟踪的运行数据（如 server/攻击日报/），
-        # 它们不属于基线，不能因此把「自身完整性」判成被改。「干净=健康」口径不变。
+        # **一次** ``git status --porcelain`` 同时拿两类信号：
+        #   * 已跟踪改动（X/Y 非 '?'）→ 决定 healthy（有则 False，与原口径一致）；
+        #   * 未跟踪（行首 '??'）→ 不影响 healthy，但计数/前几条路径写进 evidence。
+        # 运行期产物（如 C:\Ops\server\攻击日报/）不属于「脚本与基线一致」，不应误报为篡改；
+        # 但「仓库里多了东西」这件事仍要看得见（降级为情报，不删除信号）。
         # ``--no-optional-locks``：只读探针不刷新索引、不留锁。
-        'command': ['git', '--no-optional-locks', '-C', r'C:\Ops', 'status',
-                    '--porcelain', '--untracked-files=no'],
+        # ``core.quotepath=false``：让 evidence 里的中文路径可读（仍是**一次**调用）。
+        'command': ['git', '--no-optional-locks', '-c', 'core.quotepath=false',
+                    '-C', r'C:\Ops', 'status', '--porcelain', '--untracked-files=normal'],
         'resolve': _resolve_git_command,
         'missing': '未找到 git（PATH/标准安装路径/注册表均无）：无法比对基线',
+        'evidence': _git_drift_evidence,
         'check': _check_clean_git,
         'hint': '本项目脚本/白名单是否与 Git 基线一致',
     },
@@ -465,7 +507,12 @@ def collect_posture(runner: Optional[Runner] = None,
                 evidence = [DECODE_FAILED_HINT]
             else:
                 healthy = probe['check'](text)
-                evidence = (text or '').strip().splitlines()
+                builder = probe.get('evidence')
+                if builder is not None:
+                    # 某些探针的「情报」比原始输出更有用（如 git 的已跟踪/未跟踪计数）
+                    evidence = [builder(text)]
+                else:
+                    evidence = (text or '').strip().splitlines()
             out.append(spec.with_state(healthy,
                                        (evidence[0][:160] if evidence else '') or probe['hint']))
         except Exception as e:  # 探测失败不是错误，是「未知」

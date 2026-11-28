@@ -316,5 +316,48 @@ class TestCollectPostureUsesLocatedGit(unittest.TestCase):
         self.assertIs(wciv._check_clean_git(' M computer/Load-Immunity.ps1\r\n'), False)
 
 
+class TestGitDriftSignal(unittest.TestCase):
+    """未跟踪漂移：**不进健康判据**，但必须作为情报出现在 evidence 里。"""
+
+    GIT = r'C:\Standard\Git\cmd\git.exe'
+
+    def _assets(self, git_stdout: str):
+        def runner(args, timeout=0):
+            if os.path.normcase(str(args[0])) == os.path.normcase(self.GIT):
+                return subprocess.CompletedProcess(args, 0, git_stdout, '')
+            return subprocess.CompletedProcess(args, 0, '', '')
+
+        with mock.patch.object(wciv, '_find_git', return_value=self.GIT):
+            return {a.id: a for a in wciv.collect_posture(runner=runner)}
+
+    def test_untracked_only_is_healthy_but_visible(self):
+        assets = self._assets('?? server/x\r\n')
+        self.assertIs(assets['integrity'].healthy, True, '未跟踪运行期产物不得判失效')
+        self.assertIn('已跟踪改动 0 处', assets['integrity'].evidence)
+        self.assertIn('未跟踪 1 处', assets['integrity'].evidence)
+
+    def test_tracked_change_is_unhealthy(self):
+        assets = self._assets(' M core/x.py\r\n')
+        self.assertIs(assets['integrity'].healthy, False)
+        self.assertIn('已跟踪改动 1 处', assets['integrity'].evidence)
+
+    def test_both_kinds_are_counted_separately(self):
+        assets = self._assets(' M core/x.py\r\n?? server/x\r\n')
+        self.assertIs(assets['integrity'].healthy, False)
+        self.assertIn('已跟踪改动 1 处', assets['integrity'].evidence)
+        self.assertIn('未跟踪 1 处', assets['integrity'].evidence)
+
+    def test_multiple_untracked_are_counted_and_path_sampled(self):
+        assets = self._assets('?? a/1\n?? b/2\n?? c/3\n?? d/4\n')
+        self.assertIs(assets['integrity'].healthy, True)
+        self.assertIn('未跟踪 4 处', assets['integrity'].evidence)
+        self.assertNotIn('d/4', assets['integrity'].evidence, '超出采样条数的路径只计数不列名')
+
+    def test_clean_tree_reports_zero_both(self):
+        assets = self._assets('')
+        self.assertIs(assets['integrity'].healthy, True)
+        self.assertIn('已跟踪改动 0 处 / 未跟踪 0 处', assets['integrity'].evidence)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
