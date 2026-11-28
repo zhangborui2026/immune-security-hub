@@ -4,7 +4,6 @@
 对应 docs/platforms/parity.md 中的「PowerShell 测试 → Python 测试」对照表。
 运行：python -m unittest discover -s tests -p "test_*.py"
 """
-import io
 import json
 import os
 import shutil
@@ -153,7 +152,7 @@ class TestRules(unittest.TestCase):
         self.assertNotIn('R1', self.rules_hit(ev))
 
     def test_r2_encoded_command(self):
-        ev = _proc_ev('/usr/bin/pwsh', cmd='pwsh -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQ==')
+        _proc_ev('/usr/bin/pwsh', cmd='pwsh -enc SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAKQ==')
         # base64 长度不足 20 的样例也应触发 frombase64 变体
         ev2 = _proc_ev('/usr/bin/pwsh', cmd='powershell -EncodedCommand ' + 'A' * 40)
         self.assertIn('R2', self.rules_hit(ev2))
@@ -366,7 +365,7 @@ class TestPolicyFailClosed(unittest.TestCase):
 
     def _write_bad(self):
         p = os.path.join(self.tmp, 'bad.json')
-        with io.open(p, 'w', encoding='utf-8') as f:
+        with open(p, 'w', encoding='utf-8') as f:
             f.write('{not json')
         return p
 

@@ -1,0 +1,32 @@
+﻿python : ..............................................................................................................
+.......................................................................................................................
+.......................................................................................................................
+..........................................usage: aegis heal [-h] --unit UNIT [--attempts ATTEMPTS] [--execute]
+所在位置 行:6 字符: 8
++ $out = python -m unittest discover -s tests -p "test_*.py" 2>&1
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (..................TS] [--execute]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                  [--confirm CONFIRM] [--json]
+aegis heal: error: the following arguments are required: --unit
+.usage: aegis detect [-h] --events EVENTS [--json] [--allow-empty]
+aegis detect: error: the following arguments are required: --events
+.usage: aegis [-h] [--version] {detect,verify-receipts,heal} ...
+aegis: error: the following arguments are required: command
+.................C:\Ops\tests\test_console.py:257: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Ops\\web
+\\console.py' mode='r' encoding='utf-8'>
+  src = io.open(CONSOLE, encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......................................................................................................................
+........................................................................................
+----------------------------------------------------------------------
+Ran 616 tests in 9.800s
+
+OK
+aegis core 0.1.0
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmpisd_n4or\2026-11-11\2026-11-11.json，原因=JSON 解析失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmp40xsaam9\2026-11-12\2026-11-12.json，缺失字段: unique_ips, top_ips, by_port
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmp49skluz_\2026-11-11\2026-11-11.json，原因=JSON 解析失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmpx3xmwa9f\2026-11-12\2026-11-12.json，缺失字段: unique_ips, top_ips, by_port
+

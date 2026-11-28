@@ -127,7 +127,7 @@ class MacOSAdapter:
                 return []
             return openbsm.parse_events(lines, host=self.host)
         try:
-            with open(path, 'r', encoding='utf-8-sig', errors='replace') as handle:
+            with open(path, encoding='utf-8-sig', errors='replace') as handle:
                 return openbsm.parse_events(handle, host=self.host)
         except OSError as exc:
             self.last_error = '读取日志失败：%s' % exc

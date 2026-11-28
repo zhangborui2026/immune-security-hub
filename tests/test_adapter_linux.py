@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from adapters.linux import auditd, LinuxAdapter
+from adapters.linux import LinuxAdapter, auditd
 from core import rules
 
 # ---------------------------------------------------------------- 固定样本
@@ -124,7 +124,7 @@ class DecodeHexTest(unittest.TestCase):
     def test_bare_auditd_hex(self):
         self.assertEqual(auditd.decode_hex('6375726C'), 'curl')
         # 中文按 UTF-8 编码后同样可以还原
-        self.assertEqual(auditd.decode_hex('攻击'.encode('utf-8').hex()), '攻击')
+        self.assertEqual(auditd.decode_hex('攻击'.encode().hex()), '攻击')
 
     def test_non_hex_left_alone(self):
         self.assertEqual(auditd.decode_hex('hello world'), 'hello world')
@@ -237,22 +237,22 @@ class ParseEventsTest(unittest.TestCase):
 
     def test_execve_hex_args_decoded(self):
         lines = [
-            'type=SYSCALL msg=audit(1700000030.000:700): arch=x86_64 '
+            ('type=SYSCALL msg=audit(1700000030.000:700): arch=x86_64 '
             'syscall=execve success=yes exit=0 a0=0x1 a1=0x2 a2=0x3 a3=0x4 '
-            'items=0 ppid=1 pid=2000 uid=0 comm="bash" exe="/usr/bin/bash"',
-            'type=EXECVE msg=audit(1700000030.000:700): argc=3 '
-            'a0=62617368 a1=2D63 a2=6563686F206869',
+            'items=0 ppid=1 pid=2000 uid=0 comm="bash" exe="/usr/bin/bash"'),
+            ('type=EXECVE msg=audit(1700000030.000:700): argc=3 '
+            'a0=62617368 a1=2D63 a2=6563686F206869'),
         ]
         event = auditd.parse_events(lines)[0]
         self.assertEqual(event.command_line, "bash -c 'echo hi'")
 
     def test_execve_0x_prefixed_arg_decoded(self):
         lines = [
-            'type=SYSCALL msg=audit(1700000031.000:701): arch=x86_64 '
+            ('type=SYSCALL msg=audit(1700000031.000:701): arch=x86_64 '
             'syscall=execve success=yes exit=0 a0=0x1 a1=0x2 a2=0x3 a3=0x4 '
-            'items=0 ppid=1 pid=2001 uid=0 comm="sh" exe="/bin/sh"',
-            'type=EXECVE msg=audit(1700000031.000:701): argc=2 '
-            'a0=0x7368 a1=0x2D63',
+            'items=0 ppid=1 pid=2001 uid=0 comm="sh" exe="/bin/sh"'),
+            ('type=EXECVE msg=audit(1700000031.000:701): argc=2 '
+            'a0=0x7368 a1=0x2D63'),
         ]
         event = auditd.parse_events(lines)[0]
         self.assertEqual(event.command_line, 'sh -c')
@@ -382,7 +382,7 @@ class LinuxAdapterTest(unittest.TestCase):
 
     def _write_sample(self):
         path = os.path.join(self.tmp, 'audit.log')
-        with io.open(path, 'w', encoding='utf-8', newline='\n') as handle:
+        with open(path, 'w', encoding='utf-8', newline='\n') as handle:
             handle.write('\n'.join(EXEC_SAMPLE) + '\n')
             handle.write('\n'.join(CONNECT_SAMPLE) + '\n')
         return path
@@ -573,7 +573,7 @@ class RealAuditFixtureTest(unittest.TestCase):
             self.skipTest('真实样例 fixture 不存在')
         from adapters.linux.auditd import parse_events
         from core import rules
-        with io.open(self.FIXTURE, encoding='utf-8') as f:
+        with open(self.FIXTURE, encoding='utf-8') as f:
             lines = f.read().splitlines()
         evs = parse_events(lines)
         self.assertTrue(evs, '真实样例应解析出事件')
@@ -669,7 +669,7 @@ class JournalctlFallbackTest(unittest.TestCase):
 
     def test_journalctl_empty_output_returns_empty_list(self):
         """journalctl 无输出 → []，并写下"未找到"错误摘要，不抛异常。"""
-        events, run = self._call_collect(stdout='')
+        events, _run = self._call_collect(stdout='')
         self.assertEqual(events, [])
         self.assertIn('未找到', self.adapter.last_error)
 
@@ -682,7 +682,7 @@ class JournalctlFallbackTest(unittest.TestCase):
 
     def test_journalctl_call_exception_is_captured(self):
         """subprocess.run 抛 OSError（如二进制不可执行）→ [] 且 last_error 记录调用失败。"""
-        events, run = self._call_collect(side_effect=OSError('boom'))
+        events, _run = self._call_collect(side_effect=OSError('boom'))
         self.assertEqual(events, [])
         self.assertIn('调用失败', self.adapter.last_error)
 

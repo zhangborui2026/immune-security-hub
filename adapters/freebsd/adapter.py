@@ -157,7 +157,7 @@ class FreeBSdAdapter:
                 return [], error
             return audit.parse_events(lines, host=self.host), ''
         try:
-            with open(path, 'r', encoding='utf-8-sig', errors='replace') as handle:
+            with open(path, encoding='utf-8-sig', errors='replace') as handle:
                 return audit.parse_events(handle, host=self.host), ''
         except OSError as exc:
             return [], '读取日志失败：%s' % exc

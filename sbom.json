@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v1.4.8",
-    "commit":  "af9533503418c05a6c8ef22bfb235237ea8d9a48",
-    "generated_at":  "2026-11-28T19:16:29+08:00",
+    "version":  "v2.0.0",
+    "commit":  "2e65d3e0b576f826200404f726fdd28df1bca3dd",
+    "generated_at":  "2026-11-28T19:27:47+08:00",
     "algorithm":  "SHA256",
-    "file_count":  388,
+    "file_count":  530,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -33,6 +33,11 @@
     "note":  "零第三方 .NET/Python 运行时依赖；控制台使用 Python 标准库；检测器为 PowerShell 5.1 + .NET",
     "files":  [
                   {
+                      "path":  ".coverage",
+                      "size":  77824,
+                      "sha256":  "800AC0B194AA310EA47029C9DABF27365F5BDE144B7719321B18EC9B06F4CED1"
+                  },
+                  {
                       "path":  ".editorconfig",
                       "size":  563,
                       "sha256":  "7241F00CFF2F915FB63EA8BC28F4D0038C8173380D9D2438A1DEB2D8918A68A9"
@@ -59,8 +64,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  2567,
-                      "sha256":  "17FA0EBD3440444E466C325B9BF35EE1D93D3BCD352A89E1B49C1B7E869853D7"
+                      "size":  2739,
+                      "sha256":  "B84DB0297C68A616A2042FF37AA071A6D36770F73484437C2453B09394C75053"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -74,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  38261,
-                      "sha256":  "A086BFB17A2EB96503E5DDC2569F1A9A6B804D665F572CCCF85E4FE8261DCF5D"
+                      "size":  40173,
+                      "sha256":  "EAECD7C7F0A7CE423085D1CF8D97B89EC44FE25B8EE63D7A0FBCB00A4FB5FF65"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -94,8 +99,8 @@
                   },
                   {
                       "path":  "Install-Aegis.ps1",
-                      "size":  12484,
-                      "sha256":  "898395FE9C2C9C4F7538FF7EBD49005A2965DB2709D20628F41E1FAB68E6A398"
+                      "size":  12731,
+                      "sha256":  "FCA046AA78D5E70D8710DFBFB78989277E58A6BEDBDF014344373D4A952B412C"
                   },
                   {
                       "path":  "LICENSE",
@@ -109,13 +114,13 @@
                   },
                   {
                       "path":  "PSScriptAnalyzerSettings.psd1",
-                      "size":  948,
-                      "sha256":  "70F39A7067B1DE8490D73A7EE84D3353B9DD377D9401BAE64BD73BB03B946356"
+                      "size":  973,
+                      "sha256":  "D1D693D15040BDD5EB41F9DD7AA3773E5D75A22F1CAA9D6A3DC8549C027D3028"
                   },
                   {
                       "path":  "Production-Readiness-Review.md",
-                      "size":  21665,
-                      "sha256":  "E3E73CD700EA104FA88CCB2DEB12F763A598787322A8644E14B4224347FBDB35"
+                      "size":  21663,
+                      "sha256":  "A31327BBC76C225481D9A76A1C855198E684F71C4F77F178A97F47FC4BC04BFE"
                   },
                   {
                       "path":  "README.en.md",
@@ -125,102 +130,102 @@
                   {
                       "path":  "README.md",
                       "size":  24139,
-                      "sha256":  "09E9836747D16C82DDCB06316371D646CAB8673763CF79AC3E8A2CE5CF4CB749"
+                      "sha256":  "4CD9813C44F956C412048B3EE7B636CB108AC68A441384AEDC0166D088DC3763"
                   },
                   {
                       "path":  "SECURITY.md",
-                      "size":  6460,
-                      "sha256":  "251E61B5F375A5EB8EE55AC1881516B8F66BEA1DF4B160AA9229A2E811DA881B"
+                      "size":  6459,
+                      "sha256":  "AD37C52C17687A596C1DFA383266C657FAD3BAB0C8DD3F254AC2AA85D9E05E30"
                   },
                   {
                       "path":  "adapters/android/__init__.py",
-                      "size":  2592,
-                      "sha256":  "A3165C74B17AB7A1F76C6024CEB94E5830EC9466EB9D7FCA7A095DAC50219B41"
+                      "size":  2673,
+                      "sha256":  "69AA1981727FD33CB1400D747488AE3E8D81CCE6B7C7EB8599AFCCBF7DD09D24"
                   },
                   {
                       "path":  "adapters/android/adapter.py",
-                      "size":  29452,
-                      "sha256":  "82FA4D65B6DB747A6486124FDA09B9DA009B4870AC4210296C3759550F9381D5"
+                      "size":  30097,
+                      "sha256":  "4E45F5A8A5DB16C00D82B3072059E236CB6687B9526ED60B977A240497F16112"
                   },
                   {
                       "path":  "adapters/android/adb.py",
-                      "size":  26436,
-                      "sha256":  "C2151C342486B4BAD25D7F94E409B174271A6B62CEB5EBD0CF1C66B8F315A2F3"
+                      "size":  27080,
+                      "sha256":  "175915BED1181C4AAE39A1BCE4DE4FAFE4494B4BD98886E68C802F3ACAFBF87F"
                   },
                   {
                       "path":  "adapters/freebsd/__init__.py",
-                      "size":  2401,
-                      "sha256":  "5C3AD03EC252DF1970519441841F2A6EA5119807DD2699248D24B6C4BA738BDF"
+                      "size":  2473,
+                      "sha256":  "DD3D6D19B8DA2AC2145CC2BE0F73E5CD7520D4F51B382531D09EB35FE9AEB444"
                   },
                   {
                       "path":  "adapters/freebsd/adapter.py",
-                      "size":  17615,
-                      "sha256":  "3974DACD59799275686A1CCE7E5CE0026C6A0B795B1987AE073B26FD517BF2A1"
+                      "size":  18002,
+                      "sha256":  "E55AFF6F3B323556BB6A5B70954725C2B1DBB1F3CC75456D7716C26AFB043728"
                   },
                   {
                       "path":  "adapters/freebsd/audit.py",
-                      "size":  13618,
-                      "sha256":  "10A32326E8030D73B055192390BCDCD89C3545303D4001FCF9CA6F1CDDB80A6E"
+                      "size":  13943,
+                      "sha256":  "89EAB2DD10786B113093B3C9AD18FB62AF3159E3E62A3CE0BAF01AA3E6FE5326"
                   },
                   {
                       "path":  "adapters/linux/__init__.py",
-                      "size":  1200,
-                      "sha256":  "71E037137D6DD2CC687CC1ADDEF27F7A47DED5A941B4E8FE278EFBC2A3EF8D75"
+                      "size":  1244,
+                      "sha256":  "CDF340715454EA7F608352F669ED06957D98F91FA376F51E705F4C14E14BA80F"
                   },
                   {
                       "path":  "adapters/linux/adapter.py",
-                      "size":  14045,
-                      "sha256":  "D8C815904408E92FDB277905E7181103310CCA41C03ABE375A4CEC799EB96767"
+                      "size":  14370,
+                      "sha256":  "4337474CAC956557011D89F29A5CDD193D5EE2BBCAD0529ECDEFC31122CC9BBD"
                   },
                   {
                       "path":  "adapters/linux/auditd.py",
-                      "size":  19479,
-                      "sha256":  "A12069CFCFC692B8ECC9640A2638A42D638470CCB1ED3D4FA9189EA082FD91D4"
+                      "size":  19979,
+                      "sha256":  "623D25896E8179879F32BDB5DE8B26E9A5E2209A5FC6285660C5DCBBA47673D2"
                   },
                   {
                       "path":  "adapters/linux/retention.py",
-                      "size":  18045,
-                      "sha256":  "6D049275E121C93D6F042A0643A19C4348E872F7AB88545879B8D57983247B70"
+                      "size":  18429,
+                      "sha256":  "94885F5929782AB1BB5521ACF02096415FA53592EF1E2F732A349739AE69B7D8"
                   },
                   {
                       "path":  "adapters/linux/selfheal.py",
-                      "size":  5773,
-                      "sha256":  "500DF4379A76ABE611D76CA26B8A1304F8CE3D38096D960254917C09E7884F2A"
+                      "size":  5920,
+                      "sha256":  "82FB028FD8C784AF4566855DCC900259B70859FD3AB0058E9DC5D6C8ACAE5851"
                   },
                   {
                       "path":  "adapters/macos/__init__.py",
-                      "size":  1528,
-                      "sha256":  "26A0143E4C77465E297944C3C90E45AF7658E4A0CCB97B47A1171D78E24E273C"
+                      "size":  1573,
+                      "sha256":  "FB41AAEF835C0570DE33697D4BF040299644EE8817B732790A8A8B01A5B1EC19"
                   },
                   {
                       "path":  "adapters/macos/adapter.py",
-                      "size":  14215,
-                      "sha256":  "D9403C16EF21B92041D7A4F1D5F158F2C82C99A6BAB2A115D74E5954B2218957"
+                      "size":  14536,
+                      "sha256":  "684714CB1D1A87C8C55CE047A4B6F1DA622D2196922A7FAB06DFF0D414AD4A0A"
                   },
                   {
                       "path":  "adapters/macos/openbsm.py",
-                      "size":  18745,
-                      "sha256":  "E5AAF660D565855F363FDBC929EB61DC04D936010FF1915BD002C98924A4B7D0"
+                      "size":  19259,
+                      "sha256":  "156E7208683CE91A6189DCA261C1B2A5138836FE26FF4BEFB7F1D221F394CFE3"
                   },
                   {
                       "path":  "adapters/windows/__init__.py",
-                      "size":  698,
-                      "sha256":  "024467FD9A5957C4F4281C858974BE966069480C823814CE92C051851157A8FE"
+                      "size":  714,
+                      "sha256":  "CC0B5DCBFDF85477927404410D60FD9688CE00E6C9239A482DA9ED62A5C26E4E"
                   },
                   {
                       "path":  "adapters/windows/adapter.py",
-                      "size":  11797,
-                      "sha256":  "864CBE4A736612164A9DF91F452DE8A71A90087A66E9DB9F721543A09B325058"
+                      "size":  12061,
+                      "sha256":  "BB1386A928C21B0C48A29C74764633A6C364B798BB2B5250965A8FD5E6B03B7F"
                   },
                   {
                       "path":  "adapters/windows/civ.py",
-                      "size":  14822,
-                      "sha256":  "75569A3E2F9D0FE47916F4D8AF17D9290D4E8D866E4E0BAD366CE39878AE0FA6"
+                      "size":  31068,
+                      "sha256":  "164C35CF7BF96106D84E003FC6241FE189EACA6A9230FED5F3E6A48430982612"
                   },
                   {
                       "path":  "adapters/windows/sysmon.py",
-                      "size":  16944,
-                      "sha256":  "D09715613FE5C9AAD5D552174E1895AB7EDB332E009DE5589DF752BB262066DB"
+                      "size":  17348,
+                      "sha256":  "95E12FE7FB748EEF0D81E7D5FE3225FD5F2056140E1C79DB2EFA6F167E7A9253"
                   },
                   {
                       "path":  "archive/双沙箱安全指挥中心.md",
@@ -229,28 +234,28 @@
                   },
                   {
                       "path":  "assets/aegis-icon-black.svg",
-                      "size":  298,
-                      "sha256":  "A2A527ECAF0A1275328BF94C241D8C0A3E2199213B49503BA0FAEBA6DCA1049C"
+                      "size":  302,
+                      "sha256":  "1DD2AF64B06FCE06A12056D45A8534C3C40FB6DBD6F32AB131292691DE16EB84"
                   },
                   {
                       "path":  "assets/aegis-icon-white.svg",
-                      "size":  298,
-                      "sha256":  "926DE649B8978F4704998B6669054D63A11F4AE90ED3BB2C7BA6843AFA58A8D1"
+                      "size":  302,
+                      "sha256":  "C5E24C73420750B319FC2BB89DB1D90B770E455A8E27E1DC0848EC7D1888B711"
                   },
                   {
                       "path":  "assets/aegis-icon.svg",
-                      "size":  298,
-                      "sha256":  "EAC307F1790FBB34310EF47FD319E4FFA11DC4698A22F9DC31B0BC04D136F07C"
+                      "size":  302,
+                      "sha256":  "686345DB05DCEC231454F75672CD49A958F4E816FD709F82CAE16C6A59B64A54"
                   },
                   {
                       "path":  "assets/aegis-logo-h.svg",
-                      "size":  672,
-                      "sha256":  "E282024F253348C319B16200274325D9C5CE4EF26D97F5A22CEE7F49E2A8C1AB"
+                      "size":  680,
+                      "sha256":  "BFF65FAFD8D3AB239EEBC5F12B4D8AD7669897322B0144D16B2DAA7253B6BED8"
                   },
                   {
                       "path":  "assets/aegis-logo-v.svg",
-                      "size":  706,
-                      "sha256":  "DD7E7437687061CF3104F7B8480A61C3B328E0062639B3482AA6693A6B6CA8B2"
+                      "size":  714,
+                      "sha256":  "C5EB6438E9B967019AFF2D91840703A99DD496181719C57D4345AD06FB3131D4"
                   },
                   {
                       "path":  "assets/favicon.ico",
@@ -259,28 +264,28 @@
                   },
                   {
                       "path":  "assets/openedu-icon-black.svg",
-                      "size":  293,
-                      "sha256":  "E944CF242DD4167354BD1F95905C6392CE709C747FF8CE9BC8761DF7D8F51548"
+                      "size":  296,
+                      "sha256":  "498625AFFEC9D7F88DA591F6B4E6EA85B8DB97677678ABA151A5E04006FDFBD0"
                   },
                   {
                       "path":  "assets/openedu-icon-white.svg",
-                      "size":  293,
-                      "sha256":  "2EE60A7A51CEA350311F9A55B360A5BF57476625CFD81D953BB6BE383693B1EE"
+                      "size":  296,
+                      "sha256":  "087F117C01AB9C95E99913083E1DA53F373834965A6F1BDBA2CBBF7853D232ED"
                   },
                   {
                       "path":  "assets/openedu-icon.svg",
-                      "size":  293,
-                      "sha256":  "4C8D6E2ACEC47B8B6AA40F02A3C3434C0CD424C520174EA8500C521B507D413F"
+                      "size":  296,
+                      "sha256":  "AF52222E42306BC7553691E7355FEB1D512503CB415D9BE8E1DC1CFADB357776"
                   },
                   {
                       "path":  "assets/openedu-logo-h.svg",
-                      "size":  672,
-                      "sha256":  "23DE58166CBEE8D7A630F81AF8792C69D193573A78DE2B5276FAD4176B46A05F"
+                      "size":  679,
+                      "sha256":  "0022DD03E3EE459F3249C9A3190C3428033C3045D19EE1F21CEE4BD246369A78"
                   },
                   {
                       "path":  "assets/openedu-logo-v.svg",
-                      "size":  706,
-                      "sha256":  "3523037DC5753F00D28D4F72670065F4F653077D12A14B9508CB05D747337B1D"
+                      "size":  713,
+                      "sha256":  "FA6F3AB36D44A5E19EA81F7DCF5404898D2A887A8A0A18B8F6602E8F8317CF41"
                   },
                   {
                       "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/README-给执行人.md",
@@ -289,18 +294,43 @@
                   },
                   {
                       "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/Run-Validation.ps1",
-                      "size":  13192,
-                      "sha256":  "A38387CC718E7F15B1A37879B1749C5D10C03A35FA2AFE582E883E0BEF702ECC"
+                      "size":  13429,
+                      "sha256":  "B0CFB105E08DE2DC554FD8C34BA8CFFDA2DCE5DA057FA4F0B64F53CBCFE39B3D"
                   },
                   {
                       "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/tools/sysmon/aegis-sysmon.xml",
-                      "size":  1090,
-                      "sha256":  "1051F17D57E69E4C6DD49D5F47704DD6967C88F7EFB8A69E2972162D2579BDFB"
+                      "size":  1110,
+                      "sha256":  "D4DBD880C3FE03F48FD05276BB55C5B5DE93A49716FFA973E78759A6D529BEBA"
                   },
                   {
                       "path":  "build/Aegis-VM-Validation-Kit-v1.4.8/一键验证.cmd",
-                      "size":  263,
-                      "sha256":  "91D802E83095DAFC52D341708649951FBE3B7E5F6818404648FB3F6468D3CCD8"
+                      "size":  272,
+                      "sha256":  "94B310F79284CB9139B658D45539776E86629DDA17893148096E206ABD31527C"
+                  },
+                  {
+                      "path":  "collector/__init__.py",
+                      "size":  2113,
+                      "sha256":  "91054795BC818BD13AB4C3B67C27EE5A2888D2B171736B005B8168B4D11B1BBF"
+                  },
+                  {
+                      "path":  "collector/__main__.py",
+                      "size":  367,
+                      "sha256":  "5241DF76F9A6F27B87FD6C30BD965E6C19F2E2A0E99D5B81AB3C0685A2481AEC"
+                  },
+                  {
+                      "path":  "collector/models.py",
+                      "size":  5909,
+                      "sha256":  "6A9053C04427310E695FF5AC6B75F995F38469BCA44BFB4BACB65FAC590B4946"
+                  },
+                  {
+                      "path":  "collector/normalize.py",
+                      "size":  9400,
+                      "sha256":  "6B49EA364D3B948404BD1386BA5ACEEFBCDFCDE50CC25D955DE31437DA1B75E4"
+                  },
+                  {
+                      "path":  "collector/sysmon.py",
+                      "size":  29471,
+                      "sha256":  "07E35D3C12CE5742340B9E5F0BFDA2ABED70995FEA92CD98A88559A70B023EB1"
                   },
                   {
                       "path":  "computer/.gitignore",
@@ -309,48 +339,48 @@
                   },
                   {
                       "path":  "computer/Add-ImmuneTolerance.ps1",
-                      "size":  4745,
-                      "sha256":  "DE8890265602F9E522B02C8B9562C2D862A32B30457C015D97EC45731E7CD70E"
+                      "size":  4856,
+                      "sha256":  "4520202ACC63E5A76B02BB0B1B4F5A162759C8D9499B63487CCAB43B000DE1AB"
                   },
                   {
                       "path":  "computer/Auto-Respond.ps1",
-                      "size":  16774,
-                      "sha256":  "34A5C94D423E49A645179DFB81A5254CD84CA7BB81AC30875F3C152376B63A0D"
+                      "size":  17115,
+                      "sha256":  "C8CDFD0A7D4B10F7F763632853D0C8C7F4D6EBD4E69EC240238B2ADC030257E6"
                   },
                   {
                       "path":  "computer/Cleaner.ps1",
-                      "size":  967,
-                      "sha256":  "ABA18A8971FEE1763F7BF4DC4B95B96FEDFB9764D13BBE3586C33906DE82AFB6"
+                      "size":  990,
+                      "sha256":  "2DC388E2799FB6029CA0D3F6B0436E29554C7C77A9730F48769D8BF86C2E9908"
                   },
                   {
                       "path":  "computer/Confine-ThirdParty.ps1",
-                      "size":  8553,
-                      "sha256":  "E59F4F1878169A0A4EB64B26892C33EB0D24DC901A848846FC1170D0BEF99F18"
+                      "size":  8708,
+                      "sha256":  "CF1AC36CF8C1B6299394BF7789F2A6B7A9A8B6A0C27F027A0C69C92FEDED3E2D"
                   },
                   {
                       "path":  "computer/Confirm-Quarantine.ps1",
-                      "size":  7114,
-                      "sha256":  "2D9DBFBB117B715BA80EEF1EA03F4F405C3A60DDCBE594F496D7C71772AA7028"
+                      "size":  7255,
+                      "sha256":  "A9CE2BF6DFE4E072E828D289B1C9E3CB57C57505CC466E1ADCC1E1C9F2AC94DC"
                   },
                   {
                       "path":  "computer/Deep-Cleaner.ps1",
-                      "size":  6145,
-                      "sha256":  "3A7E62133AB67EFAC4627AFAF24A18554A1018E8167BD5C092767D48AA0F735D"
+                      "size":  6267,
+                      "sha256":  "2ABBA529D2985F7FEDF506000FCF6DB4D9FF22FD8B43B0FD77F8B3EE9B724F66"
                   },
                   {
                       "path":  "computer/Deny-360Install.ps1",
-                      "size":  9189,
-                      "sha256":  "2A5453C1DA91F2BC67A48033966E744217DAEFDC6B4321C91FBA11E9D16644A5"
+                      "size":  9403,
+                      "sha256":  "F3339E6CE41560F7FE960BF972E584DEB9F930695F8FEA574F6B371550267E93"
                   },
                   {
                       "path":  "computer/Deploy-All.ps1",
-                      "size":  45825,
-                      "sha256":  "81C7CD436BF1C41C5FE85C063360D049FF631E6C8A0B453D09D320480BCA6D7B"
+                      "size":  45962,
+                      "sha256":  "5ED286E65E5B236BC16DB143D3205C162F03F1CECBA003C000D353D2D6C0DEB1"
                   },
                   {
                       "path":  "computer/Fix-OpsAccess.ps1",
-                      "size":  6295,
-                      "sha256":  "DCBDA8BFFB6F8718C787C25ACB475CF6F2B859117210F969B1D864A567221253"
+                      "size":  6422,
+                      "sha256":  "9DDC35AEE568294F109B2934C2AD749F75666F58E9749A81AE268F3AA60D7753"
                   },
                   {
                       "path":  "computer/Guardian.ps1",
@@ -359,8 +389,8 @@
                   },
                   {
                       "path":  "computer/Guardian.vbs",
-                      "size":  311,
-                      "sha256":  "EA06D260F8D145A8BA87A238B5C0CBB7B8AA8893CF9D68845F43F697F2D5F827"
+                      "size":  317,
+                      "sha256":  "DA4D13FDBE288C568D091B13CEA2262FDFBA49980875478D3B9F8C18289D69EE"
                   },
                   {
                       "path":  "computer/Guerrilla-Response.ps1",
@@ -369,23 +399,23 @@
                   },
                   {
                       "path":  "computer/Harden-Self.ps1",
-                      "size":  13354,
-                      "sha256":  "D3F909ADE5FC7DA0D461D988B576D15B688ADD1CA98FE5BAD153F55166EBAD13"
+                      "size":  13588,
+                      "sha256":  "C430BA329AFDDA5E0CB78B2FCE82B93926242065453A1F6F166324A292E6C289"
                   },
                   {
                       "path":  "computer/Invoke-CIVResponse.ps1",
-                      "size":  57334,
-                      "sha256":  "F7F861E85154C5D3C29A8374AFB7ABD14CE40677D5656F44AAEE1DA5BB441388"
+                      "size":  58405,
+                      "sha256":  "FA29542BCBFD2220BAC8A6D97D697069E637640E15B8EDBEBFFFDC7AE88F3694"
                   },
                   {
                       "path":  "computer/Load-Immunity.ps1",
-                      "size":  3383,
-                      "sha256":  "36D0F5BC452F77C54E24367B598A780E35CD05CF26E8BE13DC8CDC76AFFB3018"
+                      "size":  3450,
+                      "sha256":  "9DA6AC1C7445F8F877181FE0C2AA9E342E134E43866AA0E7CDE09DF679D8C77E"
                   },
                   {
                       "path":  "computer/Maintain-DefenderExclusion.ps1",
-                      "size":  6404,
-                      "sha256":  "CF3EB9940D7C86C51656E5A0968BFBCA48C37A8421D2BED65AADABB1F9C15702"
+                      "size":  6541,
+                      "sha256":  "64DD4469F816C016B473071CA43B9CF94F7409BB129166F8EB80BB6DC7CB1734"
                   },
                   {
                       "path":  "computer/Monitor.ps1",
@@ -394,28 +424,28 @@
                   },
                   {
                       "path":  "computer/PopupBlocker.ps1",
-                      "size":  6143,
-                      "sha256":  "7754DA2291AD0287A6B670AA1735E64B5C86AA65F6E63871B45B9A928148789C"
+                      "size":  6279,
+                      "sha256":  "5BEF0BA16A7D2FD5A93854812B330389B5606B70BFB6E8B782BD002B966A3ABA"
                   },
                   {
                       "path":  "computer/PopupBlocker.vbs",
-                      "size":  323,
-                      "sha256":  "F71B5BAEFD907E438CBEEB7588087707C173E9556E988CE3D2EA1818FAC2E7E5"
+                      "size":  329,
+                      "sha256":  "9EBF48FB29140F91DBF550B56CC294A56DC4DC77F4059126CCB9D71F15CBE8D6"
                   },
                   {
                       "path":  "computer/Register-IntegrityTask.ps1",
-                      "size":  2705,
-                      "sha256":  "1F5B82EE9F22CF3C4D32D9265CBDA3C3C4B8748C20174D87120AEE37313E91E5"
+                      "size":  2762,
+                      "sha256":  "C699B0927446B440384A979C35B62FD224F4485B09DDF6E20BC4AA8FD35E1EA1"
                   },
                   {
                       "path":  "computer/Register-SysmonTasks.ps1",
-                      "size":  4241,
-                      "sha256":  "BAF183FE12CDE23039BC050C2F74BC45E02433CD32D7F30B1F9A58138F03118E"
+                      "size":  4351,
+                      "sha256":  "61DB364B47D216AFD376B61FBBAFE809A6059488C9CE248A9C83099AC71AEF1D"
                   },
                   {
                       "path":  "computer/Remove-360Leftovers.ps1",
-                      "size":  9335,
-                      "sha256":  "24E4CD8D99D603D9B1A79A7ACC840956D9789DD0AE963E373156EACD55262559"
+                      "size":  9525,
+                      "sha256":  "A3A908B7AD19E003BFB09306AA44BB58159BB2DFF5628526D1531A5219BBCC10"
                   },
                   {
                       "path":  "computer/Rotate-Canaries.ps1",
@@ -424,8 +454,8 @@
                   },
                   {
                       "path":  "computer/Scan-PromptInjection.ps1",
-                      "size":  1545,
-                      "sha256":  "FFA86AFBE2EC78FFFE13ECA2F6426A304C6E36F01CD14F31EE00E6BD6D8E8735"
+                      "size":  1592,
+                      "sha256":  "534D1FA14C69B5917E762D3D2317FD408AEAD4758DFE4C57EBDAF85C37099BEF"
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
@@ -434,38 +464,38 @@
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
-                      "size":  7199,
-                      "sha256":  "CFD4D45017B67CA213A618669F35676236CA2E362DB57650A66FF7E756DAA9BF"
+                      "size":  7373,
+                      "sha256":  "7CD1703402AF0EADE895B6F6E94B97B2670EE82E6B1685328CFBDC622920BDFA"
                   },
                   {
                       "path":  "computer/Test-SelfHardening.ps1",
-                      "size":  10556,
-                      "sha256":  "DC2F134968221D48AFC65ACD6D6DF1E86EB55E07EE2E6F6E33D988F335311F5C"
+                      "size":  10749,
+                      "sha256":  "D61090297D8AF8B67B6436C7C4A2EA3CAAE7A609786249E46DA18142CA0C3AD3"
                   },
                   {
                       "path":  "computer/Uninstall-Aegis.ps1",
-                      "size":  8190,
-                      "sha256":  "E5DED2D0D95B8DD7AB10A99A0C67360915B20D7189BA3A4BAC0C2C35B3FA8CDB"
+                      "size":  8365,
+                      "sha256":  "3171ED9B5AC33D59E96881F84910CD6F213CD6E1B597C16788CD1942727187D7"
                   },
                   {
                       "path":  "computer/Verify-ImmuneTolerance.ps1",
-                      "size":  1917,
-                      "sha256":  "1C1008133F95B38F595D097D7D6DF89D97C1BE28FB1DDBD64F09BF2503E518E9"
+                      "size":  1959,
+                      "sha256":  "86FCF9893554BC628AA98C3E73F6F61786D79246B4949FD8A661DA0010FE191E"
                   },
                   {
                       "path":  "computer/Verify-SysmonIntegrity.ps1",
-                      "size":  7315,
-                      "sha256":  "FB85752AC69675C63D00A9D0D6EDE6D63783FE75D8E7A2CAB01E0B4F54DC7995"
+                      "size":  7458,
+                      "sha256":  "425BB1B022A2D2E77FB0A734830AF12C7B9A3AB51582B2F0B0D2CF2C1A6430C9"
                   },
                   {
                       "path":  "computer/Wallpaper-Guard.ps1",
-                      "size":  2672,
-                      "sha256":  "B9C464670E377A9279B3708BB7B791499300FCA099C089C26BB6F6599CD7A461"
+                      "size":  2737,
+                      "sha256":  "2D5DD1C2169FA62BA7A7FD2C865771F3F7AE9E2BA8FDD043166A1A515D04ED63"
                   },
                   {
                       "path":  "computer/Watch-360Return.ps1",
-                      "size":  10176,
-                      "sha256":  "FA4DA184F5BD4C18D39C5789473D419F5F94C1F526DA92A34EA363D886127E70"
+                      "size":  10409,
+                      "sha256":  "71EEDECD50FA39E2D5B8A0166E48B838AA5B0C74C9DAF6526B0974E581C1DA6F"
                   },
                   {
                       "path":  "computer/Watchdog.ps1",
@@ -474,8 +504,8 @@
                   },
                   {
                       "path":  "computer/WatchdogService.ps1",
-                      "size":  317,
-                      "sha256":  "B3DD62455FA313A1AF05C1F9DEACC07D11463763BD73F21137158A4F41150BCC"
+                      "size":  322,
+                      "sha256":  "6D386664B931825F5AD8AD457D2DEE7BB6498008AA1E6BB8C4A2A162B8DA62A3"
                   },
                   {
                       "path":  "computer/auto-respond.json",
@@ -489,43 +519,168 @@
                   },
                   {
                       "path":  "core/__init__.py",
-                      "size":  656,
-                      "sha256":  "B47B8F408B96DB2E9E45B0F94EFC089D5AB699C3EDF92348754677489B3D7C0E"
+                      "size":  671,
+                      "sha256":  "B8311CA611B8965B37A430C004B7949461810D8D206B2C0C8A6C79CBA690214A"
                   },
                   {
                       "path":  "core/civ.py",
-                      "size":  42251,
-                      "sha256":  "D6A1B1328D93C9DC5C20CBADC9F0B8F1C9DAD1602B47AE1AE7C0E99CFF07B0AA"
+                      "size":  42264,
+                      "sha256":  "F8F37AEE47C198985D311C1AF847CCE88DA945B580A188BC20C17F35F9E37C49"
                   },
                   {
                       "path":  "core/cli.py",
-                      "size":  4815,
-                      "sha256":  "8A267189F668BEDEC166C23E88732C0B1D9B6E9F84BB3C49C694F31C38EF984A"
+                      "size":  4910,
+                      "sha256":  "97BEA818E1262047C2916E18C548148AC4C0A71B76FE3FFD18FD816675AE422D"
                   },
                   {
                       "path":  "core/models.py",
-                      "size":  6940,
-                      "sha256":  "C075D422EAC87BD39C666D38B229CDF3A41A9C388E620AFCEC6D86A7C47B7394"
+                      "size":  7125,
+                      "sha256":  "E17DB4C54AA27BD90A93CC2D953BA4EF06C811F5075DA68548C95E6E75A473A1"
                   },
                   {
                       "path":  "core/policy.py",
-                      "size":  3836,
-                      "sha256":  "43824BE691BD078E290E67E4CCA5D0A7C9C61E45BB1C0E5D5B588DB382790AF3"
+                      "size":  3935,
+                      "sha256":  "E79C20E3A320396FFC93B74C710AEC0A2B6953EFF3F66E5914D1181D1F396477"
                   },
                   {
                       "path":  "core/receipts.py",
-                      "size":  6335,
-                      "sha256":  "51A157686A85DE99E90A2DE25049592ADF48C922660445675FB36E41B0AA13B3"
+                      "size":  14496,
+                      "sha256":  "4F8BD80C88D49139D690390E999A4C9A55B81B574E796C46AB5AC9392C3C0A63"
                   },
                   {
                       "path":  "core/rules.py",
-                      "size":  5971,
-                      "sha256":  "7D510AA4FA29220A2596E51FCE58DEE50AAE25A82AC42C6277D8C63B9E1350BD"
+                      "size":  6126,
+                      "sha256":  "46859A679DBC4832B0A2D533291D879053DE914E20FF03C7C9934A54C99545D5"
+                  },
+                  {
+                      "path":  "core/rules_win.py",
+                      "size":  27672,
+                      "sha256":  "B365E57203D19DE1D5811066C6C4AE8B42AFDE86E303BF3B4B8DE8FB780E626F"
                   },
                   {
                       "path":  "core/store.py",
-                      "size":  1628,
-                      "sha256":  "17D63E346E437A3019CEA25371239A514638D7A200DCF88DAAF9FBFB43D3AE31"
+                      "size":  1688,
+                      "sha256":  "1D41A66E77C591F411BD637B24B2A82261480CDBDB76441F73869E8997999B0D"
+                  },
+                  {
+                      "path":  "desktop/README.md",
+                      "size":  6327,
+                      "sha256":  "AA780AED13FCBD1DB08DFA9D15F09018F5D343DA5AD5FEB127DDBEF3A739EC89"
+                  },
+                  {
+                      "path":  "desktop/electron-builder.yml",
+                      "size":  3415,
+                      "sha256":  "C35921A264AE4616D8FFBE3DD8FA10C13E98C81FAC8D124CCDC6717C232302F3"
+                  },
+                  {
+                      "path":  "desktop/package-lock.json",
+                      "size":  127874,
+                      "sha256":  "5B7C1F0B6BB40E701713DAD2EDDE94999294B5582A3ACE1D84DDB50520E6E244"
+                  },
+                  {
+                      "path":  "desktop/package.json",
+                      "size":  565,
+                      "sha256":  "3358DF8DF6C8621A70635520BB85B72113CB288EE5C996EF0D265C9FA48BB5DB"
+                  },
+                  {
+                      "path":  "desktop/renderer/app.js",
+                      "size":  32072,
+                      "sha256":  "0F687B1EB20D8D0E99D83D3CFE140284929A2D4098C3C75C4B3E0D65CD2C56FB"
+                  },
+                  {
+                      "path":  "desktop/renderer/assets/aegis-icon.svg",
+                      "size":  302,
+                      "sha256":  "686345DB05DCEC231454F75672CD49A958F4E816FD709F82CAE16C6A59B64A54"
+                  },
+                  {
+                      "path":  "desktop/renderer/assets/favicon.ico",
+                      "size":  17018,
+                      "sha256":  "901CE579A65138C3957770C78BBA2CE1E2DDDF6FC1E0EF67736951EB989C09D8"
+                  },
+                  {
+                      "path":  "desktop/renderer/assets/icon.png",
+                      "size":  25143,
+                      "sha256":  "2E33BA2A844DB3830AE26FB95C391EF60B95480DC7B45310036C3479BD39B81D"
+                  },
+                  {
+                      "path":  "desktop/renderer/assets/tray.png",
+                      "size":  2131,
+                      "sha256":  "25A340C83D5152ACB5EBFD2DF61F0965F6C33EEE63B1649588006DD11E1FAF88"
+                  },
+                  {
+                      "path":  "desktop/renderer/index.html",
+                      "size":  8151,
+                      "sha256":  "C49487278A3C7B051200E1AB5FA4D0CB9EB61C19393EF708724C5AE096989407"
+                  },
+                  {
+                      "path":  "desktop/renderer/styles.css",
+                      "size":  5083,
+                      "sha256":  "908F086A1179929BEE8F4B6A6255D5B8FB4EB273268DE9A7BCCE39794651D2DB"
+                  },
+                  {
+                      "path":  "desktop/scripts/launch.js",
+                      "size":  1393,
+                      "sha256":  "302FECAA590CE27CBF4055857670F8BE077B264DD9716A57F1C486F22952CC3C"
+                  },
+                  {
+                      "path":  "desktop/src/bootstrap.js",
+                      "size":  8247,
+                      "sha256":  "9A865C6DDAD7E356C38AE0BA76BE47EE49AB4133B7365F9A64B9272833D1B0E1"
+                  },
+                  {
+                      "path":  "desktop/src/config.js",
+                      "size":  2967,
+                      "sha256":  "68DC411C2E22567900602EA156F9D3923539173BA7F8AAB3CFB45DD6D7DEFF56"
+                  },
+                  {
+                      "path":  "desktop/src/console-client.js",
+                      "size":  9858,
+                      "sha256":  "422AB35559071037FF2644301F7B201AAA5C72AC3BAE2C75B6DEDD0ECC27CC06"
+                  },
+                  {
+                      "path":  "desktop/src/main.js",
+                      "size":  504,
+                      "sha256":  "12EE7B2D637662ED5B0BBAA4AE3EAB28AAF956E2DD2BC0E4DA995A7712648909"
+                  },
+                  {
+                      "path":  "desktop/src/preload.js",
+                      "size":  1200,
+                      "sha256":  "24968A1A19E13897D6F3A4892C4CDC4A3AD987C0AA3ED9E1384DAE1F499214E1"
+                  },
+                  {
+                      "path":  "desktop/src/protocol.js",
+                      "size":  6112,
+                      "sha256":  "A64AAF56BFA9D7E0D26B728AF1BDEF8C99830F8D258F2A3C67AE093029CCDC23"
+                  },
+                  {
+                      "path":  "desktop/src/security.js",
+                      "size":  3313,
+                      "sha256":  "D176B3611D5C1ED3A12544DC77D5CCACBB9A39616A4BB2DE6C5EF2B70F790EB2"
+                  },
+                  {
+                      "path":  "desktop/src/tray.js",
+                      "size":  4379,
+                      "sha256":  "AAC27DF10E74B747EA4FF235518D44172D70CE98DFAD19BD80AC8266269FD597"
+                  },
+                  {
+                      "path":  "desktop/start.cmd",
+                      "size":  148,
+                      "sha256":  "99B30DD6ADFA003797E36E739D41681B19B26E251750F2B727871C35577C02FE"
+                  },
+                  {
+                      "path":  "desktop/test/e2e-installed-dom.js",
+                      "size":  10910,
+                      "sha256":  "2E6FB6522F181A73D21BC5AAF9CC9BD3236CDAEB47D16DC0FE45F765C675D483"
+                  },
+                  {
+                      "path":  "desktop/test/security-selftest.js",
+                      "size":  22061,
+                      "sha256":  "1793EFF455867388A7DE0956A7925CAEECC0117E98B20BBDB16C9BF823AF8418"
+                  },
+                  {
+                      "path":  "desktop/tools/make-icons.py",
+                      "size":  6183,
+                      "sha256":  "7CBD3E7FDC4BF37B2C64112DB60DD31D81C4CB5222AC1F61D0BDC41B34BDA9E9"
                   },
                   {
                       "path":  "docs/AI-CAP-receipts.jsonl",
@@ -603,6 +758,11 @@
                       "sha256":  "96343D235EED398677DD664AB64AAEA2214340670AA92DD69E382047261DBFBB"
                   },
                   {
+                      "path":  "docs/RELEASE-NOTES-v2.0.0.md",
+                      "size":  11173,
+                      "sha256":  "197FF44814D712577AD4245C0C56A4216171414EEF5C91D2250FF635168A823D"
+                  },
+                  {
                       "path":  "docs/RELEASE-PROCESS.md",
                       "size":  4502,
                       "sha256":  "E156F95F87FDE1A88AD3BADB3E37DBF9019C8DA96B9807ACF54868872332FDB7"
@@ -639,8 +799,8 @@
                   },
                   {
                       "path":  "docs/build_pdf.py",
-                      "size":  3354,
-                      "sha256":  "D8D609153A8AA494B3680E56525885AB190F1E04D3CB59DA58C5DD6CD8DC136C"
+                      "size":  3337,
+                      "sha256":  "D0218A4FF4B7DDE74BBC2D11B4F7D203CF432D432F3186FE55609F987D5BE7D3"
                   },
                   {
                       "path":  "docs/images/console-crop.png",
@@ -699,8 +859,8 @@
                   },
                   {
                       "path":  "docs/images/immune-network.svg",
-                      "size":  4836,
-                      "sha256":  "BF026E54953A21FF67C717E85B3E9C67EE9DF4E05C2393D3C86D061881745461"
+                      "size":  4900,
+                      "sha256":  "9C7181AE226465EDEB4543C34CFE7C2F352F803BFADBE924656E221650868C21"
                   },
                   {
                       "path":  "docs/images/logo-white.png",
@@ -714,8 +874,8 @@
                   },
                   {
                       "path":  "docs/images/redteam-paths.svg",
-                      "size":  6216,
-                      "sha256":  "ADF7636D411EC4C3065425E564F50611FB85E46861F91528C6B86E298975539E"
+                      "size":  6292,
+                      "sha256":  "D2F3E3ABC84A320B3B1BE41299A4E6F4AD6AFAF5C182F42C9D8E3E97D6C903EC"
                   },
                   {
                       "path":  "docs/images/redteam-terminal.png",
@@ -729,8 +889,8 @@
                   },
                   {
                       "path":  "docs/materials/Aegis-Immune-项目介绍.html",
-                      "size":  16089,
-                      "sha256":  "8FBF6472DC06C1C3EEAEE0110EFAF31A1867EE5CC34FF63394B0955B6033F5FD"
+                      "size":  16269,
+                      "sha256":  "9B9F3BC1FA8677952D7964A6AF4101B5DE55D0567412870AF1874CF6B384E445"
                   },
                   {
                       "path":  "docs/materials/README.md",
@@ -754,13 +914,13 @@
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/auditctl-after.txt",
-                      "size":  55,
-                      "sha256":  "A2C761E63964A5CBDB14BBC97F14C038EEBB031BD755D5C8724BFDC873DBAF59"
+                      "size":  56,
+                      "sha256":  "63774D7588F7B0B84CEA3E7C6CC53C26488A27C112FF39FDF24B60133325288C"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/auditctl-before.txt",
-                      "size":  55,
-                      "sha256":  "A2C761E63964A5CBDB14BBC97F14C038EEBB031BD755D5C8724BFDC873DBAF59"
+                      "size":  56,
+                      "sha256":  "63774D7588F7B0B84CEA3E7C6CC53C26488A27C112FF39FDF24B60133325288C"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/e2e-result.json",
@@ -769,33 +929,33 @@
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/e2e_verify.py",
-                      "size":  11498,
-                      "sha256":  "C71564FA817EF2447F8275A63ADC3B4595B00B018D6F8E24F790D7C5588B352D"
+                      "size":  11744,
+                      "sha256":  "53CE21714324C54B7E799180A18F5206E8568859187E27F5833D5B05C1C08633"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/key-conflict-check.txt",
-                      "size":  1261,
-                      "sha256":  "C2F015559E90D5587C6F19BA133E856834E62993F1E4B18664F3529F74584356"
+                      "size":  1287,
+                      "sha256":  "F1F3A270E3FF8DBC691D3149EC0CD75FC143AA5E1D13412E2811C4C58381713F"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/manifest.txt",
-                      "size":  2046,
-                      "sha256":  "0F17A28C9A69EE757344CB9107975B02F762495A28B9BA2E601FDD388BFAE1E2"
+                      "size":  2074,
+                      "sha256":  "AD7ECDBC6F8AF940CAAE1D901BC04F20450DB88D9AA20D09A652912A74B0F140"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/post-run-check.txt",
-                      "size":  1339,
-                      "sha256":  "5F3018CF16B2A339628D0CC6A0745013FBEA590FDC5C28A73BA8E4E99326EB26"
+                      "size":  1390,
+                      "sha256":  "D9E27615B5EBA7E284D730C839AEC5F68EB14A7DEFAD66C585D7F4E5541EA3C1"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/receipts.jsonl",
-                      "size":  842,
-                      "sha256":  "1704C16E05252F2FFF9A9FB39036C249DD547967D121F07549F4BF79D64766AC"
+                      "size":  843,
+                      "sha256":  "6E2C0F53E93264CBBCB6974B1EBF729F91FF0D5B4142490E253EB325DE5737F0"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/receipts.tampered.jsonl",
-                      "size":  854,
-                      "sha256":  "D99EEB8805579A5F333FA8FB48603A59EE98658FF1AFB25E40DD179CB4F6D851"
+                      "size":  855,
+                      "sha256":  "745EA0D9394EB015D66225C1769CD7FCC61247813A595056CF486132A0465442"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/rule-add.txt",
@@ -804,13 +964,13 @@
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/sample-events-excerpt.txt",
-                      "size":  2074,
-                      "sha256":  "52F34BDEFEF4F21DA12E8DCCB077FE8A96828DEE506A12FCB50FEFFCFB2DFF72"
+                      "size":  2089,
+                      "sha256":  "940B1948CB8308CB620E4E1BDDE3EA69DF0DA5824521EFF91210945F201AB348"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e-evidence/summary.txt",
-                      "size":  4269,
-                      "sha256":  "BA08A357E5469788EF6C7DC320534673FD8BCD887645D3F76CC35FE8897D1EDD"
+                      "size":  4369,
+                      "sha256":  "82E4783A977A5B0CB477029507A36AD91C5359503E67C088DF932BAE18AB035A"
                   },
                   {
                       "path":  "docs/platforms/linux-e2e.md",
@@ -819,38 +979,38 @@
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/auditctl-after.txt",
-                      "size":  408,
-                      "sha256":  "1725FD8D4D49A894BE4DEEAADB8A72FDAC25069707AF424531913CD66F3BB5E4"
+                      "size":  425,
+                      "sha256":  "59D604BE34012A3216EFBCE7EE668AA7409B7623CC1C771F0558B2A33033155A"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/auditctl-before.txt",
-                      "size":  9,
-                      "sha256":  "61501E69A61DBBC1A41605EA15C34807E6B1D3992BEE195DDE36A7EBDD95DD87"
+                      "size":  10,
+                      "sha256":  "B5081CA5B696D78414AB5B384872D82CBB6C486E33512B8173F937929626B02E"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/env.txt",
-                      "size":  2295,
-                      "sha256":  "0FB8332A4319823F7605DFCFBF3D04740495AD60E5F194D3B07604560B1693FF"
+                      "size":  2384,
+                      "sha256":  "CBD6887C31E5EE47EBF11AB73AA95A053EFD82DAC8A15B5D475C5F18297E8CA5"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/rules-added.txt",
-                      "size":  232,
-                      "sha256":  "BBBCD96BB6FD1421501166DBB7A28236C2908A5DB3D2C7307CC1C5BF84FE6C3B"
+                      "size":  237,
+                      "sha256":  "EFF720E99222CB1DB50BC9651635E864448DF1653CA3FA0F5773B3AAFDEAD018"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/sample-events.txt",
-                      "size":  8383,
-                      "sha256":  "B139AAD1B606752C1A6CEF73BEEFA1C79BA9BF2B5FBBCFFA3171B6376711B6E6"
+                      "size":  8443,
+                      "sha256":  "056E53A08B5B3D1F73DE3CE187D8FE89F808FBF836D38C45E3B2A328E5178957"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/soak.csv",
-                      "size":  483051,
-                      "sha256":  "686F1155A525286F02AA0F65DAF1664639C19AD3E1D253009C08118CDFF5179D"
+                      "size":  485933,
+                      "sha256":  "DCB0931EFAEA5304AF8A7A282FF336F9C74754A035EBF681AC6AF03A4375443D"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h-evidence/summary.txt",
-                      "size":  2105,
-                      "sha256":  "9103AEDF23DC06B27D0D2B9909FB86E7831133424C004F358ECAC00471E5ADE2"
+                      "size":  2160,
+                      "sha256":  "081069FCA00CA8B3A41F751A3DC70B27ABDD76C4485C593FC12FA9FC83CDBBAB"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-24h.md",
@@ -859,48 +1019,48 @@
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-after.txt",
-                      "size":  408,
-                      "sha256":  "4AAC705D2EB73FE85286738EEC9F033C2C19E71353F9A5540A73AEB812FF200D"
+                      "size":  425,
+                      "sha256":  "2CE6E8FB4C200D27CE1045B288948FB2EC899B1A694579CAC8FB7B13CA0C2B8D"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/auditctl-before.txt",
-                      "size":  9,
-                      "sha256":  "61501E69A61DBBC1A41605EA15C34807E6B1D3992BEE195DDE36A7EBDD95DD87"
+                      "size":  10,
+                      "sha256":  "B5081CA5B696D78414AB5B384872D82CBB6C486E33512B8173F937929626B02E"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/env.txt",
-                      "size":  2292,
-                      "sha256":  "ADC35F81309EEA5D612DE1ABFD41763426DB753B3F8CAD90C74E768264ED7FF7"
+                      "size":  2381,
+                      "sha256":  "F3E021B33F89151EE480A81D951A7AB7B7B8C82B8FDEDE299AB8C2E34B7705AD"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/post-run-check.txt",
-                      "size":  1260,
-                      "sha256":  "EAC836304E1804C825D545D54474C76B3F52B770207FD21FDA037AA181ED418D"
+                      "size":  1307,
+                      "sha256":  "DA355C2FFFA97AA08EE04D36B2E3B209C52520715B568EFB0B377E0281C86B6F"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/rules-added.txt",
-                      "size":  232,
-                      "sha256":  "88EE5D60F94C49A52724FFBB9D5197259DC69495041595AB031CA51B6CA588DB"
+                      "size":  237,
+                      "sha256":  "53E4614FFD9574B39B98DCB2CED146E38A12FA464B1D60E236A25582060282DD"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/run.log",
-                      "size":  4209,
-                      "sha256":  "530B0D5F171F3699BBCB3013350CA6A4B6705E97D0E20DDF510C3C6878D58BB2"
+                      "size":  4241,
+                      "sha256":  "8CA5B82BE0263E5A644E7D1FE08D127163F015538A68F303B61488D00224670C"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/sample-events.txt",
-                      "size":  8161,
-                      "sha256":  "69F57128FB30A7F99A481DF0B0FB78775A19D9CFDC0901BE26DCC8AF7AE2DC85"
+                      "size":  8221,
+                      "sha256":  "A32A181480A41D5ECDA89FA626F5894A57DD6C20F28F6E4699FBF3FE35948D46"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/soak.csv",
-                      "size":  3505,
-                      "sha256":  "9C3697EA7893481ED597BF393564DA2EA87CC7EAE19D6DBDBF0F1016DEF4D009"
+                      "size":  3527,
+                      "sha256":  "76B256DCCD980CDA12E05F38B7F5AA92608920739195A55C4F1379CF4932F6C1"
                   },
                   {
                       "path":  "docs/platforms/linux-soak-evidence/summary.txt",
-                      "size":  2072,
-                      "sha256":  "3DF7FDC494FBCCCB43213E8D830AFB6A23EDAFE1547512819483FCC9CAE8B684"
+                      "size":  2127,
+                      "sha256":  "125581E1980E957CF6B05351C110289D40B50C7ED3C0605CD51AF4FB461F3253"
                   },
                   {
                       "path":  "docs/platforms/linux-soak.md",
@@ -934,23 +1094,23 @@
                   },
                   {
                       "path":  "docs/platforms/windows-dualrun.md",
-                      "size":  1155,
-                      "sha256":  "2773E28CDE1DACEDBCCC3E20636A59EC1CD0669E92DDCB33C63959F9DE767A7F"
+                      "size":  1123,
+                      "sha256":  "36CF427E7CDAAAD015A605DDBBB421D1BCE44C406284676E42E99AEEC700B185"
                   },
                   {
                       "path":  "docs/platforms/windows-e2e-evidence/manifest.txt",
-                      "size":  578,
-                      "sha256":  "F27665288BC448B3BAB0BAD202170B8FCBA8A10C9A144F1671F53EFD473C26DE"
+                      "size":  585,
+                      "sha256":  "3CC18E58A528E98959956E542283CE81A2989C598E8004AC6FB657BB0E852818"
                   },
                   {
                       "path":  "docs/platforms/windows-e2e-evidence/receipts.jsonl",
-                      "size":  688,
-                      "sha256":  "6F09B922A54C28154D2DD0179D9EB6C4339CD77C89FA077FC65664237663B397"
+                      "size":  689,
+                      "sha256":  "B96905CE5D7B7213BD708E7374FEC7A7DE4052AA9F68E90487DFB260DAC8752C"
                   },
                   {
                       "path":  "docs/platforms/windows-e2e-evidence/receipts.tampered.jsonl",
-                      "size":  684,
-                      "sha256":  "21F9384E47BC70564528A3DCDFF6D75AFE51479A59DDD98582A56B821A7C4C6E"
+                      "size":  685,
+                      "sha256":  "3803FF38AD207E0C5BC1013608B381112EAA0D253F6CBEF955947F90FB9E6CBC"
                   },
                   {
                       "path":  "docs/platforms/windows-e2e-evidence/summary.json",
@@ -959,8 +1119,8 @@
                   },
                   {
                       "path":  "docs/platforms/windows-e2e-evidence/summary.txt",
-                      "size":  2011,
-                      "sha256":  "3374F932965AA30DDC8A4D53FCB6D16A2ADCAC0F42C6FACB8F13EDBF603CCE48"
+                      "size":  2043,
+                      "sha256":  "902140287F02AF28D9D359B1D191CC43912302CF805477B3568136EA952E8184"
                   },
                   {
                       "path":  "docs/platforms/windows-e2e.md",
@@ -974,23 +1134,218 @@
                   },
                   {
                       "path":  "docs/ppt/Aegis-Immune-项目介绍-更新.py",
-                      "size":  43681,
-                      "sha256":  "663F955B596F1C509601DA2E7BDAA87A7EDF529EC0C3B46CCA2A295608B7F65C"
+                      "size":  44465,
+                      "sha256":  "6BAE43E15F66370ED05DD4B2D85FF20CD1892B9E2614DBB066EA82E27D5229E3"
                   },
                   {
                       "path":  "docs/ppt/build_deck.py",
-                      "size":  33596,
-                      "sha256":  "490B524B251B55D98FB21A3EF6E937B2D9A82F68A886B8A12B3D97D862503E96"
+                      "size":  34114,
+                      "sha256":  "DD90D260E95073EF34D8EF1A276C517AAA85C1B34B863587E7BFAA8A3F31AE7F"
                   },
                   {
                       "path":  "docs/ppt/build_deck_general.py",
-                      "size":  22301,
-                      "sha256":  "3D5D6434B8FC8CF4AF2D11C557D148ECEE2DD2914CC8E8C74FE14DC5D01E69D4"
+                      "size":  22298,
+                      "sha256":  "FB96EE2A65BAFD2A9EC217DC45CF8CCB4C50A832E308FDAB994E9EE4FD880EF4"
+                  },
+                  {
+                      "path":  "docs/v2/Aegis-Immune-v2-报告.pdf",
+                      "size":  1570601,
+                      "sha256":  "019A09D1B7919193248E4F7BFA5478FEE79C19C2AC2D307C87DAEE15EF959A1C"
+                  },
+                  {
+                      "path":  "docs/v2/STATUS.md",
+                      "size":  19234,
+                      "sha256":  "E643E17ECDBBC96C04201B1D0626948D7E650ECC69C19E288D1FD70842ABC5BB"
                   },
                   {
                       "path":  "docs/v2/TASKBOOK.md",
                       "size":  65735,
                       "sha256":  "466B33A00B9548ECCC697C7E1CC5DD84F47E4D5AC6086CD0EFD09A0ACBA516DD"
+                  },
+                  {
+                      "path":  "docs/v2/TEAM-PLAN.md",
+                      "size":  6851,
+                      "sha256":  "4F7ED5488EC4ED289DBECD8CD6055C36615FB3B0CDD637429D9FD14141D73D94"
+                  },
+                  {
+                      "path":  "docs/v2/baseline/pester.txt",
+                      "size":  19099,
+                      "sha256":  "83B23D834243AA379DE755C86A0A4284BF76E603EA3F0DDD96FD819AD9F196D7"
+                  },
+                  {
+                      "path":  "docs/v2/baseline/pytest.txt",
+                      "size":  2498,
+                      "sha256":  "F964FC009F67F1BF33E43BB65CCE692C86A0A37A6528AA6BCCCC711D2A0C264A"
+                  },
+                  {
+                      "path":  "docs/v2/baseline/replay.json",
+                      "size":  4070,
+                      "sha256":  "C598B32411F31B6847E2DC4B35704C21BD44224A2A0C53C02C08163F60630EDB"
+                  },
+                  {
+                      "path":  "docs/v2/baseline/selftest.txt",
+                      "size":  851,
+                      "sha256":  "6E4370C936D06DC1014CF6CEAE6A5F5AADC971B9B836A4DE5949402CAD468FA1"
+                  },
+                  {
+                      "path":  "docs/v2/coverage.txt",
+                      "size":  17394,
+                      "sha256":  "54DBC88861DA132262F0F6D670CFF467BE46D5F6E2A07982815C93A5CAD03B6D"
+                  },
+                  {
+                      "path":  "docs/v2/findings.md",
+                      "size":  10946,
+                      "sha256":  "4ED5CF46F4A7117DE7144C542EB5B4DDAD3CA336CBB95D60349C9991EC2FD00F"
+                  },
+                  {
+                      "path":  "docs/v2/flaky-check.json",
+                      "size":  12049,
+                      "sha256":  "CA0A7C1E4ABD62E2C71017CB1FE98E7A9B7EF7E9DCCE5BBA62B88F8D0072FA94"
+                  },
+                  {
+                      "path":  "docs/v2/flaky-check.txt",
+                      "size":  2302,
+                      "sha256":  "4C93B1FBBD8415E99749840C36392140B3E6EB283B79B39E68D30480FFE3B5A8"
+                  },
+                  {
+                      "path":  "docs/v2/lint-report.md",
+                      "size":  27999,
+                      "sha256":  "6E644E23251CACAC750A672D530962FBB004B24CAD8FE7A7EF50BAD4675DF4DF"
+                  },
+                  {
+                      "path":  "docs/v2/mypy-final.txt",
+                      "size":  45,
+                      "sha256":  "61A62A318FA6BF09A97778C351A33C9175E14FC182F248AE957F3EFEF9249A7B"
+                  },
+                  {
+                      "path":  "docs/v2/mypy.txt",
+                      "size":  1694,
+                      "sha256":  "B2157C17FA9E44A5A648C4B3F0F7565A87D8E4614E062A39C4BA6180B9CCAC69"
+                  },
+                  {
+                      "path":  "docs/v2/p0-reverse.md",
+                      "size":  11653,
+                      "sha256":  "E9910FD03D32173DFC2E529A049C723B96DF366139F7F04164D67E3FFAEC5A7F"
+                  },
+                  {
+                      "path":  "docs/v2/pytest-L1.txt",
+                      "size":  1414,
+                      "sha256":  "BBDD51C6542393FE73F4FEB5A748284357DAA471F7FB1162F63D12E90FB1AE3F"
+                  },
+                  {
+                      "path":  "docs/v2/pytest-L2.txt",
+                      "size":  117,
+                      "sha256":  "BC0A8A476B3E957D83F7CFE57341D5924EB56D4CCA44881FDB835BA943F0FEA3"
+                  },
+                  {
+                      "path":  "docs/v2/pytest-random-order.txt",
+                      "size":  1240,
+                      "sha256":  "52272A11E9DFEAB0CD8C51FBDB9EBE6145E4F9461A5BD52F1EE1342C4CAC7010"
+                  },
+                  {
+                      "path":  "docs/v2/replay-v2.json",
+                      "size":  3867,
+                      "sha256":  "4372A63143D0EE508BCD5E9EEEFD6AE0062026F08E04ACB7AE382E5FFE91CC2B"
+                  },
+                  {
+                      "path":  "docs/v2/report-facts.json",
+                      "size":  25383,
+                      "sha256":  "1B3F5EC6E7596C0677FC12A018564B1844CCC35248232C5E899E36AF2A4E6A38"
+                  },
+                  {
+                      "path":  "docs/v2/report.html",
+                      "size":  81906,
+                      "sha256":  "8DD4998D80274CECA733BA04C097A92F93A3300A6A5153783C0FCE0D1AC0B908"
+                  },
+                  {
+                      "path":  "docs/v2/ruff-classic.txt",
+                      "size":  331,
+                      "sha256":  "0F658111697A9406A966A0B9DF37C80D5FBF73D11D2821C5741C09839FB4012E"
+                  },
+                  {
+                      "path":  "docs/v2/ruff-final.txt",
+                      "size":  20,
+                      "sha256":  "A4443AFDCFB6D7363ADB285762515CCF7CF50473B1A05C20C1A50F6BED4D26B0"
+                  },
+                  {
+                      "path":  "docs/v2/rule-matrix.md",
+                      "size":  5674,
+                      "sha256":  "EDA3374291CE7BDE215502B7AF630872356E60BBD3DD5D8A9692BE631C632D28"
+                  },
+                  {
+                      "path":  "docs/v2/soak-report.md",
+                      "size":  24330,
+                      "sha256":  "59D684670A472EB643DA3B148A1A12C3211E245492B930C9D7C2186CBAC0BC1C"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S1-collector.md",
+                      "size":  3276,
+                      "sha256":  "84C9D55DC1F3318A2FD1F12BE3329189050EC8A75DDC869D150BC0C05EB16373"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S10-pipeline.md",
+                      "size":  8564,
+                      "sha256":  "B56C54DB2B9892ADF6D2D9801DF435777769BC2E5A6A4640E850C43255263DA3"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S12-lint.md",
+                      "size":  6093,
+                      "sha256":  "69C2C63307BB1B5D1C9CF890D8CCD4E02609B80E2CC64F1FD02517607045410E"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S2-rules.md",
+                      "size":  3593,
+                      "sha256":  "7351A529AF269E3AA11B4978C70B6A380A857BAA8E6AF6698C4C96A947D5F46B"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S3-service.md",
+                      "size":  5441,
+                      "sha256":  "6F10BFF83A5C7CECC0BA6181FE52290050951867D12BEDBCC912251B9223D39F"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S4-security.md",
+                      "size":  3878,
+                      "sha256":  "E36AEC03AC31D9CAE920240628D0DA1360EE0DAD94CE4B6FB4DF289E03D66FB8"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S5-shell.md",
+                      "size":  2657,
+                      "sha256":  "4FADE89D6E6C23477327A9071726983492EFF2BE5C02C3EE125783B4521C8F01"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S6-package.md",
+                      "size":  3801,
+                      "sha256":  "51105D6786567BF4509DDF4E3C6308674B789CCAC9EA12EA822224AE2388605B"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S7-soak.md",
+                      "size":  3085,
+                      "sha256":  "43B18666FC231FACC2D0ACC111CFDF18851D4FB892EAE31A1905D59900960900"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S8-tests.md",
+                      "size":  7836,
+                      "sha256":  "B26E23CA2E6AE06F4FC8F65E8EEAD7205DA7FB759CA097499AE350E86BB0F840"
+                  },
+                  {
+                      "path":  "docs/v2/task-cards/S9-report.md",
+                      "size":  6882,
+                      "sha256":  "BEE9A7564A661555D8966A639C3EFCDA7501B9AB12BF1F6E7621213DB2608EBB"
+                  },
+                  {
+                      "path":  "docs/v2/test-report.md",
+                      "size":  31503,
+                      "sha256":  "FF15AE4CFAB0C7FEF93927B80E8F914297535C4FD8C9CC2D3877042B0E1FD78F"
+                  },
+                  {
+                      "path":  "docs/v2/unittest-643.txt",
+                      "size":  2687,
+                      "sha256":  "58E545C87A99AA66F6750449CF9D11A108639166370BB3D0B564ADF718B0DBDB"
+                  },
+                  {
+                      "path":  "docs/v2/unittest-final.txt",
+                      "size":  2292,
+                      "sha256":  "6BDD6D9989AFBAE4C38E86F4FFDA4304985DF5538B3277517F352824476B5FE4"
                   },
                   {
                       "path":  "docs/video-src/build-notes.md",
@@ -1004,8 +1359,8 @@
                   },
                   {
                       "path":  "docs/video-src/gen-scenes.py",
-                      "size":  25411,
-                      "sha256":  "4D23CD41E3E9D0C477BB9BF700E129CB426CC33CD378FCE610338A393B28C2DA"
+                      "size":  25792,
+                      "sha256":  "45CACBE8A88DC5D1F8E44BD7469D74A2B96E0FA7ADC82D37EFE7D99090C0D829"
                   },
                   {
                       "path":  "docs/video-src/img-r16-table.png",
@@ -1024,73 +1379,73 @@
                   },
                   {
                       "path":  "docs/video-src/s1.html",
-                      "size":  6147,
-                      "sha256":  "78AD8F7F181EBA7CA8A98F5717C146C2094A3C9731E0D288826B047B7FE8DCEF"
+                      "size":  6248,
+                      "sha256":  "E71BB8B0EF5217B133D659865DB43C9A82F74FCB3D83177C303B129F16089A38"
                   },
                   {
                       "path":  "docs/video-src/s10.html",
-                      "size":  6857,
-                      "sha256":  "8B8FFEFBF4C62C5C0204A0CAFE98939E4C3D1D314CA3D06896B699D8393F3FA6"
+                      "size":  6960,
+                      "sha256":  "614BEF9CCB58BE639262EF8AAA9E3F0D0A775280B94E3E361C7CA46FB2058291"
                   },
                   {
                       "path":  "docs/video-src/s11.html",
-                      "size":  7188,
-                      "sha256":  "65A35675BE9E03BDE7E99BF295E980151E6376FA2D2CD3F0309821C041C6EBF1"
+                      "size":  7302,
+                      "sha256":  "F21D6EEBFBF5CF1B0E9ACDF29FFD143915301775AA26A3595AE7447F2D4F83B3"
                   },
                   {
                       "path":  "docs/video-src/s12.html",
-                      "size":  7068,
-                      "sha256":  "6730C4C8EAAD09B37698594B19A1D706779CDE1A4F1C69EC43B8A76F9BE54DB4"
+                      "size":  7176,
+                      "sha256":  "36993A0A4A0BF18E4CB8761B89ED4AB798009999F9111A193642CD9F79627566"
                   },
                   {
                       "path":  "docs/video-src/s13.html",
-                      "size":  6896,
-                      "sha256":  "9CEF913649456F40E1095CA2EE646CF7AA0CAB8587A938E81E3DBB8793071016"
+                      "size":  7005,
+                      "sha256":  "B86FFD1F0231AF53423C39B6C11911BE14AFBD5AC3B5933E858DE067C5E6CDE6"
                   },
                   {
                       "path":  "docs/video-src/s14.html",
-                      "size":  6918,
-                      "sha256":  "85D13A3C6CEBAF8529806FBF3BB623601E7C3DE8CFAAC950901E9D1474CDD1DB"
+                      "size":  7026,
+                      "sha256":  "42AFCAF42D145D1D41DFC2B42BB0F95B27DEF2702263EB8394A5CA3394F1F30E"
                   },
                   {
                       "path":  "docs/video-src/s2.html",
-                      "size":  6751,
-                      "sha256":  "90F19633FF5F07536BC0189C5A907869BAA0371C5B684A401DBE81814E04CBB8"
+                      "size":  6856,
+                      "sha256":  "418625A7F62208BBEF49E72691B2284B7CBB3C01A82E00584369A71AA11A2C68"
                   },
                   {
                       "path":  "docs/video-src/s3.html",
-                      "size":  6880,
-                      "sha256":  "F7F05CDCC960CBD4CB75B4D4D466DBC50451141788F17275ED035D8644716923"
+                      "size":  6986,
+                      "sha256":  "1E1D5BB277E35CD07C786121E7AEC40DA3DC55159DA992472D17DC641E79282A"
                   },
                   {
                       "path":  "docs/video-src/s4.html",
-                      "size":  5849,
-                      "sha256":  "F90C108BC2444CBD53D9DA1AB456D6F4E19F7988C4A00061E2D88C98FEB5704A"
+                      "size":  5944,
+                      "sha256":  "D16BA0FE94A2CCC0031F002DD6C816CCD1FD38C6DC0FAE57AD595372C87703BC"
                   },
                   {
                       "path":  "docs/video-src/s5.html",
-                      "size":  7027,
-                      "sha256":  "A1166E2501F79E700971724812CF37D22735A4A9492CEE456C2D80183019AA41"
+                      "size":  7140,
+                      "sha256":  "4F561490D535B27F55197C92BFBF66337F0473F4701D52EBE4772D1DDA7B58BA"
                   },
                   {
                       "path":  "docs/video-src/s6.html",
-                      "size":  6340,
-                      "sha256":  "CF7E66FBA2F3425B839A6988F2A761B755BA7B828177C39FB913B912B177F91C"
+                      "size":  6441,
+                      "sha256":  "9AB08521CCCE1E0379F3E0E2500CD78526E1BBCCF03AE8EA15969EBB4DD045DE"
                   },
                   {
                       "path":  "docs/video-src/s7.html",
-                      "size":  6359,
-                      "sha256":  "0CF246DE5216D20BD391C6141A6DA9D0600F3AC0B8DB0F5B4063A9DA40832B52"
+                      "size":  6460,
+                      "sha256":  "20E191ACA8AA5DB9D7BA46C09DB06B46FAB7C5CD0F4D519861AE52BE48FEF0A4"
                   },
                   {
                       "path":  "docs/video-src/s8.html",
-                      "size":  6888,
-                      "sha256":  "8E6D429DE22755640FDB5EE0FCB369A915F85CCC21AE336883E52D8B3A799E35"
+                      "size":  6995,
+                      "sha256":  "6422C1AD93A27FA4ABDFA52D61C118A88EB871DA944FDA8ECE615B7578BDFFE1"
                   },
                   {
                       "path":  "docs/video-src/s9.html",
-                      "size":  7193,
-                      "sha256":  "C6F4DAEA471FAB9316658F952F9771B91097D52DF9F4A20454B741D282FF569C"
+                      "size":  7311,
+                      "sha256":  "286654238DA43A10A9C2B1CD51D44033B041F7D16CB88D9A3646BF0F39022E86"
                   },
                   {
                       "path":  "docs/video-src/介绍视频-v1-旁白.md",
@@ -1109,13 +1464,13 @@
                   },
                   {
                       "path":  "docs/交接文档-平台验证.html",
-                      "size":  12120,
-                      "sha256":  "B28111B278E2A428B741AB2837318CE0A5460C84C2552DE391D6B14D0F03C447"
+                      "size":  12300,
+                      "sha256":  "03C48D6DC5AD82D4903E65528ABAAA16E08B2020B4C242DA86809526F2EBDCB8"
                   },
                   {
                       "path":  "docs/交接文档-离线代理.html",
-                      "size":  8450,
-                      "sha256":  "BB492F54B0B9B2D10911058BD553F133625981930F79C809A830BFF71E12818B"
+                      "size":  8574,
+                      "sha256":  "21DB6599A1E3BDC0DC0DB277A12C14A116715DD9F3FE934ABA36E74726D2211F"
                   },
                   {
                       "path":  "docs/仓库自动化.md",
@@ -1189,8 +1544,8 @@
                   },
                   {
                       "path":  "docs/项目交接总览.html",
-                      "size":  15961,
-                      "sha256":  "08D7918467F566200C1FE4A6AB7210C098374950FACBD9963E7D55E6D8E41953"
+                      "size":  16177,
+                      "sha256":  "75617DE784EEECE3851DD6DF31B171357BE7168DDF29F99B1C6D2F8DFA1FA492"
                   },
                   {
                       "path":  "docs/项目介绍-通用版.md",
@@ -1209,28 +1564,148 @@
                   },
                   {
                       "path":  "driver/build.ps1",
-                      "size":  5881,
-                      "sha256":  "7CA6FBFFFE5A54233429E4AFB7864E5F2DEF175FD56C136FF70C7CAEF8544818"
+                      "size":  6000,
+                      "sha256":  "4037FA12771CAC2E9F6DAE0EA70DBA3295F089C531DB08D48361A19C34F90CD6"
                   },
                   {
                       "path":  "driver/src/AegisComm.h",
-                      "size":  2110,
-                      "sha256":  "40C94356DD6E903ED0F80F0A1C804C91FEF00F25BE6F877F3B04D986335A5C2C"
+                      "size":  2171,
+                      "sha256":  "67FAC9E68EA6C28A5752F9D1B567F46D46094CEB3BD20169E49A40597A1B5ECC"
                   },
                   {
                       "path":  "driver/src/AegisFilter.c",
-                      "size":  11485,
-                      "sha256":  "873C4A0E1AFE896E07D74559E816443D589AD61449EA351B642392850AF15E01"
+                      "size":  11787,
+                      "sha256":  "946B36E4DE1E1E336D4C586B1E6C6AB2629D04E76CB9816B62D2D6FA03652F47"
                   },
                   {
                       "path":  "driver/src/AegisFilter.inf",
-                      "size":  1669,
-                      "sha256":  "4E37437C5D0859AC4DEE1A0E30650F0234E069BFF672A134DA1D6F2EE3298AEA"
+                      "size":  1721,
+                      "sha256":  "A820BA4AB6E4B3C88EC97B3FEDBF4A7304B4FD183DE7E5E98A12CB6810B9D583"
                   },
                   {
                       "path":  "install.cmd",
                       "size":  298,
                       "sha256":  "3AA1B6F213A93C433AF6A0DE038261A877DA8699A9A75A1CDBDCB5E7B840FACA"
+                  },
+                  {
+                      "path":  "installer/__init__.py",
+                      "size":  625,
+                      "sha256":  "94301A0B618D354FC6EDA2E27410CEE499635D0FBDB782623432C0D76C9050C1"
+                  },
+                  {
+                      "path":  "installer/__main__.py",
+                      "size":  6569,
+                      "sha256":  "27BAE5D7055AD9A593A50DB029DD22FCED7A9C2B8A044C69A25C02F90AEC3CD5"
+                  },
+                  {
+                      "path":  "installer/acceptance.py",
+                      "size":  32546,
+                      "sha256":  "AA7B722D5DE5FBD1969C0792B2857D47B097B5273FAFC469D41E07A0BE453306"
+                  },
+                  {
+                      "path":  "installer/artifacts/.gitignore",
+                      "size":  107,
+                      "sha256":  "D3D3628BE05D7FDCB42E3467D78E2A5218BBDC0A8C7B23952E2740951058995E"
+                  },
+                  {
+                      "path":  "installer/artifacts/INSTALL-REPORT.json",
+                      "size":  4918,
+                      "sha256":  "5A27B4AFEA9794CE2CCCD040FE151A73F6003B5E0060326EE533235517509C0F"
+                  },
+                  {
+                      "path":  "installer/artifacts/verify-elevated.json",
+                      "size":  2871,
+                      "sha256":  "9833F4C78A18024FE81DFD7D068F48732E694FD2E51B121CA30F32C25E38E7BD"
+                  },
+                  {
+                      "path":  "installer/console.py",
+                      "size":  21948,
+                      "sha256":  "0DF6063502AE9B0DBBBA6AC27BEC015F5276BB31A638EAA45EBB861D29BAA747"
+                  },
+                  {
+                      "path":  "installer/install.py",
+                      "size":  12787,
+                      "sha256":  "D039BD640D354C9703AE42212FB8D7C966A770D32C20DCD2DBDEE19E2DAC5976"
+                  },
+                  {
+                      "path":  "installer/nsis/README.md",
+                      "size":  5009,
+                      "sha256":  "65939F1F30A9FBA8D72546FB57D14FE299EB15E21E440A98809063AB46CC2905"
+                  },
+                  {
+                      "path":  "installer/nsis/engine_entry.py",
+                      "size":  42232,
+                      "sha256":  "3F731EA8165167BB2CBC5C265EEFFA82B9FA1A884419BE9A596807B78F772CFE"
+                  },
+                  {
+                      "path":  "installer/nsis/installer.nsh",
+                      "size":  10436,
+                      "sha256":  "043AAA5588A78702C89A69EEB81A1E55B7773230C27F7B612D861B21AB35FD05"
+                  },
+                  {
+                      "path":  "installer/probe_session0.py",
+                      "size":  11334,
+                      "sha256":  "3A07FE2674D10FB9740DF8A45DED506300DD679CD5241B1CBC7A2AC0EB3DE525"
+                  },
+                  {
+                      "path":  "installer/runtime.py",
+                      "size":  14285,
+                      "sha256":  "E727C3509B67B35024DA136E1C1F3C01CA8DE449A226D5D3582319057426FECC"
+                  },
+                  {
+                      "path":  "installer/services.py",
+                      "size":  15954,
+                      "sha256":  "32CB4D89EE624CDFC0D860129728E67221B08B2801E2073FC28D8953FB95B03A"
+                  },
+                  {
+                      "path":  "installer/tasks.py",
+                      "size":  8553,
+                      "sha256":  "81E899F6D4A083518D8C06707D321B2DA8DFE6662CBB9019AA2DDBC3B641ED62"
+                  },
+                  {
+                      "path":  "installer/tests/__init__.py",
+                      "size":  127,
+                      "sha256":  "32F724D1F5AC0070705E57304A57E90F22773C1435E3A65EBB9DD49A802B9CEC"
+                  },
+                  {
+                      "path":  "installer/tests/test_installer_acceptance.py",
+                      "size":  20456,
+                      "sha256":  "FF3C6E4FA32EC83E2136A07F40BEA18F8D094B155370AE7E9562ADA7D35C66C1"
+                  },
+                  {
+                      "path":  "installer/tests/test_installer_console.py",
+                      "size":  12959,
+                      "sha256":  "5CE64FB7EDE50FE173F2435FEC3BDDDBE33946B212C9D47B7AE97504E86184FB"
+                  },
+                  {
+                      "path":  "installer/tests/test_installer_core.py",
+                      "size":  9209,
+                      "sha256":  "E698A46F5ED7710DA5DB936EB8F08833A7CF9DCC0CDC73E15550454250B6A9AC"
+                  },
+                  {
+                      "path":  "installer/tests/test_installer_tasks_schtasks.py",
+                      "size":  9707,
+                      "sha256":  "07674A8EDA7A350EB6B5DDF17253B5FEEB3EA71AF195F8B656760D23F498DAED"
+                  },
+                  {
+                      "path":  "installer/tests/test_installer_uninstall.py",
+                      "size":  24399,
+                      "sha256":  "60BE932E8B527F309650AC8E39886681A40263D416E8BB32B92CAE233DFF6C81"
+                  },
+                  {
+                      "path":  "installer/uninstall.py",
+                      "size":  10472,
+                      "sha256":  "5959EC8D8860B0350C5D3882D457674B9F1C2AA061E33AB6A075F958FE128C3C"
+                  },
+                  {
+                      "path":  "pytest.ini",
+                      "size":  811,
+                      "sha256":  "4A74807AF35C31109097E0AABAFB6692BF268C3A4A32C12082583CF004B100FD"
+                  },
+                  {
+                      "path":  "ruff.toml",
+                      "size":  8248,
+                      "sha256":  "85C8BDCD2D9D99CAF5EA5AB504620AE1A083115AB5AB52E1A93D612425B38E58"
                   },
                   {
                       "path":  "schemas/ai-cap-v1-action.schema.json",
@@ -1254,8 +1729,8 @@
                   },
                   {
                       "path":  "server/README.md",
-                      "size":  4295,
-                      "sha256":  "58E415BD11B59D821657DBFED9465EC0A4176572D7C0DD914F46249D615D5E6A"
+                      "size":  4222,
+                      "sha256":  "9EFF0C71530C89A37277BE2643EA8E53FA394BFC9BD6D50E44CAF341DDD2DCD4"
                   },
                   {
                       "path":  "server/docs/auto-update-sg-guide.md",
@@ -1274,28 +1749,28 @@
                   },
                   {
                       "path":  "server/pull_reports.py",
-                      "size":  3547,
-                      "sha256":  "97A2FFEA767C88740735B0FC58A0E67583BC0111A0F51357F8CB35989D02C7E7"
+                      "size":  3625,
+                      "sha256":  "2A7DCDBB997F46E56A5F28E06DFBF997721CB65F3082D13048D0E4130CDABF43"
                   },
                   {
                       "path":  "server/scripts/archived/auto_update_sg.py",
-                      "size":  11081,
-                      "sha256":  "0A658A96C985E25DA1405B48FA4563FEC36D6EE0179B2C12C4E025DA1FFB3E7B"
+                      "size":  11494,
+                      "sha256":  "8BE13C38DDB3327DF7A78C0DDA8A0AD3F84AE9F040D88CB46C3901395F734FD7"
                   },
                   {
                       "path":  "server/scripts/requirements.txt",
-                      "size":  44,
-                      "sha256":  "0FD7D8C790226E51A28617030018C97162553A7E55E30DF6A024A8A177957866"
+                      "size":  46,
+                      "sha256":  "7563DA4CD0C9C8A27180D54A2BBB875E0594C0CC2C6DEB3AE16CCB0911268F6C"
                   },
                   {
                       "path":  "server/scripts/sync_daily.bat",
-                      "size":  1706,
-                      "sha256":  "B4F7E0D93CA2474390C66185127D5F26D240011B309D4D19B0822A587271D1AF"
+                      "size":  1743,
+                      "sha256":  "BF7DFAA41189F30D22BC4A655568B3093F6B4A09310C6C1D235EA38990AC4653"
                   },
                   {
                       "path":  "server/scripts/sync_daily.ps1",
-                      "size":  7255,
-                      "sha256":  "0779AFB1638BF47AEC9DE627E29D307CD38CE3C352B6E9610E391BF9C10882AC"
+                      "size":  7407,
+                      "sha256":  "62865CF6B34F9541786AB3C6FEE9D0F3F1BDAE0D756052E19232524E1157F4E0"
                   },
                   {
                       "path":  "server/server_audit/README.md",
@@ -1304,48 +1779,48 @@
                   },
                   {
                       "path":  "server/server_audit/deploy/docker-compose.yml",
-                      "size":  1550,
-                      "sha256":  "279A6E42677CB9B4506082FFCED193D7A9B21CC75789A63B101C080F30065517"
+                      "size":  1512,
+                      "sha256":  "2435A176B22794BDC09A64ECFCBB5DCE54C671A1F2CC921BC6D097176341CA5A"
                   },
                   {
                       "path":  "server/server_audit/pull_server_scripts.ps1",
-                      "size":  3104,
-                      "sha256":  "A5FF6A69AC9C5CEB2D98E01161833BCC81FDC34B8BBD2957CE725BC2F124F102"
+                      "size":  3162,
+                      "sha256":  "E3F99BA33175C8CC720CA360FB47493DD8548D830B7B771421D1EAA89559C1B4"
                   },
                   {
                       "path":  "server/server_audit/scripts/analyze_logs.py",
-                      "size":  4575,
-                      "sha256":  "85F23D098417771F2F767AF151C6963060933DEFE432D11727EC0C9DE52A6E8E"
+                      "size":  4669,
+                      "sha256":  "F79B860F1E80FE08EBBF288FC2DE323A418AF174DF9753795D8FE95A2A950634"
                   },
                   {
                       "path":  "server/server_audit/scripts/chain_log.py",
-                      "size":  8400,
-                      "sha256":  "8364D3E4FCAE073B77F91A72BB83FB09F8CF32DDE27359AF543562126D84D518"
+                      "size":  8658,
+                      "sha256":  "FA8294CEDB76DF4E62E0B337DD0D560E7D0208A16FB8D3400E5C5B52D357A593"
                   },
                   {
                       "path":  "server/server_audit/scripts/daily_stats.py",
-                      "size":  13785,
-                      "sha256":  "6BB7896E0F9E2A2A616FC992ECEF4CF440658564EC5056B99A98F62D4483BFF1"
+                      "size":  14158,
+                      "sha256":  "1EF7D7DF9E247D9F405224AA1306BB311F5BCFFF56FAD9240F5B7CDA3517DBFA"
                   },
                   {
                       "path":  "server/server_audit/scripts/sanitize.py",
-                      "size":  1998,
-                      "sha256":  "CA0E94B0695278C6D71775F193AFB6B2ED0E473D45E77B0770A58B969C618E98"
+                      "size":  2052,
+                      "sha256":  "1708DD23BEAD1AC4EC61405D47196ACEFACE07DC4E6FCADBCE00AE028B8D9FEC"
                   },
                   {
                       "path":  "server/server_audit/scripts/test_webhook.py",
-                      "size":  1380,
-                      "sha256":  "05CB2526875434D42F7335E458DD649D4FE0019AF4F2BF9A640EC3AE9881D299"
+                      "size":  1414,
+                      "sha256":  "19268BD4C9A0D56DDD60FB3FF9FC1D4159A4952D9B3E2B35B2FFB6A94E41B21D"
                   },
                   {
                       "path":  "server/server_audit/scripts/verify_chain.py",
-                      "size":  803,
-                      "sha256":  "AE659F5331A1DE6A900C737FDC83B9F79EA7D45A134C0D3DA9BCDA5527E7A5B3"
+                      "size":  817,
+                      "sha256":  "38F0F426CE27041077A45DCA50CCDD388CE29801549F95EEB9BC5F2553ADAEE5"
                   },
                   {
                       "path":  "server/server_audit/scripts/weekly_audit.py",
-                      "size":  21108,
-                      "sha256":  "1AAB13CDC9F35FE5125C06424404202BF6B6AE433374B147911EDA4EC33540F5"
+                      "size":  21686,
+                      "sha256":  "4B07E18224BBB181703292A4803C17C50E89F1F7B1459D74ED7B10B520212BBE"
                   },
                   {
                       "path":  "server/攻击日报/2026-11-01/2026-11-01.json",
@@ -1549,8 +2024,8 @@
                   },
                   {
                       "path":  "server/攻击日报/攻击日报汇总.json",
-                      "size":  11225,
-                      "sha256":  "EABF5C2837E79F047B133E1244DAB966784C5D6E8675CA06D46E3964B0FE191D"
+                      "size":  10924,
+                      "sha256":  "1C7A8EA36DA69FB3450301895733A4F2E7A913B831DA43FBD794528FED5D89C2"
                   },
                   {
                       "path":  "server/攻击日报/攻击日报汇总.md",
@@ -1569,8 +2044,8 @@
                   },
                   {
                       "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.json",
-                      "size":  5046,
-                      "sha256":  "EB0BE1D42B2728566BF070581CD9DBA40DF9D7D36AF300D8839F36F44BDA011F"
+                      "size":  4777,
+                      "sha256":  "65D5DF0920D0E49B6F7F087E1EFADF2527991D178338ABD04F284856CD0DBFA3"
                   },
                   {
                       "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.pdf",
@@ -1579,8 +2054,8 @@
                   },
                   {
                       "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.json",
-                      "size":  7581,
-                      "sha256":  "3CF9C182293C78B9EF895E32A2BCC2B56F25996897699D48C8FE06B4FFC24FD9"
+                      "size":  7233,
+                      "sha256":  "20020543406646889E9296CCA206A8B5A3F2F13A0D439F8D603E5804BA878746"
                   },
                   {
                       "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.pdf",
@@ -1588,14 +2063,129 @@
                       "sha256":  "F026E130192A1E3C95AB6A7BF26DB4319F24AF747548CBECA19914532C72CEE6"
                   },
                   {
+                      "path":  "service/__init__.py",
+                      "size":  2946,
+                      "sha256":  "F4B8C54EBC7E99D36FC5EFDD9A09C38686A503927167EF2B3E8B396A4A7B9468"
+                  },
+                  {
+                      "path":  "service/__main__.py",
+                      "size":  6117,
+                      "sha256":  "2B8259F2F5B67D38615914B16603461CC5051ACF7F30C6A7628B29BB0764666E"
+                  },
+                  {
+                      "path":  "service/alerts.py",
+                      "size":  6953,
+                      "sha256":  "1B0918C50A62267FF38AEABDA70A7F29EF610E004B365E0257AC457A174AB41E"
+                  },
+                  {
+                      "path":  "service/config.py",
+                      "size":  13748,
+                      "sha256":  "2295BFE5A9807E2B7B52BA2886F4BFB03BF387A0206BFAF53B327263A58874C4"
+                  },
+                  {
+                      "path":  "service/console_config.py",
+                      "size":  8748,
+                      "sha256":  "DA331C3ED544D9E1051334E1384C72032E10038EB40A92A8454BB9FF5F46330A"
+                  },
+                  {
+                      "path":  "service/console_service.py",
+                      "size":  17482,
+                      "sha256":  "0C7E7CF51CF7660437B358C63FB942000FE2A321E445EF16BC06566B312A6FF2"
+                  },
+                  {
+                      "path":  "service/engine.py",
+                      "size":  30157,
+                      "sha256":  "35DC581B581BDA1AF092657965904882540217D8CA8BEB0C9C67A40F5055756D"
+                  },
+                  {
+                      "path":  "service/host.py",
+                      "size":  3663,
+                      "sha256":  "D52B9091E2048EFCACC5C883297D62CC232F7FB0E9573B217131D43F8408691B"
+                  },
+                  {
+                      "path":  "service/logging_util.py",
+                      "size":  2518,
+                      "sha256":  "77B87B2901B3E197D313390ECF5112C04BFF56EB160C3BC56DFC19E75010A6EA"
+                  },
+                  {
+                      "path":  "service/paths.py",
+                      "size":  7626,
+                      "sha256":  "06C83FE7106D00FEEF54B972B9DDCBA4D3ACC792DC46BED804228A01E3E62C1E"
+                  },
+                  {
+                      "path":  "service/policy_adapter.py",
+                      "size":  12308,
+                      "sha256":  "66B0F481F9BA8FDC528761C7C907D6F586DAD83F88F9CF44F3ABA59EEDE36856"
+                  },
+                  {
+                      "path":  "service/selfheal.py",
+                      "size":  18006,
+                      "sha256":  "5BC7D14E5543ACC03F47C0D18BC3ECF8D7B56EE9181DBFD9DC3E972376A36B22"
+                  },
+                  {
+                      "path":  "service/tests/__init__.py",
+                      "size":  241,
+                      "sha256":  "1EFFB469655C7EBBD6D60347BD990CF3EDEAF30B6963445C22E51207F05607D8"
+                  },
+                  {
+                      "path":  "service/tests/test_console_service.py",
+                      "size":  9468,
+                      "sha256":  "060A8AF1558213EA4488B3E445674A3014DC14298FC392563E4F2A928BCD7222"
+                  },
+                  {
+                      "path":  "service/tests/test_s13_suppression.py",
+                      "size":  6278,
+                      "sha256":  "3B84E2F3B8CA9E1DEA219686075B346877F36D911DA0F1248E3B593C0AE71CED"
+                  },
+                  {
+                      "path":  "service/tests/test_service_config.py",
+                      "size":  8239,
+                      "sha256":  "9C697D165B2BA1ED62144486F7A16A03EB05E5046028B907153A38CE921FCD9A"
+                  },
+                  {
+                      "path":  "service/tests/test_service_engine.py",
+                      "size":  9869,
+                      "sha256":  "A3D4E69EC5E593E92140464A082E7E3F9218E282D9CC68E06D5856E2EE91C981"
+                  },
+                  {
+                      "path":  "service/tests/test_service_pipeline.py",
+                      "size":  20218,
+                      "sha256":  "14C4FA5B59578AE1EFBAAB841B5818CEFCA72B6B03F3E7F43B7565849EB853A5"
+                  },
+                  {
+                      "path":  "service/tests/test_service_selfheal.py",
+                      "size":  13290,
+                      "sha256":  "8DD8BCA86F88FB0D3894010BD851D0DAA0167E9E88023E0BB0F879705DC521CB"
+                  },
+                  {
+                      "path":  "service/version.py",
+                      "size":  1311,
+                      "sha256":  "BF5927F6F6374499C431C518F520E0FF316F823EBFEE2ECA5D413056931E234C"
+                  },
+                  {
+                      "path":  "service/watchdog.py",
+                      "size":  6658,
+                      "sha256":  "4353E4E8C041EE3FFB20B07039DB6BD1692AB73EB386EAF130D25D4A2966D4B4"
+                  },
+                  {
+                      "path":  "service/watchdog_service.py",
+                      "size":  5729,
+                      "sha256":  "2FCB101B0FBDFEDBF78DEAFE6A738B2A1253E8A8C6FD3CB2CBEF559E51D66EFC"
+                  },
+                  {
+                      "path":  "service/winservice.py",
+                      "size":  7506,
+                      "sha256":  "A1599A7E225C4E99F05E8710EBF5DA5465A75567E44AFBBBA4D8D6ED5B65BDEF"
+                  },
+                  {
                       "path":  "tests/AutoRespond.Tests.ps1",
-                      "size":  6294,
-                      "sha256":  "ACB0A433FA2A0CDA7594A270056308BDE913746B6DDB2095CF53055C03E8A812"
+                      "size":  6411,
+                      "sha256":  "3D16B364847A26663F930767B0C6A94005E885A90D7808FFFCF65B0EC26A7F88"
                   },
                   {
                       "path":  "tests/CIV-Simulator.Tests.ps1",
-                      "size":  12414,
-                      "sha256":  "38D85CEDE77A7A118DFD2E058B2281F131096CCA9EA837D7D36D23D4B66555AC"
+                      "size":  12669,
+                      "sha256":  "26B8EC0B4E2FD52E80120801911BE59C5756D57551CE0A7E7C936FC57C0145F8"
                   },
                   {
                       "path":  "tests/CIV.Tests.ps1",
@@ -1604,43 +2194,43 @@
                   },
                   {
                       "path":  "tests/Deploy-Contract.Tests.ps1",
-                      "size":  3129,
-                      "sha256":  "80B87E0B6E6AE0AEB8E490E7FF83634290AD919AFAF28011569D52355074B612"
+                      "size":  3192,
+                      "sha256":  "619583C8E637AE2C993707B0BD007F9B6EED197C2C0C88C560093073D1A36947"
                   },
                   {
                       "path":  "tests/Hardening.Tests.ps1",
-                      "size":  5536,
-                      "sha256":  "D6098A365C57DF8AB3F638083B75C54986195E9405EA0912B279E2BFE80FEB11"
+                      "size":  5672,
+                      "sha256":  "A2735F9EAB3E64B4271F4F002F38E9EC8D2E24013485903CA4C4A67539B1AF7E"
                   },
                   {
                       "path":  "tests/Immunity.Tests.ps1",
-                      "size":  7916,
-                      "sha256":  "F84250B6AE9A032AD87EBC57CC362CF57844FEC682920326E9A609DA62AFA125"
+                      "size":  8078,
+                      "sha256":  "43772DE380CACC37448DEEA89E4AEBC2EB282127808BF252191C1699FB6A581D"
                   },
                   {
                       "path":  "tests/Integrity.Tests.ps1",
-                      "size":  5080,
-                      "sha256":  "4A5DB176A38E0AC8A0ABE5692647409F73DC7D675A82D5A33E76351D9AB74F8D"
+                      "size":  5191,
+                      "sha256":  "47299E952B2F6DBD41333219C482351F018BCB02DEF250376F9DBBC0AD556233"
                   },
                   {
                       "path":  "tests/Production.Tests.ps1",
-                      "size":  15320,
-                      "sha256":  "0215E0FBAE9FD08D0167198BA8B4446AE2499DFD080492BD4F289E9F7FDB21B3"
+                      "size":  15673,
+                      "sha256":  "0E2424E44CCFC55923A8E620F13BC86C21AE3E70E9D150368518FA8C461CD70B"
                   },
                   {
                       "path":  "tests/ReleaseAndReport.Tests.ps1",
-                      "size":  4735,
-                      "sha256":  "B2DC9814F40F2BFE6CE2D927D8E8D4193A916A45259B2CB1E4B90A06473E2916"
+                      "size":  4824,
+                      "sha256":  "E07788D0C986AA0EC67FD7151AF39415CC1B5C6306CA9A4D8219725A0354FED6"
                   },
                   {
                       "path":  "tests/Run-Tests.ps1",
-                      "size":  2064,
-                      "sha256":  "89874563EC4BAB2848557E5F527E311181F60CF5335D1D8469C12CDECC4B951C"
+                      "size":  2119,
+                      "sha256":  "916710A3A8E5D7A9FB3B5FAA40F3DA13050E472EF70A19C21F9881D4B129E3A2"
                   },
                   {
                       "path":  "tests/SelfHardening.Tests.ps1",
-                      "size":  6246,
-                      "sha256":  "3670795A94B306253B4CF70EB14C87B8416ECFF2A89CF435F57896218966E57D"
+                      "size":  6379,
+                      "sha256":  "A5658514FC18984DCC0A6C5FEFC015D3002E52797D87D8D04AD2DAD8B8F4390B"
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
@@ -1654,93 +2244,113 @@
                   },
                   {
                       "path":  "tests/civ-retro/CIV-Retro-Simulator.ps1",
-                      "size":  37912,
-                      "sha256":  "32961C24D315D02B2A4DB948973ACC7D0BC6B887E0090953D6D09C644B4FD566"
+                      "size":  38759,
+                      "sha256":  "A41C713CC50A750F2243048DCCE24C6A84679D39B14341001B1BB08225424A5E"
                   },
                   {
                       "path":  "tests/civ-retro/CIV-Retro.Tests.ps1",
-                      "size":  16826,
-                      "sha256":  "0EA490202764EFAD6A4519F07A6CFBC819D87049EEC8957B06CD7FFEF33EA611"
+                      "size":  17161,
+                      "sha256":  "2493F55779578ABA8A1117D235D34FC8775092944140306F272C984110DD7BF9"
                   },
                   {
                       "path":  "tests/civ-retro/New-RetroConfig.ps1",
-                      "size":  13139,
-                      "sha256":  "C638F586B381B6159074AA65A838D67CCF1613B45A3706BF598107A7120199D5"
+                      "size":  13448,
+                      "sha256":  "7D52A1CA4C8B8CC7910AE9C79E4D0E7F2283DAA7FBAAF40F736DEDA3F5539FCD"
                   },
                   {
                       "path":  "tests/civ/CIV-Simulator.ps1",
-                      "size":  28597,
-                      "sha256":  "D2E42D8F437C7C861FE3F02A1698EF9499707E77F59047F2099B1BE77C19F9F0"
+                      "size":  29190,
+                      "sha256":  "300B5C11660FF1666FE1EE22AD3C7108F3058DF1FD77E3558AAFF2E3A0EC36D0"
                   },
                   {
                       "path":  "tests/civ/New-CIVConfig.ps1",
-                      "size":  10242,
-                      "sha256":  "5806AD911A8C7BBB7C0D041746EFD8C2095E8AFB1FE57EBA38E97AC402A0D256"
+                      "size":  10477,
+                      "sha256":  "4EA8F89F14AB524B9C80ED466FA9EA08D5227606454029DC969F3804CBFDC050"
                   },
                   {
                       "path":  "tests/fixtures/linux-audit-sample.log",
-                      "size":  1473,
-                      "sha256":  "B1F2A23AADC902856E23FA46EC3627559FDCA9B53DC1A36F3DD5859864A960A9"
+                      "size":  1482,
+                      "sha256":  "E53A0B8DF2A58ABAE2D0E6CE32D203CB39BAF369748F5D3D558C5711043935DD"
                   },
                   {
                       "path":  "tests/fixtures/sysmon-evasion-cases.xml",
-                      "size":  17260,
-                      "sha256":  "B372BC36C8FBCDE315C7CD24888727C7691675466B9E502CACB9310CCC37E8C4"
+                      "size":  17351,
+                      "sha256":  "F4DC582862012318260F4AAD7716032F62A341080BB25513F0D109692377F390"
                   },
                   {
                       "path":  "tests/test_adapter_android.py",
-                      "size":  42723,
-                      "sha256":  "919B2150A289B034D2CD0AC063BA46C87796A707529A3E5860DE647C45DC2C1F"
+                      "size":  43603,
+                      "sha256":  "0DD4BB29D00AD14594C5A2885089FE64D3B5A2BCDE7D70666510FC0A7D08C142"
                   },
                   {
                       "path":  "tests/test_adapter_freebsd.py",
-                      "size":  32540,
-                      "sha256":  "2F4997FCA25D39B30CE0D142C2C7D6AC39F66CCB37D7EBC442CD6B5400CEF35E"
+                      "size":  33102,
+                      "sha256":  "3EB31FE2DF833F27FC52CB38DE7C2ECDCC54B33F753C31A6AB2CF23A7679E6FE"
                   },
                   {
                       "path":  "tests/test_adapter_linux.py",
-                      "size":  33965,
-                      "sha256":  "750A7E604C5EAFEFDE75903268150BE72E5A7D57FED51407054C7F0C5A9F30B7"
+                      "size":  34704,
+                      "sha256":  "D1F8FF8CE872797717EB28ABCFE63ACF7969641FC4DCA11273A2281973AC0216"
                   },
                   {
                       "path":  "tests/test_adapter_macos.py",
-                      "size":  20331,
-                      "sha256":  "9F22106B3B43BAE2E023142CDAA221C6A4B5D0200AE59B9372CD39D01B55AB0D"
+                      "size":  20564,
+                      "sha256":  "041DDDCACC9F41B7E31E3597C397A34EE6F263EB058380B148AA5EF104977B65"
                   },
                   {
                       "path":  "tests/test_adapter_windows.py",
-                      "size":  30788,
-                      "sha256":  "1B672B2D1BF838678BD3398EB5B2E5DD32914753262C5ACA7642D69702BFC61D"
+                      "size":  31452,
+                      "sha256":  "FCD99384419092DA387EAAF424B1C09A64FE3DC45206D52A32A33C9304213034"
                   },
                   {
                       "path":  "tests/test_civ.py",
-                      "size":  23898,
-                      "sha256":  "D43F744CEBE57942F90FCE4561B909CD0162D1E04428CEF3A9C60FB6100F26F5"
+                      "size":  23871,
+                      "sha256":  "9BFAAD20DA088E1B7E173312D4F684F0B1478B6801EDB028196BF3CA0240389E"
+                  },
+                  {
+                      "path":  "tests/test_civ_encoding.py",
+                      "size":  22373,
+                      "sha256":  "F7DB87698BF82AB4945ACF8C520C69F3BE8AF902B16D6484EB3D851612FD5420"
+                  },
+                  {
+                      "path":  "tests/test_civ_probes.py",
+                      "size":  17120,
+                      "sha256":  "753BBD39BBA507A2E801308DE0482BE9748E51C969EEA75464E0648126C2E85B"
                   },
                   {
                       "path":  "tests/test_cli.py",
-                      "size":  7723,
-                      "sha256":  "EC47A80B45665E9A7CC1ACF14C4A360FC5882BA279502BA25A79D7EC47DBEA3B"
+                      "size":  7904,
+                      "sha256":  "52BAE1CB80BC7E6FD17C63AFAE2E2285F51E3522FBFD3AF80941E6C8A22BD46E"
+                  },
+                  {
+                      "path":  "tests/test_collector_contract.py",
+                      "size":  21067,
+                      "sha256":  "4293E1843CF1EB4995A9A23D4E9483F73300FDEC37808B3631A333BBF0640706"
                   },
                   {
                       "path":  "tests/test_console.py",
-                      "size":  10304,
-                      "sha256":  "603B1A572EB47DB07C3969C11AB286A4A61435AED7419CFF6C39845D87601192"
+                      "size":  10497,
+                      "sha256":  "151C30710FF0C81F8FFA2EEA52FCF12D6E8894F761E013FF0224D146F371A581"
                   },
                   {
                       "path":  "tests/test_console_civ.py",
-                      "size":  15000,
-                      "sha256":  "463E01008B5017581BC974C549034E2FB7341D40018E74E2AAABEDC2478CCE79"
+                      "size":  15336,
+                      "sha256":  "814838A03BCBBE5AA30CDA4449BE25C1FB2A898AE6DEACCA32F49467F98BEDF9"
                   },
                   {
                       "path":  "tests/test_console_http.py",
-                      "size":  7870,
-                      "sha256":  "088A7839A9474AB6E9C1320E541ACE43C6BDBB61881957A86565598C34DF3709"
+                      "size":  8082,
+                      "sha256":  "3EAC0AA61C0C966F415FD0BDFFCADBE4AD9E8DFB63A083DEBF201F2DC23A7F2E"
+                  },
+                  {
+                      "path":  "tests/test_console_security.py",
+                      "size":  24666,
+                      "sha256":  "5F08EA54CC15A7074E81E950D9A95EA36F5982E0BF6DD6B26C1C4D7D8C8B4667"
                   },
                   {
                       "path":  "tests/test_core.py",
-                      "size":  22670,
-                      "sha256":  "12327A5C1F5E5FADFBA5844CA43D8B4A2611F8CAB2DE810D82D22450F43C2D9D"
+                      "size":  23153,
+                      "sha256":  "7F5B4EA83C5D764F98D4DFE2D9D468E8D2F37FBFA3FE83BB04058C3F45D1AE83"
                   },
                   {
                       "path":  "tests/test_daily_report.py",
@@ -1749,33 +2359,88 @@
                   },
                   {
                       "path":  "tests/test_feishu_monthly.py",
-                      "size":  17567,
-                      "sha256":  "1DF372A8A77D2C36E9ECE1070D7667712DE78F031A54671DD43AC96E74062887"
+                      "size":  17967,
+                      "sha256":  "570881197C8BD102648E47E10A97B5B3656C7DEE61336EDD0E78D235376B13AF"
                   },
                   {
                       "path":  "tests/test_linux_retention.py",
-                      "size":  13608,
-                      "sha256":  "3AA8B88BF79DA8004E5E39282F6C2E056B32AA1D9EAC527298500AA4A10F5F9A"
+                      "size":  13903,
+                      "sha256":  "E03039D8AF464D99D1075016EE1CE76AD0C02BAAC664473DD129CF458AD1345E"
+                  },
+                  {
+                      "path":  "tests/test_rules_v2.py",
+                      "size":  16061,
+                      "sha256":  "0AADECBE02961FBEB16CA65D0169B7BD5524179D51444B5C9ED46140E88F7152"
+                  },
+                  {
+                      "path":  "tests/test_s13_policy_adapter.py",
+                      "size":  13879,
+                      "sha256":  "AA4721B3F400A0B9EC992580C1C4EBC59EA2922D3BC9C9DC141196C824B3A74A"
+                  },
+                  {
+                      "path":  "tests/test_s8_boundaries.py",
+                      "size":  20132,
+                      "sha256":  "04391EF5EB7CCDB80FD8C120B8783C3E5D78CF2E254012AD904AA188FF57DC96"
+                  },
+                  {
+                      "path":  "tests/test_s8_collector_units.py",
+                      "size":  23484,
+                      "sha256":  "F2253F3CCA3F9A2675869CDD9AE96C261665F8EB780B75B55DF1737A9966744F"
+                  },
+                  {
+                      "path":  "tests/test_s8_console_units.py",
+                      "size":  38411,
+                      "sha256":  "3A43840AB4C3BB3A8EBCFCB909A834E9553F17C79BD7D4E7B6878EBD777A64CC"
+                  },
+                  {
+                      "path":  "tests/test_s8_l2_admin.py",
+                      "size":  4222,
+                      "sha256":  "DA2CD36A84EB833FDC310ABC3C2B4B6938D0B27AEE211EB3FAED84D948AB87FB"
+                  },
+                  {
+                      "path":  "tests/test_s8_p0.py",
+                      "size":  15147,
+                      "sha256":  "74F734EE80562790013A48BE0DD84C79AFB1BF1085112CCCB9D20946240836C8"
+                  },
+                  {
+                      "path":  "tests/test_s8_receipts_units.py",
+                      "size":  9977,
+                      "sha256":  "E29DAC96B8365DCEFE706D77AF56E5EB955910A6D46333724077A18C1D03598C"
+                  },
+                  {
+                      "path":  "tests/test_s8_replay.py",
+                      "size":  1648,
+                      "sha256":  "2ADC8821C01F01EDAF01662F1AFF09057C693DC34F7828B1ACB07B958AA86C40"
+                  },
+                  {
+                      "path":  "tests/test_s8_rule_matrix.py",
+                      "size":  9707,
+                      "sha256":  "4AFBEC6796DBD72BE19EEC6FDF8A051546E9FD2A290D68C12CEB7074127EE394"
                   },
                   {
                       "path":  "tests/test_selfheal.py",
-                      "size":  7587,
-                      "sha256":  "C0D33B832E274A0D712B01777F3B0C14A0056343DF12E05B6820FAE75D1F8059"
+                      "size":  7731,
+                      "sha256":  "044B3A532F89FCCAA23E5C4AB22700FC160E6A4EE53D953CBCA5AA06651ACCA5"
+                  },
+                  {
+                      "path":  "tests/test_version_alignment.py",
+                      "size":  3678,
+                      "sha256":  "8BA512983E5C44E11796EC78B19ACE89986B9C2C86E1FCC94AE592AB2A732BB0"
                   },
                   {
                       "path":  "tools/AI-CAP-Receipt.ps1",
-                      "size":  5335,
-                      "sha256":  "0A89AE3E851722382C395117BD042C9D60B212BF46162AEF7447ACBE60EE3233"
+                      "size":  5465,
+                      "sha256":  "D759933B47DE37D78F48D208A6B6587C786DDB27C713A41BB65276F7CB3A5E57"
                   },
                   {
                       "path":  "tools/AttackMonthlyReport.py",
-                      "size":  24789,
-                      "sha256":  "351B180E08381243BEB875EA1E47B0CB4903785793368F3B27613E03503BF980"
+                      "size":  24784,
+                      "sha256":  "712B1A469F7A5493BE2BD41D02DE986D2F6AD801605C1F9B301658D95E5957E2"
                   },
                   {
                       "path":  "tools/Build-Monthly-PPT.py",
-                      "size":  17958,
-                      "sha256":  "8F658449F915A1720184F3D1B0CE85536488112AC07388C961CB0AF9D051B381"
+                      "size":  18324,
+                      "sha256":  "7008BB966B2AFFA5300BAA0CA90724B4FA97F249111D4A65D7CAA2328ACA5E63"
                   },
                   {
                       "path":  "tools/Build-Release.ps1",
@@ -1784,173 +2449,218 @@
                   },
                   {
                       "path":  "tools/Check-Version.ps1",
-                      "size":  4130,
-                      "sha256":  "638CC11529889CA7337C9A09ED02272330C00759346A2A52D941D362B68D8F2E"
+                      "size":  4229,
+                      "sha256":  "6E4FD520323F0A82A6A7BE590F2F5257998286C1D68AA88444E26E0D452C098A"
                   },
                   {
                       "path":  "tools/Collect-Soak24h.ps1",
-                      "size":  53232,
-                      "sha256":  "34D3ADFF715D8CE461F245553054F9BCA6C1A81D895FB0F6DD40859D317A2603"
+                      "size":  54319,
+                      "sha256":  "8B9DD111C7757B04A55EF8B2978FA3E9E620C4BB477C86DA425AFCC756D29E99"
                   },
                   {
                       "path":  "tools/Compare-Adapters.ps1",
-                      "size":  7919,
-                      "sha256":  "688D397758A6867598AFE0CEB3EE90E537C8EAB1E1568540E88A4FE52F6E893A"
+                      "size":  8074,
+                      "sha256":  "E85B79FFAADBDCFDBEFBC8C9EEAD5400AF6E10D9611A3451D754C95679A6F2DF"
                   },
                   {
                       "path":  "tools/DailyReport.py",
-                      "size":  25222,
-                      "sha256":  "4C1BADE2430A53E8D76B72D0F674A5A0707287D50234D4264A5F7367BFBCDC3B"
+                      "size":  25242,
+                      "sha256":  "C64039D719A16A207D44A5D8FD906BFC25B0F2558AF7AAF5E18F4F847BC988B3"
                   },
                   {
                       "path":  "tools/Demo-Aegis.ps1",
-                      "size":  8076,
-                      "sha256":  "9BA000A2FDA4D955C2CAC3C7373B8EC381537E63A778AC8062ACE0CF50EA899A"
+                      "size":  8224,
+                      "sha256":  "FE887388EADC5801FAD13059FB9EE6F9BA7489242FB33BCB82F546B88A043D7F"
                   },
                   {
                       "path":  "tools/Install-RepoAutomation.ps1",
-                      "size":  3405,
-                      "sha256":  "356D407AB078E9D276B8CB5453F41D783D9405F29DD47954BFA65D85372CF4DF"
+                      "size":  3480,
+                      "sha256":  "DAC3606BE673BDF53641310408E7F1298AA30CA3728414D8DCAB273220D0F72F"
                   },
                   {
                       "path":  "tools/New-Sbom.ps1",
-                      "size":  7527,
-                      "sha256":  "83B9863736195A2BC02D6372D81ACE09FFA93D6D42008F0F36384683A33BE0E2"
+                      "size":  7691,
+                      "sha256":  "FE007E6E83C6C1B70F70921BE6ED0918B49131F7AB36D0116E9EC87444F54274"
                   },
                   {
                       "path":  "tools/Push-FeishuMonthly.py",
-                      "size":  26192,
-                      "sha256":  "E166E8375E6EC84CA6CC02E56DD8680ADA4B38F681CF84E28F612015C0420BD4"
+                      "size":  26185,
+                      "sha256":  "F0B71B23E215F45877582A0D99500D3614B7DA4DC8F4A34DA2299B4C9772C4CD"
                   },
                   {
                       "path":  "tools/Refresh-MonthlyReport.ps1",
-                      "size":  4768,
-                      "sha256":  "600A4101026E4003A17E076C385CDBF9542EC8A74CE05CC7AC0D804B0FF8686A"
+                      "size":  4878,
+                      "sha256":  "63F494372E758E3B97D73DD54DEFB9562275629E309BC42F63221D1DA624C85F"
                   },
                   {
                       "path":  "tools/Release.ps1",
-                      "size":  11328,
-                      "sha256":  "A94932A249184472825A51514BBFFEBB9B8E204D3ACE75183EFDE249434458B4"
+                      "size":  11573,
+                      "sha256":  "28F021E86C4F2E8F9694DF1ACA4B8D9589C0A88BF16112F4985E7412B62A8A76"
                   },
                   {
                       "path":  "tools/Repo-Automation.ps1",
-                      "size":  5801,
-                      "sha256":  "1F82E61DF694A8FDFDFB1202E91BACF41C5F8E8502894F10AF2C7D527A28D9DA"
+                      "size":  5943,
+                      "sha256":  "364810D933EB45D1500796C5A7E4AFB21B28CA286AF02FD4819195CC231D3592"
                   },
                   {
                       "path":  "tools/Report-AutoRespond.ps1",
-                      "size":  5991,
-                      "sha256":  "E46383AA294955B6AE4814A0FC4A5F4B337CA2322827E059E78512914B510226"
+                      "size":  6140,
+                      "sha256":  "DE45919D0CA1E29EDFB5BF6499FB692C83030F8579E0D3F924FCECF816BF1151"
                   },
                   {
                       "path":  "tools/Run-Local-CI.ps1",
-                      "size":  9158,
-                      "sha256":  "2EF133E4E68F953880A4DF79D165481C6F9CA7ABFC6656934DC0700C070405F7"
+                      "size":  9368,
+                      "sha256":  "04C7D01C0331E517B1A3C0892B01BE3673FC4E28F47980C6EC2D724F510C3097"
                   },
                   {
                       "path":  "tools/Test-AttackTechniques.ps1",
-                      "size":  5802,
-                      "sha256":  "C3A38203A1A948A935C2049556BA3AD13EF4E2303617EF5E4F6853C952FBCA2E"
+                      "size":  5932,
+                      "sha256":  "D13FC095B86348C597CD8F097CE17DCB2E203384071F7511916217161C90E024"
                   },
                   {
                       "path":  "tools/Update-ThreatIntel.ps1",
-                      "size":  7332,
-                      "sha256":  "2E86F1632322B974540213B1E6239C8B23D7B8784C820E19E9D9AAD5F1C0AA12"
+                      "size":  7503,
+                      "sha256":  "26F351E53834ED4CD60F5A6F913950C68EDAA1F732356F34ABB0AA21D76DCD09"
                   },
                   {
                       "path":  "tools/VM-Validation/Check-VMReadiness.ps1",
-                      "size":  20556,
-                      "sha256":  "10541E6AE7C7707EAD27C257E3ACACC7CF1FD9A27DB2131CFC3E27AC218DFADF"
+                      "size":  20960,
+                      "sha256":  "AD5267BCDCDF553609FD56FF999A47A1A58080920EB0C4FF455AF6EC7830F0B1"
                   },
                   {
                       "path":  "tools/VM-Validation/Invoke-ARTValidation.ps1",
-                      "size":  26815,
-                      "sha256":  "ABA47F2B9454E71E38457D27683A92C65204CD1474E475AE6868AB59D4AF1CA3"
+                      "size":  27406,
+                      "sha256":  "7D685F61A1AF994E0D3280869E749E6F124BB0B77ACF8DBDF9A4A4FFF9E6E169"
                   },
                   {
                       "path":  "tools/VM-Validation/Invoke-EICARCheck.ps1",
-                      "size":  17529,
-                      "sha256":  "23A322FED97F7C899ACBAE433457FA0597732788CFBEC9E434BDA9191643D036"
+                      "size":  17896,
+                      "sha256":  "2FFA1221D6A28BF825ED38CDC9A716822C544FA7D4C2FDE602F4254BB602A1A9"
                   },
                   {
                       "path":  "tools/Verify-Android.ps1",
-                      "size":  8862,
-                      "sha256":  "8546EC026203035D8EBD125C1A66A752BD6BD048A1D0883A37F309528D26A76E"
+                      "size":  9035,
+                      "sha256":  "60A09056ED2DA07C04777EFD20C199BC2E33FFDC4A206F61D4885CC28015D2FE"
                   },
                   {
                       "path":  "tools/Verify-MacOS.sh",
-                      "size":  4132,
-                      "sha256":  "D6FA0807ACE4872EDDF3AEE1ED7CAFA357C229B802A4BEA579C3251B6E0BB03F"
+                      "size":  4237,
+                      "sha256":  "8F58876A44865C3A61EF5BA51BD512A43EDD0CE601D83A9F87BAB1848E547072"
                   },
                   {
                       "path":  "tools/WindowsUpdate-Snapshot.ps1",
-                      "size":  9447,
-                      "sha256":  "0601B96408E99AF3BEBDA0C21E012AB792BD3D70AEEC2D07A52FA3953A3F6CA2"
+                      "size":  9594,
+                      "sha256":  "99FA6D18DEBAA844B8CDBBCAC92724FFCE92ED45EB53EBDCB79C82A75A40BCEA"
+                  },
+                  {
+                      "path":  "tools/build-package.py",
+                      "size":  20621,
+                      "sha256":  "97660AC719C11BE31627564B1562FD19FBE319F336A6106509EFE68A9D7217CA"
+                  },
+                  {
+                      "path":  "tools/build-report.py",
+                      "size":  101184,
+                      "sha256":  "2CBE98D2A26B09BD3B9A3031F6C504D58E8682800A8C5E24B7EEA76B7F224EDD"
                   },
                   {
                       "path":  "tools/clean-360.ps1",
-                      "size":  5984,
-                      "sha256":  "E1EE54A156317471BBE06B409C9E1A597FC155CBAAD8350FCBD1CB9F95FE6978"
+                      "size":  6108,
+                      "sha256":  "58892FC1294384272E46DB5F956B81B53AAD8BEADE1AE07C64D12F1BBA0303CE"
+                  },
+                  {
+                      "path":  "tools/collect-report-facts.py",
+                      "size":  11793,
+                      "sha256":  "AC83B118C5055FA2206F475D14E5B9E1D0D4E7BF751A3D945B8403A21D8B446E"
+                  },
+                  {
+                      "path":  "tools/compare-collectors.py",
+                      "size":  21588,
+                      "sha256":  "D6CE18A34360BAAECCAB9C80EC1052EF1C6340CD27A5520C536D90532C300DE3"
                   },
                   {
                       "path":  "tools/compare_adapters.py",
-                      "size":  2445,
-                      "sha256":  "94E9699982BAE928448E773FD3BF704C116E6F8C2041BA6CF116897576E571A2"
+                      "size":  2496,
+                      "sha256":  "D3676F25CEBDA7EE2E7BBA8EEE757B5864D8868EBA43929CD4D09B088F8DAB9A"
+                  },
+                  {
+                      "path":  "tools/diff-replay.py",
+                      "size":  5528,
+                      "sha256":  "3466F8940F0BDEC04781715E87C7BB03CBECA5DEE42E49CB6C07C92E951D4DFC"
                   },
                   {
                       "path":  "tools/e2e_linux.sh",
-                      "size":  33522,
-                      "sha256":  "70FBB7FACCE7E087838098BB7D6233D01457E7BB1A9A1E5C905395C8DE0F7199"
+                      "size":  34355,
+                      "sha256":  "BE93787070868D23A4CD26A822FD5F295D31340B9B8E26EAC5D1B1E907B7E531"
                   },
                   {
                       "path":  "tools/e2e_windows.py",
-                      "size":  9786,
-                      "sha256":  "1F9230057E9ECF69D2DB0C2230A6D40A54DE7B264409497B8C78B3E7153FD4B1"
+                      "size":  9990,
+                      "sha256":  "33E2E902DEE4A83C585C8B76AB2D3473B17E28733D9444A4500258EC1130DAB8"
+                  },
+                  {
+                      "path":  "tools/flaky-check.py",
+                      "size":  6694,
+                      "sha256":  "88D183AE81E72CFEBA512338C547B66EFD12009AF8E32B86A3843DEB5EC69109"
                   },
                   {
                       "path":  "tools/forensic-360-return.ps1",
-                      "size":  6232,
-                      "sha256":  "2857F320E6392AAA36228DFE980945BE34B2DA72BE91FA68CE95975C2615706A"
+                      "size":  6340,
+                      "sha256":  "15BB73D265C48742715C31136A16CD7C4FF61C31DFFCBEB03067C2D00E96972B"
                   },
                   {
                       "path":  "tools/linux/Set-AuditRetention.sh",
-                      "size":  12591,
-                      "sha256":  "4AEF2A84A223614D8591C18983F43348DDC5C25921D19923CA60ABCEB933ABFB"
+                      "size":  12887,
+                      "sha256":  "7D91CA4F1DBB78A9D5F2B6BAECD19866BEECA3B2C2116D1C823569FDA4C98140"
+                  },
+                  {
+                      "path":  "tools/replay.py",
+                      "size":  7114,
+                      "sha256":  "4061421D8A6AA4A998A743A73850316A957DD17B7EE268E77D4088D04309F87A"
                   },
                   {
                       "path":  "tools/scan-360.ps1",
-                      "size":  9221,
-                      "sha256":  "37E0D260CE9FD5A30571DFB7CFE2FF6C22020A59D3636505F319970CF6C2D7A2"
+                      "size":  9436,
+                      "sha256":  "224E866596176ABCAFAAA69ECF1FF81680A7E5565730E15721E5C919C4C76927"
+                  },
+                  {
+                      "path":  "tools/soak-v2.py",
+                      "size":  110318,
+                      "sha256":  "1DDDC95FEAF536EE0721DB106B6C1DBB371A2B2F556CF8097E0485C0A77C3C51"
                   },
                   {
                       "path":  "tools/soak_linux.sh",
-                      "size":  29698,
-                      "sha256":  "4D3E51BFEC46B1E9757647C8116B57DFC707BA04F88B06D746E223F05C70E031"
+                      "size":  30408,
+                      "sha256":  "C1CC6B8E8B97EF800FD5CF60552024EC4D3E7F6ED8DE6FF19D3A86507ACC8057"
+                  },
+                  {
+                      "path":  "tools/verify-elevated.ps1",
+                      "size":  13710,
+                      "sha256":  "2A4379BC13885BF98BEBF5E6D76C123A29B6940465B16926E84E5BAC7C836473"
                   },
                   {
                       "path":  "tools/verify_android.sh",
-                      "size":  4462,
-                      "sha256":  "16AB235B5DF9F58C39F3E3F997FD4C7BF1DA13FB10F6CACE187E4FAE1B9AAB94"
+                      "size":  4575,
+                      "sha256":  "09183C4494DB92EF49B58C4C017049C753DE20D20B6A49C8AEBB0CB783CB75A5"
                   },
                   {
                       "path":  "tools/verify_freebsd.sh",
-                      "size":  3616,
-                      "sha256":  "E4C97F8E0809CFB54D085DF2005EFF03E9CCF8F137B1C6D93FBC7C19C3EA2C18"
+                      "size":  3719,
+                      "sha256":  "F9769993445CCA4D71787F47DFE28FCA1FAC42FAC4D60C3DB05BD6214F39605A"
                   },
                   {
                       "path":  "web/Get-Status.ps1",
-                      "size":  8398,
-                      "sha256":  "3874EC2D2AFEADF80B78F435F65990BB5B21379408590A78F9434D7A88D74172"
+                      "size":  8587,
+                      "sha256":  "EDE1A1C758754E0070A4B7DF35E7209BFD3B04CBDA32EED3D934C70D92AF1573"
                   },
                   {
                       "path":  "web/README.md",
-                      "size":  7056,
-                      "sha256":  "3111E05029EDC20068F759C659B9CE58B9C18E6AFFF5129DAE6F91ED3C045511"
+                      "size":  7055,
+                      "sha256":  "B2E4EEDE1D7C66C67422777A509A0FB90809FA365ED5B7FE3A001B1B4C28DBBD"
                   },
                   {
                       "path":  "web/assets/aegis-icon.svg",
-                      "size":  298,
-                      "sha256":  "EAC307F1790FBB34310EF47FD319E4FFA11DC4698A22F9DC31B0BC04D136F07C"
+                      "size":  302,
+                      "sha256":  "686345DB05DCEC231454F75672CD49A958F4E816FD709F82CAE16C6A59B64A54"
                   },
                   {
                       "path":  "web/assets/favicon.ico",
@@ -1959,13 +2669,13 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  63766,
-                      "sha256":  "2E879DF5F4D54F75E89B62D480FB41B6AAD24F60AF1FBBC04F89DE23AE4A2272"
+                      "size":  70748,
+                      "sha256":  "7688ED55768E8ADD93576304E2A06B8E83D3C7992AEF82D55AAF0712468051A2"
                   },
                   {
                       "path":  "web/启动控制台.bat",
-                      "size":  453,
-                      "sha256":  "653B1F1097B8EF84A229D177FD7AB4EF34F512EEC340DF035C53A1676715DE65"
+                      "size":  473,
+                      "sha256":  "9EAB2E0587DC5104B1CCB1D104E79C4F00393161D24D9D09A3EBE9FC255BC46C"
                   },
                   {
                       "path":  "免疫型安全防御体系设计蓝图.md",

@@ -1,0 +1,8 @@
+﻿54	E702	[ ] multiple-statements-on-one-line-semicolon
+23	E402	[ ] module-import-not-at-top-of-file
+16	F401	[-] unused-import
+ 4	F841	[ ] unused-variable
+ 1	E741	[ ] ambiguous-variable-name
+ 1	E731	[ ] lambda-assignment
+Found 99 errors.
+[*] 15 fixable with `--fix` (5 unsafe fixes available with `--fix --unsafe-fixes`).

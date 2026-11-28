@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "collected_at": "2026-11-28T17:10:19",
+  "host": {
+    "hostname": "PC-20220104SHNB",
+    "os": "Windows_NT sys.getwindowsversion(major=10, minor=0, build=26300, platform=2, service_pack='')",
+    "python": "3.13.11",
+    "python_exe": "C:\\Tools\\Miniconda3\\python.exe",
+    "psutil": "7.2.2",
+    "admin": true
+  },
+  "services": {
+    "AegisEngine": {
+      "name": "AegisEngine",
+      "status": "RUNNING",
+      "display_name": "Aegis-Immune Engine",
+      "start_type": "automatic",
+      "username": "LocalSystem",
+      "binpath": "\"C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe\"",
+      "pid": 18996,
+      "sc_qc": "[SC] QueryServiceConfig 成功\r\n\r\nSERVICE_NAME: AegisEngine\r\n        TYPE               : 10  WIN32_OWN_PROCESS \r\n        START_TYPE         : 2   AUTO_START\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : \"C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe\"\r\n        LOAD_ORDER_GROUP   : \r\n        TAG                : 0\r\n        DISPLAY_NAME       : Aegis-Immune Engine\r\n        DEPENDENCIES       : \r\n        SERVICE_START_NAME : LocalSystem",
+      "sc_query": "SERVICE_NAME: AegisEngine \r\n        TYPE               : 10  WIN32_OWN_PROCESS  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0"
+    },
+    "AegisConsole": {
+      "name": "AegisConsole",
+      "status": "RUNNING",
+      "display_name": "Aegis-Immune Console",
+      "start_type": "automatic",
+      "username": "LocalSystem",
+      "binpath": "\"C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe\" --console-service",
+      "pid": 9288,
+      "sc_qc": "[SC] QueryServiceConfig 成功\r\n\r\nSERVICE_NAME: AegisConsole\r\n        TYPE               : 10  WIN32_OWN_PROCESS \r\n        START_TYPE         : 2   AUTO_START\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : \"C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe\" --console-service\r\n        LOAD_ORDER_GROUP   : \r\n        TAG                : 0\r\n        DISPLAY_NAME       : Aegis-Immune Console\r\n        DEPENDENCIES       : \r\n        SERVICE_START_NAME : LocalSystem",
+      "sc_query": "SERVICE_NAME: AegisConsole \r\n        TYPE               : 10  WIN32_OWN_PROCESS  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0"
+    },
+    "AegisWatchdog": {
+      "name": "AegisWatchdog",
+      "status": "RUNNING",
+      "display_name": "Aegis-Immune Watchdog",
+      "start_type": "automatic",
+      "username": "LocalSystem",
+      "binpath": "\"C:\\ProgramData\\Aegis-Immune\\engine\\AegisWatchdog.exe\" \"C:\\Ops-wt\\S3\\service\\watchdog_service.py\"",
+      "pid": 20764,
+      "sc_qc": "[SC] QueryServiceConfig 成功\r\n\r\nSERVICE_NAME: AegisWatchdog\r\n        TYPE               : 10  WIN32_OWN_PROCESS \r\n        START_TYPE         : 2   AUTO_START\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : \"C:\\ProgramData\\Aegis-Immune\\engine\\AegisWatchdog.exe\" \"C:\\Ops-wt\\S3\\service\\watchdog_service.py\"\r\n        LOAD_ORDER_GROUP   : \r\n        TAG                : 0\r\n        DISPLAY_NAME       : Aegis-Immune Watchdog\r\n        DEPENDENCIES       : \r\n        SERVICE_START_NAME : LocalSystem",
+      "sc_query": "SERVICE_NAME: AegisWatchdog \r\n        TYPE               : 10  WIN32_OWN_PROCESS  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, ACCEPTS_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0"
+    },
+    "Sysmon64": {
+      "name": "Sysmon64",
+      "status": "RUNNING",
+      "display_name": "Sysmon64",
+      "start_type": "automatic",
+      "username": "LocalSystem",
+      "binpath": "C:\\WINDOWS\\Sysmon64.exe",
+      "pid": 4252,
+      "sc_qc": "[SC] QueryServiceConfig 成功\r\n\r\nSERVICE_NAME: Sysmon64\r\n        TYPE               : 10  WIN32_OWN_PROCESS \r\n        START_TYPE         : 2   AUTO_START\r\n        ERROR_CONTROL      : 1   NORMAL\r\n        BINARY_PATH_NAME   : C:\\WINDOWS\\Sysmon64.exe\r\n        LOAD_ORDER_GROUP   : \r\n        TAG                : 0\r\n        DISPLAY_NAME       : Sysmon64\r\n        DEPENDENCIES       : \r\n        SERVICE_START_NAME : LocalSystem",
+      "sc_query": "SERVICE_NAME: Sysmon64 \r\n        TYPE               : 10  WIN32_OWN_PROCESS  \r\n        STATE              : 4  RUNNING \r\n                                (STOPPABLE, NOT_PAUSABLE, IGNORES_SHUTDOWN)\r\n        WIN32_EXIT_CODE    : 0  (0x0)\r\n        SERVICE_EXIT_CODE  : 0  (0x0)\r\n        CHECKPOINT         : 0x0\r\n        WAIT_HINT          : 0x0"
+    }
+  },
+  "processes": [
+    {
+      "pid": 9288,
+      "name": "AegisEngine.exe",
+      "exe": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe",
+      "cmdline": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe --console-service",
+      "username": "NT AUTHORITY\\SYSTEM",
+      "session_id": 0,
+      "rss_bytes": 40087552,
+      "rss_mb": 38.23,
+      "private_bytes": 25530368,
+      "private_mb": 24.35,
+      "create_time": "2026-11-28T16:51:52"
+    },
+    {
+      "pid": 18996,
+      "name": "AegisEngine.exe",
+      "exe": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe",
+      "cmdline": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe",
+      "username": "NT AUTHORITY\\SYSTEM",
+      "session_id": 0,
+      "rss_bytes": 35201024,
+      "rss_mb": 33.57,
+      "private_bytes": 21377024,
+      "private_mb": 20.39,
+      "create_time": "2026-11-28T16:51:52"
+    },
+    {
+      "pid": 20764,
+      "name": "AegisWatchdog.exe",
+      "exe": "C:\\ProgramData\\Aegis-Immune\\engine\\AegisWatchdog.exe",
+      "cmdline": "C:\\ProgramData\\Aegis-Immune\\engine\\AegisWatchdog.exe C:\\Ops-wt\\S3\\service\\watchdog_service.py",
+      "username": "NT AUTHORITY\\SYSTEM",
+      "session_id": 0,
+      "rss_bytes": 12546048,
+      "rss_mb": 11.96,
+      "private_bytes": 17768448,
+      "private_mb": 16.95,
+      "create_time": "2026-11-28T13:55:41"
+    }
+  ],
+  "install": {
+    "root": "C:\\Program Files\\Aegis-Immune",
+    "exists": true,
+    "files": 122,
+    "bytes": 349911875,
+    "mib": 333.7,
+    "top": [
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\Aegis-Immune.exe",
+        "mib": 238.8
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\dxcompiler.dll",
+        "mib": 24.6
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\resources.pak",
+        "mib": 12.8
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\icudtl.dat",
+        "mib": 10.3
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\_internal\\python313.dll",
+        "mib": 6.8
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\LICENSES.chromium.html",
+        "mib": 5.4
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\vk_swiftshader.dll",
+        "mib": 5.2
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\_internal\\libcrypto-3-x64.dll",
+        "mib": 5.1
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\d3dcompiler_47.dll",
+        "mib": 4.5
+      },
+      {
+        "path": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe",
+        "mib": 3.5
+      }
+    ],
+    "engine_dir_bytes": 24884397
+  },
+  "setup": {
+    "found": true,
+    "path": "C:\\Ops-wt\\integration\\dist\\Aegis-Immune-Setup-2.0.0.exe",
+    "bytes": 122641924,
+    "mib": 116.96,
+    "sha256": "7BDBDB6C4513910CDE6A1D2D5AFCE72F3380282934B7BF4788C33E46CE624E0C"
+  },
+  "startup": {
+    "exe": "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe",
+    "runs": 5,
+    "available": true,
+    "samples_ms": [
+      123.4,
+      123.1,
+      118.8,
+      119.1,
+      120.2
+    ],
+    "min_ms": 118.8,
+    "max_ms": 123.4,
+    "median_ms": 120.2,
+    "mean_ms": 120.9,
+    "version_output": "Aegis-Immune 2.0.0 (v2 packaged engine)",
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "tasks": {
+    "all_aegis": [
+      {
+        "name": "Aegis360Sentinel",
+        "next_run": "2026/11/28 17:11:26",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisAutoRespond",
+        "next_run": "2026/11/28 17:11:34",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisAutoRespondReport",
+        "next_run": "2026/11/29 20:00:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisBaselineDaily",
+        "next_run": "2026/11/29 3:20:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisDailyReport",
+        "next_run": "2026/11/29 8:00:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisMonthlyRefresh",
+        "next_run": "2026/11/29 1:15:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisMonthlyReport",
+        "next_run": "2026/12/1 9:00:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisRepoCI",
+        "next_run": "2026/11/29 21:00:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisSysmonDetect",
+        "next_run": "2026/11/28 17:18:59",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisSysmonIntegrity",
+        "next_run": "2026/11/28 17:40:04",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisThreatIntel",
+        "next_run": "2026/11/29 8:30:00",
+        "status": "就绪"
+      },
+      {
+        "name": "AegisWallpaperGuard",
+        "next_run": "2026/11/28 17:11:05",
+        "status": "就绪"
+      }
+    ],
+    "count": 12,
+    "aegis_v2": [],
+    "aegis_v2_count": 0
+  },
+  "sysmon": {
+    "config_output": "\u0000\n\u0000S\u0000y\u0000s\u0000t\u0000e\u0000m\u0000 \u0000M\u0000o\u0000n\u0000i\u0000t\u0000o\u0000r\u0000 \u0000v\u00001\u00005\u0000.\u00002\u00002\u0000 \u0000-\u0000 \u0000S\u0000y\u0000s\u0000t\u0000e\u0000m\u0000 \u0000a\u0000c\u0000t\u0000i\u0000v\u0000i\u0000t\u0000y\u0000 \u0000m\u0000o\u0000n\u0000i\u0000t\u0000o\u0000r\u0000\r\u0000\n\u0000B\u0000y\u0000 \u0000M\u0000a\u0000r\u0000k\u0000 \u0000R\u0000u\u0000s\u0000s\u0000i\u0000n\u0000o\u0000v\u0000i\u0000c\u0000h\u0000 \u0000a\u0000n\u0000d\u0000 \u0000T\u0000h\u0000o\u0000m\u0000a\u0000s\u0000 \u0000G\u0000a\u0000r\u0000n\u0000i\u0000e\u0000r\u0000\r\u0000\n\u0000C\u0000o\u0000p\u0000y\u0000r\u0000i\u0000g\u0000h\u0000t\u0000 \u0000(\u0000C\u0000)\u0000 \u00002\u00000\u00001\u00004\u0000-\u00002\u00000\u00002\u00006\u0000 \u0000M\u0000i\u0000c\u0000r\u0000o\u0000s\u0000o\u0000f\u0000t\u0000 \u0000C\u0000o\u0000r\u0000p\u0000o\u0000r\u0000a\u0000t\u0000i\u0000o\u0000n\u0000\r\u0000\n\u0000U\u0000s\u0000i\u0000n\u0000g\u0000 \u0000l\u0000i\u0000b\u0000x\u0000m\u0000l\u00002\u0000.\u0000 \u0000l\u0000i\u0000b\u0000x\u0000m\u0000l\u00002\u0000 \u0000i\u0000s\u0000 \u0000C\u0000o\u0000p\u0000y\u0000r\u0000i\u0000g\u0000h\u0000t\u0000 \u0000(\u0000C\u0000)\u0000 \u00001\u00009\u00009\u00008\u0000-\u00002\u00000\u00001\u00002\u0000 \u0000D\u0000a\u0000n\u0000i\u0000e\u0000l\u0000 \u0000V\u0000e\u0000i\u0000l\u0000l\u0000a\u0000r\u0000d\u0000.\u0000 \u0000A\u0000l\u0000l\u0000 \u0000R\u0000i\u0000g\u0000h\u0000t\u0000s\u0000 \u0000R\u0000e\u0000s\u0000e\u0000r\u0000v\u0000e\u0000d\u0000.\u0000\r\u0000\n\u0000S\u0000y\u0000s\u0000i\u0000n\u0000t\u0000e\u0000r\u0000n\u0000a\u0000l\u0000s\u0000 \u0000-\u0000 \u0000w\u0000w\u0000w\u0000.\u0000s\u0000y\u0000s\u0000i\u0000n\u0000t\u0000e\u0000r\u0000n\u0000a\u0000l\u0000s\u0000.\u0000c\u0000o\u0000m\u0000\r\u0000\n\u0000\r\u0000\n\u0000C\u0000u\u0000r\u0000r\u0000e\u0000n\u0000t\u0000 \u0000c\u0000o\u0000n\u0000f\u0000i\u0000g\u0000u\u0000r\u0000a\u0000t\u0000i\u0000o\u0000n\u0000:\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000S\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e\u0000 \u0000n\u0000a\u0000m\u0000e\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000S\u0000y\u0000s\u0000m\u0000o\u0000n\u00006\u00004\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000D\u0000r\u0000i\u0000v\u0000e\u0000r\u0000 \u0000n\u0000a\u0000m\u0000e\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000S\u0000y\u0000s\u0000m\u0000o\u0000n\u0000D\u0000r\u0000v\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000C\u0000o\u0000n\u0000f\u0000i\u0000g\u0000 \u0000f\u0000i\u0000l\u0000e\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000C\u0000:\u0000\\\u0000O\u0000p\u0000s\u0000\\\u0000t\u0000o\u0000o\u0000l\u0000s\u0000\\\u0000s\u0000y\u0000s\u0000m\u0000o\u0000n\u0000\\\u0000a\u0000e\u0000g\u0000i\u0000s\u0000-\u0000s\u0000y\u0000s\u0000m\u0000o\u0000n\u0000.\u0000x\u0000m\u0000l\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000C\u0000o\u0000n\u0000f\u0000i\u0000g\u0000 \u0000h\u0000a\u0000s\u0000h\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000S\u0000H\u0000A\u00002\u00005\u00006\u0000=\u00001\u00000\u00005\u00001\u0000F\u00001\u00007\u0000D\u00005\u00007\u0000E\u00006\u00009\u0000E\u00004\u0000C\u00006\u0000D\u0000D\u00004\u00009\u0000D\u00005\u0000F\u00004\u00007\u00007\u00000\u00004\u0000D\u0000D\u00006\u00009\u00006\u00007\u0000C\u00008\u00008\u0000F\u00007\u0000E\u0000F\u0000B\u00008\u0000A\u00006\u00009\u0000E\u00002\u00009\u00007\u00002\u00001\u00006\u00002\u0000D\u00002\u00005\u00007\u00009\u0000B\u0000D\u0000F\u0000B\u0000\r\u0000\n\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000H\u0000a\u0000s\u0000h\u0000i\u0000n\u0000g\u0000A\u0000l\u0000g\u0000o\u0000r\u0000i\u0000t\u0000h\u0000m\u0000s\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000S\u0000H\u0000A\u00002\u00005\u00006\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000N\u0000e\u0000t\u0000w\u0000o\u0000r\u0000k\u0000 \u0000c\u0000o\u0000n\u0000n\u0000e\u0000c\u0000t\u0000i\u0000o\u0000n\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000e\u0000n\u0000a\u0000b\u0000l\u0000e\u0000d\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000A\u0000r\u0000c\u0000h\u0000i\u0000v\u0000e\u0000 \u0000D\u0000i\u0000r\u0000e\u0000c\u0000t\u0000o\u0000r\u0000y\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000-\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000I\u0000m\u0000a\u0000g\u0000e\u0000 \u0000l\u0000o\u0000a\u0000d\u0000i\u0000n\u0000g\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000d\u0000i\u0000s\u0000a\u0000b\u0000l\u0000e\u0000d\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000C\u0000R\u0000L\u0000 \u0000c\u0000h\u0000e\u0000c\u0000k\u0000i\u0000n\u0000g\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000d\u0000i\u0000s\u0000a\u0000b\u0000l\u0000e\u0000d\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000D\u0000N\u0000S\u0000 \u0000l\u0000o\u0000o\u0000k\u0000u\u0000p\u0000:\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000e\u0000n\u0000a\u0000b\u0000l\u0000e\u0000d\u0000\r\u0000\n\u0000\r\u0000\n\u0000R\u0000u\u0000l\u0000e\u0000 \u0000c\u0000o\u0000n\u0000f\u0000i\u0000g\u0000u\u0000r\u0000a\u0000t\u0000i\u0000o\u0000n\u0000 \u0000(\u0000v\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000 \u00004\u0000.\u00009\u00000\u0000)\u0000:\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000P\u0000r\u0000o\u0000c\u0000e\u0000s\u0000s\u0000C\u0000r\u0000e\u0000a\u0000t\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000e\u0000x\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000N\u0000e\u0000t\u0000w\u0000o\u0000r\u0000k\u0000C\u0000o\u0000n\u0000n\u0000e\u0000c\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000e\u0000x\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000C\u0000r\u0000e\u0000a\u0000t\u0000e\u0000R\u0000e\u0000m\u0000o\u0000t\u0000e\u0000T\u0000h\u0000r\u0000e\u0000a\u0000d\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000i\u0000n\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000P\u0000r\u0000o\u0000c\u0000e\u0000s\u0000s\u0000A\u0000c\u0000c\u0000e\u0000s\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000i\u0000n\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000I\u0000m\u0000a\u0000g\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000i\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000C\u0000:\u0000\\\u0000W\u0000i\u0000n\u0000d\u0000o\u0000w\u0000s\u0000\\\u0000s\u0000y\u0000s\u0000t\u0000e\u0000m\u00003\u00002\u0000\\\u0000l\u0000s\u0000a\u0000s\u0000s\u0000.\u0000e\u0000x\u0000e\u0000'\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000F\u0000i\u0000l\u0000e\u0000C\u0000r\u0000e\u0000a\u0000t\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000i\u0000n\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000F\u0000i\u0000l\u0000e\u0000n\u0000a\u0000m\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000\\\u0000T\u0000e\u0000m\u0000p\u0000\\\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000F\u0000i\u0000l\u0000e\u0000n\u0000a\u0000m\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000\\\u0000D\u0000o\u0000w\u0000n\u0000l\u0000o\u0000a\u0000d\u0000s\u0000\\\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000F\u0000i\u0000l\u0000e\u0000n\u0000a\u0000m\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000\\\u0000S\u0000t\u0000a\u0000r\u0000t\u0000u\u0000p\u0000\\\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000F\u0000i\u0000l\u0000e\u0000n\u0000a\u0000m\u0000e\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000\\\u0000T\u0000a\u0000s\u0000k\u0000s\u0000\\\u0000'\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000R\u0000e\u0000g\u0000i\u0000s\u0000t\u0000r\u0000y\u0000E\u0000v\u0000e\u0000n\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000i\u0000n\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000O\u0000b\u0000j\u0000e\u0000c\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000\\\u0000C\u0000u\u0000r\u0000r\u0000e\u0000n\u0000t\u0000V\u0000e\u0000r\u0000s\u0000i\u0000o\u0000n\u0000\\\u0000R\u0000u\u0000n\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000O\u0000b\u0000j\u0000e\u0000c\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000I\u0000m\u0000a\u0000g\u0000e\u0000 \u0000F\u0000i\u0000l\u0000e\u0000 \u0000E\u0000x\u0000e\u0000c\u0000u\u0000t\u0000i\u0000o\u0000n\u0000 \u0000O\u0000p\u0000t\u0000i\u0000o\u0000n\u0000s\u0000'\u0000\r\u0000\n\u0000\t\u0000T\u0000a\u0000r\u0000g\u0000e\u0000t\u0000O\u0000b\u0000j\u0000e\u0000c\u0000t\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000f\u0000i\u0000l\u0000t\u0000e\u0000r\u0000:\u0000 \u0000c\u0000o\u0000n\u0000t\u0000a\u0000i\u0000n\u0000s\u0000 \u0000 \u0000 \u0000 \u0000 \u0000v\u0000a\u0000l\u0000u\u0000e\u0000:\u0000 \u0000'\u0000\\\u0000W\u0000i\u0000n\u0000l\u0000o\u0000g\u0000o\u0000n\u0000\\\u0000'\u0000\r\u0000\n\u0000 \u0000-\u0000 \u0000P\u0000r\u0000o\u0000c\u0000e\u0000s\u0000s\u0000T\u0000a\u0000m\u0000p\u0000e\u0000r\u0000i\u0000n\u0000g\u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000 \u0000o\u0000n\u0000m\u0000a\u0000t\u0000c\u0000h\u0000:\u0000 \u0000i\u0000n\u0000c\u0000l\u0000u\u0000d\u0000e\u0000 \u0000 \u0000 \u0000c\u0000o\u0000m\u0000b\u0000i\u0000n\u0000e\u0000 \u0000r\u0000u\u0000l\u0000e\u0000s\u0000 \u0000u\u0000s\u0000i\u0000n\u0000g\u0000 \u0000'\u0000A\u0000n\u0000d\u0000'\u0000\r\u0000\n\u0000"
+  },
+  "uninstall_checks": {
+    "executed": false,
+    "reason": "红线：本机是 v1 生产环境且 Sysmon/Aegis 服务全程在跑，卸载动作（含 sysmon64 -u）不得在本机执行；卸载编排由 installer/tests/test_installer_uninstall.py 单测覆盖。",
+    "expected": [
+      "sc.exe query AegisEngine    # 1060 = 服务不存在",
+      "schtasks /query /fo LIST | Select-String \"Aegis\"   # 应为空",
+      "sysmon64.exe -c             # 应报未安装"
+    ]
+  }
+}

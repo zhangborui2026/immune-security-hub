@@ -19,8 +19,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from core import civ, models  # noqa: E402
-from adapters.windows import civ as wciv  # noqa: E402
+from adapters.windows import civ as wciv
+from core import civ, models
 
 TZ = timezone(timedelta(hours=8))
 NOW = datetime(2026, 11, 14, 20, 0, 0, tzinfo=TZ)
@@ -263,7 +263,7 @@ class TestPlan(unittest.TestCase):
 
     def test_low_severity_gap_uses_harass(self):
         p = civ.plan(self._diag({'av-signature': False}), tolerance=healthy_tolerance(), rounds=0)
-        repair = [a for a in p.pacify if a.key == 'repair:av-signature'][0]
+        repair = next(a for a in p.pacify if a.key == 'repair:av-signature')
         self.assertEqual(repair.ladder, civ.LADDER_HARASS)
 
     def test_opportunistic_target_is_frozen_not_killed(self):

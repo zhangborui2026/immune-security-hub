@@ -164,7 +164,7 @@ class AndroidAdapter:
     def _read_text(self, path: str) -> Optional[str]:
         """读取文本文件；读失败记一条 notes 并返回 ``None``（由调用方决定是否报错）。"""
         try:
-            with open(path, 'r', encoding='utf-8-sig', errors='replace') as handle:
+            with open(path, encoding='utf-8-sig', errors='replace') as handle:
                 return handle.read()
         except OSError as exc:
             self.notes.append('读取文件失败：%s' % exc)
@@ -305,7 +305,7 @@ class AndroidAdapter:
         base = [adb, '-s', serial]
 
         # ---- 安装包列表 ----
-        code, out, err = self._run(base + ['shell', 'pm', 'list', 'packages', '-f', '-i'])
+        code, out, err = self._run([*base, 'shell', 'pm', 'list', 'packages', '-f', '-i'])
         if code != 0 or not (out or '').strip():
             self.last_error = ('pm list packages 执行失败（退出码 %s）：%s'
                                % (code, _short(err or out)))
@@ -322,7 +322,7 @@ class AndroidAdapter:
             budget = DEFAULT_MAX_DUMPSYS_PACKAGES
         candidates = [pkg for pkg in packages.values() if not pkg.is_system][:budget]
         for pkg in candidates:
-            code, out, err = self._run(base + ['shell', 'dumpsys', 'package', pkg.name])
+            code, out, err = self._run([*base, 'shell', 'dumpsys', 'package', pkg.name])
             if code != 0:
                 self.notes.append('dumpsys package %s 失败（退出码 %s）'
                                   % (pkg.name, code))
@@ -335,7 +335,7 @@ class AndroidAdapter:
 
         # ---- 设备管理员 ----
         admins: List[DeviceAdmin] = []
-        code, out, err = self._run(base + ['shell', 'dumpsys', 'device_policy'])
+        code, out, err = self._run([*base, 'shell', 'dumpsys', 'device_policy'])
         if code == 0:
             admins = parse_device_policy(out)
         else:
@@ -344,7 +344,7 @@ class AndroidAdapter:
         # ---- 全局设置 ----
         settings: Dict[str, str] = {}
         for key in DEVICE_SETTING_KEYS:
-            code, out, err = self._run(base + ['shell', 'settings', 'get', 'global', key])
+            code, out, err = self._run([*base, 'shell', 'settings', 'get', 'global', key])
             if code == 0:
                 settings[key] = parse_setting_value(out)
             else:

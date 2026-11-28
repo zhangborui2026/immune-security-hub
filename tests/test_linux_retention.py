@@ -242,7 +242,7 @@ class RetentionCliTest(unittest.TestCase):
 
     def test_verify_reads_temp_conf(self):
         path = os.path.join(self.tmp, 'auditd.conf')
-        with io.open(path, 'w', encoding='utf-8', newline='\n') as handle:
+        with open(path, 'w', encoding='utf-8', newline='\n') as handle:
             handle.write(OLD_CONF)
         code, output = self._run(
             ['verify', '--conf', path, '--write-mbps', '163.21'])
@@ -261,7 +261,7 @@ class SetAuditRetentionScriptTest(unittest.TestCase):
     def setUpClass(cls):
         if not os.path.isfile(SCRIPT):
             raise unittest.SkipTest('脚本尚未创建：%s' % SCRIPT)
-        with io.open(SCRIPT, 'r', encoding='utf-8', errors='replace') as handle:
+        with open(SCRIPT, encoding='utf-8', errors='replace') as handle:
             cls.text = handle.read()
 
     def test_has_strict_bash_header(self):

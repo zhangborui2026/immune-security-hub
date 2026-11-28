@@ -5,6 +5,7 @@
     python build_pdf.py <input.md> <output.html> [标题]
 """
 import sys
+
 import markdown
 
 CSS = """
@@ -65,7 +66,7 @@ em { color: #6B7785; }
 
 
 def convert(md_path, html_path, title=None):
-    with open(md_path, 'r', encoding='utf-8') as f:
+    with open(md_path, encoding='utf-8') as f:
         text = f.read()
     body = markdown.markdown(
         text,
@@ -83,7 +84,7 @@ def convert(md_path, html_path, title=None):
     return len(body)
 
 
-import os  # noqa: E402
+import os
 
 if __name__ == '__main__':
     if len(sys.argv) < 3:

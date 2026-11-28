@@ -1,0 +1,17 @@
+﻿core\rules_win.py:114: error: Name "data" already defined on line 103  [no-redef]
+core\rules_win.py:115: error: Item "None" of "Mapping[str, Any] | None" has no attribute "get"  [union-attr]
+core\rules_win.py:130: error: Item "None" of "Mapping[str, Any] | None" has no attribute "get"  [union-attr]
+collector\sysmon.py:64: error: Library stubs not installed for "winerror"  [import-untyped]
+collector\sysmon.py:64: note: Hint: "python3 -m pip install types-pywin32"
+collector\sysmon.py:64: note: (or run "mypy --install-types" to install all missing stub packages)
+collector\sysmon.py:64: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+collector\sysmon.py:66: error: Library stubs not installed for "pywintypes"  [import-untyped]
+collector\sysmon.py:67: error: Library stubs not installed for "win32event"  [import-untyped]
+collector\sysmon.py:68: error: Library stubs not installed for "win32evtlog"  [import-untyped]
+collector\sysmon.py:490: error: Incompatible types in assignment (expression has type "object", variable has type "str")  [assignment]
+collector\sysmon.py:625: error: "Iterator[CollectedEvent]" has no attribute "close"  [attr-defined]
+core\civ.py:271: error: Item "None" of "Any | dict[str, Any] | None" has no attribute "get"  [union-attr]
+core\receipts.py:170: error: Argument 1 to "int" has incompatible type "Any | None"; expected "str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc"  [arg-type]
+web\console.py:114: error: Unsupported operand types for - ("float" and "None")  [operator]
+web\console.py:114: note: Right operand is of type "float | None"
+Found 12 errors in 5 files (checked 15 source files)

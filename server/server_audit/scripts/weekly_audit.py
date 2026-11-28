@@ -66,7 +66,7 @@ RISK_LEVELS = {"低", "中", "高", "严重"}
 
 def _get_requests():
     """延迟导入 requests，允许模块级 import 不依赖 requests。"""
-    global _requests
+    global _requests  # noqa: PLW0603 - 延迟导入缓存，避免模块级硬依赖 requests
     if _requests is None:
         import requests as _r
 
@@ -77,11 +77,11 @@ def _get_requests():
 # ── 脱敏（复用 P1 sanitize 模块） ──
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "."))
 try:
-    from sanitize import sanitize_obj  # noqa: E402
+    from sanitize import sanitize_obj
 except ImportError:  # pragma: no cover
     # 若 scripts/ 不在 sys.path，尝试绝对路径
     sys.path.insert(0, "/opt/opencanary/scripts")
-    from sanitize import sanitize_obj  # noqa: E402
+    from sanitize import sanitize_obj
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -143,9 +143,9 @@ def _read_chain_samples(
     raw_events: List[Dict[str, Any]] = []
     if not os.path.exists(chain_path):
         return [], 0
-    with open(chain_path, "r", encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
+    with open(chain_path, encoding="utf-8") as fh:
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -359,7 +359,7 @@ def call_deepseek(data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         inc_call()
         audit = parse_audit_response(text)
         return audit
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"DeepSeek API error: {exc}", file=sys.stderr)
         return None
 
@@ -486,7 +486,7 @@ def _notify_text(text: str) -> bool:
         except ValueError:
             pass
         return True
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"[webhook] send error: {exc}", file=sys.stderr)
         return False
 

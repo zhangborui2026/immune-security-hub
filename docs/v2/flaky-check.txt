@@ -1,0 +1,25 @@
+[run 01/20] OK         34.78s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 02/20] OK         34.15s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 03/20] OK         33.64s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 04/20] OK         32.10s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 05/20] OK         32.31s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 06/20] OK         33.41s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 07/20] OK         33.53s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 08/20] OK         32.05s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 09/20] OK         32.45s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 10/20] OK         33.68s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 11/20] OK         33.45s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 12/20] OK         35.81s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 13/20] OK         37.00s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 14/20] OK         36.70s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 15/20] OK         36.24s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 16/20] OK         35.68s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 17/20] OK         35.86s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 18/20] OK         36.63s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 19/20] OK         37.51s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+[run 20/20] OK         38.33s  rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+
+========================================================================
+FLAKY CHECK: 20/20 一致
+基准签名: rc=0 passed=1090 failed=0 skipped=0 subtests=20 deselected=0 errors=0
+========================================================================

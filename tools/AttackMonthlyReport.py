@@ -172,7 +172,9 @@ def analyze_server(server: dict) -> dict:
 
 
 def analyze_local(local: dict) -> dict:
-    a = local["alerts"]; r = local["respond"]; hard = local["hardening"]
+    a = local["alerts"]
+    r = local["respond"]
+    hard = local["hardening"]
     by_rule = a.get("by_rule") or {}
     findings = []
     if by_rule:
@@ -225,7 +227,9 @@ def render_server_html(month: str, server: dict) -> str:
 
 
 def render_local_html(month: str, local: dict) -> str:
-    a = local["alerts"]; r = local["respond"]; hard = local["hardening"]
+    a = local["alerts"]
+    r = local["respond"]
+    hard = local["hardening"]
     rules = _table([{"rule": k, "count": v} for k, v in a.get("by_rule", {}).items()], ["rule", "count"])
     days = _table([{"date": d, "total": v["total"], "high": v["high"]} for d, v in sorted(local.get("by_day", {}).items())], ["date", "total", "high"])
     hard_line = "未找到审计结果" if not hard.get("available") else "结论 %s（通过 %s / 失败 %s / 警告 %s）%s" % (
@@ -316,7 +320,6 @@ def render_html(month: str, server: dict, local: dict) -> str:
 def write_docx(path: str, month: str, server: dict, local: dict) -> bool:
     try:
         from docx import Document
-        from docx.shared import Pt
     except ImportError:
         print("[WARN] 未安装 python-docx，跳过 DOCX：请用 G:\\05_Development\\Miniconda3\\python.exe 运行")
         return False
@@ -377,7 +380,7 @@ def write_pdf(html: str, path: str) -> bool:
         subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run",
                         "--user-data-dir=" + profile, "--print-to-pdf=" + out_pdf,
                         "--no-pdf-header-footer", "file:///" + tmp_html.replace("\\", "/")],
-                       capture_output=True, timeout=120)
+                       capture_output=True, timeout=120, check=False)
         if os.path.exists(out_pdf) and os.path.getsize(out_pdf) > 0:
             shutil.copyfile(out_pdf, path)
             return True
@@ -398,7 +401,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out-dir", default=OUT_DIR)
     args = parser.parse_args(argv)
 
-    first_day, last_day, days = month_range(args.month)
+    _first_day, _last_day, days = month_range(args.month)
     os.makedirs(args.out_dir, exist_ok=True)
     server = build_server_monthly(days)
     server["month"] = args.month

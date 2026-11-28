@@ -17,8 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import requests  # noqa: E402
-from sanitize import sanitize_obj  # noqa: E402
+import requests
+from sanitize import sanitize_obj
 
 LOG_DIR = os.environ.get("HONEYPOT_LOG_DIR", "/opt/opencanary/logs")
 CHAIN_FILE = os.path.join(LOG_DIR, "security_events.jsonl")
@@ -65,10 +65,10 @@ def read_new_chain_events():
     if size < pos:
         pos = 0  # 证据链重建/轮转
     events = []
-    with open(CHAIN_FILE, "r", encoding="utf-8") as fh:
+    with open(CHAIN_FILE, encoding="utf-8") as fh:
         fh.seek(pos)
-        for line in fh:
-            line = line.strip()
+        for raw_line in fh:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -127,7 +127,7 @@ def main() -> None:
             )
             fh.write(analysis + "\n\n")
         print("Analysis written.")
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"DeepSeek API error: {exc}")
 
 

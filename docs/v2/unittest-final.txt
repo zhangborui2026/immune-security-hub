@@ -1,0 +1,20 @@
+..................................................................................................................................................................................................................................................................................................................................................................................................................................................................................usage: aegis heal [-h] --unit UNIT [--attempts ATTEMPTS] [--execute]
+                  [--confirm CONFIRM] [--json]
+aegis heal: error: the following arguments are required: --unit
+.usage: aegis detect [-h] --events EVENTS [--json] [--allow-empty]
+aegis detect: error: the following arguments are required: --events
+.usage: aegis [-h] [--version] {detect,verify-receipts,heal} ...
+aegis: error: the following arguments are required: command
+............................................C:\Ops-final\tests\test_console.py:255: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Ops-final\\web\\console.py' mode='r' encoding='utf-8'>
+  src = open(CONSOLE, encoding='utf-8').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 749 tests in 15.738s
+
+OK
+aegis core 0.1.0
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmp4fslliv1\2026-11-11\2026-11-11.json，原因=JSON 解析失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmp63w2suf9\2026-11-12\2026-11-12.json，缺失字段: unique_ips, top_ips, by_port
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmp6pe5awo5\2026-11-11\2026-11-11.json，原因=JSON 解析失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+[ERROR] 服务器蜜罐数据解析失败，文件=D:\Temp\tmpo6mzigei\2026-11-12\2026-11-12.json，缺失字段: unique_ips, top_ips, by_port

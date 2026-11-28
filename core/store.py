@@ -12,9 +12,9 @@ def read_events(path: str) -> Iterator[Event]:
     """从 jsonl 读标准事件；坏行跳过（不中断）。"""
     if not os.path.isfile(path):
         return
-    with open(path, 'r', encoding='utf-8-sig', errors='replace') as f:
-        for line in f:
-            line = line.strip()
+    with open(path, encoding='utf-8-sig', errors='replace') as f:
+        for raw_line in f:
+            line = raw_line.strip()
             if not line:
                 continue
             try:
@@ -38,11 +38,11 @@ def read_alerts(path: str, limit: int = 50) -> List[Alert]:
     """读最近 N 条告警（新→旧）。"""
     if not os.path.isfile(path):
         return []
-    with open(path, 'r', encoding='utf-8-sig', errors='replace') as f:
+    with open(path, encoding='utf-8-sig', errors='replace') as f:
         lines = f.readlines()[-limit * 2:]
     out: List[Alert] = []
-    for line in lines:
-        line = line.strip()
+    for raw_line in lines:
+        line = raw_line.strip()
         if not line:
             continue
         try:

@@ -1,0 +1,155 @@
+{
+  "at": "2026-11-28T13:58:07",
+  "host": "PC-20220104SHNB",
+  "os_version": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.13.11",
+  "project_version": "v1.4.8",
+  "repo_root": "C:\\Ops-wt\\S3",
+  "home": "C:\\ProgramData\\Aegis-Immune",
+  "verdict": "FAIL",
+  "checks": [
+    {
+      "name": "引擎服务",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "state=running, pid=21372, session_id=0, heartbeat=6.5s 前",
+      "skipped": false,
+      "detail": {
+        "state": "running",
+        "heartbeat_age": 6.50665,
+        "session_id": 0,
+        "pid": 21372,
+        "problems": []
+      }
+    },
+    {
+      "name": "服务配置",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "START_TYPE         : 2   AUTO_START；SERVICE_START_NAME : LocalSystem；恢复动作=5000/10000/30000 毫秒（来源 pywin32）",
+      "skipped": false,
+      "detail": {
+        "start_type": "START_TYPE         : 2   AUTO_START",
+        "start_name": "SERVICE_START_NAME : LocalSystem",
+        "recovery_delays_ms": [
+          5000,
+          10000,
+          30000
+        ],
+        "recovery_source": "pywin32",
+        "problems": []
+      }
+    },
+    {
+      "name": "Sysmon 服务",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "Sysmon64=running, 配置=一致, 配置摘要=1051f17d57e69e4c…, 通道 max RecordID=2354112",
+      "skipped": false,
+      "detail": {
+        "sysmon": {
+          "service_state": "running",
+          "config_path": "C:\\Ops\\tools\\sysmon\\aegis-sysmon.xml",
+          "config_exists": true,
+          "config_digest": "1051f17d57e69e4c6dd49d5f47704dd6967c88f7efb8a69e2972162d2579bdfb",
+          "expected_digest": "1051f17d57e69e4c6dd49d5f47704dd6967c88f7efb8a69e2972162d2579bdfb",
+          "digest_match": true,
+          "ok": true,
+          "problems": []
+        },
+        "max_record_id": 2354112,
+        "problems": []
+      }
+    },
+    {
+      "name": "规则自测",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "events=41, 命中规则=19/19, 命中次数=24, by_rule 与基线一致",
+      "skipped": false,
+      "detail": {
+        "by_rule": {
+          "R1": 1,
+          "R2": 3,
+          "R3": 1,
+          "R4": 2,
+          "R5": 1,
+          "R6": 1,
+          "R7": 1,
+          "R8": 1,
+          "R9": 1,
+          "R10": 1,
+          "R11": 1,
+          "R12": 1,
+          "R13": 1,
+          "R14": 1,
+          "R15": 1,
+          "R16": 1,
+          "R17": 3,
+          "R18": 1,
+          "R19": 1
+        },
+        "events": 41,
+        "problems": []
+      }
+    },
+    {
+      "name": "检测可运行",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "窗口 5 分钟采集 2043 条事件（EventID 分布 {\"1\": 174, \"3\": 128, \"10\": 43, \"11\": 1698}）",
+      "skipped": false,
+      "detail": {
+        "count": 2043,
+        "by_event_id": {
+          "10": 43,
+          "11": 1698,
+          "1": 174,
+          "3": 128
+        }
+      }
+    },
+    {
+      "name": "回归测试",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "tests rc=0（OK）；service/tests rc=0（OK）；installer/tests rc=0（OK）",
+      "skipped": false,
+      "detail": {
+        "summaries": [
+          "tests rc=0（OK）",
+          "service/tests rc=0（OK）",
+          "installer/tests rc=0（OK）"
+        ],
+        "problems": []
+      }
+    },
+    {
+      "name": "SBOM 完整性",
+      "ok": false,
+      "status": "FAIL",
+      "evidence": "一致 175 / 篡改 213 / 缺失 0 / 清单外新增 27；篡改：.gitignore, Install-Aegis.ps1, PSScriptAnalyzerSettings.psd1, Production-Readiness-Review.md, SECURITY.md",
+      "skipped": false,
+      "detail": {}
+    },
+    {
+      "name": "控制台/接口",
+      "ok": true,
+      "status": "PASS",
+      "evidence": "未运行；启动脚本存在：启动控制台.bat（v2 UI 由 S5 交付）",
+      "skipped": false,
+      "detail": {
+        "listening": false,
+        "console_script": true,
+        "port": 8808
+      }
+    }
+  ],
+  "notes": [
+    "SBOM 清单外新增 27 个文件（v2 新增代码，非失败项）：collector/__init__.py, collector/__main__.py, collector/models.py, collector/normalize.py, collector/sysmon.py, core/rules_win.py, docs/v2/TEAM-PLAN.md, docs/v2/baseline/pester.txt …",
+    "SBOM 校验未通过属**既有事实**：仓库里的 sbom.json 停留在基线提交 71d41b1，v2 的 S1/S2/S4 改动未重算；v1 自带工具 tools\\New-Sbom.ps1 -Mode Verify 在同一工作副本上给出完全相同的结论。重算 SBOM 属发布流程（S6/S9），不在 S3 允许改动范围内。",
+    "配置摘要：d203b16e9f6984467467718726d2af42aff7df238e7241b8645d4bc2188d2d7a",
+    "引擎告警文件：C:\\ProgramData\\Aegis-Immune\\logs\\alerts.jsonl",
+    "v2 用服务取代 v1 的计划任务：本安装不创建任何计划任务"
+  ]
+}
