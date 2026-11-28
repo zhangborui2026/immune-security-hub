@@ -6,7 +6,10 @@ Aegis-Immune Web Control Center v2
 - 可移植：代码可放 G 盘，--ops-root 自动探测 C:\\Ops；不在时显示"未连接"而非报错
 - 实用功能：实时 CPU/内存/磁盘、进程搜索与查杀、事件流、日志过滤、状态报告导出
 """
+from __future__ import annotations
+
 import argparse
+import csv
 import hmac
 import json
 import os
@@ -17,6 +20,7 @@ import threading
 import time
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse, parse_qs
 
 # ---------------- paths / config ----------------
@@ -326,6 +330,12 @@ def _civ_write_receipt(client_ip, diag, executed, failed, rounds_before, rounds_
         new_line = receipts.append_receipt(lines, receipt)
         with open(CIV_RECEIPT_LOG, 'a', encoding='utf-8', newline='\n') as f:
             f.write(new_line + '\n')
+        lines.append(new_line)
+        # P0-3：每日把链头摘要写入独立锚点文件（HMAC 签名）。
+        anchor = receipts.write_daily_anchor(
+            lines, anchor_path=receipts.anchor_path_for(CIV_RECEIPT_LOG))
+        if not anchor.get('ok'):
+            log('[civ] 回执锚点写入失败：%s' % anchor.get('reason', 'unknown'))
         return {'path': CIV_RECEIPT_LOG,
                 'hash': json.loads(new_line).get('hash')}, ''
     except Exception as e:
@@ -617,10 +627,12 @@ def act_guerrilla(payload):
     return 200, out
 
 
-PROC_NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$')
+#: P0（S4）：进程名只允许字母/数字/点/下划线/连字符，长度上限 64。
+PROC_NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$')
+_PROC_NAME_MAX = 64
 
 
-def _taskkill(args):
+def _taskkill(args: List[str]) -> Tuple[int, str]:
     """直接调用 taskkill（参数数组，shell=False），不经过任何 shell 拼接。"""
     p = subprocess.run(['taskkill.exe'] + args, capture_output=True, timeout=60,
                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
@@ -628,40 +640,94 @@ def _taskkill(args):
     return p.returncode, _decode(raw, 'gbk')
 
 
-def act_proc_kill(payload):
+def _norm_image_name(value: str) -> str:
+    """把进程名/镜像文件名归一化为不带 .exe 的小写 basename。"""
+    base = os.path.basename(str(value or '').replace('\\', '/')).strip().lower()
+    if base.endswith('.exe'):
+        base = base[:-4]
+    return base
+
+
+def _proc_image_name(pid: int) -> str:
+    """查询 PID 对应的镜像文件名（用于 PID + 镜像双重校验）。
+
+    参数由整数构造、以数组形式传给 tasklist，不经过 shell；查询失败返回空串，
+    调用方按"校验不通过"处理（fail closed）。
+    """
+    try:
+        p = subprocess.run(
+            ['tasklist.exe', '/FI', 'PID eq %d' % int(pid), '/FO', 'CSV', '/NH'],
+            capture_output=True, timeout=20,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    except Exception:
+        return ''
+    raw = _decode((p.stdout or b'') + (p.stderr or b''), 'gbk')
+    for line in raw.splitlines():
+        line = line.strip()
+        if not line.startswith('"'):
+            continue
+        try:
+            row = next(csv.reader([line]))
+        except Exception:
+            continue
+        if row and str(row[0]).strip():
+            return str(row[0]).strip()
+    return ''
+
+
+def act_proc_kill(payload: Dict[str, Any]) -> Tuple[int, str]:
     """结束进程。
 
-    安全约束（2026-11-28，P0）：
-      · 不再把 name 拼进 PowerShell -Command（原实现可被 `x"; ...` 注入）；
-      · name 只允许字母/数字/点/下划线/空格/连字符，且禁止通配符；
-      · pid 必须是正整数；
-      · 始终以参数数组调用 taskkill，shell=False。
+    安全约束（P0-1，S4 加固）：
+      · 绝不把外部字符串拼进 PowerShell / shell 命令，taskkill 一律数组参数；
+      · name 只允许 [A-Za-z0-9_.-]，长度上限 64；含空格/路径/通配符/引号一律 400；
+      · pid 必须是正整数；按 PID 结束必须同时提供 name，并用 tasklist 查到的
+        真实镜像名做二次校验，不匹配/查不到则拒绝（fail closed）；
+      · 系统关键进程仍按 HARD_PROTECT 拒绝。
     """
-    pid = payload.get('pid')
-    name = (payload.get('name') or '').strip()
-    if not pid and not name:
+    raw_pid = payload.get('pid')
+    has_pid = raw_pid is not None and str(raw_pid).strip() != ''
+    # 不 strip：name 的每个字符都必须在允许集合内（含首尾空白一律拒绝）。
+    raw_name = payload.get('name')
+    name = raw_name if isinstance(raw_name, str) else ''
+    if not has_pid and not name:
         return 400, '需要 pid 或 name'
 
-    if pid:
+    pid_int: Optional[int] = None
+    if has_pid:
         try:
-            pid_int = int(pid)
+            pid_int = int(str(raw_pid).strip())
             if pid_int <= 0 or pid_int > 0xFFFFFFFF:
                 raise ValueError
         except Exception:
             return 400, 'pid 必须是正整数'
+
+    if name:
+        if len(name) > _PROC_NAME_MAX:
+            return 400, '非法进程名（长度不得超过 %d）' % _PROC_NAME_MAX
+        if name.lower().endswith('.exe'):
+            name = name[:-4]
+        if not name or len(name) > _PROC_NAME_MAX or not PROC_NAME_RE.match(name):
+            return 400, '非法进程名（只允许字母/数字/点/下划线/连字符）'
+        if name.lower() in HARD_PROTECT:
+            return 403, '拒绝：%s 属于系统关键进程' % name
+
+    if pid_int is not None:
+        if not name:
+            return 400, '按 PID 结束必须同时提供 name 做镜像校验'
+        actual = _proc_image_name(pid_int)
+        if not actual:
+            return 400, '无法校验 PID %d 的镜像，已拒绝结束进程' % pid_int
+        if _norm_image_name(actual) != _norm_image_name(name):
+            return 400, 'PID %d 的镜像(%s)与 name(%s)不匹配，已拒绝' % (
+                pid_int, actual, name)
         try:
             code, out = _taskkill(['/F', '/PID', str(pid_int)])
         except Exception as e:
             return 400, '参数错误: %s' % e
-        log('proc_kill pid=%s -> %s' % (pid_int, code))
+        log('proc_kill pid=%s name=%s -> %s' % (pid_int, name, code))
         return 200, out
 
-    if name.lower().endswith('.exe'):
-        name = name[:-4]
-    if not PROC_NAME_RE.match(name) or any(ch in name for ch in '*?"\'\\/|&<>;'):
-        return 400, '非法进程名（只允许字母/数字/点/下划线/空格/连字符）'
-    if name.lower() in HARD_PROTECT:
-        return 403, '拒绝：%s 属于系统关键进程' % name
     try:
         code, out = _taskkill(['/F', '/IM', name + '.exe'])
     except Exception as e:
@@ -926,6 +992,25 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 <footer>Aegis-Immune v1.3.1 · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
 </div>
 <script>
+// P0-2：token 从 URL fragment 读取（fragment 不发送到服务端、不写日志），
+// 放进 sessionStorage，并在所有 fetch 上自动附加 X-Aegis-Token 请求头。
+(function(){
+  let token = '';
+  try{
+    const m = (location.hash || '').match(/(?:^#|&)token=([^&]+)/);
+    if(m){ token = decodeURIComponent(m[1]); sessionStorage.setItem('aegisToken', token); history.replaceState(null, '', location.pathname + location.search); }
+    else { token = sessionStorage.getItem('aegisToken') || ''; }
+  }catch(e){ token = ''; }
+  if(!token) return;
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(url, opts){
+    opts = opts || {};
+    const headers = new Headers(opts.headers || {});
+    if(!headers.has('X-Aegis-Token')) headers.set('X-Aegis-Token', token);
+    opts.headers = headers;
+    return origFetch(url, opts);
+  };
+})();
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pill = (ok,t,d) => '<span class="pill '+(d?'bad':(ok?'ok':'warn'))+'">'+esc(t)+'</span>';
@@ -1126,40 +1211,89 @@ class Handler(BaseHTTPRequestHandler):
     server_version = 'AegisConsole/2.0'
 
     def log_message(self, fmt, *args):
-        # 不把 ?token=... 写进 console.log（P0：令牌经日志回读）
+        # 不把 token 写进 console.log（P0：令牌经日志回读）；查询串、fragment 都脱敏
         raw = fmt % args
-        raw = re.sub(r'([?&]token=)[^&\s]+', r'\1<redacted>', raw)
+        raw = re.sub(r'([?&#]token=)[^&\s]+', r'\1<redacted>', raw)
         log('%s - %s' % (self.client_address[0], raw))
 
-    def _is_loopback(self):
+    def _is_loopback(self) -> bool:
         host = (self.client_address[0] or '').strip()
         return host in ('127.0.0.1', '::1') or host.startswith('127.')
 
-    def _auth_ok(self, require=False):
-        """鉴权规则（2026-11-28 P0）：
-        · 配置了 token：所有请求都必须带对 token；比较用 compare_digest；
-        · 未配置 token：只允许本机 GET/HEAD 读接口；任何写操作、非本机访问一律拒绝。
+    def _auth_ok(self, require: bool = False, allow_query: bool = False,
+                 public_static: bool = False) -> bool:
+        """鉴权规则（P0-2，S4 加固）：
+
+        · 配置了 token：请求必须带 X-Aegis-Token；
+        · 写操作永不接受 URL 查询参数里的 token（避免经日志/Referer 回读）；
+        · 仅 GET/HEAD 且显式开启 allow_query 时，兼容旧版 ?token=；
+        · 未配置 token：只允许本机 GET/HEAD；写操作与非本机访问一律拒绝；
+        · 首页与静态资源不含敏感数据，配置 token 时仍可匿名加载，再由前端
+          从 URL fragment 取出 token 放进请求头。
         """
+        if public_static and self.command in ('GET', 'HEAD'):
+            return True
         if TOKEN:
-            qs = parse_qs(urlparse(self.path).query)
-            given = (qs.get('token') or [self.headers.get('X-Aegis-Token', '')])[0]
-            return hmac.compare_digest(str(given or ''), str(TOKEN))
+            given = self.headers.get('X-Aegis-Token', '')
+            if allow_query and not given:
+                qs = parse_qs(urlparse(self.path).query)
+                given = (qs.get('token') or [''])[0]
+            return hmac.compare_digest(str(given or '').encode('utf-8'),
+                                       str(TOKEN).encode('utf-8'))
         if require:
             return False
         return self._is_loopback() and self.command in ('GET', 'HEAD')
 
-    def _origin_ok(self):
-        """写操作的 Origin 校验：浏览器跨站请求必须拒绝；命令行无 Origin 允许。"""
-        origin = (self.headers.get('Origin') or '').strip()
-        if not origin:
-            return True
+    def _request_port(self) -> int:
+        host = (self.headers.get('Host') or '').strip()
+        if host:
+            try:
+                port = urlparse('//' + host).port
+            except ValueError:
+                port = None
+            if port:
+                return int(port)
+        return int(getattr(self.server, 'server_port', 0) or 0)
+
+    def _same_origin_ok(self, origin: str) -> bool:
         if origin == 'null':
             return False
         try:
-            host = urlparse(origin).hostname or ''
+            parsed = urlparse(origin)
         except Exception:
             return False
-        return host in ('127.0.0.1', 'localhost', '::1')
+        if parsed.scheme not in ('http', 'https'):
+            return False
+        host = (parsed.hostname or '').lower()
+        if host != 'localhost' and host != '::1' and not (
+                host == '127.0.0.1' or host.startswith('127.')):
+            return False
+        try:
+            port = parsed.port
+        except ValueError:
+            return False
+        if port is None:
+            port = 443 if parsed.scheme == 'https' else 80
+        if port != self._request_port():
+            return False
+        # 控制台自身只用 http 提供服务；https Origin 一律视为跨源。
+        return parsed.scheme == 'http'
+
+    def _origin_ok(self) -> bool:
+        """写操作的同源校验（P0-2）。
+
+        · Sec-Fetch-Site 若存在，只允许 same-origin / none；
+          cross-site、same-site（子域）一律拒绝；
+        · Origin 若存在，必须与 Host 同主机、同端口；
+        · 无 Origin / 无 Sec-Fetch-Site 的命令行客户端允许（token 仍是硬门槛）。
+        """
+        site = (self.headers.get('Sec-Fetch-Site') or '').strip().lower()
+        if site and site not in ('same-origin', 'none'):
+            return False
+        origin = (self.headers.get('Origin') or '').strip()
+        if not origin:
+            return True
+        return self._same_origin_ok(origin)
 
     def _json_content_type(self):
         ctype = (self.headers.get('Content-Type') or '').split(';')[0].strip().lower()
@@ -1193,7 +1327,11 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def do_GET(self):
-        if not self._auth_ok():
+        path0 = urlparse(self.path).path
+        public_static = (path0 in ('/', '/index.html', '/favicon.ico')
+                         or path0.startswith('/assets/'))
+        # 仅 GET 兼容旧版 ?token=；静态页匿名可读，API 仍必须带 token。
+        if not self._auth_ok(allow_query=True, public_static=public_static):
             return self._send(401, json.dumps({'error': 'token required'}, ensure_ascii=False))
         u = urlparse(self.path)
         path, qs = u.path, parse_qs(u.query)
@@ -1288,9 +1426,13 @@ def main():
 
     url = 'http://%s:%d/' % (a.host, a.port)
     if TOKEN:
-        url += '?token=' + TOKEN
+        # P0-2：token 只放在 URL fragment（#），浏览器不会把它发给服务端/写入日志；
+        # 前端脚本读取后改用 X-Aegis-Token 请求头。
+        url += '#token=' + TOKEN
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
-    log('console v2 started at %s ops=%s data=%s' % (url, OPS, DATA_DIR))
+    # 日志里只写 host:port，绝不写 token（即使 token 在 fragment 里也不落盘）。
+    log('console v2 started at %s ops=%s data=%s'
+        % ('http://%s:%d/' % (a.host, a.port), OPS, DATA_DIR))
     print('Aegis-Immune 控制台 v2: %s' % url)
     print('防御系统根目录: %s (%s)' % (OPS, '已连接' if os.path.isdir(OPS) else '未连接'))
     print('数据目录: %s' % DATA_DIR)
