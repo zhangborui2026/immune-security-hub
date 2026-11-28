@@ -71,6 +71,41 @@ R1:1,R2:3,R3:1,R4:2,R5:1,R6:1,R7:1,R8:1,R9:1,R10:1,R11:1,R12:1,R13:1,R14:1,R15:1
 **关键洞察**：S1 / S2 / S4 **三者无文件重叠、无数据依赖**，可真正并行。
 S2 的输入是 `tests/fixtures/sysmon-evasion-cases.xml`（静态文件）+ 基线 JSON，**不需要等 S1 完成**。
 
+### 2.0 分支命名的一处必要偏离（实测发现）
+
+任务书 §5 要求阶段分支名为 `v2/S1-collector` 这种形式，同时要求合并目标是 `v2` 分支。
+**这两件事在 git 里互斥**：`refs/heads/v2` 已存在时，无法再创建 `refs/heads/v2/...`
+（git 报 `cannot lock ref ... 'refs/heads/v2' exists`）。
+
+**处置**：阶段分支改用连字符 `v2-Sx-<slug>`，PR 目标仍为 `v2`。语义不变，只避开 ref 命名空间冲突。
+
+| 阶段 | 分支名 |
+|---|---|
+| S0 | `v2-s0-baseline`（提交 `14a1033`） |
+| S1 | `v2-S1-collector` |
+| S2 | `v2-S2-rules` |
+| S3 | `v2-S3-service` |
+| S4 | `v2-S4-security` |
+| S5 | `v2-S5-shell` |
+| S6 | `v2-S6-package` |
+| S7 | `v2-S7-soak` |
+| S8 | `v2-S8-tests` |
+| S9 | `v2-S9-report` |
+
+### 2.0.1 worktree 布局（每个智能体独立副本，互不覆盖）
+
+```
+C:\Ops                 主仓库，停在 main = af95335（与 origin/main 一致，干净）
+C:\Ops-wt\S0           v2-s0-baseline    ← 基线 14a1033
+C:\Ops-wt\S1           v2-S1-collector   ← 基线 14a1033
+C:\Ops-wt\S2           v2-S2-rules       ← 基线 14a1033
+C:\Ops-wt\S4           v2-S4-security    ← 基线 14a1033
+C:\Ops-wt\S3 / S5 / S6 / S7 / S8 / S9    ← 等上游合入后再建
+```
+
+> `C:\Ops` 是**生产安装目录**（v1 计划任务指向它），只作只读参考。
+> 任何智能体都**不得写 `C:\Ops`**。
+
 ### 2.1 冲突裁决
 
 - 任何跨路径需求 → 回报 lead，由 lead 改派，**不许自己改别人的文件**。
@@ -87,7 +122,7 @@ S2 的输入是 `tests/fixtures/sysmon-evasion-cases.xml`（静态文件）+ 基
 2. **测试证据：命令 + 输出原文**（不接受「已验证」）
 3. 与 `docs/v2/baseline/replay.json` 的对比（涉及规则/采集时）
 4. 已知未完成项（诚实列，不许留白）
-5. 分支名严格按 `v2/Sx-<slug>`，PR 标题 `[v2/Sx] 简述`
+5. 分支名按 `v2-Sx-<slug>`（连字符，理由见 §2.0），PR 标题 `[v2/Sx] 简述`
 6. **不推 main、不自行合并**（分支保护已开）
 
 ---
