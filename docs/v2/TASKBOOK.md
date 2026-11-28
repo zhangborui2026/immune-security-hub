@@ -3,7 +3,7 @@
 > **修订版：2026-11-28，DSH lead。**
 > 原文的架构/S 阶段/S8/S9 验收设计保留；以下事实已按当前仓库更新，**新会话以本文件为准**：
 >
-> - 当前 main = `95606f2`（已合 PR #2 + 4 个 P0 修复）；行为对比可用 tag `v1.4.8` = `31d2587`。
+> - 代码基线：`95606f2`（已合 PR #2 + 4 个 P0 修复）；当前 main/v2 = `71d41b1`（仅追加本任务书与 41 条回放 fixture，不改业务代码）；行为对比可用 tag `v1.4.8` = `31d2587`。
 > - 测试基线：**Pester 254 全过 + Python 616 全过 = 870**；不是原文的 Pester 48 / pytest 566。
 > - `tests/fixtures/sysmon-evasion-cases.xml` 已从 PR #3 导入主分支，S0 可直接回放。
 > - 4 个 P0 在 v1 已修（95606f2）；v2 必须**不回退**，P0-3 的“每日锚点”仍按本文件要求实现。
@@ -83,7 +83,7 @@ docs/v2/TASKBOOK.md          ← 本文件全文（人工决策依据）
 | 项 | 值 |
 |---|---|
 | 仓库 | `https://gitee.com/zhangborui_2026/immune-security-hub` |
-| 主线版本 | v1.4.8；对比 tag `v1.4.8` = `31d2587`；当前 main（含 PR #2 + P0 修复）= `95606f2` |
+| 主线版本 | v1.4.8；对比 tag `v1.4.8` = `31d2587`；当前 main/v2 = `71d41b1`（代码基线 `95606f2`） |
 | 产品定位 | 主机侧免疫防御系统（HIDS），Windows 走 Sysmon，Linux 走 auditd |
 | 分支保护 | **已开启**。仅仓库所有者与授权管理员可合并；Agent 只能建分支、提 PR，不能合并 |
 | Release 现状 | 附件 `Aegis-Immune-v1.4.8-Release.zip`，4.4 MB，378 个文件 |
@@ -326,11 +326,11 @@ webPreferences: {
 
 ### S0 · 基线冻结与度量（必须先做，半天）
 
-> **本修订版已把 PR #2、4 个 P0 和 fixture 合入 main `95606f2`；S0 先确认 HEAD 与 `docs/v2/baseline/replay.json` 的实际值，不要再用原文的 23 次/R2:2。**
+> **本修订版已把 PR #2、4 个 P0 和 fixture 合入 main（代码基线 `95606f2`；任务书/fixture 提交 `71d41b1`）；S0 先确认 HEAD 与 `docs/v2/baseline/replay.json` 的实际值，不要再用原文的 23 次/R2:2。**
 
 **任务**
 
-1. 克隆仓库，确认 `HEAD` 为 `95606f2`（或其后）。
+1. 克隆仓库，确认 `HEAD` 为 `71d41b1`（或其后；代码基线 `95606f2`）。
 2. 在 **Windows** 上复跑三项基线，把输出存档到 `docs/v2/baseline/`：
    - `python -m unittest discover -s tests -p "test_*.py"`
    - `pwsh -File computer/Sysmon-Collector.ps1 -SelfTest`
@@ -1151,7 +1151,7 @@ PDF + `report.html` + `tools/build-report.py` 三者全部提交。只交 PDF �
 
 > 已读取任务书。我先做三件事，做完就停，等确认：
 >
-> 1. 拉取仓库，确认 `HEAD` 与 §2.1 的基线一致（`95606f2` 或已落地 PR #2）；
+> 1. 拉取仓库，确认 `HEAD` 与 §2.1 的基线一致（代码基线 `95606f2`；当前 main/v2 = `71d41b1`）；
 > 2. 跑 S0 的三项基线（`pytest` / `-SelfTest` / `-ReplayXml`），把输出存到 `docs/v2/baseline/`，确认 `by_rule` 分布与 §2.4 一致；
 > 3. 按 §0.4 拆出子任务（怎么拆你定），为每个子任务准备**自包含任务卡**（照 §9 的格式），并说明各自需要的权限（是否需要 `require_escalated`）。
 >
@@ -1252,7 +1252,7 @@ if ($RunTests) {
 
 ```powershell
 cd C:\Ops
-git rev-parse --short HEAD           # 期望 95606f2
+git rev-parse --short HEAD           # 期望 71d41b1（文档提交；代码基线 95606f2）
 python -m unittest discover -s tests -p "test_*.py" -q   # 期望 616 OK
 powershell -NoProfile -File computer/Sysmon-Collector.ps1 -SelfTest   # 16/0
 powershell -NoProfile -File computer/Sysmon-Collector.ps1 -ReplayXml tests/fixtures/sysmon-evasion-cases.xml

@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "95606f245ffa471b9e3cbbd3902c70047cc42de8",
-    "generated_at":  "2026-11-28T13:01:47+08:00",
+    "commit":  "71d41b1b4d2a33f3a2321b97bbceef537591ad01",
+    "generated_at":  "2026-11-28T13:02:36+08:00",
     "algorithm":  "SHA256",
-    "file_count":  386,
+    "file_count":  388,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -988,6 +988,11 @@
                       "sha256":  "3D5D6434B8FC8CF4AF2D11C557D148ECEE2DD2914CC8E8C74FE14DC5D01E69D4"
                   },
                   {
+                      "path":  "docs/v2/TASKBOOK.md",
+                      "size":  66998,
+                      "sha256":  "B71287AE055233F51595833C92F3A69F89736CA48DCF43198D99F3D81BD52A12"
+                  },
+                  {
                       "path":  "docs/video-src/build-notes.md",
                       "size":  4123,
                       "sha256":  "47D36EA4715506311727ACC7057CF41839EBAE7A7E3ED3BC1ACB2266171BC022"
@@ -1676,6 +1681,11 @@
                       "path":  "tests/fixtures/linux-audit-sample.log",
                       "size":  1473,
                       "sha256":  "B1F2A23AADC902856E23FA46EC3627559FDCA9B53DC1A36F3DD5859864A960A9"
+                  },
+                  {
+                      "path":  "tests/fixtures/sysmon-evasion-cases.xml",
+                      "size":  17260,
+                      "sha256":  "B372BC36C8FBCDE315C7CD24888727C7691675466B9E502CACB9310CCC37E8C4"
                   },
                   {
                       "path":  "tests/test_adapter_android.py",
