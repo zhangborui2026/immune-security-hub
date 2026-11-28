@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.0",
-    "commit":  "341af4b6f1a73a639f9014d5882a709dc5ba6560",
-    "generated_at":  "2026-11-29T00:38:41+08:00",
+    "commit":  "5d29f0136300db08263348256dd4fac0a67ac505",
+    "generated_at":  "2026-11-29T00:57:49+08:00",
     "algorithm":  "SHA256",
-    "file_count":  536,
+    "file_count":  537,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  41193,
-                      "sha256":  "5CC30B22FB6F1BD0C0D291959E482FD795A6DEF81678AFE3D359AF20455604DD"
+                      "size":  41423,
+                      "sha256":  "1D5251BC06C58A969EA4CD91737B30FA8C73FD54C9F78820434E8D338D45EB93"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -2489,8 +2489,8 @@
                   },
                   {
                       "path":  "tools/Install-ArchiveTasks.ps1",
-                      "size":  1900,
-                      "sha256":  "174C9AB0B82D5F76CB2FDAF0BDDE15F550E195F4AC2CFC04F8F01039DDAD92C5"
+                      "size":  2077,
+                      "sha256":  "2ADC0C147527CE2C9BF49CF70FC305B4EAB629A37243B776CF50D613B0751087"
                   },
                   {
                       "path":  "tools/Install-RepoAutomation.ps1",
@@ -2541,6 +2541,11 @@
                       "path":  "tools/Sync-LogArchive.ps1",
                       "size":  7778,
                       "sha256":  "EBDCAAC6B3240986259A2BDC76E93111ED97E0B561C95BFE401E19CAE2878CF3"
+                  },
+                  {
+                      "path":  "tools/Test-ArchiveAcceptance.ps1",
+                      "size":  8613,
+                      "sha256":  "28DBF29C17600861A608A8CD0A780DC8E1B3844F4DF94953902DF545D737BAF0"
                   },
                   {
                       "path":  "tools/Test-AttackTechniques.ps1",

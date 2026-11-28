@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     注册 P0-A / P1-A 的本地定时任务（幂等）。
@@ -14,6 +14,7 @@ $ps = 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
 $tasks = @(
     @{ Name = 'AegisAnchorSync'; Script = 'C:\Ops\tools\Sync-AiCapAnchor.ps1'; Desc = 'Aegis P1-A: 每小时拉取 AI-CAP 链头到本地 Windows 锚点' },
     @{ Name = 'AegisLogArchive'; Script = 'C:\Ops\tools\Sync-LogArchive.ps1'; Desc = 'Aegis P0-A: 每小时增量归档蜜罐日志到本地（保留7天）' },
+    @{ Name = 'AegisAnchorOSS'; Script = 'C:\Ops\tools\Sync-AiCapAnchorOSS.ps1'; Desc = 'Aegis P1-B: 每小时把链头摘要写入 OSS 对象锁（未配置时跳过）' },
     @{ Name = 'AegisAcceptanceCheck'; Script = 'C:\Ops\tools\Test-ArchiveAcceptance.ps1'; Desc = 'Aegis P0-A/P1-A: 每天 09:00 自动验收任务/归档/锚点' }
 )
 foreach ($t in $tasks) {

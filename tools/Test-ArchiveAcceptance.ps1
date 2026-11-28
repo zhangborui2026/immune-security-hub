@@ -138,7 +138,25 @@ else {
 }
 Add-Line ''
 
-# 5. 结论
+# 5. OSS P1-B
+Add-Line '## 5. OSS P1-B'
+$ossNames = 'AEGIS_OSS_ENDPOINT', 'AEGIS_OSS_BUCKET', 'AEGIS_OSS_ACCESS_KEY_ID', 'AEGIS_OSS_ACCESS_KEY_SECRET'
+$ossMissing = @($ossNames | Where-Object { -not [Environment]::GetEnvironmentVariable($_, 'Machine') -and -not [Environment]::GetEnvironmentVariable($_, 'User') -and -not [Environment]::GetEnvironmentVariable($_, 'Process') })
+if ($ossMissing.Count -gt 0) {
+    Add-Warn ('OSS 未配置: 缺少 ' + ($ossMissing -join ','))
+    Add-Line '- PENDING OSS 未配置'
+} else {
+    $ossLog = Join-Path $AnchorDir 'oss-sync.log'
+    if (-not (Test-Path $ossLog)) { Add-Warn 'OSS 已配置但没有上传日志'; Add-Line '- PENDING 无上传日志' }
+    else {
+        $lastOss = Get-Content $ossLog -Tail 1 -Encoding UTF8 -ErrorAction SilentlyContinue
+        Add-Line ('- 最新 OSS 日志: ' + $lastOss)
+        if ($lastOss -notmatch '"ok": true|uploaded') { Add-Fail 'OSS 最近上传未成功' }
+    }
+}
+Add-Line ''
+
+# 6. 结论
 $status = if ($fail.Count -gt 0) { 'FAIL' } elseif ($warn.Count -gt 0) { 'PENDING' } else { 'PASS' }
 Add-Line ('## 结论: **' + $status + '**')
 if ($fail.Count) { Add-Line ('- 失败: ' + ($fail -join '；')) }
