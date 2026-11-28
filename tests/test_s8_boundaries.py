@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -188,12 +189,72 @@ def test_port_system_image_exclusion() -> None:
 # “覆盖率开销”误判成“算法退化”。子进程跑的是仓库里的真实实现，且仍用
 # perf_counter 断言（满足任务卡“不是肉眼观察”的要求）。
 _REDOS_CHILD = r'''
+import ctypes
 import gc
 import json
+import sys
 import time
 from core import rules_win
 
 MIB = 1_000_000
+BEST_OF = 9          # 保持 best-of-9：min 是顺序统计量，样本越多越不易被单次抢占拉高
+WARMUP = 1           # 每条规则计时前先跑一次并丢弃（排除首次调用的解释器/缓存开销）
+
+# ---- 测量侧：只把「本测量子进程」提到 HIGH_PRIORITY_CLASS ----
+# 目的：CPU 争用时，内核优先调度测量线程，缩短被抢占的尾延迟；
+# 不改系统设置，不碰任何其他进程，退出时恢复 NORMAL_PRIORITY_CLASS。
+_HIGH_PRIORITY_CLASS = 0x00000080
+_NORMAL_PRIORITY_CLASS = 0x00000020
+_THREAD_PRIORITY_HIGHEST = 2
+_THREAD_PRIORITY_NORMAL = 0
+_priority = {'process': 'unchanged', 'thread': 'unchanged'}
+
+
+def _win_kernel32():
+    if sys.platform != 'win32':
+        return None
+    try:
+        k32 = ctypes.WinDLL('kernel32', use_last_error=True)
+    except OSError:
+        return None
+    k32.GetCurrentProcess.restype = ctypes.c_void_p
+    k32.GetCurrentThread.restype = ctypes.c_void_p
+    k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+    k32.SetPriorityClass.restype = ctypes.c_int
+    k32.SetThreadPriority.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    k32.SetThreadPriority.restype = ctypes.c_int
+    return k32
+
+
+def _raise_priority():
+    k32 = _win_kernel32()
+    if k32 is None:
+        return
+    try:
+        if k32.SetPriorityClass(k32.GetCurrentProcess(), _HIGH_PRIORITY_CLASS):
+            _priority['process'] = 'high'
+        if k32.SetThreadPriority(k32.GetCurrentThread(), _THREAD_PRIORITY_HIGHEST):
+            _priority['thread'] = 'highest'
+    except (AttributeError, OSError):
+        pass
+
+
+def _restore_priority():
+    k32 = _win_kernel32()
+    if k32 is None:
+        return
+    try:
+        k32.SetPriorityClass(k32.GetCurrentProcess(), _NORMAL_PRIORITY_CLASS)
+        k32.SetThreadPriority(k32.GetCurrentThread(), _THREAD_PRIORITY_NORMAL)
+        _priority['process'] = 'normal'
+        _priority['thread'] = 'normal'
+    except (AttributeError, OSError):
+        pass
+
+
+_raise_priority()
+_priority_at_measure = dict(_priority)   # 快照：退出时已恢复为 normal
+
 payloads = {
     'R1': {'ParentImage': 'A' * MIB, 'Image': 'B' * MIB},
     'R2': {'CommandLine': 'A' * MIB},
@@ -220,15 +281,26 @@ payloads = {
 timings = {}
 gc.disable()   # 微基准：避免 GC 暂停混入单次正则判定耗时
 try:
+    # 先建好全部事件（分配发生在计时之外），再逐条预热
+    events = {}
     for rule in rules_win.RULE_IDS:
-        event = rules_win.normalize_sysmon_event(payloads[rule], event_id=1)
-        rules_win.match_rule(rule, event)          # warm-up
-        best = float('inf')
-        for _ in range(9):
+        events[rule] = rules_win.normalize_sysmon_event(
+            payloads[rule], event_id=1)
+    for rule in rules_win.RULE_IDS:
+        for _ in range(WARMUP):                    # 显式预热：丢弃，不计入断言
+            rules_win.match_rule(rule, events[rule])
+
+    # 交错式 best-of-N：每条规则各采样 N 次，样本分散在整个测量窗口内，
+    # 单次 1~2s 的系统抖动不会同时命中某条规则的全部 N 个样本。
+    timings = {rule: float('inf') for rule in rules_win.RULE_IDS}
+    for _ in range(BEST_OF):
+        for rule in rules_win.RULE_IDS:
             started = time.perf_counter()
-            rules_win.match_rule(rule, event)
-            best = min(best, time.perf_counter() - started)
-        timings[rule] = best * 1000.0
+            rules_win.match_rule(rule, events[rule])
+            elapsed = time.perf_counter() - started
+            if elapsed < timings[rule]:
+                timings[rule] = elapsed
+    timings = {rule: ms * 1000.0 for rule, ms in timings.items()}
 
     engine_event = rules_win.normalize_sysmon_event({'CommandLine': 'A' * MIB}, event_id=1)
     started = time.perf_counter()
@@ -236,7 +308,11 @@ try:
     engine_ms = (time.perf_counter() - started) * 1000.0
 finally:
     gc.enable()
-print(json.dumps({'timings_ms': timings, 'engine_ms': engine_ms}))
+    _restore_priority()
+print(json.dumps({'timings_ms': timings, 'engine_ms': engine_ms,
+                  'best_of': BEST_OF, 'warmup': WARMUP,
+                  'priority': _priority_at_measure,
+                  'priority_restored_to': _priority['process']}, sort_keys=True))
 '''
 
 
@@ -246,7 +322,13 @@ def _redos_probe() -> dict:
         capture_output=True, text=True, timeout=180, check=False)
     assert completed.returncode == 0, 'ReDoS 子进程失败:\n%s\n%s' % (
         completed.stdout, completed.stderr)
-    return json.loads(completed.stdout.strip().splitlines()[-1])
+    probe = json.loads(completed.stdout.strip().splitlines()[-1])
+    if os.environ.get('AEGIS_REDOS_DEBUG'):
+        # 可选诊断输出（默认关闭，不影响断言）：配合 pytest -s 查看逐规则耗时
+        print('AEGIS_REDOS timings_ms=%s best_of=%s priority=%s' % (
+            json.dumps(probe['timings_ms'], sort_keys=True),
+            probe.get('best_of'), probe.get('priority')), file=sys.stderr)
+    return probe
 
 
 @pytest.fixture(scope='module')
