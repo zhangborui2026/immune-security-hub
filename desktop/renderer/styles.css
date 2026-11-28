@@ -1,0 +1,72 @@
+/* Aegis-Immune 桌面控制台样式 —— 移植自 web/console.py 内嵌页面，视觉不变。 */
+:root{--bone:#F3EDE4;--ink:#1F2933;--copper:#C17A45;--muted:#6B7785;--card:#FFFDF9;--line:#D8CBB8;--ok:#2F7068;--bad:#B03A2E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bone);color:var(--ink);font-family:"Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;line-height:1.6}
+a{color:var(--copper);text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:20px 26px 60px}
+header{display:flex;align-items:center;gap:16px;padding:14px 0 18px;border-bottom:2px solid var(--line)}
+header img{width:52px;height:52px}
+header h1{font-size:22px;letter-spacing:1px}
+header .sub{color:var(--muted);font-size:11px;letter-spacing:2px}
+header .right{margin-left:auto;text-align:right;font-size:12px;color:var(--muted)}
+header .right b{color:var(--ink)}
+.header-actions{margin-top:5px;display:flex;gap:8px;align-items:center;justify-content:flex-end}
+.banner{display:none;margin-top:14px;padding:10px 14px;border-radius:10px;background:#F8E3E0;border:1px solid #E7BDB6;color:#8C2F22;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.card .k{font-size:11px;color:var(--muted);letter-spacing:1px}
+.card .v{font-size:24px;font-weight:700;margin-top:4px}
+.card .v small{font-size:12px;font-weight:400;color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:#E7DED0;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--copper)}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;border:1px solid transparent}
+.pill.ok{background:#E4F1EE;color:var(--ok);border-color:#B9DCD6}
+.pill.warn{background:#FBEFE6;color:var(--copper);border-color:#EBCBAE}
+.pill.bad{background:#F8E3E0;color:var(--bad);border-color:#E7BDB6}
+h2{font-size:15px;margin:24px 0 10px;padding-left:10px;border-left:4px solid var(--copper);letter-spacing:1px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+th{background:#EFE7DB;font-weight:600;color:#3A4652}
+tr:last-child td{border-bottom:none}
+.mono{font-family:Consolas,monospace;font-size:12px}
+button{font:inherit;font-size:12px;padding:4px 10px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--copper);color:var(--copper)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button.primary{background:var(--copper);border-color:var(--copper);color:#fff}
+button.danger{color:var(--bad);border-color:#E7BDB6}
+button.danger:hover{background:#F8E3E0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+pre{background:var(--ink);color:#F3EDE4;border-radius:10px;padding:13px 15px;font-family:Consolas,monospace;font-size:12px;line-height:1.7;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.note{color:var(--muted);font-size:12px;margin-top:6px}
+canvas{display:block;width:100%;height:60px}
+footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center}
+
+/* —— 工具类（替代原页面的内联 style，CSP 禁 unsafe-inline） —— */
+.mb{margin-bottom:8px}
+.mt8{margin-top:8px}
+.mt10{margin-top:10px}
+.mt12{margin-top:12px}
+.w240{width:240px}
+.w180{width:180px}
+.w150{width:150px}
+.scroll-y{max-height:420px;overflow:auto}
+.ellipsis{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ellipsis-sm{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.col-time{width:130px}
+.col-level{width:70px}
+.col-rule{width:200px}
+.col-technique{width:130px}
+
+/* —— 服务不可用提示层：明确说明原因与下一步，不白屏 —— */
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(31,41,51,.55)}
+.overlay[hidden]{display:none}
+.overlay-card{width:100%;max-width:780px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.overlay-card h3{font-size:17px;color:var(--bad);margin-bottom:10px}
+.overlay-card p{font-size:13px;margin-bottom:6px;word-break:break-all}
+.svc-meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:12px;margin:14px 0}
+.svc-meta dt{color:var(--muted)}
+.svc-meta dd{font-family:Consolas,monospace;word-break:break-all}
+.overlay-card pre{max-height:170px;margin-bottom:14px}

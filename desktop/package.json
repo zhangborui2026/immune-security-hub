@@ -1,0 +1,18 @@
+{
+  "name": "aegis-immune-desktop",
+  "productName": "Aegis-Immune",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aegis-Immune 桌面控制台（Electron 壳）：静态页面 + 本地 HTTP API，托盘常驻",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node scripts/launch.js .",
+    "test:security": "node scripts/launch.js test/security-selftest.js",
+    "test": "npm run test:security"
+  },
+  "author": "Aegis-Immune",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "45.5.0"
+  }
+}
