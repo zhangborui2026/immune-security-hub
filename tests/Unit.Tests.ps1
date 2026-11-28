@@ -33,11 +33,11 @@ Describe 'ConvertFrom-SysmonEventData（事件标准化纯函数）' {
         $obj.EventId | Should Be 1
     }
 
-    It 'CmdScan 截断到 400 字符（避免脚本正文误报）' {
+    It 'CmdScan 使用完整命令行（P0：不再截断 400，防填充绕过）' {
         $long = ('A' * 1000) + 'mark_after_400'
         $obj = ConvertFrom-SysmonEventData -Data @{ CommandLine = $long } -TimeCreated (Get-Date) -EventId 1
-        $obj.CmdScan.Length | Should Be 400
-        ($obj.CmdScan -match 'mark_after_400') | Should Be $false
+        $obj.CmdScan.Length | Should Be $long.Length
+        ($obj.CmdScan -match 'mark_after_400') | Should Be $true
     }
 
     It '存储用 CommandLine 截断到 600 字符并加标记' {

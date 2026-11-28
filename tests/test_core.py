@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """core/ 跨平台内核的单元测试（标准库 unittest）。
 
 对应 docs/platforms/parity.md 中的「PowerShell 测试 → Python 测试」对照表。
@@ -274,6 +274,25 @@ class TestReceipts(unittest.TestCase):
         res = receipts.verify_chain(lines)
         self.assertTrue(res['ok'], res)
         self.assertEqual(res['total'], 3)
+
+    def test_append_signs_and_requires_signed(self):
+        lines = [receipts.append_receipt([], {'receipt_id': 'cap-1', 'decision': 'Allow'})]
+        obj = json.loads(lines[0])
+        self.assertIn('sig', obj)
+        res = receipts.verify_chain(lines, require_signed=True)
+        self.assertTrue(res['ok'], res)
+        self.assertEqual(res['signed'], 1)
+
+    def test_rewritten_chain_without_key_rejected(self):
+        # 攻击者拿到旧链，改写内容并重算 hash，但无法在没有密钥时伪造 sig
+        lines = [receipts.append_receipt([], {'receipt_id': 'cap-1', 'decision': 'Deny'})]
+        obj = json.loads(lines[0])
+        obj['decision'] = 'Allow'
+        obj.pop('sig', None)
+        obj['hash'] = receipts.receipt_hash(obj)
+        res = receipts.verify_chain([json.dumps(obj, ensure_ascii=False)], require_signed=True)
+        self.assertFalse(res['ok'])
+        self.assertEqual(res['failures'][0]['reason'], 'missing signature')
 
     def test_tamper_detected(self):
         lines = [receipts.append_receipt([], {'receipt_id': 'cap-1', 'decision': 'Deny'})]

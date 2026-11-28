@@ -1,4 +1,4 @@
-﻿"""Aegis core 命令行入口（跨平台，零第三方依赖）。
+"""Aegis core 命令行入口（跨平台，零第三方依赖）。
 
 用法：
     python -m core.cli detect --events events.jsonl [--json]
@@ -44,9 +44,10 @@ def cmd_verify_receipts(args: argparse.Namespace) -> int:
     except FileNotFoundError:
         print('回执文件不存在：%s' % args.file, file=sys.stderr)
         return 1
-    res = rc.verify_chain(lines)
+    res = rc.verify_chain(lines, require_signed=bool(getattr(args, 'require_signed', False)))
     if res['ok']:
-        print('✓ 哈希链完整：%d 条回执全部通过' % res['total'])
+        print('✓ 哈希链完整：%d 条回执全部通过（已签名 %d / 未签名 %d）' % (
+            res['total'], res.get('signed', 0), res.get('unsigned', 0)))
         return 0
     print('✗ 校验失败：%d 条回执，%d 处问题' % (res['total'], len(res['failures'])))
     for f in res['failures'][:5]:
@@ -90,6 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     v = sub.add_parser('verify-receipts', help='校验 AI-CAP 回执哈希链')
     v.add_argument('--file', required=True, help='回执 jsonl 路径')
+    v.add_argument('--require-signed', action='store_true',
+                   help='要求每条回执都有 HMAC 签名（新证据链建议开启）')
     v.set_defaults(func=cmd_verify_receipts)
 
     h = sub.add_parser('heal', help='Linux 自愈（systemd，默认干跑）')

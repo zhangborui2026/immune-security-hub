@@ -7,8 +7,10 @@ Aegis-Immune Web Control Center v2
 - 实用功能：实时 CPU/内存/磁盘、进程搜索与查杀、事件流、日志过滤、状态报告导出
 """
 import argparse
+import hmac
 import json
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -615,23 +617,56 @@ def act_guerrilla(payload):
     return 200, out
 
 
+PROC_NAME_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._ -]{0,63}$')
+
+
+def _taskkill(args):
+    """直接调用 taskkill（参数数组，shell=False），不经过任何 shell 拼接。"""
+    p = subprocess.run(['taskkill.exe'] + args, capture_output=True, timeout=60,
+                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+    raw = (p.stdout or b'') + (p.stderr or b'')
+    return p.returncode, _decode(raw, 'gbk')
+
+
 def act_proc_kill(payload):
+    """结束进程。
+
+    安全约束（2026-11-28，P0）：
+      · 不再把 name 拼进 PowerShell -Command（原实现可被 `x"; ...` 注入）；
+      · name 只允许字母/数字/点/下划线/空格/连字符，且禁止通配符；
+      · pid 必须是正整数；
+      · 始终以参数数组调用 taskkill，shell=False。
+    """
     pid = payload.get('pid')
     name = (payload.get('name') or '').strip()
     if not pid and not name:
         return 400, '需要 pid 或 name'
-    if name and name.lower() in HARD_PROTECT:
+
+    if pid:
+        try:
+            pid_int = int(pid)
+            if pid_int <= 0 or pid_int > 0xFFFFFFFF:
+                raise ValueError
+        except Exception:
+            return 400, 'pid 必须是正整数'
+        try:
+            code, out = _taskkill(['/F', '/PID', str(pid_int)])
+        except Exception as e:
+            return 400, '参数错误: %s' % e
+        log('proc_kill pid=%s -> %s' % (pid_int, code))
+        return 200, out
+
+    if name.lower().endswith('.exe'):
+        name = name[:-4]
+    if not PROC_NAME_RE.match(name) or any(ch in name for ch in '*?"\'\\/|&<>;'):
+        return 400, '非法进程名（只允许字母/数字/点/下划线/空格/连字符）'
+    if name.lower() in HARD_PROTECT:
         return 403, '拒绝：%s 属于系统关键进程' % name
     try:
-        if pid:
-            code, out = run_ps(['-Command', 'taskkill /F /PID %d 2>&1 | Out-String' % int(pid)], timeout=60)
-        else:
-            if name.lower() in HARD_PROTECT:
-                return 403, '拒绝：系统关键进程'
-            code, out = run_ps(['-Command', 'taskkill /F /IM "%s.exe" 2>&1 | Out-String' % name], timeout=60)
+        code, out = _taskkill(['/F', '/IM', name + '.exe'])
     except Exception as e:
         return 400, '参数错误: %s' % e
-    log('proc_kill pid=%s name=%s -> %s' % (pid, name, code))
+    log('proc_kill name=%s -> %s' % (name, code))
     return 200, out
 
 
@@ -1091,14 +1126,44 @@ class Handler(BaseHTTPRequestHandler):
     server_version = 'AegisConsole/2.0'
 
     def log_message(self, fmt, *args):
-        log('%s - %s' % (self.client_address[0], fmt % args))
+        # 不把 ?token=... 写进 console.log（P0：令牌经日志回读）
+        raw = fmt % args
+        raw = re.sub(r'([?&]token=)[^&\s]+', r'\1<redacted>', raw)
+        log('%s - %s' % (self.client_address[0], raw))
 
-    def _auth_ok(self):
-        if not TOKEN:
+    def _is_loopback(self):
+        host = (self.client_address[0] or '').strip()
+        return host in ('127.0.0.1', '::1') or host.startswith('127.')
+
+    def _auth_ok(self, require=False):
+        """鉴权规则（2026-11-28 P0）：
+        · 配置了 token：所有请求都必须带对 token；比较用 compare_digest；
+        · 未配置 token：只允许本机 GET/HEAD 读接口；任何写操作、非本机访问一律拒绝。
+        """
+        if TOKEN:
+            qs = parse_qs(urlparse(self.path).query)
+            given = (qs.get('token') or [self.headers.get('X-Aegis-Token', '')])[0]
+            return hmac.compare_digest(str(given or ''), str(TOKEN))
+        if require:
+            return False
+        return self._is_loopback() and self.command in ('GET', 'HEAD')
+
+    def _origin_ok(self):
+        """写操作的 Origin 校验：浏览器跨站请求必须拒绝；命令行无 Origin 允许。"""
+        origin = (self.headers.get('Origin') or '').strip()
+        if not origin:
             return True
-        qs = parse_qs(urlparse(self.path).query)
-        given = (qs.get('token') or [self.headers.get('X-Aegis-Token', '')])[0]
-        return given == TOKEN
+        if origin == 'null':
+            return False
+        try:
+            host = urlparse(origin).hostname or ''
+        except Exception:
+            return False
+        return host in ('127.0.0.1', 'localhost', '::1')
+
+    def _json_content_type(self):
+        ctype = (self.headers.get('Content-Type') or '').split(';')[0].strip().lower()
+        return ctype == 'application/json'
 
     def _send(self, code, body, ctype='application/json; charset=utf-8'):
         if isinstance(body, str):
@@ -1167,8 +1232,13 @@ class Handler(BaseHTTPRequestHandler):
         return self._send(404, json.dumps({'error': 'not found'}, ensure_ascii=False))
 
     def do_POST(self):
-        if not self._auth_ok():
-            return self._send(401, json.dumps({'error': 'token required'}, ensure_ascii=False))
+        # P0：写操作必须同时满足 token + 同源/本机 Origin + JSON Content-Type
+        if not self._auth_ok(require=True):
+            return self._send(401, json.dumps({'error': 'token required for mutations'}, ensure_ascii=False))
+        if not self._origin_ok():
+            return self._send(403, json.dumps({'error': 'origin not allowed'}, ensure_ascii=False))
+        if not self._json_content_type():
+            return self._send(415, json.dumps({'error': 'Content-Type must be application/json'}, ensure_ascii=False))
         u = urlparse(self.path)
         if u.path == '/api/civ/pacify':
             try:
@@ -1206,6 +1276,13 @@ def main():
     a = ap.parse_args()
 
     TOKEN = a.token or None
+    # P0：绑定到非回环地址必须显式提供 token，杜绝 `--host 0.0.0.0` 忘配 token = 零认证
+    if a.host not in ('127.0.0.1', 'localhost', '::1'):
+        if not TOKEN:
+            print('ERROR: --host %s 需要同时提供 --token（或环境变量 AEGIS_CONSOLE_TOKEN）' % a.host)
+            return 2
+    if not TOKEN:
+        print('注意：未配置 --token，仅允许本机只读 GET；所有写操作将被 401 拒绝。')
     init_paths(a.ops_root, a.data_dir or None)
     os.makedirs(HERE, exist_ok=True)
 

@@ -1,10 +1,10 @@
-﻿"""规则引擎（平台无关子集）。
+"""规则引擎（平台无关子集）。
 
 **语义以 PowerShell 侧 `computer/Sysmon-Collector.ps1` 的规则表为准**——
 本文件逐条镜像 R1/R2/R3/R6/R16 的判定条件（正则、名单、端口集合），
 由 `tools/Compare-Adapters.ps1` 用同一批真实事件做双跑对比验证（R17 等 Windows 专属规则不在此）。
 
-约定：PS 侧的 `CmdScan` = CommandLine 前 400 字符，这里用同样的截断。
+约定：PS 侧的 `CmdScan` = 完整 CommandLine（2026-11-28 起不再截断 400 字符），这里保持一致。
 """
 from __future__ import annotations
 
@@ -67,8 +67,8 @@ def _meta(rule_id: str):
 
 
 def _cmd_scan(ev: Event) -> str:
-    """PS 侧的 CmdScan = CommandLine 前 400 字符。"""
-    return (ev.command_line or '')[:400]
+    """使用完整 CommandLine 做规则判定（与 PS 侧一致，P0：不再截断 400 字符）。"""
+    return ev.command_line or ''
 
 
 def _mk(rule_id: str, ev: Event, target: str = '', detail: str = '') -> Alert:

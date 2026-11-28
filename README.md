@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-853%20passed-brightgreen" alt="619 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-870%20passed-brightgreen" alt="870 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -265,7 +265,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **853 项全绿**（Pester 249 + Python 604） | `tests/`、[TESTING](docs/TESTING.md) |
+| 自动化测试 | **870 项全绿**（Pester 254 + Python 616） | `tests/`、[TESTING](docs/TESTING.md) |
 | 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
@@ -316,22 +316,17 @@ python C:\Ops\web\console.py --port 9000 --token <token>  # 自定义端口 + �
 
 ```powershell
 computer\Sysmon-Collector.ps1 -SelfTest               # 16 项内置自测（无需 Sysmon）
-tests\Run-Tests.ps1 -Detailed                         # Pester 147
-python -m unittest discover -s tests -p "test_*.py"   # Python 449
+tests\Run-Tests.ps1 -Detailed                         # Pester 254
+python -m unittest discover -s tests -p "test_*.py"   # Python 616
 tools\Run-Local-CI.ps1                                # 总闸 6 步
 ```
 
 | 套件 | 用例数 | 状态 |
 | :--- | ---: | :--- |
 | 内置 `-SelfTest` | 16 | ✅ |
-| Pester（规则 35 / 单元 27 / 加固 12 / 生产纯函数 44 / P0 硬化 12 / 完整性 9 / Deploy 8 / 自身加固 9） | 179 | ✅ |
-| Python：core（模型/策略/规则/回执/存储） | 62 | ✅ |
-| Python：CLI | 12 | ✅ |
-| Python：console + HTTP 冒烟 | 33 | ✅ |
-| Python：Windows 适配器 | 50 | ✅ |
-| Python：Linux 适配器 + 自愈 + 留存策略 | 117 | ✅ |
-| Python：macOS / Android / FreeBSD 适配器 | 45 + 74 + 72 | ✅ |
-| **合计** | **853** | ✅ CI 6/6 |
+| Pester（规则 / 单元 / 加固 / 完整性 / Deploy / 自身加固 / P0 硬化） | 254 | ✅ |
+| Python（core / CLI / console + HTTP / 各平台适配器） | 616 | ✅ |
+| **合计** | **870** | ✅ CI 6/6 |
 
 > CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 

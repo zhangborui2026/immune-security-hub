@@ -142,7 +142,7 @@ function Test-R2Signature {
     $c = [string]$Event.CmdScan
     if (-not $c -and $Event.CommandLine) {
         $c = [string]$Event.CommandLine
-        if ($c.Length -gt 400) { $c = $c.Substring(0, 400) }
+        # P0：不再截断到 400 字符；攻击者可用 400 字符填充把 -enc 推到窗口外
     }
     if (-not $c) { return $false }
     $pattern = if ($StrongOnly) { $script:R2StrongPattern } else { $script:R2Pattern }
@@ -501,11 +501,10 @@ function Invoke-RuleEngine {
         $script:Stats.suppressed++
         return @()
     }
-    # 兼容合成事件（自测用）：缺少 CmdScan 时，用 CommandLine 前 400 字符补齐
+    # 兼容合成事件（自测用）：缺少 CmdScan 时用完整 CommandLine 补齐（不再截断 400）
     if (-not ($Event.PSObject.Properties.Name -contains 'CmdScan') -or -not $Event.CmdScan) {
         $raw = [string]$Event.CommandLine
-        $scan = if ($raw.Length -gt 400) { $raw.Substring(0, 400) } else { $raw }
-        $Event | Add-Member -NotePropertyName CmdScan -NotePropertyValue $scan -Force
+        $Event | Add-Member -NotePropertyName CmdScan -NotePropertyValue $raw -Force
     }
     foreach ($r in $script:Rules) {
         $matched = $false
@@ -547,10 +546,10 @@ function ConvertFrom-SysmonEventData {
     $h = $Data
     if ($null -eq $h) { $h = @{} }
 
-    # 命令行分级：CmdScan 只取前 400 字符用于规则判定（避免"脚本正文里出现关键字"的误报）；
-    # 存储时截断到 600 字符，避免告警日志膨胀。
+    # 命令行分级：CmdScan 使用完整命令行做规则判定（P0：原 400 字符截断可被填充绕过 R2）；
+    # 存储字段才做 600 字符展示截断，避免告警日志膨胀。
     $cmd = [string]$h['CommandLine']
-    $cmdScan = if ($cmd.Length -gt 400) { $cmd.Substring(0, 400) } else { $cmd }
+    $cmdScan = $cmd
     $cmdStore = if ($cmd.Length -gt 600) { $cmd.Substring(0, 600) + '...[truncated]' } else { $cmd }
 
     return [pscustomobject]@{

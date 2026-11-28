@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v1.4.8",
-    "commit":  "56a7f1146c27babd6ba892e0588a9ca898b43bde",
-    "generated_at":  "2026-11-28T01:57:03+08:00",
+    "commit":  "29b2de6fce1724e76e17ed37be8ef490c01d4893",
+    "generated_at":  "2026-11-28T12:13:45+08:00",
     "algorithm":  "SHA256",
     "file_count":  386,
     "excluded":  [
@@ -74,8 +74,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  37254,
-                      "sha256":  "9CBE9A1B4BB280C2145C4F6FBC004B8A7BD6D794183009BC48991BDA65B506AB"
+                      "size":  38261,
+                      "sha256":  "A086BFB17A2EB96503E5DDC2569F1A9A6B804D665F572CCCF85E4FE8261DCF5D"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -124,8 +124,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  24424,
-                      "sha256":  "B0B586DBD6CBBD086A519D2E909D56FE3101FB63ECB5EF7B999D688EAF9BDB25"
+                      "size":  24139,
+                      "sha256":  "09E9836747D16C82DDCB06316371D646CAB8673763CF79AC3E8A2CE5CF4CB749"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -429,8 +429,8 @@
                   },
                   {
                       "path":  "computer/Sysmon-Collector.ps1",
-                      "size":  47334,
-                      "sha256":  "3062A5D864D483D0ED3422E54920A967BEC233605FEF29D0A3C9EDD772F89803"
+                      "size":  47249,
+                      "sha256":  "1E56B868C7DABC7E97590FC5085D2106178E4B5933F45B575ADF5A4897C4AD04"
                   },
                   {
                       "path":  "computer/Test-AegisBaseline.ps1",
@@ -499,8 +499,8 @@
                   },
                   {
                       "path":  "core/cli.py",
-                      "size":  4509,
-                      "sha256":  "86662ED3471C3C0AC855E7D8E9CF9A745146055BD278826D151DB99DE642D311"
+                      "size":  4815,
+                      "sha256":  "8A267189F668BEDEC166C23E88732C0B1D9B6E9F84BB3C49C694F31C38EF984A"
                   },
                   {
                       "path":  "core/models.py",
@@ -514,13 +514,13 @@
                   },
                   {
                       "path":  "core/receipts.py",
-                      "size":  3645,
-                      "sha256":  "28A5DA76C539F3106E546EB52708E091E60030253175E53F7F97B3A62E420B89"
+                      "size":  6335,
+                      "sha256":  "51A157686A85DE99E90A2DE25049592ADF48C922660445675FB36E41B0AA13B3"
                   },
                   {
                       "path":  "core/rules.py",
-                      "size":  5906,
-                      "sha256":  "F555E06D96B78E5FEECD38B77443F2C24BF10DBB7D0A58E3108C19921C34AAA2"
+                      "size":  5971,
+                      "sha256":  "7D510AA4FA29220A2596E51FCE58DEE50AAE25A82AC42C6277D8C63B9E1350BD"
                   },
                   {
                       "path":  "core/store.py",
@@ -1639,13 +1639,13 @@
                   },
                   {
                       "path":  "tests/Sysmon-Collector.Tests.ps1",
-                      "size":  19696,
-                      "sha256":  "94F0F636633B2D1DCA962E44D8AD2CFC34AF5650518CEA8799FEF00FD2D7F1B8"
+                      "size":  20011,
+                      "sha256":  "3063E0C75B7615FDE519377C175E5D4E187D1C18658C007E7719D29FE26D873A"
                   },
                   {
                       "path":  "tests/Unit.Tests.ps1",
-                      "size":  13532,
-                      "sha256":  "FEF2E7B1E280E87D924292791DF2ED2F3895E72E796B095EF4514F54368CC7BB"
+                      "size":  13556,
+                      "sha256":  "3FC603717F466282E2A1739F4C9C93DBEB088C642919FC12CA6B508AD546D2B7"
                   },
                   {
                       "path":  "tests/civ-retro/CIV-Retro-Simulator.ps1",
@@ -1714,8 +1714,8 @@
                   },
                   {
                       "path":  "tests/test_console.py",
-                      "size":  8681,
-                      "sha256":  "1E1053DEF4415A7AE9BAA7B1A824C5FE12BA3EF4C7B136BD1514AE14842CF6BD"
+                      "size":  10304,
+                      "sha256":  "603B1A572EB47DB07C3969C11AB286A4A61435AED7419CFF6C39845D87601192"
                   },
                   {
                       "path":  "tests/test_console_civ.py",
@@ -1724,13 +1724,13 @@
                   },
                   {
                       "path":  "tests/test_console_http.py",
-                      "size":  5933,
-                      "sha256":  "EA7D14E5CA41C3049604EA70BFBBFAF1203C96FD8F2BD3A3502F930A010A8190"
+                      "size":  7870,
+                      "sha256":  "088A7839A9474AB6E9C1320E541ACE43C6BDBB61881957A86565598C34DF3709"
                   },
                   {
                       "path":  "tests/test_core.py",
-                      "size":  21706,
-                      "sha256":  "3F3D087C89F2C902ADEE0A05BA834FE544129577E39046391371DF3961D992E5"
+                      "size":  22670,
+                      "sha256":  "12327A5C1F5E5FADFBA5844CA43D8B4A2611F8CAB2DE810D82D22450F43C2D9D"
                   },
                   {
                       "path":  "tests/test_daily_report.py",
@@ -1949,8 +1949,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  60252,
-                      "sha256":  "19DA2585E4CEC9B2C37F4E80576AC9072FC2044DD8C9D71C6F9DD63B2C9A1B2D"
+                      "size":  63766,
+                      "sha256":  "2E879DF5F4D54F75E89B62D480FB41B6AAD24F60AF1FBBC04F89DE23AE4A2272"
                   },
                   {
                       "path":  "web/启动控制台.bat",

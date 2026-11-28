@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """console.py 的 HTTP 冒烟测试（P0 硬化）：真实起服务、真发请求、再关掉。
 
 不测 /api/status（它要调用多个 PowerShell 脚本，实测 26 秒 / 13 MB，不适合做冒烟）；
@@ -45,6 +45,23 @@ def _get(port: int, path: str, token: str = '', timeout: float = 10.0):
     req = urllib.request.Request(url)
     if token:
         req.add_header('X-Aegis-Token', token)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read().decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode('utf-8', 'replace')
+
+
+def _post(port: int, path: str, payload=None, token: str = '', origin: str = '',
+          content_type: str = 'application/json', timeout: float = 10.0):
+    url = 'http://127.0.0.1:%d%s' % (port, path)
+    data = json.dumps(payload or {}).encode('utf-8')
+    req = urllib.request.Request(url, data=data, method='POST')
+    req.add_header('Content-Type', content_type)
+    if token:
+        req.add_header('X-Aegis-Token', token)
+    if origin:
+        req.add_header('Origin', origin)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, r.read().decode('utf-8', 'replace')
@@ -111,6 +128,11 @@ class TestConsoleSmoke(ConsoleHttpBase):
         code, _ = _get(self.port, '/api/definitely-not-a-route')
         self.assertEqual(code, 404)
 
+    def test_post_without_token_401(self):
+        # P0：未配置 token 时，本机 GET 可读，但任何写操作必须拒绝
+        code, _ = _post(self.port, '/api/action', {'action': 'report'})
+        self.assertEqual(code, 401)
+
 
 class TestConsoleAuth(ConsoleHttpBase):
     TOKEN = 'secret-test-token'
@@ -126,6 +148,28 @@ class TestConsoleAuth(ConsoleHttpBase):
     def test_with_query_token_200(self):
         code, _ = _get(self.port, '/api/alerts?limit=1&token=' + self.TOKEN)
         self.assertEqual(code, 200)
+
+    def test_post_without_token_401(self):
+        code, _ = _post(self.port, '/api/action', {'action': 'not-a-real-action'})
+        self.assertEqual(code, 401)
+
+    def test_post_cross_origin_403(self):
+        code, _ = _post(self.port, '/api/action', {'action': 'not-a-real-action'},
+                        token=self.TOKEN, origin='https://evil.example')
+        self.assertEqual(code, 403)
+
+    def test_post_text_plain_415(self):
+        code, _ = _post(self.port, '/api/action', {'action': 'not-a-real-action'},
+                        token=self.TOKEN, content_type='text/plain')
+        self.assertEqual(code, 415)
+
+    def test_post_json_with_token_reaches_dispatch(self):
+        code, body = _post(self.port, '/api/action', {'action': 'not-a-real-action'},
+                           token=self.TOKEN)
+        self.assertEqual(code, 200)
+        data = json.loads(body)
+        self.assertFalse(data.get('ok'))
+        self.assertEqual(data.get('code'), 400)
 
 
 if __name__ == '__main__':

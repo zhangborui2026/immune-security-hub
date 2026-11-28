@@ -4,8 +4,14 @@
 
 ## [Unreleased]
 
+### 安全修复（P0，2026-11-28）
+- **进程终止命令注入**：`web/console.py` 的 `act_proc_kill` 不再把进程名拼进 PowerShell `-Command`；改为严格进程名白名单 + `taskkill.exe` 参数数组（shell=False），并新增注入/wildcard/路径/非法 PID 拒绝测试。
+- **控制台写操作鉴权**：未配置 token 时只允许本机只读 GET；所有 POST 必须带 token；非回环 `--host` 必须显式 token；新增 Origin 同源校验、`application/json` Content-Type 校验；日志中的 `token=` 自动脱敏。
+- **R2 400 字符截断绕过**：`Sysmon-Collector.ps1` 与 `core/rules.py` 的 `CmdScan` 改为完整命令行，新增“400 字符填充 + -EncodedCommand”回归测试。
+- **回执链签名/锚定**：`core/receipts.py` 新增 HMAC-SHA256 签名 `sig`（本机密钥，不进仓库/回执）；`append_receipt` 自动签名；`verify_chain(require_signed=True)` 拒绝未签名/伪造链；CLI 新增 `--require-signed`。
+
 ### 新增
-- **攻击面分析**：`docs/攻击面分析-2026-11.md`，基于 11-01~11-20 共 20 份日报聚合：330,842 事件、SSH 占 99.6%、Top15 攻击源占 83.5%，并给出服务器侧加固建议。
+- **攻击面分析**：`server/攻击日报/月报/攻击面分析-2026-11.md`，基于 11-01~11-20 共 20 份日报聚合：330,842 事件、SSH 占 99.6%、Top15 攻击源占 83.5%，并给出服务器侧加固建议。
 - **月报 → 威胁情报自动同步**：`tools/Refresh-MonthlyReport.ps1` 生成月报后自动调用 `Update-ThreatIntel.ps1 -Apply -TopN 20`，防火墙组 `Aegis-ThreatIntel` 入站/出站各阻断 Top20 攻击源；失败不阻断月报，可用 `-SkipThreatIntel` 跳过。
 
 ### 修复

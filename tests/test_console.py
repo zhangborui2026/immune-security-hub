@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """console.py 单元测试（标准库 unittest，无第三方依赖）。
 
 运行：
@@ -16,6 +16,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 CONSOLE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'web', 'console.py')
 
@@ -204,6 +205,43 @@ class TestDispatch(ConsoleTestBase):
         code, msg = self.c.dispatch('immune', {})
         self.assertEqual(code, 400)
         self.assertIn('未连接', msg)
+
+
+class TestProcKillSafety(ConsoleTestBase):
+    """P0（2026-11-28）：进程名不得拼进 shell；非法输入必须拒绝。"""
+
+    def test_injection_name_rejected_before_taskkill(self):
+        with mock.patch.object(self.c, '_taskkill') as tk:
+            code, msg = self.c.act_proc_kill({'name': 'x"; touch /tmp/pwned; echo "'})
+            tk.assert_not_called()
+        self.assertEqual(code, 400)
+        self.assertIn('非法进程名', msg)
+
+    def test_wildcard_and_path_rejected(self):
+        for bad in ('*.exe', '..\\cmd', 'cmd|whoami', 'a/b', 'x?.exe'):
+            with mock.patch.object(self.c, '_taskkill') as tk:
+                code, _ = self.c.act_proc_kill({'name': bad})
+                tk.assert_not_called()
+            self.assertEqual(code, 400, bad)
+
+    def test_safe_name_calls_taskkill_as_arg_array(self):
+        with mock.patch.object(self.c, '_taskkill', return_value=(0, 'ok')) as tk:
+            code, out = self.c.act_proc_kill({'name': 'notepad'})
+        self.assertEqual(code, 200)
+        self.assertEqual(out, 'ok')
+        tk.assert_called_once_with(['/F', '/IM', 'notepad.exe'])
+
+    def test_hard_protect_rejected(self):
+        with mock.patch.object(self.c, '_taskkill') as tk:
+            code, _ = self.c.act_proc_kill({'name': 'lsass'})
+            tk.assert_not_called()
+        self.assertEqual(code, 403)
+
+    def test_bad_pid_rejected(self):
+        with mock.patch.object(self.c, '_taskkill') as tk:
+            code, _ = self.c.act_proc_kill({'pid': '1; whoami'})
+            tk.assert_not_called()
+        self.assertEqual(code, 400)
 
 
 class TestPageConstants(ConsoleTestBase):

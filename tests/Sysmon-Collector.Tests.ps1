@@ -348,6 +348,12 @@ Describe 'R2 白名单盲区回归（2026-11-14）' {
             -TargetObject $runKey
         ((Get-RuleIds $ev (Get-ImmuneTolerance)) -contains 'R16') | Should Be $true
     }
+
+    It 'R2：400 字符填充后 -EncodedCommand 仍命中（P0 截断回归）' {
+        $pad = 'A' * 500
+        $ev = New-Ev -Image $psImage -Cmd ($psImage + ' -NoProfile ' + $pad + ' -EncodedCommand ZQBjAGgAbwA=')
+        ((Get-RuleIds $ev (Get-ImmuneTolerance)) -contains 'R2') | Should Be $true
+    }
 }
 Describe '采集路径契约（2026-11-27：R17–R19 在 -Once 下不可达的回归）' {
     # 背景：v1.4.0–v1.4.8 期间 -Once 只拉 1,3,11,13,22，-Follow 拉 1,3,8,10,11,13,22,25，
