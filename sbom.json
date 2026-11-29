@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "32a1642b2224acbc761e10cc97376700711ba40f",
-    "generated_at":  "2026-11-29T17:30:01+08:00",
+    "commit":  "6bc58d1325cd8db623641a4ebaab96ed39fab6bf",
+    "generated_at":  "2026-11-29T17:30:39+08:00",
     "algorithm":  "SHA256",
-    "file_count":  539,
+    "file_count":  546,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  24139,
-                      "sha256":  "DE72F950AA8195DE65A7CB12C2D77413880539C5D5D42E8204364DE276BCAE70"
+                      "size":  24142,
+                      "sha256":  "3D27D9FBD7B2DCA74E8543550E0B75D8C5DFC61FCA2C6D622613EDC1F3E08539"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -761,6 +761,11 @@
                       "path":  "docs/RELEASE-NOTES-v2.0.0.md",
                       "size":  11173,
                       "sha256":  "197FF44814D712577AD4245C0C56A4216171414EEF5C91D2250FF635168A823D"
+                  },
+                  {
+                      "path":  "docs/RELEASE-NOTES-v2.0.1.md",
+                      "size":  2788,
+                      "sha256":  "077707EFD3CCD2DE71EDAAE3B23A74C58A0459E48578FBDD849D933F38819832"
                   },
                   {
                       "path":  "docs/RELEASE-PROCESS.md",
@@ -2059,8 +2064,8 @@
                   },
                   {
                       "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.json",
-                      "size":  5049,
-                      "sha256":  "F050F8D81EB1EDCA6D39D1870B5E0D8217FF6B494B0BD5449E4047B24E1F5864"
+                      "size":  4777,
+                      "sha256":  "65D5DF0920D0E49B6F7F087E1EFADF2527991D178338ABD04F284856CD0DBFA3"
                   },
                   {
                       "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.pdf",
@@ -2069,8 +2074,8 @@
                   },
                   {
                       "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.json",
-                      "size":  8397,
-                      "sha256":  "290D59DCA2828F758D6F61C279B690BD514683C56EE0264A50AF9957D0B8CCE2"
+                      "size":  7233,
+                      "sha256":  "20020543406646889E9296CCA206A8B5A3F2F13A0D439F8D603E5804BA878746"
                   },
                   {
                       "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.pdf",
@@ -2088,9 +2093,24 @@
                       "sha256":  "2B8259F2F5B67D38615914B16603461CC5051ACF7F30C6A7628B29BB0764666E"
                   },
                   {
+                      "path":  "service/ai_analyst.py",
+                      "size":  2269,
+                      "sha256":  "B9D232EE50D8AB6B390DFD8F93EA8FB43F1DA9F7CF0093AC28465366AC2C1D3F"
+                  },
+                  {
+                      "path":  "service/ai_providers.py",
+                      "size":  6833,
+                      "sha256":  "1FFC32CC590A7F1317C7280E2A8DF94F038CABEFA08B2E8E5644CD5ED65D1951"
+                  },
+                  {
                       "path":  "service/alerts.py",
                       "size":  6953,
                       "sha256":  "1B0918C50A62267FF38AEABDA70A7F29EF610E004B365E0257AC457A174AB41E"
+                  },
+                  {
+                      "path":  "service/av_defender.py",
+                      "size":  4371,
+                      "sha256":  "AB3AB8EB2BA40110C9EF97266F7EFB68CEAE0B9598F6CA28F7F0F8038C6E7749"
                   },
                   {
                       "path":  "service/config.py",
@@ -2131,6 +2151,11 @@
                       "path":  "service/policy_adapter.py",
                       "size":  12308,
                       "sha256":  "66B0F481F9BA8FDC528761C7C907D6F586DAD83F88F9CF44F3ABA59EEDE36856"
+                  },
+                  {
+                      "path":  "service/response_policy.py",
+                      "size":  2259,
+                      "sha256":  "7872CF319481904FD96DFF8D9611213C869B1336216B805FEF4B1B4C10DCEE00"
                   },
                   {
                       "path":  "service/selfheal.py",
@@ -2318,6 +2343,11 @@
                       "sha256":  "1B672B2D1BF838678BD3398EB5B2E5DD32914753262C5ACA7642D69702BFC61D"
                   },
                   {
+                      "path":  "tests/test_av_ai.py",
+                      "size":  4157,
+                      "sha256":  "734168718A3DB87F9C7FC6D25F154DFD49CBFA2031F6FF8031E6EFA35221AB3F"
+                  },
+                  {
                       "path":  "tests/test_civ.py",
                       "size":  23871,
                       "sha256":  "9BFAAD20DA088E1B7E173312D4F684F0B1478B6801EDB028196BF3CA0240389E"
@@ -2361,6 +2391,11 @@
                       "path":  "tests/test_console_security.py",
                       "size":  24666,
                       "sha256":  "5F08EA54CC15A7074E81E950D9A95EA36F5982E0BF6DD6B26C1C4D7D8C8B4667"
+                  },
+                  {
+                      "path":  "tests/test_console_token_policy.py",
+                      "size":  2189,
+                      "sha256":  "67E16EE27329EC009DF9B114C5C2D4952825A3511817746462E24C1677C1DFE5"
                   },
                   {
                       "path":  "tests/test_core.py",
