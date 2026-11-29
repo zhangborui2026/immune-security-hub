@@ -1,7 +1,7 @@
 {
   "name": "aegis-immune-desktop",
   "productName": "Aegis-Immune",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Aegis-Immune 桌面控制台（Electron 壳）：静态页面 + 本地 HTTP API，托盘常驻",
   "main": "src/main.js",

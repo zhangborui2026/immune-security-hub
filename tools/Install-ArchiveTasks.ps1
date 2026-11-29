@@ -10,7 +10,7 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
-$ps = 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe'
+$hidden = 'C:\Ops\tools\Run-Hidden.vbs'
 $tasks = @(
     @{ Name = 'AegisAnchorSync'; Script = 'C:\Ops\tools\Sync-AiCapAnchor.ps1'; Desc = 'Aegis P1-A: 每小时拉取 AI-CAP 链头到本地 Windows 锚点' },
     @{ Name = 'AegisLogArchive'; Script = 'C:\Ops\tools\Sync-LogArchive.ps1'; Desc = 'Aegis P0-A: 每小时增量归档蜜罐日志到本地（保留7天）' },
@@ -18,14 +18,14 @@ $tasks = @(
     @{ Name = 'AegisAcceptanceCheck'; Script = 'C:\Ops\tools\Test-ArchiveAcceptance.ps1'; Desc = 'Aegis P0-A/P1-A: 每天 09:00 自动验收任务/归档/锚点' }
 )
 foreach ($t in $tasks) {
-    $action = New-ScheduledTaskAction -Execute $ps -Argument ('-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $t.Script + '"')
+    $action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument ('"' + $hidden + '" "' + $t.Script + '"')
     if ($t.Name -eq 'AegisAcceptanceCheck') {
         $trigger = New-ScheduledTaskTrigger -Daily -At '09:00'
     } else {
         $trigger = New-ScheduledTaskTrigger -Once -At ((Get-Date).AddMinutes(2)) -RepetitionInterval (New-TimeSpan -Hours 1) -RepetitionDuration (New-TimeSpan -Days 3650)
     }
     $principal = New-ScheduledTaskPrincipal -UserId 'Administrator' -LogonType S4U -RunLevel Highest
-    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable
+    $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -Hidden
     Register-ScheduledTask -TaskName $t.Name -Description $t.Desc -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
     Write-Host ('已注册: ' + $t.Name) -ForegroundColor Green
 }

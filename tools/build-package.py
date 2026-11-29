@@ -69,7 +69,11 @@ HIDDEN_IMPORTS = ('servicemanager', 'win32service', 'win32serviceutil', 'win32ap
                   'pywintypes', 'pythoncom', 'ntsecuritycon',
                   # S11：AegisConsole 按文件路径加载 web/console.py，其中的
                   # 核心诊断（CIV）是惰性 import，PyInstaller 静态分析看不到。
-                  'core.civ', 'core.models', 'adapters.windows.civ')
+                  'core.civ', 'core.models', 'adapters.windows.civ',
+                  # v2.0.1：控制台按需 import 的 AV/AI 模块（PyInstaller 静态分析看不到）
+                  'service.ai_providers', 'service.ai_analyst',
+                  'service.av_defender', 'service.response_policy',
+                  'win32crypt')
 #: conda 解释器的扩展模块依赖 ``Library\\bin`` 里的 DLL（PyInstaller 的默认搜索路径
 #: 不含该目录，会报 “Library not found”，运行时才炸）。这里显式带进 ``_internal``：
 #: ``pyexpat``→``libexpat``（Sysmon 事件是 XML）、``_hashlib``→``libcrypto``、

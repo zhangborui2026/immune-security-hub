@@ -20,13 +20,11 @@ S11 之前，控制台令牌只能靠环境变量 / 命令行传给 Electron，�
 令牌的信任边界（必须如实理解）
 ==============================
 
-文件 ACL 是 SYSTEM / Administrators 完全控制、Users **只读**。也就是说：
-
-* 能登录本机的**任意用户**都可以读到令牌并调用 ``127.0.0.1:8808`` 的接口；
-* 令牌防的是「本机网页、远程来源、没有令牌的低权限进程」在用户不知情时读写
-  接口，**不是**跨用户隔离，更不是防住本机其他登录用户；
-* 真正的边界是 Windows 账户/登录边界（谁能登进这台机器）。这是
-  **本机单用户信任模型**，不要把它宣传成多用户安全隔离。
+``console.json`` 是**管理令牌**：ACL 为 SYSTEM / Administrators 完全控制，
+Users 无任何 ACE；``console-read.json`` 是**只读令牌**：Users 可读，但服务端
+只允许 GET/HEAD。普通用户无法驱动 SYSTEM 服务的写操作；管理员启动的桌面端
+才读取管理令牌。令牌防的是本机网页、远程来源、没有令牌的低权限进程在用户
+不知情时读写接口，**不是**跨用户隔离，真正的边界仍是 Windows 账户/登录边界。
 
 文件里还有 ``host`` / ``port`` / ``api`` 等字段：它们是给人和桌面端看的**记录**；
 服务端强制使用 :data:`CONSOLE_HOST` / :data:`CONSOLE_PORT`，文件被改动也不会
@@ -49,6 +47,8 @@ CONSOLE_HOST = '127.0.0.1'
 CONSOLE_PORT = 8808
 #: 机读配置/令牌文件名（位于 ``%ProgramData%\\Aegis-Immune``）。
 CONSOLE_CONFIG_NAME = 'console.json'
+#: 只读令牌文件名（Users 可读；只能 GET，不能写）。
+CONSOLE_READ_CONFIG_NAME = 'console-read.json'
 #: 控制台自己的数据目录名（``/api/status`` 的 ``_status.json``、导出报告）。
 CONSOLE_DATA_DIR_NAME = 'console-data'
 #: API 版本（对应 Server 头 ``AegisConsole/2.0``；Electron 期望 2.x）。
@@ -83,6 +83,16 @@ def console_config_path(layout: Layout, override: Optional[str] = None) -> Path:
     return layout.home / CONSOLE_CONFIG_NAME
 
 
+def console_read_config_path(layout: Layout, override: Optional[str] = None) -> Path:
+    """只读令牌文件路径（默认 ``%ProgramData%\\Aegis-Immune\\console-read.json``）。"""
+    if override:
+        return Path(override)
+    env = os.environ.get('AEGIS_CONSOLE_READ_TOKEN_FILE')
+    if env:
+        return Path(env)
+    return layout.home / CONSOLE_READ_CONFIG_NAME
+
+
 def console_data_dir(layout: Layout) -> Path:
     """控制台自己的数据目录（不写 v1 的 ``C:\\Ops\\web\\data``）。"""
     return layout.home / CONSOLE_DATA_DIR_NAME
@@ -113,6 +123,7 @@ class ConsoleConfig:
     token: str
     ops_root: str
     data_dir: str
+    read_token: str = ''
     host: str = CONSOLE_HOST
     port: int = CONSOLE_PORT
     api: str = CONSOLE_API

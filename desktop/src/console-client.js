@@ -27,9 +27,19 @@ function defaultTokenFile() {
   return path.join(programData, 'Aegis-Immune', 'console.json');
 }
 
+/** 默认只读令牌文件（ACL：Users 只读；只允许 GET/HEAD）。 */
+function defaultReadTokenFile() {
+  const programData = process.env.ProgramData || 'C:\\ProgramData';
+  return path.join(programData, 'Aegis-Immune', 'console-read.json');
+}
+
 /** 令牌文件路径（允许用 AEGIS_CONSOLE_TOKEN_FILE 覆盖，便于演练/测试）。 */
 function tokenFilePath() {
   return process.env.AEGIS_CONSOLE_TOKEN_FILE || defaultTokenFile();
+}
+
+function readTokenFilePath() {
+  return process.env.AEGIS_CONSOLE_READ_TOKEN_FILE || defaultReadTokenFile();
 }
 
 /**
@@ -107,8 +117,8 @@ class ConsoleClient {
   constructor({ consoleUrl, token, expectedApi, healthTimeoutMs = 5000 }) {
     this.consoleUrl = consoleUrl;
     this.explicitToken = String(token || '').trim();
-    // 显式令牌优先；否则读安装器下发的机读文件（S11）。
-    this.token = this.explicitToken || readStoredToken();
+    // 显式令牌优先；其次管理令牌（管理员启动可读）；最后只读令牌（普通用户）。
+    this.token = this.explicitToken || readStoredToken(tokenFilePath()) || readStoredToken(readTokenFilePath());
     this.tokenSource = this.explicitToken ? 'explicit' : this.token ? 'file' : 'none';
     this.expectedApi = expectedApi;
     this.healthTimeoutMs = healthTimeoutMs;
@@ -120,7 +130,7 @@ class ConsoleClient {
    */
   resolveToken() {
     if (!this.token) {
-      const stored = readStoredToken();
+      const stored = readStoredToken(tokenFilePath()) || readStoredToken(readTokenFilePath());
       if (stored) {
         this.token = stored;
         this.tokenSource = 'file';
@@ -260,4 +270,6 @@ module.exports = {
   readStoredToken,
   tokenFilePath,
   defaultTokenFile,
+  readTokenFilePath,
+  defaultReadTokenFile,
 };

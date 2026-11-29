@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v2.0.0",
-    "commit":  "5d29f0136300db08263348256dd4fac0a67ac505",
-    "generated_at":  "2026-11-29T00:57:49+08:00",
+    "version":  "v2.0.1",
+    "commit":  "32a1642b2224acbc761e10cc97376700711ba40f",
+    "generated_at":  "2026-11-29T17:30:01+08:00",
     "algorithm":  "SHA256",
-    "file_count":  537,
+    "file_count":  539,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  41423,
-                      "sha256":  "1D5251BC06C58A969EA4CD91737B30FA8C73FD54C9F78820434E8D338D45EB93"
+                      "size":  43002,
+                      "sha256":  "64482A1B8C9E9DEC15BA585B3CF42C641E9D512A6716D854C364D6EB6C25F132"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -129,8 +129,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  24142,
-                      "sha256":  "EB3470C530D3A2ED5E218AD8C12B94E2B40A9833ECFC5E3F3144A7911480E1AB"
+                      "size":  24139,
+                      "sha256":  "DE72F950AA8195DE65A7CB12C2D77413880539C5D5D42E8204364DE276BCAE70"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -575,12 +575,12 @@
                   {
                       "path":  "desktop/package-lock.json",
                       "size":  127874,
-                      "sha256":  "5B7C1F0B6BB40E701713DAD2EDDE94999294B5582A3ACE1D84DDB50520E6E244"
+                      "sha256":  "82190EFCE3D56669FA094CAC0270CD6A0FF1BDEE99A67D63B596B6A5F03FCCD7"
                   },
                   {
                       "path":  "desktop/package.json",
                       "size":  565,
-                      "sha256":  "3358DF8DF6C8621A70635520BB85B72113CB288EE5C996EF0D265C9FA48BB5DB"
+                      "sha256":  "7CF33A43B1E3F64E2084BE50AD7642E91A08BE96FCE9F9F5CA314B36BD412C57"
                   },
                   {
                       "path":  "desktop/renderer/app.js",
@@ -634,8 +634,8 @@
                   },
                   {
                       "path":  "desktop/src/console-client.js",
-                      "size":  9858,
-                      "sha256":  "422AB35559071037FF2644301F7B201AAA5C72AC3BAE2C75B6DEDD0ECC27CC06"
+                      "size":  10428,
+                      "sha256":  "58E7E9E3237879E6E5322C31CDCF875CB43A93033047B15F21DA21DC1FBC7C69"
                   },
                   {
                       "path":  "desktop/src/main.js",
@@ -1634,8 +1634,8 @@
                   },
                   {
                       "path":  "installer/console.py",
-                      "size":  21948,
-                      "sha256":  "0DF6063502AE9B0DBBBA6AC27BEC015F5276BB31A638EAA45EBB861D29BAA747"
+                      "size":  26186,
+                      "sha256":  "ED2B0C076762E21969B80CD8A07B67FD1B01755167408A7714D965BFECD7980D"
                   },
                   {
                       "path":  "installer/install.py",
@@ -2059,8 +2059,8 @@
                   },
                   {
                       "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.json",
-                      "size":  5046,
-                      "sha256":  "EB0BE1D42B2728566BF070581CD9DBA40DF9D7D36AF300D8839F36F44BDA011F"
+                      "size":  5049,
+                      "sha256":  "F050F8D81EB1EDCA6D39D1870B5E0D8217FF6B494B0BD5449E4047B24E1F5864"
                   },
                   {
                       "path":  "server/攻击日报/月报/服务器攻击月报-2026-11.pdf",
@@ -2069,8 +2069,8 @@
                   },
                   {
                       "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.json",
-                      "size":  7581,
-                      "sha256":  "3CF9C182293C78B9EF895E32A2BCC2B56F25996897699D48C8FE06B4FFC24FD9"
+                      "size":  8397,
+                      "sha256":  "290D59DCA2828F758D6F61C279B690BD514683C56EE0264A50AF9957D0B8CCE2"
                   },
                   {
                       "path":  "server/攻击日报/月报/电脑攻击月报-2026-11.pdf",
@@ -2099,13 +2099,13 @@
                   },
                   {
                       "path":  "service/console_config.py",
-                      "size":  8748,
-                      "sha256":  "DA331C3ED544D9E1051334E1384C72032E10038EB40A92A8454BB9FF5F46330A"
+                      "size":  9231,
+                      "sha256":  "BEB0AEDF90F55B9BF34ED421EF1357AC1A7522B525F6663CBFFFD2374A758FAB"
                   },
                   {
                       "path":  "service/console_service.py",
-                      "size":  17482,
-                      "sha256":  "0C7E7CF51CF7660437B358C63FB942000FE2A321E445EF16BC06566B312A6FF2"
+                      "size":  18017,
+                      "sha256":  "B814D22364F3631F309705889EB3A82D85ECB32647062EC721709DD7F94C1871"
                   },
                   {
                       "path":  "service/engine.py",
@@ -2354,8 +2354,8 @@
                   },
                   {
                       "path":  "tests/test_console_http.py",
-                      "size":  7870,
-                      "sha256":  "088A7839A9474AB6E9C1320E541ACE43C6BDBB61881957A86565598C34DF3709"
+                      "size":  10135,
+                      "sha256":  "D7A92D1135912004D6CDA42955FF850A5E05FAF40D2D45474CACFA0728516980"
                   },
                   {
                       "path":  "tests/test_console_security.py",
@@ -2489,8 +2489,8 @@
                   },
                   {
                       "path":  "tools/Install-ArchiveTasks.ps1",
-                      "size":  2077,
-                      "sha256":  "2ADC0C147527CE2C9BF49CF70FC305B4EAB629A37243B776CF50D613B0751087"
+                      "size":  2026,
+                      "sha256":  "4B7A18AA345255E00C2ECA70C2E573B3AABD75B1058F6FA4E287E9903313E270"
                   },
                   {
                       "path":  "tools/Install-RepoAutomation.ps1",
@@ -2536,6 +2536,11 @@
                       "path":  "tools/Sync-AiCapAnchor.ps1",
                       "size":  4408,
                       "sha256":  "5B60871282FD849C994AAA4C68A73277B8E74A1C368343B3F81CFA3D72240A73"
+                  },
+                  {
+                      "path":  "tools/Sync-AiCapAnchorOSS.ps1",
+                      "size":  2804,
+                      "sha256":  "F7CFB9865A00EB5A2C529902432A9A8CD1BE9C7D65452A9699BD24FC9F86A79F"
                   },
                   {
                       "path":  "tools/Sync-LogArchive.ps1",
@@ -2589,8 +2594,8 @@
                   },
                   {
                       "path":  "tools/build-package.py",
-                      "size":  20621,
-                      "sha256":  "97660AC719C11BE31627564B1562FD19FBE319F336A6106509EFE68A9D7217CA"
+                      "size":  20897,
+                      "sha256":  "C42D0C2080DD75E08FCEA00FDE225B756B7960EE6F0E0C5317BFA11D6055DF25"
                   },
                   {
                       "path":  "tools/build-report.py",
@@ -2646,6 +2651,11 @@
                       "path":  "tools/linux/Set-AuditRetention.sh",
                       "size":  12591,
                       "sha256":  "4AEF2A84A223614D8591C18983F43348DDC5C25921D19923CA60ABCEB933ABFB"
+                  },
+                  {
+                      "path":  "tools/oss_anchor.py",
+                      "size":  2987,
+                      "sha256":  "D7256DF3A887E185A6602EB3A019AACACFD7E508CFB757F8D9431EC760DDBCD5"
                   },
                   {
                       "path":  "tools/replay.py",
@@ -2704,8 +2714,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  70748,
-                      "sha256":  "7688ED55768E8ADD93576304E2A06B8E83D3C7992AEF82D55AAF0712468051A2"
+                      "size":  78731,
+                      "sha256":  "CC2726FBDC58DB9D592151E2233EECA94A5807F504A54CE9E053266A009F7521"
                   },
                   {
                       "path":  "web/启动控制台.bat",

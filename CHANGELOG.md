@@ -2,7 +2,20 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [Unreleased]
+## [v2.0.1] - 2026-11-29
+
+### 安全修复（v2.0.0 审计）
+- **F-01 双令牌**：管理令牌 `console.json` 的 ACL 收紧为 SYSTEM/Administrators，Users 无 ACE；新增只读令牌 `console-read.json`，服务端只允许 GET/HEAD；写操作只接受管理令牌。普通用户不再能读取管理令牌驱动 SYSTEM 服务。
+- **F-02 DOM XSS**：进程表移除内联 `onclick`，改 `data-*` + `addEventListener`；`esc()` 补单引号；浏览器控制台增加 `nosniff` / `Referrer-Policy` / CSP / `X-Frame-Options`。
+- **F-03 Host 校验**：所有请求校验 Host 仅回环地址与当前端口，阻断 DNS rebinding。
+- **F-06/07/10**：`limit`/`lines`/`minutes` 做整数与范围校验，`immune.category` 枚举校验。
+
+### AI 分析与杀毒（先抚后剿）
+- **AI Provider**：DeepSeek 为主，兼容 OpenAI、Anthropic、Gemini、Qwen、GLM 共 6 家；Key 用 DPAPI 加密保存；AI 只输出建议，不自动执行。
+- **Defender 杀毒**：`service/av_defender.py` 调用 `MpCmdRun.exe`；默认“抚”只检测不修正，管理员批准后“剿”才修正；路径参数数组、无 shell、无窗口。
+- **响应策略**：`service/response_policy.py` 先抚后剿、以抚为主、以剿为柱；默认返回 `quarantine_recommended`，只有 approved/emergency 才进入修正。
+- **API/UI**：`/api/ai/providers`、`/api/ai/analyze`、`/api/av/status`、`/api/av/scan`；控制台新增 AI 分析/杀毒面板。
+- **PowerShell 闪烁**：控制台 `run_ps` 增加 `-WindowStyle Hidden`，配合 `CREATE_NO_WINDOW`，减少运行时弹窗。
 
 ### 安全运维 / 可追溯
 - **P0-A 日志归档**：新增 `tools/Sync-LogArchive.ps1` 与 `AegisLogArchive` 任务，每小时把 auditd / OpenCanary 日志增量 gzip 归档到本地 Windows（`C:\Logs\archive\aegis`），保留 7 天并生成 SHA256 manifest；不改服务器 auditd 配置、不重启采集。

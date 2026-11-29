@@ -4,24 +4,24 @@
 令牌从哪来、谁能读
 ==================
 
-安装时用 ``secrets.token_urlsafe(32)`` 生成 256 位随机令牌，原子写入：
+安装时用 ``secrets.token_urlsafe(32)`` 生成两枚独立随机令牌，原子写入：
 
-    %ProgramData%\\Aegis-Immune\\console.json
+    %ProgramData%\\Aegis-Immune\\console.json       （管理令牌）
+    %ProgramData%\\Aegis-Immune\\console-read.json  （只读令牌）
 
 ACL 固定为（用 SID 表达，与系统语言无关）：
 
-===== ====================== ==========================
-主体   SID                    权限
-===== ====================== ==========================
-SYSTEM ``S-1-5-18``          完全控制
-管理员 ``S-1-5-32-544``       完全控制（安装/修复要能重写）
-Users  ``S-1-5-32-545``      只读
-===== ====================== ==========================
+===== ====================== ==========================================
+文件  主体                    权限
+===== ====================== ==========================================
+管理  SYSTEM / Administrators 完全控制；Users **无任何 ACE**
+只读  SYSTEM / Administrators 完全控制；Users 只读
+===== ====================== ==========================================
 
-**信任边界（必须如实转述，不要夸大）**：Users 只读意味着「能登录本机的任意
-用户」都能读到令牌并调用 ``127.0.0.1:8808`` 的接口。这是**本机单用户信任模型**：
-令牌防的是「网页/远程来源/没有令牌的低权限进程」偷读偷写，不是跨用户隔离；
-真正的隔离边界是 Windows 账户/登录边界。
+**信任边界**：普通用户只能读到只读令牌，GET/HEAD 可用，**任何写操作都会 401**；
+只有管理员上下文能读管理令牌并执行停服务/杀进程等 SYSTEM 动作。令牌防的是
+本机网页、远程来源、没有令牌的低权限进程；它不是跨用户隔离，真正的边界仍是
+Windows 账户/登录边界。
 
 令牌不出现在：URL、命令行参数、安装日志、安装报告 JSON、服务日志。
 日志里只出现令牌的 SHA-256 前 8 位（用于比对"是不是同一枚令牌"）。
@@ -57,6 +57,7 @@ from service.console_config import (
     ConsoleConfigError,
     console_config_path,
     console_data_dir,
+    console_read_config_path,
     default_ops_root,
     load_console_config,
 )
@@ -103,12 +104,36 @@ class Pywin32AclBackend:
     """用 pywin32 设置/读取文件 DACL（不依赖 icacls 的本地化输出）。"""
 
     def apply(self, path: Path) -> None:
-        """设置 SYSTEM/Administrators 完全控制、Users 只读，并断开继承。"""
+        """管理令牌文件：SYSTEM/Administrators 完全控制，Users 无任何 ACE。"""
         try:
             import ntsecuritycon
             import win32security
         except ImportError as exc:  # pragma: no cover - 仅在无 pywin32 时触发
             raise ConsoleSetupError('pywin32 不可用，无法设置令牌文件 ACL：%s' % exc) from exc
+        try:
+            sid = win32security.ConvertStringSidToSid
+            dacl = win32security.ACL()
+            dacl.AddAccessAllowedAce(win32security.ACL_REVISION,
+                                     ntsecuritycon.FILE_ALL_ACCESS, sid(SID_LOCAL_SYSTEM))
+            dacl.AddAccessAllowedAce(win32security.ACL_REVISION,
+                                     ntsecuritycon.FILE_ALL_ACCESS, sid(SID_ADMINISTRATORS))
+            sd = win32security.GetFileSecurity(str(path), win32security.DACL_SECURITY_INFORMATION)
+            sd.SetSecurityDescriptorDacl(1, dacl, 0)
+            sd.SetSecurityDescriptorControl(win32security.SE_DACL_PROTECTED,
+                                            win32security.SE_DACL_PROTECTED)
+            win32security.SetFileSecurity(str(path), win32security.DACL_SECURITY_INFORMATION, sd)
+        except ConsoleSetupError:
+            raise
+        except Exception as exc:  # 统一成可读错误
+            raise ConsoleSetupError('设置令牌文件 ACL 失败：%s（%s）' % (path, exc)) from exc
+
+    def apply_read(self, path: Path) -> None:
+        """只读令牌文件：SYSTEM/Administrators 完全控制，Users 只读。"""
+        try:
+            import ntsecuritycon
+            import win32security
+        except ImportError as exc:  # pragma: no cover
+            raise ConsoleSetupError('pywin32 不可用，无法设置只读令牌 ACL：%s' % exc) from exc
         try:
             sid = win32security.ConvertStringSidToSid
             dacl = win32security.ACL()
@@ -125,8 +150,8 @@ class Pywin32AclBackend:
             win32security.SetFileSecurity(str(path), win32security.DACL_SECURITY_INFORMATION, sd)
         except ConsoleSetupError:
             raise
-        except Exception as exc:  # 统一成可读错误
-            raise ConsoleSetupError('设置令牌文件 ACL 失败：%s（%s）' % (path, exc)) from exc
+        except Exception as exc:
+            raise ConsoleSetupError('设置只读令牌文件 ACL 失败：%s（%s）' % (path, exc)) from exc
 
     def describe(self, path: Path) -> List[Dict[str, Any]]:
         """读取显式 ACE 列表（验证用；只返回 SID 与掩码）。"""
@@ -177,7 +202,20 @@ def _is_full_control(mask: int) -> bool:
 
 
 def _acl_matches_policy(entries: Sequence[Dict[str, Any]]) -> bool:
-    """校验 ACL：Users 只有读权限，SYSTEM/Administrators 有完全控制。"""
+    """校验管理令牌 ACL：Users 不得有任何显式 ACE，SYSTEM/Administrators 完全控制。"""
+    if not entries:
+        return False
+    masks = {str(entry.get('sid')): int(entry.get('mask', 0)) for entry in entries}
+    if SID_USERS in masks:
+        return False
+    for sid in (SID_LOCAL_SYSTEM, SID_ADMINISTRATORS):
+        if not _is_full_control(masks.get(sid, 0)):
+            return False
+    return True
+
+
+def _acl_matches_read_policy(entries: Sequence[Dict[str, Any]]) -> bool:
+    """校验只读令牌 ACL：Users 可读不可写，SYSTEM/Administrators 完全控制。"""
     if not entries:
         return False
     masks = {str(entry.get('sid')): int(entry.get('mask', 0)) for entry in entries}
@@ -211,10 +249,14 @@ def ensure_console_config(layout: Layout, *, install_root: Optional[Path | str] 
     :raises ConsoleSetupError: 写文件或设置 ACL 失败
     """
     target = console_config_path(layout)
+    read_target = console_read_config_path(layout)
     acl = acl_backend or Pywin32AclBackend()
     existing = None if force else read_console_payload(target)
+    read_existing = None if force else read_console_payload(read_target)
     created = False
+    read_created = False
     token = ''
+    read_token = ''
     created_at = now_text()
     if existing:
         try:
@@ -234,6 +276,19 @@ def ensure_console_config(layout: Layout, *, install_root: Optional[Path | str] 
         if logger is not None:
             logger.info('生成新的控制台令牌（指纹 %s，文件 %s）',
                         token_fingerprint(token), target)
+    if read_existing:
+        try:
+            read_token = str(read_existing.get('token') or '').strip()
+        except Exception:
+            read_token = ''
+        if len(read_token) < 24 or read_token == token:
+            read_token = ''
+    if not read_token:
+        read_token = generate_token()
+        read_created = True
+        if logger is not None:
+            logger.info('生成新的只读控制台令牌（指纹 %s，文件 %s）',
+                        token_fingerprint(read_token), read_target)
 
     ops_root = ''
     data_dir = str(console_data_dir(layout))
@@ -257,20 +312,31 @@ def ensure_console_config(layout: Layout, *, install_root: Optional[Path | str] 
         'version': version,
         'created_at': created_at,
         'updated_at': now_text(),
-        'note': ('本机单用户信任模型：能读取本文件的用户即可调用 127.0.0.1:8808 的接口；'
-                 '令牌不得放进 URL 或日志。'),
+        'note': ('管理令牌：Users 无任何权限；仅 SYSTEM/Administrators 可读写。'
+                 '写操作必须使用本令牌；令牌不得放进 URL 或日志。'),
     }
+    read_payload: Dict[str, Any] = dict(payload)
+    read_payload.update({
+        'token': read_token,
+        'note': ('只读令牌：Users 可读；仅允许 GET/HEAD，写操作一律 401。'
+                 '令牌不得放进 URL 或日志。'),
+    })
+
+    def _write_atomic(path: Path, data: Dict[str, Any], apply_acl: Any,
+                      backend: Any) -> List[Dict[str, Any]]:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temp = path.with_name(path.name + '.tmp')
+        temp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n',
+                        encoding='utf-8')
+        apply_acl(temp)
+        os.replace(temp, path)
+        # Windows 的 MoveFileEx 会替换目标文件对象；再设一次，避免出现"继承回来的"窗口。
+        apply_acl(path)
+        return list(backend.describe(path))
 
     try:
-        target.parent.mkdir(parents=True, exist_ok=True)
-        temp = target.with_name(target.name + '.tmp')
-        temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n',
-                        encoding='utf-8')
-        acl.apply(temp)
-        os.replace(temp, target)
-        # Windows 的 MoveFileEx 会替换目标文件对象；再设一次，避免出现"继承回来的"窗口。
-        acl.apply(target)
-        entries = acl.describe(target)
+        entries = _write_atomic(target, payload, acl.apply, acl)
+        read_entries = _write_atomic(read_target, read_payload, acl.apply_read, acl)
     except ConsoleSetupError:
         raise
     except OSError as exc:
@@ -278,24 +344,37 @@ def ensure_console_config(layout: Layout, *, install_root: Optional[Path | str] 
 
     if not _acl_matches_policy(entries):
         raise ConsoleSetupError(
-            '令牌文件 ACL 不符合策略（期望 Users 只读 + SYSTEM/Administrators 完全控制）：%s'
+            '管理令牌 ACL 不符合策略（Users 不得有任何 ACE，SYSTEM/Administrators 完全控制）：%s'
             % describe_acl(entries))
+    if not _acl_matches_read_policy(read_entries):
+        raise ConsoleSetupError(
+            '只读令牌 ACL 不符合策略（Users 只读，SYSTEM/Administrators 完全控制）：%s'
+            % describe_acl(read_entries))
 
     # 写入后立刻复读校验，确认落盘内容可被服务解析。
     try:
         parsed = load_console_config(target)
+        parsed_read = load_console_config(read_target)
     except ConsoleConfigError as exc:
         raise ConsoleSetupError('令牌文件写入后校验失败：%s' % exc) from exc
     if parsed.token != token:
-        raise ConsoleSetupError('令牌文件写入后令牌不一致（可能被并发改写）')
+        raise ConsoleSetupError('管理令牌文件写入后令牌不一致（可能被并发改写）')
+    if parsed_read.token != read_token:
+        raise ConsoleSetupError('只读令牌文件写入后令牌不一致（可能被并发改写）')
 
     return {
         'path': str(target),
+        'read_path': str(read_target),
         'created': created,
+        'read_created': read_created,
         'token': token,
+        'read_token': read_token,
         'fingerprint': token_fingerprint(token),
+        'read_fingerprint': token_fingerprint(read_token),
         'payload': payload,
+        'read_payload': read_payload,
         'acl': entries,
+        'read_acl': read_entries,
     }
 
 
@@ -366,6 +445,7 @@ class ConsoleSetupResult:
 
     ok: bool = False
     token_path: str = ''
+    read_token_path: str = ''
     token_created: bool = False
     token_fingerprint: str = ''
     acl: str = ''
@@ -386,6 +466,7 @@ class ConsoleSetupResult:
         return {
             'ok': self.ok,
             'token_path': self.token_path,
+            'read_token_path': self.read_token_path,
             'token_created': self.token_created,
             'token_fingerprint': self.token_fingerprint,
             'acl': self.acl,
@@ -425,12 +506,13 @@ def install_console(layout: Layout, *, exe: Path, version: str = '',
         result.ok = False
         return result
     result.token_path = token_info['path']
+    result.read_token_path = token_info.get('read_path', '')
     result.token_created = bool(token_info['created'])
     result.token_fingerprint = token_info['fingerprint']
     result.acl = describe_acl(token_info['acl'])
-    result.step('token', True, '令牌已落盘：%s（新建=%s，指纹 %s，ACL %s）'
+    result.step('token', True, '令牌已落盘：管理 %s（新建=%s，指纹 %s，ACL %s）；只读 %s'
                 % (result.token_path, result.token_created,
-                   result.token_fingerprint, result.acl))
+                   result.token_fingerprint, result.acl, result.read_token_path))
 
     exists = False
     try:

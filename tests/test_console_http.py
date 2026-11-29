@@ -16,6 +16,7 @@ import time
 import unittest
 import urllib.error
 import urllib.request
+import http.client
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONSOLE = os.path.join(ROOT, 'web', 'console.py')
@@ -52,6 +53,19 @@ def _get(port: int, path: str, token: str = '', timeout: float = 10.0):
         return e.code, e.read().decode('utf-8', 'replace')
 
 
+def _get_with_host(port: int, path: str, host_header: str, token: str = '', timeout: float = 10.0):
+    conn = http.client.HTTPConnection('127.0.0.1', port, timeout=timeout)
+    try:
+        headers = {'Host': host_header}
+        if token:
+            headers['X-Aegis-Token'] = token
+        conn.request('GET', path, headers=headers)
+        r = conn.getresponse()
+        return r.status, r.read().decode('utf-8', 'replace')
+    finally:
+        conn.close()
+
+
 def _post(port: int, path: str, payload=None, token: str = '', origin: str = '',
           content_type: str = 'application/json', timeout: float = 10.0):
     url = 'http://127.0.0.1:%d%s' % (port, path)
@@ -71,6 +85,7 @@ def _post(port: int, path: str, payload=None, token: str = '', origin: str = '',
 
 class ConsoleHttpBase(unittest.TestCase):
     TOKEN = ''
+    READ_TOKEN = ''
 
     @classmethod
     def setUpClass(cls):
@@ -84,6 +99,8 @@ class ConsoleHttpBase(unittest.TestCase):
                 '--no-open', '--ops-root', ROOT, '--data-dir', cls.data_dir]
         if cls.TOKEN:
             args += ['--token', cls.TOKEN]
+        if cls.READ_TOKEN:
+            args += ['--read-token', cls.READ_TOKEN]
         cls.proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         if not _wait_port(cls.port):
             cls.proc.terminate()
@@ -170,6 +187,48 @@ class TestConsoleAuth(ConsoleHttpBase):
         data = json.loads(body)
         self.assertFalse(data.get('ok'))
         self.assertEqual(data.get('code'), 400)
+
+
+class TestConsoleDualToken(ConsoleHttpBase):
+    TOKEN = 'admin-test-token'
+    READ_TOKEN = 'read-test-token'
+
+    def test_read_token_allows_get(self):
+        code, _ = _get(self.port, '/api/alerts?limit=1', token=self.READ_TOKEN)
+        self.assertEqual(code, 200)
+
+    def test_read_token_cannot_post(self):
+        code, _ = _post(self.port, '/api/action', {'action': 'report'}, token=self.READ_TOKEN)
+        self.assertEqual(code, 401)
+
+    def test_admin_token_can_post(self):
+        code, body = _post(self.port, '/api/action', {'action': 'not-a-real-action'},
+                           token=self.TOKEN)
+        self.assertEqual(code, 200)
+        self.assertFalse(json.loads(body).get('ok'))
+
+    def test_admin_token_allows_get(self):
+        code, _ = _get(self.port, '/api/alerts?limit=1', token=self.TOKEN)
+        self.assertEqual(code, 200)
+
+    def test_dns_rebinding_host_rejected(self):
+        code, _ = _get_with_host(self.port, '/api/alerts?limit=1', 'evil.example', self.READ_TOKEN)
+        self.assertEqual(code, 403)
+
+    def test_ai_providers_readable(self):
+        code, body = _get(self.port, '/api/ai/providers', token=self.READ_TOKEN)
+        self.assertEqual(code, 200)
+        data = json.loads(body)
+        self.assertIn('deepseek', data.get('providers', []))
+
+    def test_av_status_readable(self):
+        code, body = _get(self.port, '/api/av/status', token=self.READ_TOKEN)
+        self.assertEqual(code, 200)
+        self.assertIn('available', json.loads(body))
+
+    def test_read_token_cannot_scan(self):
+        code, _ = _post(self.port, '/api/av/scan', {'path': 'C:\\'}, token=self.READ_TOKEN)
+        self.assertEqual(code, 401)
 
 
 if __name__ == '__main__':

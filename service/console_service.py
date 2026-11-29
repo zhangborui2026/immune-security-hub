@@ -53,6 +53,7 @@ from service.console_config import (  # noqa: E402
     ConsoleConfigError,
     console_config_path,
     console_data_dir,
+    console_read_config_path,
     default_ops_root,
     load_console_config,
     token_from_environment,
@@ -113,6 +114,7 @@ def load_console_module(layout: Layout) -> Any:
 def configure_console_module(module: Any, layout: Layout, config: ConsoleConfig) -> Path:
     """把令牌/路径注入控制台模块（**不打印、不记录令牌**），返回控制台日志路径。"""
     module.TOKEN = config.token
+    module.READ_TOKEN = config.read_token or None
     module.init_paths(config.ops_root, config.data_dir or str(console_data_dir(layout)))
     log_path = layout.logs_dir / 'console.log'
     try:
@@ -174,6 +176,14 @@ def _now_text() -> str:
     return time.strftime('%Y-%m-%dT%H:%M:%S')
 
 
+def _load_read_token(layout: Layout) -> str:
+    """只读令牌可选；缺失时服务只接受管理令牌（GET/POST 都要求管理令牌）。"""
+    try:
+        return load_console_config(console_read_config_path(layout)).token
+    except (ConsoleConfigError, OSError):
+        return ''
+
+
 def resolve_console_config(layout: Layout, *, token_override: str = '',
                            allow_env: bool = True) -> ConsoleConfig:
     """读取运行配置。
@@ -183,11 +193,13 @@ def resolve_console_config(layout: Layout, *, token_override: str = '',
     * 前台模式：允许 ``--token`` 或 ``AEGIS_CONSOLE_TOKEN`` 兜底（本地演练）。
     """
     path = console_config_path(layout)
+    read_token = _load_read_token(layout)
     if token_override:
         return ConsoleConfig(
             token=token_override,
             ops_root=default_ops_root(layout.repo_root),
             data_dir=str(console_data_dir(layout)),
+            read_token=read_token,
             source='explicit',
         )
     try:
@@ -202,12 +214,14 @@ def resolve_console_config(layout: Layout, *, token_override: str = '',
             token=env_token,
             ops_root=default_ops_root(layout.repo_root),
             data_dir=str(console_data_dir(layout)),
+            read_token=read_token,
             source='env',
         )
     return ConsoleConfig(
         token=loaded.token,
         ops_root=loaded.ops_root or default_ops_root(layout.repo_root),
         data_dir=loaded.data_dir or str(console_data_dir(layout)),
+        read_token=read_token,
         host=loaded.host, port=loaded.port, api=loaded.api,
         created_at=loaded.created_at, updated_at=loaded.updated_at,
         source='file',

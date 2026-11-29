@@ -32,6 +32,7 @@ DEFAULT_OPS = r'C:\Ops'
 LOG_DIR = r'C:\Logs'
 PS = 'powershell.exe'
 TOKEN = None
+READ_TOKEN = None
 
 TASKS = ['Guardian', 'PopupBlocker', 'Monitor', 'Cleaner',
          'RotateCanaries', 'MonthlyDeepClean', 'HoneypotSync', 'HoneypotAudit']
@@ -91,7 +92,7 @@ def run_ps(args, timeout=240):
     if args and args[0] == '-Command' and len(args) > 1:
         args = ['-Command', "[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;" + str(args[1]), *list(args[2:])]
     prefer = 'gbk' if (args and args[0] == '-File') else 'utf-8'
-    cmd = [PS, '-NoProfile', '-ExecutionPolicy', 'Bypass', *args]
+    cmd = [PS, '-NoProfile', '-WindowStyle', 'Hidden', '-ExecutionPolicy', 'Bypass', *args]
     try:
         p = subprocess.run(cmd, capture_output=True, timeout=timeout, check=False,
                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
@@ -590,8 +591,13 @@ def act_immune(payload):
     if not name.replace('_', '').replace('-', '').replace('.', '').isalnum():
         return 400, '进程名含非法字符'
     args = ['-File', script, name]
-    if payload.get('category'):
-        args += ['-Category', payload['category']]
+    category = str(payload.get('category') or '').strip()
+    if category:
+        allowed = {'systemBaseline', 'edrSelf', 'dshHost', 'networkComponents',
+                   'devTools', 'inputMethodBrowser'}
+        if category not in allowed:
+            return 400, '未知的免疫耐受分类'
+        args += ['-Category', category]
     if payload.get('undo'):
         args += ['-Undo']
     if payload.get('preview'):
@@ -741,7 +747,11 @@ def act_sysmon_once(payload):
     script = computer('Sysmon-Collector.ps1')
     if not os.path.isfile(script):
         return 400, '未连接：Sysmon-Collector.ps1 缺失'
-    minutes = int(payload.get('minutes') or 30)
+    try:
+        minutes = int(payload.get('minutes') or 30)
+    except (TypeError, ValueError):
+        return 400, 'minutes 必须是整数'
+    minutes = max(1, min(minutes, 1440))
     args = ['-File', script, '-Once', '-Minutes', str(minutes), '-Quiet']
     code, out = run_ps(args, timeout=300)
     log('sysmon_once minutes=%s -> %s' % (minutes, code))
@@ -978,6 +988,24 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </div>
 <pre id="civ-out">（尚未诊断）</pre>
 
+<h2>AI 分析 · 杀毒（先抚后剿）</h2>
+<div class="row" style="margin-bottom:8px">
+  <select id="ai-provider">
+    <option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option>
+    <option value="anthropic">Claude</option><option value="gemini">Gemini</option>
+    <option value="qwen">Qwen</option><option value="zhipu">GLM</option>
+  </select>
+  <input id="ai-summary" placeholder="粘贴脱敏事件摘要（不上传原始日志）" style="width:360px">
+  <button onclick="aiAnalyze()">AI 分析（仅建议）</button>
+</div>
+<pre id="ai-out">（未分析）</pre>
+<div class="row" style="margin-bottom:8px">
+  <input id="av-path" placeholder="要扫描的文件/目录绝对路径" style="width:420px">
+  <button onclick="avScan(false)">扫描（抚，不删）</button>
+  <button class="danger" onclick="avScan(true)">批准剿</button>
+</div>
+<pre id="av-out">（未扫描；默认只检测，不自动删除）</pre>
+
 <h2>日志</h2>
 <div class="row" style="margin-bottom:8px">
   <select id="log-name">
@@ -1012,7 +1040,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
   };
 })();
 const $ = s => document.querySelector(s);
-const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pill = (ok,t,d) => '<span class="pill '+(d?'bad':(ok?'ok':'warn'))+'">'+esc(t)+'</span>';
 const hist = {cpu:[], mem:[]};
 let opsFound = true;
@@ -1087,7 +1115,10 @@ async function refresh(){
 async function loadProcs(){
   const q = encodeURIComponent($('#pq').value.trim());
   const r = await fetch('/api/processes?q='+q); const d = await r.json();
-  $('#t-procs').innerHTML = (d.items||[]).map(p=>'<tr><td>'+esc(p.name)+'</td><td class="mono">'+esc(p.pid)+'</td><td class="mono">'+esc(p.wsMB)+'</td><td class="mono" style="max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(p.path)+'">'+esc(p.path||'-')+'</td><td><button class="danger" onclick="killProc('+p.pid+',\''+esc(p.name)+'\')">结束</button></td></tr>').join('') || '<tr><td colspan="5" class="note">无匹配</td></tr>';
+  $('#t-procs').innerHTML = (d.items||[]).map(p=>'<tr><td>'+esc(p.name)+'</td><td class="mono">'+esc(p.pid)+'</td><td class="mono">'+esc(p.wsMB)+'</td><td class="mono" style="max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="'+esc(p.path)+'">'+esc(p.path||'-')+'</td><td><button class="danger kill-proc" data-pid="'+esc(p.pid)+'" data-name="'+esc(p.name)+'">结束</button></td></tr>').join('') || '<tr><td colspan="5" class="note">无匹配</td></tr>';
+  document.querySelectorAll('#t-procs .kill-proc').forEach(function(b){
+    b.addEventListener('click', function(){ killProc(Number(b.dataset.pid), b.dataset.name || ''); });
+  });
 }
 
 async function post(action, payload){
@@ -1111,6 +1142,27 @@ function immune(undo,preview){
 function act(k){ if(!confirm('确认执行 '+k+' ？')) return; post(k,{}); }
 function guerrilla(p){ post('guerrilla',{phase:p,target:$('#g-target').value.trim()}); }
 function killProc(pid,name){ if(!confirm('确认结束进程 '+name+'（PID '+pid+'）？')) return; post('proc_kill',{pid:pid,name:name}); }
+async function aiAnalyze(){
+  const s=$('#ai-summary').value.trim(); if(!s){ alert('请先粘贴脱敏事件摘要'); return; }
+  $('#ai-out').textContent='分析中…';
+  try{
+    const r=await fetch('/api/ai/analyze',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({provider:$('#ai-provider').value,summary:s})});
+    const d=await r.json();
+    $('#ai-out').textContent=(d.ok?'✓ ':'✗ ')+JSON.stringify(d,null,2);
+  }catch(e){ $('#ai-out').textContent='请求失败：'+e; }
+}
+async function avScan(approved){
+  const p=$('#av-path').value.trim(); if(!p){ alert('请填写要扫描的绝对路径'); return; }
+  if(approved && !confirm('批准剿：将让 Defender 实际修正该路径，确认继续？')) return;
+  $('#av-out').textContent='扫描中（'+(approved?'剿':'抚')+'）…';
+  try{
+    const r=await fetch('/api/av/scan',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({path:p,approved:!!approved})});
+    const d=await r.json();
+    $('#av-out').textContent=JSON.stringify(d,null,2);
+  }catch(e){ $('#av-out').textContent='请求失败：'+e; }
+}
 async function loadAlerts(){
   try{
     const r = await fetch('/api/alerts?limit=50'); const d = await r.json();
@@ -1238,8 +1290,14 @@ class Handler(BaseHTTPRequestHandler):
             if allow_query and not given:
                 qs = parse_qs(urlparse(self.path).query)
                 given = (qs.get('token') or [''])[0]
-            return hmac.compare_digest(str(given or '').encode('utf-8'),
-                                       str(TOKEN).encode('utf-8'))
+            supplied = str(given or '').encode('utf-8')
+            if hmac.compare_digest(supplied, str(TOKEN).encode('utf-8')):
+                return True
+            # 只读令牌只放行 GET/HEAD；任何写操作必须使用管理令牌。
+            if not require and READ_TOKEN and hmac.compare_digest(
+                    supplied, str(READ_TOKEN).encode('utf-8')):
+                return self.command in ('GET', 'HEAD')
+            return False
         if require:
             return False
         return self._is_loopback() and self.command in ('GET', 'HEAD')
@@ -1254,6 +1312,24 @@ class Handler(BaseHTTPRequestHandler):
             if port:
                 return int(port)
         return int(getattr(self.server, 'server_port', 0) or 0)
+
+    def _host_ok(self) -> bool:
+        """校验 Host 头，阻断 DNS rebinding（F-03）。"""
+        raw = (self.headers.get('Host') or '').strip()
+        if not raw:
+            return False
+        try:
+            parsed = urlparse('//' + raw)
+            host = (parsed.hostname or '').lower()
+            port = parsed.port
+        except ValueError:
+            return False
+        if host not in ('127.0.0.1', 'localhost', '::1'):
+            return False
+        expected = int(getattr(self.server, 'server_port', 0) or 0)
+        if port is not None and expected and port != expected:
+            return False
+        return True
 
     def _same_origin_ok(self, origin: str) -> bool:
         if origin == 'null':
@@ -1306,6 +1382,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Content-Type-Options', 'nosniff')
+        self.send_header('Referrer-Policy', 'no-referrer')
+        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'")
         self.end_headers()
         try:
             self.wfile.write(body)
@@ -1327,6 +1407,8 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def do_GET(self):
+        if not self._host_ok():
+            return self._send(403, json.dumps({'error': 'host not allowed'}, ensure_ascii=False))
         path0 = urlparse(self.path).path
         public_static = (path0 in ('/', '/index.html', '/favicon.ico')
                          or path0.startswith('/assets/'))
@@ -1352,7 +1434,11 @@ class Handler(BaseHTTPRequestHandler):
             q = (qs.get('q') or [''])[0]
             return self._send(200, json.dumps({'items': list_processes(q)}, ensure_ascii=False))
         if path == '/api/alerts':
-            limit = int((qs.get('limit') or ['50'])[0])
+            try:
+                limit = int((qs.get('limit') or ['50'])[0])
+            except (TypeError, ValueError):
+                return self._send(400, json.dumps({'error': 'limit must be an integer'}, ensure_ascii=False))
+            limit = max(1, min(limit, 1000))
             return self._send(200, json.dumps(read_alerts(limit), ensure_ascii=False))
         if path == '/api/tolerance':
             try:
@@ -1364,12 +1450,32 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(get_civ(force=force), ensure_ascii=False))
         if path == '/api/logs':
             name = (qs.get('name') or ['Guardian.log'])[0]
-            lines = int((qs.get('lines') or ['200'])[0])
+            try:
+                lines = int((qs.get('lines') or ['200'])[0])
+            except (TypeError, ValueError):
+                return self._send(400, json.dumps({'error': 'lines must be an integer'}, ensure_ascii=False))
+            lines = max(1, min(lines, 5000))
             kw = (qs.get('kw') or [''])[0]
             return self._send(200, read_log(name, lines, kw), 'text/plain; charset=utf-8')
+        if path == '/api/ai/providers':
+            try:
+                from service import ai_providers
+                return self._send(200, json.dumps({'providers': list(ai_providers.PROVIDERS.keys()),
+                                                   'default': ai_providers.DEFAULT_PROVIDER,
+                                                   'configured': ai_providers.configured()}, ensure_ascii=False))
+            except Exception as e:
+                return self._send(500, json.dumps({'error': str(e)}, ensure_ascii=False))
+        if path == '/api/av/status':
+            try:
+                from service import av_defender
+                return self._send(200, json.dumps(av_defender.version(), ensure_ascii=False))
+            except Exception as e:
+                return self._send(500, json.dumps({'error': str(e)}, ensure_ascii=False))
         return self._send(404, json.dumps({'error': 'not found'}, ensure_ascii=False))
 
     def do_POST(self):
+        if not self._host_ok():
+            return self._send(403, json.dumps({'error': 'host not allowed'}, ensure_ascii=False))
         # P0：写操作必须同时满足 token + 同源/本机 Origin + JSON Content-Type
         if not self._auth_ok(require=True):
             return self._send(401, json.dumps({'error': 'token required for mutations'}, ensure_ascii=False))
@@ -1387,6 +1493,41 @@ class Handler(BaseHTTPRequestHandler):
                     {'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
             code, result = pacify_civ(self.client_address[0], payload)
             return self._send(code, json.dumps(result, ensure_ascii=False))
+        if u.path in ('/api/ai/analyze', '/api/ai/key', '/api/av/scan'):
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
+            except Exception as e:
+                return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            try:
+                if u.path == '/api/ai/key':
+                    from service import ai_providers
+                    provider = str(payload.get('provider') or 'deepseek')
+                    key = str(payload.get('key') or '')
+                    if not key:
+                        return self._send(400, json.dumps({'ok': False, 'error': 'key required'}, ensure_ascii=False))
+                    ok = ai_providers.set_key(provider, key)
+                    result = {'ok': ok, 'provider': provider, 'configured': ai_providers.configured()}
+                elif u.path == '/api/ai/analyze':
+                    from service import ai_analyst
+                    result = ai_analyst.analyze(
+                        str(payload.get('summary') or '')[:12000],
+                        provider=str(payload.get('provider') or 'deepseek'),
+                        model=str(payload.get('model') or ''),
+                    )
+                else:
+                    from service import response_policy
+                    target = str(payload.get('path') or '').strip()
+                    if not target:
+                        return self._send(400, json.dumps({'ok': False, 'error': 'path required'}, ensure_ascii=False))
+                    result = response_policy.respond(
+                        target,
+                        approved=bool(payload.get('approved')),
+                        emergency=bool(payload.get('emergency')),
+                    )
+            except Exception as e:
+                result = {'ok': False, 'error': str(e)}
+            return self._send(200, json.dumps(result, ensure_ascii=False))
         if u.path != '/api/action':
             return self._send(404, json.dumps({'error': 'not found'}, ensure_ascii=False))
         try:
@@ -1403,17 +1544,19 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    global TOKEN  # noqa: PLW0603 - 模块级单例，由 main() 在启动时注入
+    global TOKEN, READ_TOKEN  # noqa: PLW0603 - 模块级单例，由 main() 在启动时注入
     ap = argparse.ArgumentParser()
     ap.add_argument('--port', type=int, default=8808)
     ap.add_argument('--host', default='127.0.0.1')
     ap.add_argument('--ops-root', default=os.environ.get('AEGIS_OPS_ROOT', DEFAULT_OPS))
     ap.add_argument('--data-dir', default='')
     ap.add_argument('--token', default=os.environ.get('AEGIS_CONSOLE_TOKEN', ''))
+    ap.add_argument('--read-token', default=os.environ.get('AEGIS_CONSOLE_READ_TOKEN', ''))
     ap.add_argument('--no-open', action='store_true')
     a = ap.parse_args()
 
     TOKEN = a.token or None
+    READ_TOKEN = a.read_token or None
     # P0：绑定到非回环地址必须显式提供 token，杜绝 `--host 0.0.0.0` 忘配 token = 零认证
     if a.host not in ('127.0.0.1', 'localhost', '::1'):
         if not TOKEN:
