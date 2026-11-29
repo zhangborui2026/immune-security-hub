@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-870%20passed-brightgreen" alt="870 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-1025%20passed-brightgreen" alt="1025 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -67,13 +67,27 @@
 | :--- | :--- |
 | **是** | 个人/小团队可自托管、可审计、可回滚的**终端安全体系**：检测 + 降噪 + 自愈 + 蓝队加固 + 控制台 |
 | **是** | 开源（Apache-2.0）、单机可跑、不依赖云、白名单与规则变更都走 Git |
-| **不是** | 杀毒引擎 / 云查杀 / EDR 替代品 |
+| **不是** | 独立杀毒引擎 / 云查杀 / EDR 替代品；v2.0.1 调用系统 Defender 做扫描与修正，不自建病毒库 |
 | **不是** | "绝对防御"：不承诺对抗 root/管理员级对手（Sysmon/auditd 可被管理员停用） |
 | **不是** | 自动处置工具：**默认只告警**，杀进程/隔离/断网都是干跑，需人工确认 |
 
 ---
 
 ## 3 步跑起来
+
+### v2.0.1（推荐：服务化安装包）
+
+```powershell
+# 1) 运行安装包（需管理员；默认装到 Program Files）
+.\Aegis-Immune-Setup-2.0.1.exe
+
+# 2) 打开 Aegis-Immune 桌面端；控制台服务自动启动
+# 3) 设置 → AI Provider（可选），或在控制台「AI 分析/杀毒」面板使用
+```
+
+服务：`AegisEngine` + `AegisConsole`（127.0.0.1:8808，LocalSystem）；安装包不含 Sysmon，沿用系统已有 Sysmon。
+
+### v1 源码方式（兼容旧流程）
 
 ```powershell
 # 1) 一键安装（环境检查 → 部署 → 8 项验收，约 2 分钟）
@@ -218,6 +232,20 @@ computer\Deep-Cleaner.ps1 -Execute
 <p align="center"><sub>设计理念：把「神经—内分泌—免疫」的全局协同映射为 WatchdogSvc · Guardian/FIM · 免疫耐受 JSON+Git</sub></p>
 
 
+## v2.0.1：AI 分析 + Defender 杀毒
+
+> 原则：**先抚后剿、以抚为主、以剿为柱**。AI 只给建议，不直接执行；默认只检测，不删文件。
+
+- **AI Provider**：DeepSeek 为主，兼容 OpenAI、Anthropic Claude、Google Gemini、阿里云百炼 Qwen、智谱 GLM；
+  - API Key 用 Windows DPAPI 加密保存，不写仓库/日志；
+  - 只发送脱敏事件摘要，不上传原始日志/文件；
+  - 输出 `verdict / confidence / evidence / recommended_action`，**执行仍由策略引擎与管理员确认**。
+- **杀毒**：调用 Windows Defender `MpCmdRun.exe`；
+  - 「抚」：`-DisableRemediation` 只检测，保留证据，不删除；
+  - 「剿」：管理员批准后才实际修正；路径使用参数数组、无 shell、无窗口；
+  - 不自建病毒库，不替代 Defender。
+- **接口**：`/api/ai/providers`、`/api/ai/key`、`/api/ai/analyze`、`/api/av/status`、`/api/av/scan`；写操作只接受管理令牌。
+
 ## 组件清单
 
 **Windows 核心组件（`computer/`）**
@@ -265,7 +293,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **870 项全绿**（Pester 254 + Python 616） | `tests/`、[TESTING](docs/TESTING.md) |
+| 自动化测试 | **1025 项全绿**（Pester 254 + Python 771） | `tests/`、[TESTING](docs/TESTING.md) |
 | 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
@@ -317,7 +345,7 @@ python C:\Ops\web\console.py --port 9000 --token <token>  # 自定义端口 + �
 ```powershell
 computer\Sysmon-Collector.ps1 -SelfTest               # 16 项内置自测（无需 Sysmon）
 tests\Run-Tests.ps1 -Detailed                         # Pester 254
-python -m unittest discover -s tests -p "test_*.py"   # Python 616
+python -m unittest discover -s tests -p "test_*.py"   # Python 771
 tools\Run-Local-CI.ps1                                # 总闸 6 步
 ```
 
@@ -325,8 +353,8 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | :--- | ---: | :--- |
 | 内置 `-SelfTest` | 16 | ✅ |
 | Pester（规则 / 单元 / 加固 / 完整性 / Deploy / 自身加固 / P0 硬化） | 254 | ✅ |
-| Python（core / CLI / console + HTTP / 各平台适配器） | 616 | ✅ |
-| **合计** | **870** | ✅ CI 6/6 |
+| Python（core / CLI / console + HTTP / 各平台适配器） | 771 | ✅ |
+| **合计** | **1025** | ✅ CI 6/6 |
 
 > CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
 

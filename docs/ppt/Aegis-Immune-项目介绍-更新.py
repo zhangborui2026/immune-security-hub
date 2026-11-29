@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""生成 Aegis-Immune 项目介绍 PPT（v1.4.7，深色/橙色品牌风格，16:9，含讲稿备注）。
+"""生成 Aegis-Immune 项目介绍 PPT（v2.0.1，深色/橙色品牌风格，16:9，含讲稿备注）。
 
 数据口径（与 lead 提供的最新事实一致）：
-- v1.4.7（tag c82b125）；853 项测试（Pester 249 + Python 604）；CI 6/6；
+- v2.0.1（tag e8f0ac2）；1025 项测试（Pester 254 + Python 771）；CI 6/6；
 - CIV：core/civ.py（8 项免疫资产 + 免疫指数/分期/毒株）+ Invoke-CIVResponse.ps1 受控根除；
 - 控制台 /api/civ 只读诊断 + 手动「抚」；
 - R2 白名单收窄（powershell 编码命令实测告警）；
@@ -42,9 +42,9 @@ FONT = 'Microsoft YaHei'
 IMGDIR = r'C:\Ops\docs\images'
 OUT = r'C:\Ops\Aegis-Immune-项目介绍.pptx'
 
-VERSION = 'v1.4.7'
-TAG = 'c82b125'
-TESTS = '853 项测试（Pester 249 + Python 604）'
+VERSION = 'v2.0.1'
+TAG = 'e8f0ac2'
+TESTS = '1025 项测试（Pester 254 + Python 771）'
 TOTAL_PAGES = 16
 
 prs = Presentation()
@@ -630,7 +630,7 @@ for head, body, color in evidence:
 add_text(s, 0.75, 6.45, 11.9, 0.4,
          '未列“100% 拦截率”“0 误报”之类的指标：本项目不宣称这些结果。',
          size=10.5, color=DIM)
-notes(s, '证据链：853 测试、CI 6/6、R2 回归、Linux 24h 压测、蜜罐月报、处置演练；不写做不到的指标。')
+notes(s, '证据链：1025 测试、CI 6/6、R2 回归、Linux 24h 压测、蜜罐月报、处置演练；不写做不到的指标。')
 
 # ================================================================ S13 诚实边界
 s = new_slide('12 / 边界', '诚实边界：先说清做不到什么',
@@ -646,7 +646,7 @@ add_text(s, 0.85, 2.3, 5.35, 3.55,
           ('不宣称 100% 拦截 / “剪掉 CIV 基因”', {'size': 11.5, 'bold': True, 'color': TEXT, 'space_before': 7}),
           ('CIV 是诊断隐喻，不是真实病毒；能力边界见右栏。', {'size': 10.5, 'color': MUTED}),
           ('白加黑 / 合法签名', {'size': 11.5, 'bold': True, 'color': TEXT, 'space_before': 7}),
-          ('不是杀毒引擎、没有病毒库；可能放过，也因此减少误杀。', {'size': 10.5, 'color': MUTED})],
+          ('不是独立杀毒引擎；v2.0.1 调用系统 Defender 扫描，默认只检测、不删文件。', {'size': 10.5, 'color': MUTED})],
          line_spacing=1.3)
 panel(s, 6.85, 1.68, 5.93, 4.35)
 _rect(s, 6.85, 1.68, 5.93, 0.05, ORANGE)
@@ -670,7 +670,7 @@ notes(s, '边界页是可信度的核心：未验证平台、自建演练样本�
 # ================================================================ S14 路线图
 s = new_slide('13 / 路线图', '路线图：先补验证，再谈内核',
               '当前 %s（tag %s）· %s · CI 6/6' % (VERSION, TAG, TESTS))
-pill(s, 0.75, 1.62, 3.6, 0.36, '当前：v1.4.7 已发布', fill=TEAL, color=BG, size=10)
+pill(s, 0.75, 1.62, 3.6, 0.36, '当前：v2.0.1 已发布', fill=TEAL, color=BG, size=10)
 phases = [
     ('近期', '补验证 + 稳体验', [
         'macOS / Android / FreeBSD 真机补全（保持“未验证就标注”）',
