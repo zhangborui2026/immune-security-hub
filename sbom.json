@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "29ca0f6734f5891e43a7c7469536b8bc2b3928b6",
-    "generated_at":  "2026-11-29T18:14:23+08:00",
+    "commit":  "1c0409ea49744bb2f0fcd4fc1972ab4eeefd9b76",
+    "generated_at":  "2026-11-29T18:17:23+08:00",
     "algorithm":  "SHA256",
-    "file_count":  548,
+    "file_count":  551,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -1148,6 +1148,11 @@
                       "sha256":  "EFDDEBD497E7F0E608277861BBF8371C22AB6E516AB5ED2A3A4473D0F8CAB488"
                   },
                   {
+                      "path":  "docs/ppt/add_v201_slides.py",
+                      "size":  3394,
+                      "sha256":  "79579A9567D857501957CD9FF1540A985AED78C8ABC60D0056C13A421574C38C"
+                  },
+                  {
                       "path":  "docs/ppt/build_deck.py",
                       "size":  34114,
                       "sha256":  "DD90D260E95073EF34D8EF1A276C517AAA85C1B34B863587E7BFAA8A3F31AE7F"
@@ -1156,6 +1161,11 @@
                       "path":  "docs/ppt/build_deck_general.py",
                       "size":  22298,
                       "sha256":  "FB96EE2A65BAFD2A9EC217DC45CF8CCB4C50A832E308FDAB994E9EE4FD880EF4"
+                  },
+                  {
+                      "path":  "docs/ppt/reorder_v201_slides.py",
+                      "size":  269,
+                      "sha256":  "4DCB53D74CE19DC3A96855BA2C6216BEB4220F8A848E7CA93F8BA2BFF40CDCC2"
                   },
                   {
                       "path":  "docs/v2/Aegis-Immune-v2-报告.pdf",
@@ -1471,6 +1481,11 @@
                       "path":  "docs/video-src/介绍视频-v1-构建.md",
                       "size":  9477,
                       "sha256":  "42210653C59F2EF0493A279F4FA3B08EBB96561945E2044BF339DF1E02F35529"
+                  },
+                  {
+                      "path":  "docs/video-src/介绍视频-v2.0.1-旁白.md",
+                      "size":  1349,
+                      "sha256":  "6D92CD3A3659690F56F092DDDE86B1868EF1C465CFF31F3AC9DA36FB46A8DF0A"
                   },
                   {
                       "path":  "docs/事件分析-2026-11-14-R14与R360.md",
@@ -2494,8 +2509,8 @@
                   },
                   {
                       "path":  "tools/Build-Release.ps1",
-                      "size":  9082,
-                      "sha256":  "2D4B4B781DD86DF8CC648A4A151FC033779D9D9DF3C719A8AE5774DFCDE9034F"
+                      "size":  9889,
+                      "sha256":  "C979686B1A01576B7C7BC50117121F9367BAFD98BAA032CB4FF69D9FD102CAF4"
                   },
                   {
                       "path":  "tools/Check-Version.ps1",

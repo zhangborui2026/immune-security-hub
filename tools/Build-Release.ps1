@@ -115,6 +115,14 @@ foreach ($d in $docs) {
 }
 
 # ---------- 清单与校验 ----------
+# v2.0.1：发布包必须包含 Electron 安装包，不能只放源码
+$installer = Join-Path $root ('dist\Aegis-Immune-Setup-' + $Version.TrimStart('v') + '.exe')
+if (Test-Path -LiteralPath $installer) {
+    Copy-Item -LiteralPath $installer -Destination (Join-Path $stage ([IO.Path]::GetFileName($installer))) -Force
+    Write-Host ('        + ' + [IO.Path]::GetFileName($installer)) -ForegroundColor DarkGray
+} else {
+    Write-Host ('        ! 缺少安装包 ' + $installer + '（发布包将只有源码）') -ForegroundColor Yellow
+}
 Write-Host '  [4/5] 生成 MANIFEST 与 SHA256SUMS …' -ForegroundColor Gray
 $files = @(Get-ChildItem $stage -Recurse -File | Sort-Object FullName)
 $manifest = @()
@@ -124,6 +132,7 @@ $manifest += ('Files: ' + $files.Count)
 $manifest += ('Host: ' + $env:COMPUTERNAME + ' / ' + [Environment]::OSVersion.VersionString)
 $manifest += ''
 $manifest += 'Contents:'
+$manifest += '  - Windows 安装包 Aegis-Immune-Setup-' + $Version.TrimStart('v') + '.exe（Electron + Python 引擎）'
 $manifest += '  - 源码树（含 Install-Aegis.ps1 / install.cmd 一键安装器）'
 $manifest += '  - AGENTS.md（给 AI 智能体的安装与操作说明书）'
 $manifest += '  - 使用指南 PDF（面向使用者）'
@@ -131,9 +140,9 @@ $manifest += '  - 竞赛/评审材料默认不入包（构建时加 -IncludeCont
 $manifest += '  - 发行说明（docs/RELEASE-NOTES-' + $Version + '.md）'
 $manifest += ''
 $manifest += 'Quick start:'
-$manifest += '  1. 解压到 C:\Ops'
-$manifest += '  2. 右键 install.cmd → 以管理员身份运行'
-$manifest += '  3. 打开 C:\Ops\web\启动控制台.bat'
+$manifest += '  1. 运行 Aegis-Immune-Setup-' + $Version.TrimStart('v') + '.exe（管理员）'
+$manifest += '  2. 打开 Aegis-Immune 桌面端；服务 AegisEngine/AegisConsole 自动启动'
+$manifest += '  3. 源码方式：解压到 C:\Ops，右键 install.cmd → 以管理员身份运行'
 $manifest += ''
 $manifest += 'Files (relative path, size):'
 foreach ($f in $files) {
