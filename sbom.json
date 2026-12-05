@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "6f915a25127577a2e4944fe717bc56e42534200a",
-    "generated_at":  "2026-12-05T23:29:50+08:00",
+    "commit":  "25ee571fe7129b9722f3a510c80baba4820e2002",
+    "generated_at":  "2026-12-05T23:30:29+08:00",
     "algorithm":  "SHA256",
-    "file_count":  524,
+    "file_count":  547,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -64,8 +64,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size":  2739,
-                      "sha256":  "B84DB0297C68A616A2042FF37AA071A6D36770F73484437C2453B09394C75053"
+                      "size":  3048,
+                      "sha256":  "7C58F636C660ADDC3A2F0D2B71AEC1438D5D2B264746C6FD07855CCCB1022E25"
                   },
                   {
                       "path":  ".workflow/ci.yml",
@@ -226,6 +226,121 @@
                       "path":  "adapters/windows/sysmon.py",
                       "size":  17348,
                       "sha256":  "95E12FE7FB748EEF0D81E7D5FE3225FD5F2056140E1C79DB2EFA6F167E7A9253"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/build-notes.md",
+                      "size":  4123,
+                      "sha256":  "47D36EA4715506311727ACC7057CF41839EBAE7A7E3ED3BC1ACB2266171BC022"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/build-video.ps1",
+                      "size":  7651,
+                      "sha256":  "7A4EABF5010CCD172BB31502F6082EA461886DCAE85AA059FC8CF351CE6D3E8C"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/gen-scenes.py",
+                      "size":  25411,
+                      "sha256":  "4D23CD41E3E9D0C477BB9BF700E129CB426CC33CD378FCE610338A393B28C2DA"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/img-r16-table.png",
+                      "size":  362442,
+                      "sha256":  "07D5D7012F1AABD21F1ED462F1EBB17CB85BA8DD1F25EB87DF69953E4EA6A583"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/narration-v1.json",
+                      "size":  3979,
+                      "sha256":  "9E1EA5A417F488D51886B4F8C222F61A6EDB2FEB78A368C8C66426E4D9EE1726"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/narration.md",
+                      "size":  415,
+                      "sha256":  "83C64A078F6E8B88CE67F5B21B46C29788273A42E6AEC97D6A8A466407662D6E"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s1.html",
+                      "size":  6147,
+                      "sha256":  "78AD8F7F181EBA7CA8A98F5717C146C2094A3C9731E0D288826B047B7FE8DCEF"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s10.html",
+                      "size":  6857,
+                      "sha256":  "8B8FFEFBF4C62C5C0204A0CAFE98939E4C3D1D314CA3D06896B699D8393F3FA6"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s11.html",
+                      "size":  7188,
+                      "sha256":  "65A35675BE9E03BDE7E99BF295E980151E6376FA2D2CD3F0309821C041C6EBF1"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s12.html",
+                      "size":  7068,
+                      "sha256":  "6730C4C8EAAD09B37698594B19A1D706779CDE1A4F1C69EC43B8A76F9BE54DB4"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s13.html",
+                      "size":  6896,
+                      "sha256":  "9CEF913649456F40E1095CA2EE646CF7AA0CAB8587A938E81E3DBB8793071016"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s14.html",
+                      "size":  6918,
+                      "sha256":  "85D13A3C6CEBAF8529806FBF3BB623601E7C3DE8CFAAC950901E9D1474CDD1DB"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s2.html",
+                      "size":  6751,
+                      "sha256":  "90F19633FF5F07536BC0189C5A907869BAA0371C5B684A401DBE81814E04CBB8"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s3.html",
+                      "size":  6880,
+                      "sha256":  "F7F05CDCC960CBD4CB75B4D4D466DBC50451141788F17275ED035D8644716923"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s4.html",
+                      "size":  5849,
+                      "sha256":  "F90C108BC2444CBD53D9DA1AB456D6F4E19F7988C4A00061E2D88C98FEB5704A"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s5.html",
+                      "size":  7027,
+                      "sha256":  "A1166E2501F79E700971724812CF37D22735A4A9492CEE456C2D80183019AA41"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s6.html",
+                      "size":  6340,
+                      "sha256":  "CF7E66FBA2F3425B839A6988F2A761B755BA7B828177C39FB913B912B177F91C"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s7.html",
+                      "size":  6359,
+                      "sha256":  "0CF246DE5216D20BD391C6141A6DA9D0600F3AC0B8DB0F5B4063A9DA40832B52"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s8.html",
+                      "size":  6888,
+                      "sha256":  "8E6D429DE22755640FDB5EE0FCB369A915F85CCC21AE336883E52D8B3A799E35"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/s9.html",
+                      "size":  7193,
+                      "sha256":  "C6F4DAEA471FAB9316658F952F9771B91097D52DF9F4A20454B741D282FF569C"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/介绍视频-v1-旁白.md",
+                      "size":  6956,
+                      "sha256":  "93E69AA3E53C080DF97A3B9A3594A6D5B68CD4577156A9936D457CE7AE184943"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/介绍视频-v1-构建.md",
+                      "size":  9477,
+                      "sha256":  "42210653C59F2EF0493A279F4FA3B08EBB96561945E2044BF339DF1E02F35529"
+                  },
+                  {
+                      "path":  "archive/video-src-v1-20261205/介绍视频-v2.0.1-旁白.md",
+                      "size":  1349,
+                      "sha256":  "6D92CD3A3659690F56F092DDDE86B1868EF1C465CFF31F3AC9DA36FB46A8DF0A"
                   },
                   {
                       "path":  "archive/双沙箱安全指挥中心.md",

@@ -131,3 +131,12 @@ desktop/dist/
 
 # S6 打包中间产物（PyInstaller work/dist、stage、selftest 目录）
 .s6-build/
+
+# v2.0.1 本地交付材料（保留在根目录，不入库）
+/Aegis-Immune-项目介绍.pdf
+/Aegis-Immune-项目介绍.pptx
+/Aegis-Immune-使用指南.pdf
+/Aegis-Immune-介绍视频.mp4
+/免疫型安全防御体系设计蓝图.pdf
+/免疫型安全防御体系设计蓝图.docx
+/archive/video-old-20261205/
