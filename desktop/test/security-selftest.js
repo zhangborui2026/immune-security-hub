@@ -281,6 +281,32 @@ async function run() {
   const procRows = Number(await js(win, 'document.querySelectorAll("#t-procs tr").length'));
   check('进程表格渲染真实进程列表', procRows > 0, '#t-procs rows = ' + procRows);
 
+  const newUi = JSON.parse(
+    await js(
+      win,
+      'JSON.stringify({' +
+        'permission:!!document.getElementById("ai-permission"),' +
+        'key:!!document.getElementById("ai-key"),' +
+        'av:!!document.getElementById("btn-av-pacify"),' +
+        'eradicate:!!document.getElementById("btn-av-eradicate"),' +
+        'reportDaily:!!document.getElementById("btn-report-daily"),' +
+        'reportMonthly:!!document.getElementById("btn-report-monthly"),' +
+        'options:Array.prototype.map.call(document.querySelectorAll("#ai-permission option"),function(o){return o.textContent;})' +
+        '})'
+    )
+  );
+  check('桌面端 AI/AV/报告面板完整', Boolean(newUi.permission && newUi.key && newUi.av && newUi.eradicate && newUi.reportDaily && newUi.reportMonthly), newUi);
+  check('AI 权限四种用户模式齐全', ['仅可查看', '工作区内修改', '完全权限', '自动审查 EXP'].every(function (x) { return newUi.options.indexOf(x) >= 0; }), newUi.options);
+
+  const permApi = JSON.parse(
+    await js(
+      win,
+      'fetch("/api/ai/permission").then(function(r){return r.text();}).then(function(t){return JSON.stringify(JSON.parse(t));})'
+    )
+  );
+  check('经 Electron 代理读取 AI 权限无 403', Boolean(permApi && permApi.mode), permApi);
+
+
   // ---------- 6. XSS：攻击者可控告警字段 ----------
   const xssJson = JSON.parse(
     await js(
@@ -352,8 +378,8 @@ async function run() {
     );
   } else {
     check(
-      '未配置令牌时写操作被服务端 401 拒绝（符合 S4 加固）',
-      postProbe.status === 401,
+      '写操作经鉴权边界（无令牌 401，或代理注入令牌后到达业务拒绝）',
+      postProbe.status === 401 || (postProbe.status === 200 && probeBody.ok === false && probeBody.code === 400 && /未知动作/.test(String(probeBody.output))),
       'HTTP ' + postProbe.status + ' ' + escapeForLog(JSON.stringify(probeBody))
     );
   }

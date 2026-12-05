@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "752ca5f60b72ab7909c4acbc36f5db0c9d59d9d1",
-    "generated_at":  "2026-12-06T00:40:16+08:00",
+    "commit":  "56b5827a9f90ed89c4f94f9af4d025515ef5d389",
+    "generated_at":  "2026-12-06T00:56:12+08:00",
     "algorithm":  "SHA256",
     "file_count":  549,
     "excluded":  [
@@ -694,13 +694,13 @@
                   },
                   {
                       "path":  "desktop/package.json",
-                      "size":  565,
-                      "sha256":  "7CF33A43B1E3F64E2084BE50AD7642E91A08BE96FCE9F9F5CA314B36BD412C57"
+                      "size":  706,
+                      "sha256":  "63146508532F0C9D4BB3FBB3443A1D26AC30E2FE4246505681447DDC310B7788"
                   },
                   {
                       "path":  "desktop/renderer/app.js",
-                      "size":  38409,
-                      "sha256":  "A3EB0ACB98067ACF8A8B745B1D8CB6BFA79F767409CD13569AE17FC26BC55083"
+                      "size":  38502,
+                      "sha256":  "10274B85E0CADA7795254C0C2419F99C52C0E76A330E74752053E9BEF6C9912F"
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
@@ -784,13 +784,13 @@
                   },
                   {
                       "path":  "desktop/test/e2e-installed-dom.js",
-                      "size":  10910,
-                      "sha256":  "2E6FB6522F181A73D21BC5AAF9CC9BD3236CDAEB47D16DC0FE45F765C675D483"
+                      "size":  12569,
+                      "sha256":  "32A74DBFE7D64FFA34AFFFED2A6ECB8432F0B9E3EA240DA520722BEA032A966A"
                   },
                   {
                       "path":  "desktop/test/security-selftest.js",
-                      "size":  22061,
-                      "sha256":  "1793EFF455867388A7DE0956A7925CAEECC0117E98B20BBDB16C9BF823AF8418"
+                      "size":  23528,
+                      "sha256":  "A690780C9B9FFF69FC3B5FDBC9E495A5CBDF1C45260CF7912B4A364EB5B091AD"
                   },
                   {
                       "path":  "desktop/tools/make-icons.py",
@@ -2764,8 +2764,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  84512,
-                      "sha256":  "15695FA2167F3DF5C4509056900780331E4450346F82DD70B6DC167AC5DE7C8C"
+                      "size":  84563,
+                      "sha256":  "6CF66ECB54B279C57E91FBF30E136A82A6C70DDDD313AABEE7030CE6857919B5"
                   },
                   {
                       "path":  "web/启动控制台.bat",

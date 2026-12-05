@@ -109,38 +109,38 @@ REPORT_OUT = r'C:\Logs\reports\export'
 
 
 def export_attack_pdf(kind: str, value: str):
-    """调用现有报告生成器导出 PDF；返回 (filename, bytes) 或 (None, error)。"""
+    """调用现有报告生成器导出 PDF；返回 (filename, bytes, error)。"""
     import re
     if kind == 'daily':
         if not re.match(r'^\d{4}-\d{2}-\d{2}$', value):
-            return None, 'date 必须是 YYYY-MM-DD'
+            return None, b'', 'date 必须是 YYYY-MM-DD'
         script = os.path.join(OPS, 'tools', 'DailyReport.py')
         args = [REPORT_PYTHON, script, '--date', value, '--pdf', '--out-dir', REPORT_OUT]
         target = os.path.join(REPORT_OUT, 'daily-%s.pdf' % value.replace('-', ''))
     else:
         if not re.match(r'^\d{4}-\d{2}$', value):
-            return None, 'month 必须是 YYYY-MM'
+            return None, b'', 'month 必须是 YYYY-MM'
         script = os.path.join(OPS, 'tools', 'Report-Export-Monthly.py')
         args = [REPORT_PYTHON, script, '--month', value, '--out-dir', REPORT_OUT]
         target = os.path.join(REPORT_OUT, '服务器攻击月报-%s.pdf' % value)
     if not os.path.isfile(script):
-        return None, '报告脚本不存在：%s' % script
+        return None, b'', '报告脚本不存在：%s' % script
     if not os.path.isfile(REPORT_PYTHON):
-        return None, '未找到报告生成 Python：%s' % REPORT_PYTHON
+        return None, b'', '未找到报告生成 Python：%s' % REPORT_PYTHON
     os.makedirs(REPORT_OUT, exist_ok=True)
     try:
         proc = subprocess.run(args, capture_output=True, text=True, encoding='utf-8',
                               errors='replace', timeout=300, check=False,
                               creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
     except Exception as e:
-        return None, '报告生成失败：%s' % e
+        return None, b'', '报告生成失败：%s' % e
     if not os.path.isfile(target):
-        return None, 'PDF 未生成（exit=%s）：%s' % (proc.returncode, (proc.stdout or proc.stderr or '')[-1000:])
+        return None, b'', 'PDF 未生成（exit=%s）：%s' % (proc.returncode, (proc.stdout or proc.stderr or '')[-1000:])
     try:
         with open(target, 'rb') as fh:
-            return os.path.basename(target), fh.read()
+            return os.path.basename(target), fh.read(), ''
     except OSError as e:
-        return None, 'PDF 读取失败：%s' % e
+        return None, b'', 'PDF 读取失败：%s' % e
 
 
 # ---------------- data ----------------
@@ -1569,7 +1569,7 @@ class Handler(BaseHTTPRequestHandler):
                     from service import response_policy
                     result = response_policy.respond(str(params.get('path') or ''), approved=approved, emergency=bool(params.get('emergency')))
                 elif action == 'report':
-                    filename, data = export_attack_pdf(str(params.get('kind') or 'daily'), str(params.get('value') or ''))
+                    filename, data, error = export_attack_pdf(str(params.get('kind') or 'daily'), str(params.get('value') or ''))
                     if not data:
                         return self._send(500, json.dumps({'ok': False, 'error': filename}, ensure_ascii=False))
                     return self._send(200, data, 'application/pdf')
@@ -1587,9 +1587,9 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
             kind = str(payload.get('kind') or 'daily')
             value = str(payload.get('value') or '')
-            filename, data = export_attack_pdf(kind, value)
+            filename, data, error = export_attack_pdf(kind, value)
             if not data:
-                return self._send(500, json.dumps({'ok': False, 'error': filename or 'report failed'}, ensure_ascii=False))
+                return self._send(500, json.dumps({'ok': False, 'error': error or filename or 'report failed'}, ensure_ascii=False))
             return self._send(200, data, 'application/pdf')
         if u.path in ('/api/ai/analyze', '/api/ai/key', '/api/av/scan'):
             try:

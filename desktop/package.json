@@ -7,8 +7,10 @@
   "main": "src/main.js",
   "scripts": {
     "start": "node scripts/launch.js .",
-    "test:security": "node scripts/launch.js test/security-selftest.js",
-    "test": "npm run test:security"
+    "test": "npm run test:security",
+    "test:unit": "node --test test/unit/protocol.test.js test/unit/renderer-static.test.js",
+    "test:pentest": "node test/pentest-api.js",
+    "test:security": "node scripts/launch.js test/security-selftest.js"
   },
   "author": "Aegis-Immune",
   "license": "UNLICENSED",

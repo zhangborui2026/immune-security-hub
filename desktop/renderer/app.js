@@ -351,6 +351,7 @@
 
     setText('h-host', data.host || '-');
     setText('h-time', data.time || '-');
+    if (data.metrics && data.metrics.procs != null) setText('m-procs', data.metrics.procs);
 
     var daemons = Array.isArray(data.daemons) ? data.daemons : [];
     setText('m-daemon', daemons.filter(function (item) { return item.alive; }).length + ' / ' + daemons.length);
