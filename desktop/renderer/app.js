@@ -787,10 +787,21 @@
     var summary = summaryNode ? String(summaryNode.value || '').trim() : '';
     if (!summary) { alert('请先粘贴脱敏事件摘要'); return; }
     var providerNode = $id('ai-provider');
+    var provider = providerNode ? providerNode.value : 'deepseek';
+    try {
+      var providers = await apiGetJson('/api/ai/providers');
+      if (!providers || !providers.configured || !providers.configured[provider]) {
+        alert('这个 AI 还没有配置 API Key。请先在上方填写 Key 并点“保存 Key”，再分析。');
+        return;
+      }
+    } catch (err) {
+      alert('读取 AI 配置失败，请稍后重试。');
+      return;
+    }
     setText('ai-out', 'AI 分析中…');
     try {
       var data = await apiPostJson('/api/ai/analyze', {
-        provider: providerNode ? providerNode.value : 'deepseek',
+        provider: provider,
         summary: summary
       });
       setText('ai-out', (data && data.ok ? '✓ ' : '✗ ') + JSON.stringify(data, null, 2));
@@ -824,7 +835,29 @@
         note.textContent = found ? found.desc : '当前：' + data.mode;
       }
     } catch (err) {
-      setText('ai-permission-note', '权限读取失败：' + describeError(err));
+      setText('ai-permission-note', '权限读取失败，请稍后重试（不影响查看状态）');
+    }
+  }
+
+  async function saveAiKey() {
+    var keyNode = $id('ai-key');
+    var providerNode = $id('ai-provider');
+    var key = keyNode ? String(keyNode.value || '').trim() : '';
+    if (!key) { alert('请先填写 API Key'); return; }
+    try {
+      var data = await apiPostJson('/api/ai/key', {
+        provider: providerNode ? providerNode.value : 'deepseek',
+        key: key
+      });
+      if (data && data.ok) {
+        if (keyNode) keyNode.value = '';
+        alert('API Key 已保存到本机（DPAPI 加密），不会显示在页面或日志里。');
+        setText('ai-permission-note', 'Key 已保存；当前权限：' + ((data.configured && Object.keys(data.configured).filter(function (k) { return data.configured[k]; }).length) || 0) + ' 家已配置');
+      } else {
+        alert('保存失败：' + ((data && data.error) || '未知错误'));
+      }
+    } catch (err) {
+      alert('保存失败：' + describeError(err));
     }
   }
 
@@ -902,6 +935,7 @@
     bind('btn-civ-refresh', function () { loadCiv(true); });
     bind('btn-civ-pacify', function () { pacifyCiv(); });
     bind('btn-ai-analyze', function () { aiAnalyze(); });
+    bind('btn-ai-key', function () { saveAiKey(); });
     bind('btn-av-pacify', function () { avScan(false); });
     bind('btn-av-eradicate', function () { avScan(true); });
     bind('btn-report-daily', function () { exportReport('daily'); });

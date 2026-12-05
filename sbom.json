@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "45ade5bbd6bbe3ab20de69aaa4df109f275a6f6d",
-    "generated_at":  "2026-12-06T00:31:19+08:00",
+    "commit":  "752ca5f60b72ab7909c4acbc36f5db0c9d59d9d1",
+    "generated_at":  "2026-12-06T00:40:16+08:00",
     "algorithm":  "SHA256",
-    "file_count":  548,
+    "file_count":  549,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -699,8 +699,8 @@
                   },
                   {
                       "path":  "desktop/renderer/app.js",
-                      "size":  36924,
-                      "sha256":  "542E6B4A06A7C1AA1DAE0D388D4756B3F2AFC010278C4A5513F2D9A9B0FA0ACA"
+                      "size":  38409,
+                      "sha256":  "A3EB0ACB98067ACF8A8B745B1D8CB6BFA79F767409CD13569AE17FC26BC55083"
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
@@ -724,8 +724,8 @@
                   },
                   {
                       "path":  "desktop/renderer/index.html",
-                      "size":  10034,
-                      "sha256":  "89FCB7C7C46343CE1C0A7C6E681D91D6276457F2B8C9C5F9F172FCB898212D5F"
+                      "size":  10223,
+                      "sha256":  "D610B4DAFFCB357087F49266AC626D4ACB1943F9EA2FAF738D59D13A71321874"
                   },
                   {
                       "path":  "desktop/renderer/styles.css",
@@ -764,8 +764,8 @@
                   },
                   {
                       "path":  "desktop/src/protocol.js",
-                      "size":  6112,
-                      "sha256":  "A64AAF56BFA9D7E0D26B728AF1BDEF8C99830F8D258F2A3C67AE093029CCDC23"
+                      "size":  6514,
+                      "sha256":  "2C7C2E9555D6B247F63A80A57B9CC8472BA17A42CA18FCCECD79D8C4C54AFE2C"
                   },
                   {
                       "path":  "desktop/src/security.js",
@@ -2111,6 +2111,11 @@
                       "path":  "service/ai_analyst.py",
                       "size":  2269,
                       "sha256":  "B9D232EE50D8AB6B390DFD8F93EA8FB43F1DA9F7CF0093AC28465366AC2C1D3F"
+                  },
+                  {
+                      "path":  "service/ai_permissions.py",
+                      "size":  3205,
+                      "sha256":  "EBF927F9771AE115201CF8F30079F5C749F4D55E3990E9629E4A412DB8419636"
                   },
                   {
                       "path":  "service/ai_providers.py",

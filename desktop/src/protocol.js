@@ -33,9 +33,12 @@ const API_WHITELIST = Object.freeze({
     '/api/tolerance',
     '/api/civ',
     '/api/logs',
+    '/api/ai/permission',
+    '/api/ai/providers',
+    '/api/av/status',
   ]),
-  HEAD: new Set(['/api/status', '/api/metrics', '/api/processes', '/api/alerts', '/api/tolerance', '/api/civ', '/api/logs']),
-  POST: new Set(['/api/action', '/api/civ/pacify']),
+  HEAD: new Set(['/api/status', '/api/metrics', '/api/processes', '/api/alerts', '/api/tolerance', '/api/civ', '/api/logs', '/api/ai/permission', '/api/ai/providers', '/api/av/status']),
+  POST: new Set(['/api/action', '/api/civ/pacify', '/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf']),
 });
 
 const MAX_BODY_BYTES = 64 * 1024;
@@ -118,7 +121,7 @@ function createProtocolHandler({ rendererDir, csp, client, onProxyError }) {
     }
 
     const timeoutMs =
-      pathname === '/api/action' ? 330000 : pathname === '/api/civ/pacify' ? 200000 : 30000;
+      pathname === '/api/action' ? 330000 : pathname === '/api/civ/pacify' ? 200000 : pathname === '/api/report/pdf' ? 300000 : pathname === '/api/av/scan' ? 330000 : pathname === '/api/ai/analyze' || pathname === '/api/ai/manage' ? 120000 : 30000;
 
     try {
       const result = await client.request(method, pathname + (search || ''), bodyText, { timeoutMs });
