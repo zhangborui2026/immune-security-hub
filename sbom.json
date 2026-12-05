@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "6246b29370f512b3643e768c45be50ce8b22cfe4",
-    "generated_at":  "2026-12-05T00:56:48+08:00",
+    "commit":  "6f915a25127577a2e4944fe717bc56e42534200a",
+    "generated_at":  "2026-12-05T23:29:50+08:00",
     "algorithm":  "SHA256",
-    "file_count":  551,
+    "file_count":  524,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -504,8 +504,8 @@
                   },
                   {
                       "path":  "computer/WatchdogService.ps1",
-                      "size":  317,
-                      "sha256":  "B3DD62455FA313A1AF05C1F9DEACC07D11463763BD73F21137158A4F41150BCC"
+                      "size":  322,
+                      "sha256":  "6D386664B931825F5AD8AD457D2DEE7BB6498008AA1E6BB8C4A2A162B8DA62A3"
                   },
                   {
                       "path":  "computer/auto-respond.json",
@@ -584,8 +584,8 @@
                   },
                   {
                       "path":  "desktop/renderer/app.js",
-                      "size":  32072,
-                      "sha256":  "0F687B1EB20D8D0E99D83D3CFE140284929A2D4098C3C75C4B3E0D65CD2C56FB"
+                      "size":  33618,
+                      "sha256":  "93D6A236FD96E3FDC01C5C371742AD27AB731C64958538C4A74B1A28F8C27E01"
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
@@ -609,8 +609,8 @@
                   },
                   {
                       "path":  "desktop/renderer/index.html",
-                      "size":  8151,
-                      "sha256":  "C49487278A3C7B051200E1AB5FA4D0CB9EB61C19393EF708724C5AE096989407"
+                      "size":  9101,
+                      "sha256":  "647A295C72B0FCF8D514D94E2723149E60C6F34231F2E434BA385A7ED0D23F44"
                   },
                   {
                       "path":  "desktop/renderer/styles.css",
@@ -1371,121 +1371,6 @@
                       "path":  "docs/v2/unittest-final.txt",
                       "size":  2292,
                       "sha256":  "6BDD6D9989AFBAE4C38E86F4FFDA4304985DF5538B3277517F352824476B5FE4"
-                  },
-                  {
-                      "path":  "docs/video-src/build-notes.md",
-                      "size":  4123,
-                      "sha256":  "47D36EA4715506311727ACC7057CF41839EBAE7A7E3ED3BC1ACB2266171BC022"
-                  },
-                  {
-                      "path":  "docs/video-src/build-video.ps1",
-                      "size":  7651,
-                      "sha256":  "7A4EABF5010CCD172BB31502F6082EA461886DCAE85AA059FC8CF351CE6D3E8C"
-                  },
-                  {
-                      "path":  "docs/video-src/gen-scenes.py",
-                      "size":  25411,
-                      "sha256":  "4D23CD41E3E9D0C477BB9BF700E129CB426CC33CD378FCE610338A393B28C2DA"
-                  },
-                  {
-                      "path":  "docs/video-src/img-r16-table.png",
-                      "size":  362442,
-                      "sha256":  "07D5D7012F1AABD21F1ED462F1EBB17CB85BA8DD1F25EB87DF69953E4EA6A583"
-                  },
-                  {
-                      "path":  "docs/video-src/narration-v1.json",
-                      "size":  3979,
-                      "sha256":  "9E1EA5A417F488D51886B4F8C222F61A6EDB2FEB78A368C8C66426E4D9EE1726"
-                  },
-                  {
-                      "path":  "docs/video-src/narration.md",
-                      "size":  415,
-                      "sha256":  "83C64A078F6E8B88CE67F5B21B46C29788273A42E6AEC97D6A8A466407662D6E"
-                  },
-                  {
-                      "path":  "docs/video-src/s1.html",
-                      "size":  6147,
-                      "sha256":  "78AD8F7F181EBA7CA8A98F5717C146C2094A3C9731E0D288826B047B7FE8DCEF"
-                  },
-                  {
-                      "path":  "docs/video-src/s10.html",
-                      "size":  6857,
-                      "sha256":  "8B8FFEFBF4C62C5C0204A0CAFE98939E4C3D1D314CA3D06896B699D8393F3FA6"
-                  },
-                  {
-                      "path":  "docs/video-src/s11.html",
-                      "size":  7188,
-                      "sha256":  "65A35675BE9E03BDE7E99BF295E980151E6376FA2D2CD3F0309821C041C6EBF1"
-                  },
-                  {
-                      "path":  "docs/video-src/s12.html",
-                      "size":  7068,
-                      "sha256":  "6730C4C8EAAD09B37698594B19A1D706779CDE1A4F1C69EC43B8A76F9BE54DB4"
-                  },
-                  {
-                      "path":  "docs/video-src/s13.html",
-                      "size":  6896,
-                      "sha256":  "9CEF913649456F40E1095CA2EE646CF7AA0CAB8587A938E81E3DBB8793071016"
-                  },
-                  {
-                      "path":  "docs/video-src/s14.html",
-                      "size":  6918,
-                      "sha256":  "85D13A3C6CEBAF8529806FBF3BB623601E7C3DE8CFAAC950901E9D1474CDD1DB"
-                  },
-                  {
-                      "path":  "docs/video-src/s2.html",
-                      "size":  6751,
-                      "sha256":  "90F19633FF5F07536BC0189C5A907869BAA0371C5B684A401DBE81814E04CBB8"
-                  },
-                  {
-                      "path":  "docs/video-src/s3.html",
-                      "size":  6880,
-                      "sha256":  "F7F05CDCC960CBD4CB75B4D4D466DBC50451141788F17275ED035D8644716923"
-                  },
-                  {
-                      "path":  "docs/video-src/s4.html",
-                      "size":  5849,
-                      "sha256":  "F90C108BC2444CBD53D9DA1AB456D6F4E19F7988C4A00061E2D88C98FEB5704A"
-                  },
-                  {
-                      "path":  "docs/video-src/s5.html",
-                      "size":  7027,
-                      "sha256":  "A1166E2501F79E700971724812CF37D22735A4A9492CEE456C2D80183019AA41"
-                  },
-                  {
-                      "path":  "docs/video-src/s6.html",
-                      "size":  6340,
-                      "sha256":  "CF7E66FBA2F3425B839A6988F2A761B755BA7B828177C39FB913B912B177F91C"
-                  },
-                  {
-                      "path":  "docs/video-src/s7.html",
-                      "size":  6359,
-                      "sha256":  "0CF246DE5216D20BD391C6141A6DA9D0600F3AC0B8DB0F5B4063A9DA40832B52"
-                  },
-                  {
-                      "path":  "docs/video-src/s8.html",
-                      "size":  6888,
-                      "sha256":  "8E6D429DE22755640FDB5EE0FCB369A915F85CCC21AE336883E52D8B3A799E35"
-                  },
-                  {
-                      "path":  "docs/video-src/s9.html",
-                      "size":  7193,
-                      "sha256":  "C6F4DAEA471FAB9316658F952F9771B91097D52DF9F4A20454B741D282FF569C"
-                  },
-                  {
-                      "path":  "docs/video-src/介绍视频-v1-旁白.md",
-                      "size":  6956,
-                      "sha256":  "93E69AA3E53C080DF97A3B9A3594A6D5B68CD4577156A9936D457CE7AE184943"
-                  },
-                  {
-                      "path":  "docs/video-src/介绍视频-v1-构建.md",
-                      "size":  9477,
-                      "sha256":  "42210653C59F2EF0493A279F4FA3B08EBB96561945E2044BF339DF1E02F35529"
-                  },
-                  {
-                      "path":  "docs/video-src/介绍视频-v2.0.1-旁白.md",
-                      "size":  1349,
-                      "sha256":  "6D92CD3A3659690F56F092DDDE86B1868EF1C465CFF31F3AC9DA36FB46A8DF0A"
                   },
                   {
                       "path":  "docs/事件分析-2026-11-14-R14与R360.md",
@@ -2498,16 +2383,6 @@
                       "sha256":  "0A89AE3E851722382C395117BD042C9D60B212BF46162AEF7447ACBE60EE3233"
                   },
                   {
-                      "path":  "tools/AttackMonthlyReport.py",
-                      "size":  24784,
-                      "sha256":  "712B1A469F7A5493BE2BD41D02DE986D2F6AD801605C1F9B301658D95E5957E2"
-                  },
-                  {
-                      "path":  "tools/Build-Monthly-PPT.py",
-                      "size":  18324,
-                      "sha256":  "7008BB966B2AFFA5300BAA0CA90724B4FA97F249111D4A65D7CAA2328ACA5E63"
-                  },
-                  {
                       "path":  "tools/Build-Release.ps1",
                       "size":  9082,
                       "sha256":  "2D4B4B781DD86DF8CC648A4A151FC033779D9D9DF3C719A8AE5774DFCDE9034F"
@@ -2556,16 +2431,6 @@
                       "path":  "tools/New-Sbom.ps1",
                       "size":  7527,
                       "sha256":  "83B9863736195A2BC02D6372D81ACE09FFA93D6D42008F0F36384683A33BE0E2"
-                  },
-                  {
-                      "path":  "tools/Push-FeishuMonthly.py",
-                      "size":  26185,
-                      "sha256":  "F0B71B23E215F45877582A0D99500D3614B7DA4DC8F4A34DA2299B4C9772C4CD"
-                  },
-                  {
-                      "path":  "tools/Refresh-MonthlyReport.ps1",
-                      "size":  4768,
-                      "sha256":  "600A4101026E4003A17E076C385CDBF9542EC8A74CE05CC7AC0D804B0FF8686A"
                   },
                   {
                       "path":  "tools/Release.ps1",

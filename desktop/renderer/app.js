@@ -782,6 +782,37 @@
   }
 
   // ---------------- 事件绑定 ----------------
+  async function aiAnalyze() {
+    var summaryNode = $id('ai-summary');
+    var summary = summaryNode ? String(summaryNode.value || '').trim() : '';
+    if (!summary) { alert('请先粘贴脱敏事件摘要'); return; }
+    var providerNode = $id('ai-provider');
+    setText('ai-out', 'AI 分析中…');
+    try {
+      var data = await apiPostJson('/api/ai/analyze', {
+        provider: providerNode ? providerNode.value : 'deepseek',
+        summary: summary
+      });
+      setText('ai-out', (data && data.ok ? '✓ ' : '✗ ') + JSON.stringify(data, null, 2));
+    } catch (err) {
+      setText('ai-out', 'AI 请求失败：' + describeError(err));
+    }
+  }
+
+  async function avScan(approved) {
+    var pathNode = $id('av-path');
+    var target = pathNode ? String(pathNode.value || '').trim() : '';
+    if (!target) { alert('请填写要扫描的绝对路径'); return; }
+    if (approved && !confirm('批准剿：将让 Defender 实际修正该路径，确认继续？')) return;
+    setText('av-out', '扫描中（' + (approved ? '剿' : '抚') + '）…');
+    try {
+      var data = await apiPostJson('/api/av/scan', { path: target, approved: Boolean(approved) });
+      setText('av-out', JSON.stringify(data, null, 2));
+    } catch (err) {
+      setText('av-out', '扫描请求失败：' + describeError(err));
+    }
+  }
+
   function wireEvents() {
     var bind = function (id, handler) {
       var node = $id(id);
@@ -807,6 +838,9 @@
     bind('btn-alerts-refresh', function () { loadAlerts(); });
     bind('btn-civ-refresh', function () { loadCiv(true); });
     bind('btn-civ-pacify', function () { pacifyCiv(); });
+    bind('btn-ai-analyze', function () { aiAnalyze(); });
+    bind('btn-av-pacify', function () { avScan(false); });
+    bind('btn-av-eradicate', function () { avScan(true); });
     bind('btn-log-read', function () { loadLog(); });
     bind('btn-svc-retry', function () { retryService(); });
     bind('btn-svc-reload', function () { refresh(); loadProcs(); loadAlerts(); });

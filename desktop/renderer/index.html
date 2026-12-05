@@ -96,6 +96,24 @@
   </div>
 </div>
 
+<h2>AI 分析 · 杀毒（先抚后剿）</h2>
+<div class="row mb">
+  <select id="ai-provider">
+    <option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option>
+    <option value="anthropic">Claude</option><option value="gemini">Gemini</option>
+    <option value="qwen">Qwen</option><option value="zhipu">GLM</option>
+  </select>
+  <input id="ai-summary" class="w240" placeholder="脱敏事件摘要（不上传原始日志）">
+  <button id="btn-ai-analyze" type="button">AI 分析（仅建议）</button>
+</div>
+<pre id="ai-out">（未分析）</pre>
+<div class="row mb">
+  <input id="av-path" class="w240" placeholder="要扫描的文件/目录绝对路径">
+  <button id="btn-av-pacify" class="primary" type="button">扫描（抚，不删）</button>
+  <button id="btn-av-eradicate" class="danger" type="button">批准剿</button>
+</div>
+<pre id="av-out">（未扫描；默认只检测，不删除）</pre>
+
 <h2>执行输出</h2>
 <pre id="out">（等待操作…）</pre>
 
@@ -137,7 +155,7 @@
 </div>
 <pre id="log">（选择日志后读取）</pre>
 
-<footer>Aegis-Immune <span id="foot-version">v2.0.0</span> · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
+<footer>Aegis-Immune <span id="foot-version">v2.0.1</span> · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
 </div>
 
 <div class="overlay" id="service-overlay" hidden>
