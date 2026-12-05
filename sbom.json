@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "56b5827a9f90ed89c4f94f9af4d025515ef5d389",
-    "generated_at":  "2026-12-06T00:56:12+08:00",
+    "commit":  "276fc193f60fc8580f8724caeabfab59125494c4",
+    "generated_at":  "2026-12-06T00:56:31+08:00",
     "algorithm":  "SHA256",
-    "file_count":  549,
+    "file_count":  552,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -788,9 +788,24 @@
                       "sha256":  "32A74DBFE7D64FFA34AFFFED2A6ECB8432F0B9E3EA240DA520722BEA032A966A"
                   },
                   {
+                      "path":  "desktop/test/pentest-api.js",
+                      "size":  5250,
+                      "sha256":  "9209859D7AEBB9C331FAC34A69FBC1C39F203E106DD3304064A481C9E57E2320"
+                  },
+                  {
                       "path":  "desktop/test/security-selftest.js",
                       "size":  23528,
                       "sha256":  "A690780C9B9FFF69FC3B5FDBC9E495A5CBDF1C45260CF7912B4A364EB5B091AD"
+                  },
+                  {
+                      "path":  "desktop/test/unit/protocol.test.js",
+                      "size":  1853,
+                      "sha256":  "3CF11AA504F5584DE6DA03A0849B16F0950AAB5D41131FE2AB1E7BE3B97EB309"
+                  },
+                  {
+                      "path":  "desktop/test/unit/renderer-static.test.js",
+                      "size":  2146,
+                      "sha256":  "CD096504F9D51881EB4A1D7D1833DCC1F35F27322D9C990729302531B8B878A2"
                   },
                   {
                       "path":  "desktop/tools/make-icons.py",
