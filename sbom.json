@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "25ee571fe7129b9722f3a510c80baba4820e2002",
-    "generated_at":  "2026-12-05T23:30:29+08:00",
+    "commit":  "7e0960151ce8357efe0fdf32fe07fe2a80af079f",
+    "generated_at":  "2026-12-06T00:23:24+08:00",
     "algorithm":  "SHA256",
     "file_count":  547,
     "excluded":  [
@@ -699,8 +699,8 @@
                   },
                   {
                       "path":  "desktop/renderer/app.js",
-                      "size":  33618,
-                      "sha256":  "93D6A236FD96E3FDC01C5C371742AD27AB731C64958538C4A74B1A28F8C27E01"
+                      "size":  35704,
+                      "sha256":  "087834B82C8D4EC5921CACDF1653012F909586AD30F34FB36AB2627D2EBA53DE"
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
@@ -724,8 +724,8 @@
                   },
                   {
                       "path":  "desktop/renderer/index.html",
-                      "size":  9101,
-                      "sha256":  "647A295C72B0FCF8D514D94E2723149E60C6F34231F2E434BA385A7ED0D23F44"
+                      "size":  9607,
+                      "sha256":  "FE6994C3B067394A95D044D2CF2FD96B7804AE79110865AB8D72DB4875F682F8"
                   },
                   {
                       "path":  "desktop/renderer/styles.css",
@@ -2519,8 +2519,8 @@
                   },
                   {
                       "path":  "tools/DailyReport.py",
-                      "size":  25242,
-                      "sha256":  "C64039D719A16A207D44A5D8FD906BFC25B0F2558AF7AAF5E18F4F847BC988B3"
+                      "size":  25402,
+                      "sha256":  "6E10A283B3F6C1EDC8FD61FBFF2C8392B4B85F0A9FFEC8C84390C8C7FEE872C9"
                   },
                   {
                       "path":  "tools/Demo-Aegis.ps1",
@@ -2754,8 +2754,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  78731,
-                      "sha256":  "CC2726FBDC58DB9D592151E2233EECA94A5807F504A54CE9E053266A009F7521"
+                      "size":  81472,
+                      "sha256":  "B3FB67615F8EA63F21BF36AC0B6F5488392A384845CDEF93A957DFA1B7BE3FE1"
                   },
                   {
                       "path":  "web/启动控制台.bat",

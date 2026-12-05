@@ -813,6 +813,42 @@
     }
   }
 
+  async function exportReport(kind) {
+    var value = '';
+    if (kind === 'daily') {
+      var d = $id('report-date');
+      value = d ? String(d.value || '') : '';
+    } else {
+      var m = $id('report-month');
+      value = m ? String(m.value || '') : '';
+    }
+    if (!value) { alert(kind === 'daily' ? '请选择日期' : '请选择月份'); return; }
+    setText('report-out', '生成中（' + (kind === 'daily' ? '日报' : '月报') + '），请稍候…');
+    try {
+      var response = await fetch('/api/report/pdf', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/pdf' },
+        body: JSON.stringify({ kind: kind, value: value })
+      });
+      if (!response.ok) {
+        var errText = await response.text();
+        throw new Error('HTTP ' + response.status + ' ' + errText.slice(0, 500));
+      }
+      var blob = await response.blob();
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = kind === 'daily'
+        ? ('Aegis-攻击日报-' + value + '.pdf')
+        : ('Aegis-攻击月报-' + value + '.pdf');
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      setText('report-out', '✓ 已导出：' + a.download);
+    } catch (err) {
+      setText('report-out', '导出失败：' + describeError(err));
+    }
+  }
+
   function wireEvents() {
     var bind = function (id, handler) {
       var node = $id(id);
@@ -841,6 +877,8 @@
     bind('btn-ai-analyze', function () { aiAnalyze(); });
     bind('btn-av-pacify', function () { avScan(false); });
     bind('btn-av-eradicate', function () { avScan(true); });
+    bind('btn-report-daily', function () { exportReport('daily'); });
+    bind('btn-report-monthly', function () { exportReport('monthly'); });
     bind('btn-log-read', function () { loadLog(); });
     bind('btn-svc-retry', function () { retryService(); });
     bind('btn-svc-reload', function () { refresh(); loadProcs(); loadAlerts(); });
@@ -890,6 +928,13 @@
   // ---------------- 启动 ----------------
   async function boot() {
     wireEvents();
+    try {
+      var now = new Date();
+      var dnode = $id('report-date');
+      var mnode = $id('report-month');
+      if (dnode && !dnode.value) dnode.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      if (mnode && !mnode.value) mnode.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+    } catch (err) { /* 日期控件不可用时由用户手填 */ }
     state.booted = true;
 
     var info = null;

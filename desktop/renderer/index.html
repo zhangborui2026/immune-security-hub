@@ -112,7 +112,20 @@
   <button id="btn-av-pacify" class="primary" type="button">扫描（抚，不删）</button>
   <button id="btn-av-eradicate" class="danger" type="button">批准剿</button>
 </div>
-<pre id="av-out">（未扫描；默认只检测，不删除）</pre>
+  <pre id="av-out">（未扫描；默认只检测，不删除）</pre>
+
+<h2>攻击报告导出</h2>
+<div class="row mb">
+  <label for="report-date">日期</label>
+  <input id="report-date" type="date">
+  <button id="btn-report-daily" type="button">导出攻击日报 PDF</button>
+</div>
+<div class="row mb">
+  <label for="report-month">月份</label>
+  <input id="report-month" type="month">
+  <button id="btn-report-monthly" type="button">导出攻击月报 PDF</button>
+</div>
+<pre id="report-out">（选择日期/月份后导出；生成需要数秒）</pre>
 
 <h2>执行输出</h2>
 <pre id="out">（等待操作…）</pre>

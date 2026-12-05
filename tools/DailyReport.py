@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """电脑（本机）攻击日报生成器（纯标准库）。
 
 把本机 24 小时的安全事件汇总成一份「电脑攻击日报」：
@@ -334,7 +334,7 @@ def render_html(report: dict) -> str:
     t = report["tolerance"]
     s = report["server_honeypot"]
     def table(rows, cols):
-        out = ["<table><tr>" + "".join("<th>%s</th>" % c for c in cols) + "</tr>"]
+        out = ["<table><tr>" + "".join("<th>%s</th>" % {"ip":"来源 IP","count":"事件数","port":"端口","service":"服务","level":"等级","code":"类型码","label":"事件类型","username":"用户名"}.get(c,c) for c in cols) + "</tr>"]
         for item in rows:
             out.append("<tr>" + "".join("<td>%s</td>" % item.get(c) for c in cols) + "</tr>")
         out.append("</table>")
