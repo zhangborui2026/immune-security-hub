@@ -1497,6 +1497,12 @@ class Handler(BaseHTTPRequestHandler):
             lines = max(1, min(lines, 5000))
             kw = (qs.get('kw') or [''])[0]
             return self._send(200, read_log(name, lines, kw), 'text/plain; charset=utf-8')
+        if path == '/api/ai/permission':
+            try:
+                from service import ai_permissions
+                return self._send(200, json.dumps(ai_permissions.snapshot(), ensure_ascii=False))
+            except Exception as e:
+                return self._send(500, json.dumps({'error': str(e)}, ensure_ascii=False))
         if path == '/api/ai/providers':
             try:
                 from service import ai_providers
@@ -1533,6 +1539,46 @@ class Handler(BaseHTTPRequestHandler):
                     {'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
             code, result = pacify_civ(self.client_address[0], payload)
             return self._send(code, json.dumps(result, ensure_ascii=False))
+        if u.path in ('/api/ai/permission', '/api/ai/manage'):
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
+            except Exception as e:
+                return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            try:
+                from service import ai_permissions
+                if u.path == '/api/ai/permission':
+                    mode = str(payload.get('mode') or '')
+                    return self._send(200, json.dumps({'ok': True, **ai_permissions.set_mode(mode, actor=self.client_address[0])}, ensure_ascii=False))
+                action = str(payload.get('action') or '')
+                params = payload.get('params') or {}
+                approved = bool(payload.get('approved'))
+                if not action or not ai_permissions.can(action, approved=approved):
+                    return self._send(403, json.dumps({'ok': False, 'error': '当前 AI 权限不允许该动作', 'action': action}, ensure_ascii=False))
+                if action == 'status':
+                    result = get_status()
+                elif action == 'metrics':
+                    result = get_metrics()
+                elif action == 'alerts':
+                    result = read_alerts(int(params.get('limit') or 50))
+                elif action == 'civ':
+                    result = get_civ(force=bool(params.get('refresh')))
+                elif action == 'processes':
+                    result = {'items': list_processes(str(params.get('q') or ''))}
+                elif action == 'scan':
+                    from service import response_policy
+                    result = response_policy.respond(str(params.get('path') or ''), approved=approved, emergency=bool(params.get('emergency')))
+                elif action == 'report':
+                    filename, data = export_attack_pdf(str(params.get('kind') or 'daily'), str(params.get('value') or ''))
+                    if not data:
+                        return self._send(500, json.dumps({'ok': False, 'error': filename}, ensure_ascii=False))
+                    return self._send(200, data, 'application/pdf')
+                else:
+                    code, out = dispatch(action, params)
+                    result = {'ok': code == 200, 'code': code, 'output': out}
+                return self._send(200, json.dumps({'ok': True, 'action': action, 'result': result}, ensure_ascii=False))
+            except Exception as e:
+                return self._send(500, json.dumps({'ok': False, 'error': str(e)}, ensure_ascii=False))
         if u.path == '/api/report/pdf':
             try:
                 n = int(self.headers.get('Content-Length') or 0)

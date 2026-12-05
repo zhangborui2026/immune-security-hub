@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.1",
-    "commit":  "7e0960151ce8357efe0fdf32fe07fe2a80af079f",
-    "generated_at":  "2026-12-06T00:23:24+08:00",
+    "commit":  "45ade5bbd6bbe3ab20de69aaa4df109f275a6f6d",
+    "generated_at":  "2026-12-06T00:31:19+08:00",
     "algorithm":  "SHA256",
-    "file_count":  547,
+    "file_count":  548,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -699,8 +699,8 @@
                   },
                   {
                       "path":  "desktop/renderer/app.js",
-                      "size":  35704,
-                      "sha256":  "087834B82C8D4EC5921CACDF1653012F909586AD30F34FB36AB2627D2EBA53DE"
+                      "size":  36924,
+                      "sha256":  "542E6B4A06A7C1AA1DAE0D388D4756B3F2AFC010278C4A5513F2D9A9B0FA0ACA"
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
@@ -724,8 +724,8 @@
                   },
                   {
                       "path":  "desktop/renderer/index.html",
-                      "size":  9607,
-                      "sha256":  "FE6994C3B067394A95D044D2CF2FD96B7804AE79110865AB8D72DB4875F682F8"
+                      "size":  10034,
+                      "sha256":  "89FCB7C7C46343CE1C0A7C6E681D91D6276457F2B8C9C5F9F172FCB898212D5F"
                   },
                   {
                       "path":  "desktop/renderer/styles.css",
@@ -2563,6 +2563,11 @@
                       "sha256":  "E46383AA294955B6AE4814A0FC4A5F4B337CA2322827E059E78512914B510226"
                   },
                   {
+                      "path":  "tools/Report-Export-Monthly.py",
+                      "size":  25212,
+                      "sha256":  "2E734E7FA1A3F739B2A7DCBC1615166E50DC07152BC444D1EA43208E3FE6C8FE"
+                  },
+                  {
                       "path":  "tools/Run-Hidden.vbs",
                       "size":  594,
                       "sha256":  "66203A95131E5B4EEABCE66BF7FA45CC6AB1133EF58B27028594ED51BFDF2BD0"
@@ -2754,8 +2759,8 @@
                   },
                   {
                       "path":  "web/console.py",
-                      "size":  81472,
-                      "sha256":  "B3FB67615F8EA63F21BF36AC0B6F5488392A384845CDEF93A957DFA1B7BE3FE1"
+                      "size":  84512,
+                      "sha256":  "15695FA2167F3DF5C4509056900780331E4450346F82DD70B6DC167AC5DE7C8C"
                   },
                   {
                       "path":  "web/启动控制台.bat",

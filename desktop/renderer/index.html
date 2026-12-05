@@ -98,6 +98,16 @@
 
 <h2>AI 分析 · 杀毒（先抚后剿）</h2>
 <div class="row mb">
+  <label for="ai-permission">AI 权限</label>
+  <select id="ai-permission">
+    <option value="readonly">仅可查看</option>
+    <option value="workspace">工作区内修改</option>
+    <option value="full">完全权限</option>
+    <option value="auto_review">自动审查 EXP</option>
+  </select>
+  <span class="note" id="ai-permission-note">默认只读；由你随时切换</span>
+</div>
+<div class="row mb">
   <select id="ai-provider">
     <option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option>
     <option value="anthropic">Claude</option><option value="gemini">Gemini</option>

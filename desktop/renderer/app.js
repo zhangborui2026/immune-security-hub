@@ -813,6 +813,33 @@
     }
   }
 
+  async function loadAiPermission() {
+    try {
+      var data = await apiGetJson('/api/ai/permission');
+      var node = $id('ai-permission');
+      if (node && data && data.mode) node.value = data.mode;
+      var note = $id('ai-permission-note');
+      if (note && data && data.mode) {
+        var found = (data.modes || []).filter(function (m) { return m.id === data.mode; })[0];
+        note.textContent = found ? found.desc : '当前：' + data.mode;
+      }
+    } catch (err) {
+      setText('ai-permission-note', '权限读取失败：' + describeError(err));
+    }
+  }
+
+  async function saveAiPermission() {
+    var node = $id('ai-permission');
+    if (!node) return;
+    try {
+      var data = await apiPostJson('/api/ai/permission', { mode: node.value });
+      setText('ai-permission-note', data && data.ok ? ('已切换为：' + data.label) : '切换失败');
+    } catch (err) {
+      setText('ai-permission-note', '切换失败：' + describeError(err));
+      await loadAiPermission();
+    }
+  }
+
   async function exportReport(kind) {
     var value = '';
     if (kind === 'daily') {
@@ -880,6 +907,8 @@
     bind('btn-report-daily', function () { exportReport('daily'); });
     bind('btn-report-monthly', function () { exportReport('monthly'); });
     bind('btn-log-read', function () { loadLog(); });
+    var permSelect = $id('ai-permission');
+    if (permSelect) permSelect.addEventListener('change', saveAiPermission);
     bind('btn-svc-retry', function () { retryService(); });
     bind('btn-svc-reload', function () { refresh(); loadProcs(); loadAlerts(); });
 
@@ -981,6 +1010,7 @@
     setInterval(quick, 3000);
     setInterval(refresh, 15000);
     setTimeout(function () { loadCiv(false); }, 2500);
+    setTimeout(function () { loadAiPermission(); }, 800);
     deepLinkPreview();
   }
 
