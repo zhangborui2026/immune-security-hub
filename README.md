@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
@@ -67,7 +67,7 @@
 | :--- | :--- |
 | **是** | 个人/小团队可自托管、可审计、可回滚的**终端安全体系**：检测 + 降噪 + 自愈 + 蓝队加固 + 控制台 |
 | **是** | 开源（Apache-2.0）、单机可跑、不依赖云、白名单与规则变更都走 Git |
-| **不是** | 独立杀毒引擎 / 云查杀 / EDR 替代品；v2.0.1 调用系统 Defender 做扫描与修正，不自建病毒库 |
+| **不是** | 独立杀毒引擎 / 云查杀 / EDR 替代品；v2.0.2 调用系统 Defender 做扫描与查杀，不自建病毒库 |
 | **不是** | "绝对防御"：不承诺对抗 root/管理员级对手（Sysmon/auditd 可被管理员停用） |
 | **不是** | 自动处置工具：**默认只告警**，杀进程/隔离/断网都是干跑，需人工确认 |
 
@@ -75,14 +75,14 @@
 
 ## 3 步跑起来
 
-### v2.0.1（推荐：服务化安装包）
+### v2.0.2（推荐：服务化安装包）
 
 ```powershell
 # 1) 运行安装包（需管理员；默认装到 Program Files）
 .\Aegis-Immune-Setup-2.0.1.exe
 
 # 2) 打开 Aegis-Immune 桌面端；控制台服务自动启动
-# 3) 设置 → AI Provider（可选），或在控制台「AI 分析/杀毒」面板使用
+# 3) 设置 → AI Provider（可选），或在桌面端「AI 分析（全系统）」/「杀毒」两个独立面板使用
 ```
 
 服务：`AegisEngine` + `AegisConsole`（127.0.0.1:8808，LocalSystem）；安装包不含 Sysmon，沿用系统已有 Sysmon。
@@ -232,15 +232,15 @@ computer\Deep-Cleaner.ps1 -Execute
 <p align="center"><sub>设计理念：把「神经—内分泌—免疫」的全局协同映射为 WatchdogSvc · Guardian/FIM · 免疫耐受 JSON+Git</sub></p>
 
 
-## v2.0.1：AI 分析 + Defender 杀毒
+## v2.0.2：AI 分析（全系统）+ 用户权限 + Defender 查杀
 
-> 原则：**先抚后剿、以抚为主、以剿为柱**。AI 只给建议，不直接执行；默认只检测，不删文件。
+> AI 分析与杀毒是两个独立功能。AI 只给建议，不直接执行；杀毒默认「扫描并查杀」，检出后由 Defender 实际清除/隔离，「仅检测」不删文件。
 
 - **AI Provider**：DeepSeek 为主，兼容 OpenAI、Anthropic Claude、Google Gemini、阿里云百炼 Qwen、智谱 GLM；
   - API Key 用 Windows DPAPI 加密保存，不写仓库/日志；
   - 只发送脱敏事件摘要，不上传原始日志/文件；
   - 输出 `verdict / confidence / evidence / recommended_action`，**执行仍由策略引擎与管理员确认**。
-- **杀毒**：调用 Windows Defender `MpCmdRun.exe`；
+- **杀毒**：调用 Windows Defender `MpCmdRun.exe`；默认扫描并查杀，另有仅检测模式；\n- **用户权限**：仅可查看 / 工作区内修改 / 完全权限 / 自动审查 EXP，默认只读；\n- **报告导出**：攻击日报/月报 PDF，日期/月份可选；
   - 「抚」：`-DisableRemediation` 只检测，保留证据，不删除；
   - 「剿」：管理员批准后才实际修正；路径使用参数数组、无 shell、无窗口；
   - 不自建病毒库，不替代 Defender。
@@ -378,9 +378,9 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 
 | 想了解 | 文档 |
 | :--- | :--- |
-| 怎么用（安装 / 九大功能 / FAQ） | [使用指南](docs/使用指南.md) |
-| 总介绍视频（3 分 44 秒） | `docs/video-src/`（源）· MP4 见 Releases 附件 |
-| 项目是什么（图文 8 页 / PPT 15 页） | [项目介绍 HTML 源](Aegis-Immune-项目介绍.html)（PDF/PPTX 见 Releases 附件） |
+| 怎么用（安装 / AI 权限 / 杀毒 / 报告 / FAQ） | [使用指南 PDF](Aegis-Immune-使用指南.pdf) · [Markdown 源](docs/使用指南.md) |
+| 介绍视频（2 分 58 秒，v2.0.2） | `Aegis-Immune-介绍视频.mp4`（本地交付；源码包不含视频） |
+| 项目是什么（PDF 15 页 / PPT 18 页） | [项目介绍 PDF](Aegis-Immune-项目介绍.pdf) · [PPTX](Aegis-Immune-项目介绍.pptx) · [HTML 源](Aegis-Immune-项目介绍.html) |
 | 架构 / 设计取舍 | [ARCHITECTURE](docs/ARCHITECTURE.md) · [设计蓝图](免疫型安全防御体系设计蓝图.md) |
 | 检测规则与扩展 | [规则说明](docs/Sysmon-事件驱动采集与规则.md) · [3 步加一条规则](docs/扩展规则.md) |
 | 跨平台 | [改造方案](docs/跨平台改造方案.md) · [平台状态](docs/platforms/parity.md) |
