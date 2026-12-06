@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
