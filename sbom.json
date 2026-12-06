@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v2.0.1",
-    "commit":  "276fc193f60fc8580f8724caeabfab59125494c4",
-    "generated_at":  "2026-12-06T00:56:31+08:00",
+    "version":  "v2.0.2",
+    "commit":  "c9b550496fb6baa231ae8b3bf417e7cfebdc4fdc",
+    "generated_at":  "2026-12-06T18:30:08+08:00",
     "algorithm":  "SHA256",
-    "file_count":  552,
+    "file_count":  553,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -79,8 +79,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  43002,
-                      "sha256":  "64482A1B8C9E9DEC15BA585B3CF42C641E9D512A6716D854C364D6EB6C25F132"
+                      "size":  43717,
+                      "sha256":  "B04CA2E44800A370ECD4B5CD8FA0F5BF5AF91A9389C84B82D5DB5C1D39AA030D"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -130,7 +130,7 @@
                   {
                       "path":  "README.md",
                       "size":  25694,
-                      "sha256":  "DF4D41ADD78100242E66C90177F927E1FFF532B93348C67B5EC7F1F67AEC96EF"
+                      "sha256":  "67F0E478585C9207FEDFD4386A2F745029A5E38ECC5D95666238EFFEFBBDEF7A"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -690,12 +690,12 @@
                   {
                       "path":  "desktop/package-lock.json",
                       "size":  127874,
-                      "sha256":  "82190EFCE3D56669FA094CAC0270CD6A0FF1BDEE99A67D63B596B6A5F03FCCD7"
+                      "sha256":  "C13AAA294DF72823AED4B64FD8E323F504A7464AA8D3F4A382EE487980151BDD"
                   },
                   {
                       "path":  "desktop/package.json",
                       "size":  706,
-                      "sha256":  "63146508532F0C9D4BB3FBB3443A1D26AC30E2FE4246505681447DDC310B7788"
+                      "sha256":  "B0DB8856CC01CE8047E73559E4B166B257C1A612860D97B92DDFD8DE739E7E5C"
                   },
                   {
                       "path":  "desktop/renderer/app.js",
@@ -1301,6 +1301,11 @@
                       "path":  "docs/v2/Aegis-Immune-v2-报告.pdf",
                       "size":  1570601,
                       "sha256":  "019A09D1B7919193248E4F7BFA5478FEE79C19C2AC2D307C87DAEE15EF959A1C"
+                  },
+                  {
+                      "path":  "docs/v2/ELECTRON-TEST-REPORT.md",
+                      "size":  3677,
+                      "sha256":  "D2FB4011BFD3510071132ECB92B10400BA51AF9C26B58C3DBCA38F57555A4798"
                   },
                   {
                       "path":  "docs/v2/P1B-OSS-外部锚定配置清单.md",
