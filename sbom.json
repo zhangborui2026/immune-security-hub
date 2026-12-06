@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.2",
-    "commit":  "c1f5d6410ffd7355593bb575fea2521c797418ac",
-    "generated_at":  "2026-12-06T19:52:21+08:00",
+    "commit":  "ceec550a3c40033ba6f824c5db8c6de3ccb92f22",
+    "generated_at":  "2026-12-06T20:15:45+08:00",
     "algorithm":  "SHA256",
-    "file_count":  556,
+    "file_count":  558,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -78,6 +78,11 @@
                       "sha256":  "32D293E2AB90AAF180049F8D5C9DA5EC1CFC1FCF60925750EBD3317C0C542D4F"
                   },
                   {
+                      "path":  "Aegis-Immune-项目介绍.html",
+                      "size":  1137783,
+                      "sha256":  "7F8339367C47B05618991143E6154A8E281601B35F91F34790AF42E0A3477A00"
+                  },
+                  {
                       "path":  "CHANGELOG.md",
                       "size":  43717,
                       "sha256":  "B04CA2E44800A370ECD4B5CD8FA0F5BF5AF91A9389C84B82D5DB5C1D39AA030D"
@@ -129,8 +134,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  25697,
-                      "sha256":  "72A29D9B9410E543F8111AD149274187207DD6500222546E4E5154FC33F8980E"
+                      "size":  26185,
+                      "sha256":  "E1DF87EEB3EC84FE1EAABADBFF96AA990B46D18B10A12FE67F95BF6C8CD67D02"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -943,6 +948,11 @@
                       "sha256":  "A5FB4B120F8DFF8C81ADD6918DAA955D2A4AB4C38FAC910BA6F556C1B21B8498"
                   },
                   {
+                      "path":  "docs/build_materials.py",
+                      "size":  6545,
+                      "sha256":  "076A4C9774781117F9DCCAD7D44953CEA2ECC7F15B683AE8ED31A3EB6909C6D9"
+                  },
+                  {
                       "path":  "docs/build_pdf.py",
                       "size":  3337,
                       "sha256":  "D0218A4FF4B7DDE74BBC2D11B4F7D203CF432D432F3186FE55609F987D5BE7D3"
@@ -1534,8 +1544,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  5863,
-                      "sha256":  "B86E3DB8A52F159A53BAFC8F5B6696365A3E511BE46E0510D8B00E2EAF841751"
+                      "size":  6919,
+                      "sha256":  "773BFA3F0FE59990DD81F916C3896E544E7DEEE2BA0242C5C1566FD8D18CB799"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
@@ -1609,8 +1619,8 @@
                   },
                   {
                       "path":  "docs/项目介绍-通用版.md",
-                      "size":  21989,
-                      "sha256":  "EE49B1DA4C3386F18F736029B213B702EE8859290D0429F7E1EE0D9829AB7A93"
+                      "size":  23196,
+                      "sha256":  "2E809492194B083D27B571FC88EE8C494EF606BBB5D074A90AF6FDB82690073B"
                   },
                   {
                       "path":  "docs/项目详解.md",

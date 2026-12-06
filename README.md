@@ -240,7 +240,9 @@ computer\Deep-Cleaner.ps1 -Execute
   - API Key 用 Windows DPAPI 加密保存，不写仓库/日志；
   - 只发送脱敏事件摘要，不上传原始日志/文件；
   - 输出 `verdict / confidence / evidence / recommended_action`，**执行仍由策略引擎与管理员确认**。
-- **杀毒**：调用 Windows Defender `MpCmdRun.exe`；默认扫描并查杀，另有仅检测模式；\n- **用户权限**：仅可查看 / 工作区内修改 / 完全权限 / 自动审查 EXP，默认只读；\n- **报告导出**：攻击日报/月报 PDF，日期/月份可选；
+- **杀毒**：调用 Windows Defender `MpCmdRun.exe`；默认扫描并查杀，另有仅检测模式；
+- **用户权限**：仅可查看 / 工作区内修改 / 完全权限 / 自动审查 EXP，默认只读；
+- **报告导出**：攻击日报/月报 PDF，日期/月份可选；
   - 「抚」：`-DisableRemediation` 只检测，保留证据，不删除；
   - 「剿」：管理员批准后才实际修正；路径使用参数数组、无 shell、无窗口；
   - 不自建病毒库，不替代 Defender。
