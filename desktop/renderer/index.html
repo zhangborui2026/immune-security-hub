@@ -126,11 +126,11 @@
 <h2>杀毒（先抚后剿）</h2>
 <div class="row mb">
   <input id="av-path" class="w240" placeholder="要扫描的文件/目录绝对路径">
-  <button id="btn-av-pacify" class="primary" type="button">扫描（抚，不删）</button>
-  <button id="btn-av-eradicate" class="danger" type="button">批准剿</button>
+  <button id="btn-av-kill" class="primary" type="button">扫描并查杀</button>
+  <button id="btn-av-detect" type="button">仅检测（不删）</button>
 </div>
-<div class="note mb">杀毒是独立功能：默认只检测、不删除；批准剿才让 Defender 修正。与 AI 分析互不替代。</div>
-<pre id="av-out">（未扫描；默认只检测，不删除）</pre>
+<div class="note mb">杀毒默认执行查杀：Defender 会清除/隔离检出的病毒木马；「仅检测」不删除。与 AI 分析是两个独立功能。</div>
+<pre id="av-out">（未扫描；选择「扫描并查杀」会实际清除检出项）</pre>
 
 <h2>攻击报告导出</h2>
 <div class="row mb">

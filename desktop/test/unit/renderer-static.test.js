@@ -19,11 +19,12 @@ test('AI 面板包含权限选择、API Key 与四种模式', () => {
   assert.match(html, /自动审查 EXP/);
 });
 
-test('杀毒面板包含抚/剿两个按钮，剿必须确认', () => {
-  assert.match(html, /id="btn-av-pacify"/);
-  assert.match(html, /id="btn-av-eradicate"/);
-  assert.match(js, /批准剿/);
-  assert.match(js, /if \(approved && !confirm/);
+test('杀毒面板默认查杀，另提供仅检测按钮', () => {
+  assert.match(html, /id="btn-av-kill"/);
+  assert.match(html, /id="btn-av-detect"/);
+  assert.match(html, /扫描并查杀/);
+  assert.match(html, /仅检测（不删）/);
+  assert.match(js, /确认扫描并查杀/);
 });
 
 test('攻击日报/月报导出控件存在且可选日期/月份', () => {

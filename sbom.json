@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.2",
-    "commit":  "8db5d7a2971c5ff913856f5197d0a985da33051f",
-    "generated_at":  "2026-12-06T18:47:00+08:00",
+    "commit":  "d60e6f650e9fc3499a80b217a161c7b86555a2fe",
+    "generated_at":  "2026-12-06T18:53:55+08:00",
     "algorithm":  "SHA256",
     "file_count":  554,
     "excluded":  [
@@ -349,33 +349,33 @@
                   },
                   {
                       "path":  "assets/aegis-icon-black.svg",
-                      "size":  295,
-                      "sha256":  "7734BF8D059B0989EB2F687971C0317B0F1AE7390A14AC1B1A9AA4855F8D3C19"
+                      "size":  245,
+                      "sha256":  "6DA1E2523CA14ECEB6F6D5A73A16DB2FCF96395A7FF89B067A13CFA33DC4A8F0"
                   },
                   {
                       "path":  "assets/aegis-icon-white.svg",
-                      "size":  295,
-                      "sha256":  "048594E41505359FF125E7629335060ECF1D27046FA314D74427FE505EEAE497"
+                      "size":  245,
+                      "sha256":  "C5A3C41EDFB7E9CD904F5A0670DEE0B62C9E674BE6A63D948228EC4D54A6D1C5"
                   },
                   {
                       "path":  "assets/aegis-icon.svg",
-                      "size":  295,
-                      "sha256":  "02FF247A7AD00D5E991D42259AC663058219C0E8C884F7C84DB178EAFFC0F20E"
+                      "size":  245,
+                      "sha256":  "AEEDB7D9D7C139CA925CB993F648AD2468B04C19957455CB29ED4E5980E8A3BE"
                   },
                   {
                       "path":  "assets/aegis-logo-h.svg",
-                      "size":  669,
-                      "sha256":  "1C4281249757FECEBA667FDEA697ABD4689A441A3329DFDA9529236F5BD6C454"
+                      "size":  617,
+                      "sha256":  "B5FAB644FB7B463726756EAEBCF9787C2D81A4903AC8D1665D21C0B92418BF56"
                   },
                   {
                       "path":  "assets/aegis-logo-v.svg",
-                      "size":  703,
-                      "sha256":  "0AA5A14C8A2B66097C117C6D3C2992BDC86CFAF6D133A290E8A0176AA69C3A68"
+                      "size":  651,
+                      "sha256":  "9C22B9BAD20BFAB5E97918B4DAE6686BBA08323DD8A93D950930795ACE881667"
                   },
                   {
                       "path":  "assets/favicon.ico",
-                      "size":  22090,
-                      "sha256":  "23A980B28436CAF956318B53D7C858449DF77C085B957C5F712208B7523F20F4"
+                      "size":  20094,
+                      "sha256":  "A7958546B9B47B95A02AA342C161D8A5E36CD6FD5BA56FBBD1071AF7DADEC5D8"
                   },
                   {
                       "path":  "assets/openedu-icon-black.svg",
@@ -699,23 +699,23 @@
                   },
                   {
                       "path":  "desktop/renderer/app.js",
-                      "size":  39897,
-                      "sha256":  "9BCBF53357A6643E9F9F8223D5BF5BE02F3E1183C685A810E050395834A11F23"
+                      "size":  39911,
+                      "sha256":  "8D8461602472A445A5225436218307437AE31CDB6DBEF28F3A4108F4E7059334"
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
-                      "size":  299,
-                      "sha256":  "CFF4452E15A7AB72757EBF604A4090ACDD5D10BC0C4D8D12CF194E3A3EE5FBFE"
+                      "size":  248,
+                      "sha256":  "46AB8F6F40F8E986595B21797EEDD19BB9F68857C4209D8CF3EA217417B00A19"
                   },
                   {
                       "path":  "desktop/renderer/assets/favicon.ico",
-                      "size":  22090,
-                      "sha256":  "23A980B28436CAF956318B53D7C858449DF77C085B957C5F712208B7523F20F4"
+                      "size":  20094,
+                      "sha256":  "A7958546B9B47B95A02AA342C161D8A5E36CD6FD5BA56FBBD1071AF7DADEC5D8"
                   },
                   {
                       "path":  "desktop/renderer/assets/icon.png",
-                      "size":  10149,
-                      "sha256":  "7C33CBFC9BB9B6E8FD30651C52E4C7757443F3E6665DD13C3D5F6966C45F7ABF"
+                      "size":  9336,
+                      "sha256":  "7B69A123FC0C3703A2214F7A751155A0C0D0875539D776A662EA7A23D3CD825D"
                   },
                   {
                       "path":  "desktop/renderer/assets/tray.png",
@@ -724,8 +724,8 @@
                   },
                   {
                       "path":  "desktop/renderer/index.html",
-                      "size":  10549,
-                      "sha256":  "BE0E0BA24AE4B846E4F8162800968B1926212EF13B6B678B9DBA787836C7D0BD"
+                      "size":  10580,
+                      "sha256":  "AFB2708D294FAE62927D460DE428049C012A763E86D84A8CF9260C6D159D21D7"
                   },
                   {
                       "path":  "desktop/renderer/styles.css",
@@ -784,8 +784,8 @@
                   },
                   {
                       "path":  "desktop/test/e2e-installed-dom.js",
-                      "size":  12569,
-                      "sha256":  "32A74DBFE7D64FFA34AFFFED2A6ECB8432F0B9E3EA240DA520722BEA032A966A"
+                      "size":  12559,
+                      "sha256":  "984E7457758FE31A0F23F38199B5928DBA37D1AB93666CA5468FD6E24B2A33D3"
                   },
                   {
                       "path":  "desktop/test/pentest-api.js",
@@ -794,8 +794,8 @@
                   },
                   {
                       "path":  "desktop/test/security-selftest.js",
-                      "size":  23528,
-                      "sha256":  "A690780C9B9FFF69FC3B5FDBC9E495A5CBDF1C45260CF7912B4A364EB5B091AD"
+                      "size":  23529,
+                      "sha256":  "E0F6F81AD1697F6794A48EC80B21F3684FBF4E2F8E175A0B293031227BA8E3AF"
                   },
                   {
                       "path":  "desktop/test/unit/protocol.test.js",
@@ -804,8 +804,8 @@
                   },
                   {
                       "path":  "desktop/test/unit/renderer-static.test.js",
-                      "size":  2146,
-                      "sha256":  "CD096504F9D51881EB4A1D7D1833DCC1F35F27322D9C990729302531B8B878A2"
+                      "size":  2188,
+                      "sha256":  "3F9099D9A0BE056B48CB6597E4709DC2CB5B6D041A72A083E8F19239B2AC818A"
                   },
                   {
                       "path":  "desktop/tools/make-icons.py",

@@ -839,8 +839,8 @@
     var pathNode = $id('av-path');
     var target = pathNode ? String(pathNode.value || '').trim() : '';
     if (!target) { alert('请填写要扫描的绝对路径'); return; }
-    if (approved && !confirm('批准剿：将让 Defender 实际修正该路径，确认继续？')) return;
-    setText('av-out', '扫描中（' + (approved ? '剿' : '抚') + '）…');
+    if (approved && !confirm('确认扫描并查杀？Defender 会实际清除/隔离检出的病毒或木马。')) return;
+    setText('av-out', (approved ? '扫描并查杀中' : '仅检测中') + '…');
     try {
       var data = await apiPostJson('/api/av/scan', { path: target, approved: Boolean(approved) });
       setText('av-out', JSON.stringify(data, null, 2));
@@ -961,8 +961,8 @@
     bind('btn-civ-pacify', function () { pacifyCiv(); });
     bind('btn-ai-analyze', function () { aiAnalyze(); });
     bind('btn-ai-key', function () { saveAiKey(); });
-    bind('btn-av-pacify', function () { avScan(false); });
-    bind('btn-av-eradicate', function () { avScan(true); });
+    bind('btn-av-kill', function () { avScan(true); });
+    bind('btn-av-detect', function () { avScan(false); });
     bind('btn-report-daily', function () { exportReport('daily'); });
     bind('btn-report-monthly', function () { exportReport('monthly'); });
     bind('btn-log-read', function () { loadLog(); });

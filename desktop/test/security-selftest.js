@@ -287,15 +287,15 @@ async function run() {
       'JSON.stringify({' +
         'permission:!!document.getElementById("ai-permission"),' +
         'key:!!document.getElementById("ai-key"),' +
-        'av:!!document.getElementById("btn-av-pacify"),' +
-        'eradicate:!!document.getElementById("btn-av-eradicate"),' +
+        'avKill:!!document.getElementById("btn-av-kill"),' +
+        'avDetect:!!document.getElementById("btn-av-detect"),' +
         'reportDaily:!!document.getElementById("btn-report-daily"),' +
         'reportMonthly:!!document.getElementById("btn-report-monthly"),' +
         'options:Array.prototype.map.call(document.querySelectorAll("#ai-permission option"),function(o){return o.textContent;})' +
         '})'
     )
   );
-  check('桌面端 AI/AV/报告面板完整', Boolean(newUi.permission && newUi.key && newUi.av && newUi.eradicate && newUi.reportDaily && newUi.reportMonthly), newUi);
+  check('桌面端 AI/AV/报告面板完整', Boolean(newUi.permission && newUi.key && newUi.avKill && newUi.avDetect && newUi.reportDaily && newUi.reportMonthly), newUi);
   check('AI 权限四种用户模式齐全', ['仅可查看', '工作区内修改', '完全权限', '自动审查 EXP'].every(function (x) { return newUi.options.indexOf(x) >= 0; }), newUi.options);
 
   const permApi = JSON.parse(

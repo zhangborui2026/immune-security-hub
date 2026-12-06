@@ -241,8 +241,8 @@ async function run() {
           'aiPermission:!!document.getElementById("ai-permission"),' +
           'aiKey:!!document.getElementById("ai-key"),' +
           'aiAnalyze:!!document.getElementById("btn-ai-analyze"),' +
-          'avPacify:!!document.getElementById("btn-av-pacify"),' +
-          'avEradicate:!!document.getElementById("btn-av-eradicate"),' +
+          'avKill:!!document.getElementById("btn-av-kill"),' +
+          'avDetect:!!document.getElementById("btn-av-detect"),' +
           'reportDate:!!document.getElementById("report-date"),' +
           'reportMonth:!!document.getElementById("report-month"),' +
           'reportDaily:!!document.getElementById("btn-report-daily"),' +
