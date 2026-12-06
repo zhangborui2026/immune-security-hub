@@ -3,7 +3,7 @@
 **Dual-Sandbox Immune Security Hub (ISH)** — a personal, verifiable, self-healing security baseline for Windows.
 
 <p align="center">
-  <img src="assets/aegis-logo-h.svg" width="300" alt="Aegis-Immune">
+  <img src="assets/aegis-logo-readme.svg" width="300" alt="Aegis-Immune">
 </p>
 
 Aegis-Immune borrows its design from the human immune system: **layered defense · specificity · self-healing · memory · auditability** — and, critically, it never becomes a "misdirected immune system" (no over-blocking, no silent damage).

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/aegis-logo-h.svg" width="340" alt="Aegis-Immune logo">
+  <img src="assets/aegis-logo-readme.svg" width="340" alt="Aegis-Immune logo">
 </p>
 
 <h1 align="center">Aegis-Immune</h1>
