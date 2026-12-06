@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.2",
-    "commit":  "d60e6f650e9fc3499a80b217a161c7b86555a2fe",
-    "generated_at":  "2026-12-06T18:53:55+08:00",
+    "commit":  "6a5e7dfe010417d06fa575af09fe5b8d19caeb11",
+    "generated_at":  "2026-12-06T19:04:30+08:00",
     "algorithm":  "SHA256",
     "file_count":  554,
     "excluded":  [
@@ -349,33 +349,33 @@
                   },
                   {
                       "path":  "assets/aegis-icon-black.svg",
-                      "size":  245,
-                      "sha256":  "6DA1E2523CA14ECEB6F6D5A73A16DB2FCF96395A7FF89B067A13CFA33DC4A8F0"
+                      "size":  297,
+                      "sha256":  "586D47EA89AA3F7C98AC9DBECFF980277E94557AFD87F5DE023E47E3B18ED278"
                   },
                   {
                       "path":  "assets/aegis-icon-white.svg",
-                      "size":  245,
-                      "sha256":  "C5A3C41EDFB7E9CD904F5A0670DEE0B62C9E674BE6A63D948228EC4D54A6D1C5"
+                      "size":  297,
+                      "sha256":  "26EB171CB860DD27AE291C820EDD3DE6E0E11F8268ADC5C72F2A330020610613"
                   },
                   {
                       "path":  "assets/aegis-icon.svg",
-                      "size":  245,
-                      "sha256":  "AEEDB7D9D7C139CA925CB993F648AD2468B04C19957455CB29ED4E5980E8A3BE"
+                      "size":  297,
+                      "sha256":  "5A360A04117C9CC3D2FCD812844685204AC092E85A772CA4AF486422581C612E"
                   },
                   {
                       "path":  "assets/aegis-logo-h.svg",
-                      "size":  617,
-                      "sha256":  "B5FAB644FB7B463726756EAEBCF9787C2D81A4903AC8D1665D21C0B92418BF56"
+                      "size":  682,
+                      "sha256":  "7F79E218FFD3E11F5797F918D6B0BA98357E0ABD25AE70325E942D1DF6DF0D22"
                   },
                   {
                       "path":  "assets/aegis-logo-v.svg",
-                      "size":  651,
-                      "sha256":  "9C22B9BAD20BFAB5E97918B4DAE6686BBA08323DD8A93D950930795ACE881667"
+                      "size":  716,
+                      "sha256":  "BCF9A9DDA173C323FB8D4869F45E453615E4E467154257B8BD3F6EE2FAB8FABC"
                   },
                   {
                       "path":  "assets/favicon.ico",
-                      "size":  20094,
-                      "sha256":  "A7958546B9B47B95A02AA342C161D8A5E36CD6FD5BA56FBBD1071AF7DADEC5D8"
+                      "size":  21624,
+                      "sha256":  "06DB14F1B2531016C710BA31512ECFE88A5B564DCED7C3C0E3DD67B0E0496313"
                   },
                   {
                       "path":  "assets/openedu-icon-black.svg",
@@ -704,18 +704,18 @@
                   },
                   {
                       "path":  "desktop/renderer/assets/aegis-icon.svg",
-                      "size":  248,
-                      "sha256":  "46AB8F6F40F8E986595B21797EEDD19BB9F68857C4209D8CF3EA217417B00A19"
+                      "size":  300,
+                      "sha256":  "C67B39E07F81705886ED42CD9E4BEC8B701481D008921874161C0CBEE4C55958"
                   },
                   {
                       "path":  "desktop/renderer/assets/favicon.ico",
-                      "size":  20094,
-                      "sha256":  "A7958546B9B47B95A02AA342C161D8A5E36CD6FD5BA56FBBD1071AF7DADEC5D8"
+                      "size":  21624,
+                      "sha256":  "06DB14F1B2531016C710BA31512ECFE88A5B564DCED7C3C0E3DD67B0E0496313"
                   },
                   {
                       "path":  "desktop/renderer/assets/icon.png",
-                      "size":  9336,
-                      "sha256":  "7B69A123FC0C3703A2214F7A751155A0C0D0875539D776A662EA7A23D3CD825D"
+                      "size":  10079,
+                      "sha256":  "BC01F3A93D717BD50F26EE794035C7CBDE47E9F860CE2A302E2564DEB53209F4"
                   },
                   {
                       "path":  "desktop/renderer/assets/tray.png",
