@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.2",
-    "commit":  "53067ccf5b38c8a0d2d5fa3ca02b6cdba52e4c7a",
-    "generated_at":  "2026-12-06T19:52:03+08:00",
+    "commit":  "c1f5d6410ffd7355593bb575fea2521c797418ac",
+    "generated_at":  "2026-12-06T19:52:21+08:00",
     "algorithm":  "SHA256",
-    "file_count":  554,
+    "file_count":  556,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -2528,6 +2528,11 @@
                       "sha256":  "0A89AE3E851722382C395117BD042C9D60B212BF46162AEF7447ACBE60EE3233"
                   },
                   {
+                      "path":  "tools/AttackMonthlyReport.py",
+                      "size":  24784,
+                      "sha256":  "712B1A469F7A5493BE2BD41D02DE986D2F6AD801605C1F9B301658D95E5957E2"
+                  },
+                  {
                       "path":  "tools/Build-Release.ps1",
                       "size":  9082,
                       "sha256":  "2D4B4B781DD86DF8CC648A4A151FC033779D9D9DF3C719A8AE5774DFCDE9034F"
@@ -2576,6 +2581,11 @@
                       "path":  "tools/New-Sbom.ps1",
                       "size":  7527,
                       "sha256":  "83B9863736195A2BC02D6372D81ACE09FFA93D6D42008F0F36384683A33BE0E2"
+                  },
+                  {
+                      "path":  "tools/Push-FeishuMonthly.py",
+                      "size":  26185,
+                      "sha256":  "F0B71B23E215F45877582A0D99500D3614B7DA4DC8F4A34DA2299B4C9772C4CD"
                   },
                   {
                       "path":  "tools/Release.ps1",
