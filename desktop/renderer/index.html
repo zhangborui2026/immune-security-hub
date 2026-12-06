@@ -96,7 +96,7 @@
   </div>
 </div>
 
-<h2>AI 分析 · 杀毒（先抚后剿）</h2>
+<h2>AI 分析（全系统）</h2>
 <div class="row mb">
   <label for="ai-permission">AI 权限</label>
   <select id="ai-permission">
@@ -117,16 +117,20 @@
     <option value="anthropic">Claude</option><option value="gemini">Gemini</option>
     <option value="qwen">Qwen</option><option value="zhipu">GLM</option>
   </select>
-  <input id="ai-summary" class="w240" placeholder="脱敏事件摘要（不上传原始日志）">
-  <button id="btn-ai-analyze" type="button">AI 分析（仅建议）</button>
+  <input id="ai-summary" class="w240" placeholder="补充说明（可空；空则分析整个系统）">
+  <button id="btn-ai-analyze" type="button">AI 分析整个系统（仅建议）</button>
 </div>
+<div class="note mb">AI 会读取状态、告警、进程、CIV 与权限配置后给建议；不直接执行杀毒或系统变更。</div>
 <pre id="ai-out">（未分析）</pre>
+
+<h2>杀毒（先抚后剿）</h2>
 <div class="row mb">
   <input id="av-path" class="w240" placeholder="要扫描的文件/目录绝对路径">
   <button id="btn-av-pacify" class="primary" type="button">扫描（抚，不删）</button>
   <button id="btn-av-eradicate" class="danger" type="button">批准剿</button>
 </div>
-  <pre id="av-out">（未扫描；默认只检测，不删除）</pre>
+<div class="note mb">杀毒是独立功能：默认只检测、不删除；批准剿才让 Defender 修正。与 AI 分析互不替代。</div>
+<pre id="av-out">（未扫描；默认只检测，不删除）</pre>
 
 <h2>攻击报告导出</h2>
 <div class="row mb">

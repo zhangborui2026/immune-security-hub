@@ -783,10 +783,33 @@
   }
 
   // ---------------- 事件绑定 ----------------
+  async function buildSystemSummary(extra) {
+    var parts = [];
+    try {
+      var status = await apiGetJson('/api/status');
+      parts.push('系统状态：主机=' + asText(status.host) + '，进程数=' + asText(status.metrics && status.metrics.procs) +
+        '，守护进程=' + ((status.daemons || []).filter(function (d) { return d.alive; }).length) + '/' + (status.daemons || []).length +
+        '，计划任务=' + (status.tasks || []).length);
+    } catch (err) { parts.push('系统状态：读取失败'); }
+    try {
+      var alerts = await apiGetJson('/api/alerts?limit=20');
+      var items = (alerts && alerts.items) || [];
+      parts.push('最近告警：' + items.length + ' 条；' + items.slice(0, 10).map(function (a) {
+        return asText(a.level) + '/' + asText(a.rule) + '/' + asText(a.ruleName || a.detail).slice(0, 120);
+      }).join(' | '));
+    } catch (err) { parts.push('最近告警：读取失败'); }
+    try {
+      var civ = await apiGetJson('/api/civ');
+      parts.push('CIV 免疫诊断：index=' + asText(civ.index) + '，stage=' + asText(civ.stage_label || civ.stage) +
+        '，broken=' + ((civ.broken || []).map(function (b) { return b.id || b; }).join(',') || '无'));
+    } catch (err) { parts.push('CIV：读取失败'); }
+    if (extra) parts.push('用户补充：' + extra);
+    return parts.join('\n');
+  }
+
   async function aiAnalyze() {
     var summaryNode = $id('ai-summary');
-    var summary = summaryNode ? String(summaryNode.value || '').trim() : '';
-    if (!summary) { alert('请先粘贴脱敏事件摘要'); return; }
+    var extra = summaryNode ? String(summaryNode.value || '').trim() : '';
     var providerNode = $id('ai-provider');
     var provider = providerNode ? providerNode.value : 'deepseek';
     try {
@@ -799,8 +822,9 @@
       alert('读取 AI 配置失败，请稍后重试。');
       return;
     }
-    setText('ai-out', 'AI 分析中…');
+    setText('ai-out', '正在汇总整个系统并分析…');
     try {
+      var summary = await buildSystemSummary(extra);
       var data = await apiPostJson('/api/ai/analyze', {
         provider: provider,
         summary: summary
