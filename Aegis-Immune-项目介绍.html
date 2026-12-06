@@ -43,7 +43,7 @@ a { color:#A9683A; text-decoration:none; word-break:break-all; }
       </div>
       <p class="small">本文件由项目文档自动生成；截图来自真实运行环境。</p>
     </section>
-    <section class="toc"><h2>目录</h2><ol><li><span>01</span>一、项目概述</li><li><span>02</span>二、2026-11 实战数据（真实日志，口径如实）</li><li><span>03</span>二·五、v2.0.2：服务化 + AI + Defender</li><li><span>04</span>二·六、v2.0.2：AI 分析与杀毒分离、用户可选权限</li><li><span>05</span>三、设计理念：把免疫系统映射成工程结构</li><li><span>06</span>四、架构：1 个内核 + N 个适配器</li><li><span>07</span>五、核心能力</li><li><span>08</span>六、CIV：计算机免疫缺陷病毒——诊断与受控根除</li><li><span>09</span>七、工程实践：可审计、可回滚、可复现</li><li><span>10</span>八、平台支持（如实标注）</li><li><span>11</span>九、可核验证据（每一项都能在仓库里复核）</li><li><span>12</span>十、边界与路线图</li><li><span>13</span>十一、快速开始与许可</li><li><span>14</span>十二、鸣谢</li></ol></section>
+    <section class="toc"><h2>目录</h2><ol><li><span>01</span>一、项目概述</li><li><span>02</span>二、2026-11 实战数据（真实日志，口径如实）</li><li><span>03</span>二·五、v2.0.2：服务化 + AI + Defender</li><li><span>04</span>二·六、v2.0.2：AI 分析与杀毒分离、用户可选权限</li><li><span>05</span>二·七、项目历程：从原型到 v2.0.2</li><li><span>06</span>三、设计理念：把免疫系统映射成工程结构</li><li><span>07</span>四、架构：1 个内核 + N 个适配器</li><li><span>08</span>五、核心能力</li><li><span>09</span>六、CIV：计算机免疫缺陷病毒——诊断与受控根除</li><li><span>10</span>七、工程实践：可审计、可回滚、可复现</li><li><span>11</span>八、平台支持（如实标注）</li><li><span>12</span>九、可核验证据（每一项都能在仓库里复核）</li><li><span>13</span>十、边界与路线图</li><li><span>14</span>十一、快速开始与许可</li><li><span>15</span>十二、鸣谢</li></ol></section>
     <section class="content"><blockquote>
 <p>项目介绍（通用版）· 版本 <strong>v2.0.2</strong>（tag <code>9acd7ae</code>，2026-12-06）· Apache License 2.0
 适用于日常展示与对外介绍；不含赛事信息。</p>
@@ -152,6 +152,44 @@ AI Key 用 DPAPI 加密；控制台写操作与杀毒「剿」都要求管理令
 <li><strong>API Key 本机保存</strong>：DPAPI 加密，未配置时中文提示，不再显示协议 403 原文。</li>
 <li><strong>测试</strong>：Electron 单元 11/11、真实 API 渗透 12/12、Electron 安全/UI 自检 37/37；本地 CI 6/6。</li>
 </ul>
+<h2>二·七、项目历程：从原型到 v2.0.2</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">阶段</th>
+<th style="text-align: left;">时间</th>
+<th style="text-align: left;">关键进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">原型验证</td>
+<td style="text-align: left;">2026-10</td>
+<td style="text-align: left;">把“检测 / 降噪 / 自愈 / 白名单 / 控制台”五项免疫能力跑通；形成第一版规则与事件格式。</td>
+</tr>
+<tr>
+<td style="text-align: left;">工程化</td>
+<td style="text-align: left;">2026-11 上旬</td>
+<td style="text-align: left;">19 条规则、23 项 ATT&amp;CK；补齐双沙箱、CIV 免疫诊断、受控根除、AI-CAP 回执；Pester/Python 回归建立。</td>
+</tr>
+<tr>
+<td style="text-align: left;">服务化</td>
+<td style="text-align: left;">v2.0.0 · 2026-11-28</td>
+<td style="text-align: left;">AegisEngine + AegisConsole 以 Windows 服务常驻；Electron 桌面端替代手跑 PowerShell。</td>
+</tr>
+<tr>
+<td style="text-align: left;">AI + Defender</td>
+<td style="text-align: left;">v2.0.1 · 2026-11-29</td>
+<td style="text-align: left;">接入 DeepSeek 等 6 家 AI Provider；Defender 扫描/修正；双令牌与协议白名单加固。</td>
+</tr>
+<tr>
+<td style="text-align: left;">当前版本</td>
+<td style="text-align: left;">v2.0.2 · 2026-12-06</td>
+<td style="text-align: left;">AI 分析与杀毒分离；用户可选 AI 权限；默认查杀；日报/月报 PDF；Electron 单元/渗透/安全测试 11+12+37 项。</td>
+</tr>
+</tbody>
+</table>
+<p>这不是一条“功能堆叠”的路线：每个阶段都保留上一阶段的可回滚点，版本之间用 CHANGELOG、Git tag、SBOM 和 CI 记录衔接。</p>
 <h2>三、设计理念：把免疫系统映射成工程结构</h2>
 <table>
 <thead>
