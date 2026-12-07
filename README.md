@@ -248,6 +248,19 @@ computer\Deep-Cleaner.ps1 -Execute
   - 不自建病毒库，不替代 Defender。
 - **接口**：`/api/ai/providers`、`/api/ai/key`、`/api/ai/analyze`、`/api/av/status`、`/api/av/scan`；写操作只接受管理令牌。
 
+## 真实 SecOps 案例（脱敏）
+
+不是演示数字，是一条走完的真实运营链：
+
+- **蜜罐告警**：6 天 10.4 万+ 事件，日均约 1.7 万；99% 集中在 2222 端口 SSH 爆破；
+- **证据固化**：3 个来源 IP；单日 **22,879** 次恶意尝试；保留时间、源地址、端口、行为日志；
+- **外部举报**：通过 Akamai / Linode 滥用举报渠道提交，收到受理回执，形成外部闭环；
+- **公开边界**：姓名、邮箱、密码、靶机地址全部不展示，只保留脱敏后的告警与回执。
+
+![真实 SecOps 闭环：Canary 告警 → 证据固化 → Akamai/Linode 滥用举报受理](docs/images/secops-case-v2.png)
+
+这条链对应 Aegis-Immune 的“看见 → 留证 → 处置 → 外部协同”；不是把数字做大，而是把证据做实、把闭环走完。
+
 ## 组件清单
 
 **Windows 核心组件（`computer/`）**
@@ -381,8 +394,8 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | 想了解 | 文档 |
 | :--- | :--- |
 | 怎么用（安装 / AI 权限 / 杀毒 / 报告 / FAQ） | [使用指南 PDF](Aegis-Immune-使用指南.pdf) · [Markdown 源](docs/使用指南.md) |
-| 介绍视频（3 分 02 秒，v2.0.2） | `Aegis-Immune-介绍视频.mp4`（本地交付；源码包不含视频） |
-| 项目是什么（PDF 16 页 / PPT 19 页） | [项目介绍 PDF](Aegis-Immune-项目介绍.pdf) · [PPTX](Aegis-Immune-项目介绍.pptx) · [HTML 源](Aegis-Immune-项目介绍.html) |
+| 介绍视频（3 分 17 秒，v2.0.2） | `Aegis-Immune-介绍视频.mp4`（本地交付；源码包不含视频） |
+| 项目是什么（PDF 17 页 / PPT 20 页） | [项目介绍 PDF](Aegis-Immune-项目介绍.pdf) · [PPTX](Aegis-Immune-项目介绍.pptx) · [HTML 源](Aegis-Immune-项目介绍.html) |
 | 架构 / 设计取舍 | [ARCHITECTURE](docs/ARCHITECTURE.md) · [设计蓝图](免疫型安全防御体系设计蓝图.md) |
 | 检测规则与扩展 | [规则说明](docs/Sysmon-事件驱动采集与规则.md) · [3 步加一条规则](docs/扩展规则.md) |
 | 跨平台 | [改造方案](docs/跨平台改造方案.md) · [平台状态](docs/platforms/parity.md) |
