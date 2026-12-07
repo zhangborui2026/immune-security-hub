@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.2",
-    "commit":  "e0b5dc88c15790ac650a30133c1a10547a580810",
-    "generated_at":  "2026-12-07T23:38:14+08:00",
+    "commit":  "1d00e1c9b4fc278581979ca3aa1e102171bb36b9",
+    "generated_at":  "2026-12-07T23:49:46+08:00",
     "algorithm":  "SHA256",
-    "file_count":  560,
+    "file_count":  561,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -135,7 +135,7 @@
                   {
                       "path":  "README.md",
                       "size":  27518,
-                      "sha256":  "4B177FE6114C22010587C16754F238BC9B9D5B2E41214EA21121E9D0C7F2885A"
+                      "sha256":  "999C2801D3F0A158ED1CDDCB1B9D86B7DCC245B3F3F3E9E15DE55137B036ED31"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -1043,6 +1043,11 @@
                       "sha256":  "C337199C2988EBBBE081F4F1EE99A5BAE12D84431F43CC064B5F0BCFA976102B"
                   },
                   {
+                      "path":  "docs/images/secops-case-v2.png",
+                      "size":  91525,
+                      "sha256":  "F0D6A5A01DF8B0D149079B6BA8D41BC776F57A820278F6609C07660256A41F01"
+                  },
+                  {
                       "path":  "docs/images/video-thanks-card.png",
                       "size":  79219,
                       "sha256":  "B1832250669E61439C415947AA5AA5502F32BC4E586FEF801375B47DBF178EAC"
@@ -1554,8 +1559,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  7281,
-                      "sha256":  "4D7CB785F7B48633C23A3796716777106300C5E6D002038FFB085B9E5F2AA88A"
+                      "size":  6919,
+                      "sha256":  "773BFA3F0FE59990DD81F916C3896E544E7DEEE2BA0242C5C1566FD8D18CB799"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
@@ -1629,8 +1634,8 @@
                   },
                   {
                       "path":  "docs/项目介绍-通用版.md",
-                      "size":  25223,
-                      "sha256":  "B5EA51B2EFA127BE3F45756E458E42F90BEC2811348F0DCFB2AB67FC2C9BE8C0"
+                      "size":  25226,
+                      "sha256":  "E6B054E0120EB4DAA9CEE881DDE3FC4DC8E0B79FE0A9E867A6C0616694F31B29"
                   },
                   {
                       "path":  "docs/项目详解.md",

@@ -394,7 +394,7 @@ tools\Run-Local-CI.ps1                                # 总闸 6 步
 | 想了解 | 文档 |
 | :--- | :--- |
 | 怎么用（安装 / AI 权限 / 杀毒 / 报告 / FAQ） | [使用指南 PDF](Aegis-Immune-使用指南.pdf) · [Markdown 源](docs/使用指南.md) |
-| 介绍视频（3 分 17 秒，v2.0.2） | `Aegis-Immune-介绍视频.mp4`（本地交付；源码包不含视频） |
+| 介绍视频（3 分 15 秒，v2.0.2） | `Aegis-Immune-介绍视频.mp4`（本地交付；源码包不含视频） |
 | 项目是什么（PDF 17 页 / PPT 20 页） | [项目介绍 PDF](Aegis-Immune-项目介绍.pdf) · [PPTX](Aegis-Immune-项目介绍.pptx) · [HTML 源](Aegis-Immune-项目介绍.html) |
 | 架构 / 设计取舍 | [ARCHITECTURE](docs/ARCHITECTURE.md) · [设计蓝图](免疫型安全防御体系设计蓝图.md) |
 | 检测规则与扩展 | [规则说明](docs/Sysmon-事件驱动采集与规则.md) · [3 步加一条规则](docs/扩展规则.md) |
