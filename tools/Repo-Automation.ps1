@@ -33,6 +33,12 @@ param(
 )
 
 $ErrorActionPreference = 'Continue'
+
+# --- 环境修复：经 sh/钩子启动时 PSModulePath 被污染（混入 pwsh7 模块），重建为 5.1 标准路径 ---
+$sysModules  = Join-Path $env:WINDIR 'system32\WindowsPowerShell\v1.0\Modules'
+$progModules = Join-Path $env:ProgramFiles 'WindowsPowerShell\Modules'
+$cleanRest = ($env:PSModulePath -split ';' | Where-Object { $_ -and ($_ -notlike '*pwsh\Modules*') -and ($_ -notlike '*sandbox_runtime*') -and ($_ -ne $sysModules) -and ($_ -ne $progModules) })
+$env:PSModulePath = (@($sysModules, $progModules) + $cleanRest) -join ';'
 $Repo = Split-Path -Parent $PSScriptRoot
 $Git = 'C:\Tools\Git\cmd\git.exe'
 if (-not (Test-Path $Git)) {

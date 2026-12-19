@@ -75,3 +75,13 @@ schtasks /Query /TN "HoneypotSync" /V /FO LIST
 ### 7) 安全约定
 - 所有运行/敏感数据只在 C 盘（本机）；**G 盘不保留任何 .env、私钥、攻击日志**。
 - `.gitignore` 已包含 `*.env`、`logs/`、`*.ppk`、`*.pem`、`*.key` 等规则，防止误提交。
+
+## 2026-12-07 服务器变更（摘要）
+
+- **OpenEduLab 下线封存**：服务停止、开机自启禁用、Nginx 站点摘除；80 端口改为 `ip-blackhole`（所有 Host → 444）。
+- **4 个共存应用撤出**：`3stool` / `siwu` / `datavoyager` / `stock-assistant` 已停止、禁用、删除目录（均有完整归档）。
+- **新增蜜罐诱饵**：`decoy-web`（8090，假 Gitee 镜像 + 已吊销令牌/失效 key），命中经 opencanary webhook 告警；安全组已放行。
+- **命令历史清理**：`/root/.bash_history` 与 `.python_history` 中的密钥行已清除（原件归档，600）。
+
+完整记录（含归档 SHA256、恢复步骤、待办）：
+`G:\05_Development\open-edu-lab-private-docs\SERVER-STATE-2026-12-07.md`

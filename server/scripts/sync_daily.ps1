@@ -5,6 +5,8 @@ $ErrorActionPreference = 'Stop'
 
 $WinSCPcom = Join-Path $PSScriptRoot 'WinSCP\WinSCP.com'
 $KeyFile   = 'C:\Users\Administrator\.local\share\oel-honeypot\keys\id_ed25519_winscp.ppk'   # WinSCP 专用 PuTTY 私钥（NTFS 锁定；勿放 exFAT 的 G 盘或受保护的 ~/.ssh）
+$OpenSshKey = 'C:\Ops\server\scripts\.ssh\honeypot_sync_key'   # scp 回退：OpenSSH 格式私钥（SYSTEM 可读）
+$KnownHosts = 'C:\Users\Administrator\.ssh\known_hosts'  # scp 回退：固定主机密钥，防中间人
 $HostKey   = 'ssh-ed25519 255 rgjEU1Z2Bd4TUbzlb3TwKwFO97PDS1usoyik12qOEcs='
 $SshHost   = '10.66.66.1'
 $SshUser   = 'root'
@@ -61,7 +63,7 @@ if ($useScp) {
             $prevEap = $ErrorActionPreference
             $ErrorActionPreference = 'Continue'
             try {
-                $o = & $scpExe -o BatchMode=yes -o ConnectTimeout=8 $remote $local 2>&1
+                $o = & $scpExe -i $OpenSshKey -o BatchMode=yes -o ConnectTimeout=8 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$KnownHosts" $remote $local 2>&1
                 $scpCode = $LASTEXITCODE
             } catch {
                 $o = $_.Exception.Message

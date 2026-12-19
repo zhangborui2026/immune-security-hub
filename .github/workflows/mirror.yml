@@ -1,0 +1,63 @@
+name: Mirror Gitee -> GitHub
+
+# 单向镜像：Gitee 主仓库 main 分支与标签  ->  GitHub 镜像仓库自身
+# 仅同步 main 与 tags，不推送 PR refs，不删除 GitHub 上 Gitee 没有的其他分支。
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'   # 每 30 分钟自动跑一次（GitHub Actions 定时任务最小粒度 5 分钟）
+  workflow_dispatch: {}      # 也支持在 Actions 页面手动触发
+
+permissions:
+  contents: write             # 允许内置 GITHUB_TOKEN 推送 main 与标签
+
+concurrency:
+  group: mirror-gitee-to-github
+  cancel-in-progress: false
+
+env:
+  # 主仓库（Gitee，公开可匿名克隆）
+  GITEE_REPO: https://gitee.com/zhangborui_2026/immune-security-hub.git
+  MIRROR_BRANCH: main
+
+jobs:
+  mirror:
+    name: Sync main & tags from Gitee
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout 镜像仓库（获取 workflow 上下文）
+        uses: actions/checkout@v4
+
+      - name: 克隆 Gitee 主仓库（裸仓库，仅 main）
+        run: |
+          set -euo pipefail
+          rm -rf gitee.git
+          git clone --bare --single-branch --branch "$MIRROR_BRANCH" "$GITEE_REPO" gitee.git
+          cd gitee.git
+          git fetch --tags origin
+
+      - name: 比对差异并推送 main 与标签
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd gitee.git
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+
+          # --- main 分支：一致则跳过，避免无意义推送 ---
+          LOCAL=$(git rev-parse "$MIRROR_BRANCH")
+          REMOTE=$(git ls-remote origin "$MIRROR_BRANCH" | awk '{print $1}')
+          if [ -z "$REMOTE" ]; then
+            echo "GitHub 远端尚无 $MIRROR_BRANCH，执行首次推送"
+            git push origin "$MIRROR_BRANCH"
+          elif [ "$LOCAL" = "$REMOTE" ]; then
+            echo "main 已是最新（$LOCAL），跳过推送"
+          else
+            echo "main  $REMOTE -> $LOCAL"
+            git push origin "$MIRROR_BRANCH"
+          fi
+
+          # --- 标签：全量对齐主仓库 ---
+          git push origin --tags
