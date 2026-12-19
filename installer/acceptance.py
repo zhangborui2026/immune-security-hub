@@ -8,7 +8,7 @@ v1 的 8 项（``Install-Aegis.ps1`` 第 156-199 行）与 v2 的对应关系：
 | 1 | 守护进程 | 数 ``powershell.exe`` 命令行匹配 4 个守护脚本 | 引擎服务 RUNNING + 心跳新鲜 + ``session_id==0`` |
 | 2 | 计划任务 | 数 ``Aegis*`` 计划任务 ≥ 4 | 服务配置：AUTO_START + LocalSystem + 恢复动作 ≤ 30s（v2 用服务取代计划任务） |
 | 3 | Sysmon 服务 | ``Get-Service Sysmon64`` | 同一判据（只读）+ Sysmon 配置摘要比对 + 通道可读 |
-| 4 | 规则自测 | ``-SelfTest`` 数 PASS/FAIL（≥16 通过） | 用 ``tools/replay.py`` 回放 fixture，``by_rule`` 与 ``docs/v2/baseline/replay.json`` 逐条一致 |
+| 4 | 规则自测 | ``-SelfTest`` 数 PASS/FAIL（≥16 通过） | 用 ``tools/replay.py`` 回放 fixture，``by_rule`` 与当前固化基线 ``docs/v2/baseline/replay-rules-2026-12-20.json`` 逐条一致 |
 | 5 | 检测可运行 | ``-Once -Minutes 5 -Quiet`` 的统计行 | ``collector.sysmon.read_events`` 真实读 5 分钟窗口，条数 > 0 |
 | 6 | Pester 回归 | ``tests\\Run-Tests.ps1`` 失败 0 | ``python -m unittest discover -s tests -p "test_*.py"`` 失败 0 |
 | 7 | SBOM 完整性 | ``New-Sbom.ps1 -Mode Verify`` | 纯 Python 复算 388 项 SHA256，篡改/缺失必须为 0 |
@@ -354,9 +354,9 @@ def _load_replay_module(repo_root: Path) -> Any:
 
 def check_rule_selftest(layout: Layout, *, fixture: Optional[Path] = None,
                         baseline: Optional[Path] = None) -> CheckResult:
-    """检查 4：用 19 条规则回放 fixture，``by_rule`` 必须与 v1 基线逐条一致。"""
+    """检查 4：用 19 条规则回放 fixture，``by_rule`` 必须与当前固化基线逐条一致。"""
     fixture_path = fixture or layout.repo_root / 'tests' / 'fixtures' / 'sysmon-evasion-cases.xml'
-    baseline_path = baseline or layout.repo_root / 'docs' / 'v2' / 'baseline' / 'replay.json'
+    baseline_path = baseline or layout.repo_root / 'docs' / 'v2' / 'baseline' / 'replay-rules-2026-12-20.json'
     for path in (fixture_path, baseline_path):
         if not path.is_file():
             return CheckResult(name=CHECK_NAMES[3], ok=False,

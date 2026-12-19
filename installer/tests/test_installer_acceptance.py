@@ -248,7 +248,7 @@ class TestCheckRuleSelftest(Base):
     def test_real_fixture_matches_baseline(self):
         result = acceptance.check_rule_selftest(self.layout)
         self.assertTrue(result.ok, result.evidence)
-        self.assertEqual(result.detail['by_rule']['R2'], 3)
+        self.assertEqual(result.detail['by_rule']['R2'], 4)
 
     def test_wrong_baseline_fails(self):
         baseline = Path(self._tmp.name) / 'baseline.json'

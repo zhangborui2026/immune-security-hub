@@ -72,6 +72,11 @@ sysmon64.exe -accepteula -i <配置文件.xml>
 19 条规则，去重后覆盖 **23 项 ATT&CK 技术**。规则定义以 `computer\Sysmon-Collector.ps1`
 的 `$script:Rules` 为准，本表与之逐条对应（含依赖事件，便于验证时知道该开哪类采集）。
 
+> **2026-12-20 注：** 本表与 v1 PowerShell 源码一致，本轮未改 v1。v2 Python 规则引擎
+> `core/rules_win.py` 已修复 R2 `-e`、R3 `Invoke-RestMethod -OutFile`、R4 `reg.exe`/`sc.exe`、
+> R5 盘根 Temp `.exe`、R13 `winrs.exe`，并收窄 R2 隐藏参数、R3 裸 curl、R19 系统目录/沙箱
+> `Image is replaced` 的告警边界；详见 `docs/LOCAL-EVAL-DATASET.md`。
+
 | 规则 | 名称 | 判定逻辑 | 等级 | ATT&CK | 依赖事件 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **R1** | 可疑父进程派生脚本解释器 | Office / wscript / mshta / PDF 阅读器 派生 powershell、cmd、rundll32 等 | high | T1059.001 / T1566 | 1 |

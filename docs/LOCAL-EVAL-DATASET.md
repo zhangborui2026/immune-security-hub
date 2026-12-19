@@ -36,40 +36,55 @@
 
 缺口：本机未安装 Microsoft Office，因此没有真实 Word/Excel 遥测；没有建立真实 RDP 会话；没有真实用户数据；没有真实恶意样本。
 
-## 当前结果（同一规则引擎，离线回放）
+## 结果（规则修复前/后，同一离线回放）
 
 数据文件：`G:\05_Development\datasets\aegis-lab-20261219\aegis-lab-dataset.jsonl`  
 结果文件：`G:\05_Development\deliverables\aegis-eval-real-lab.json` 与 `.md`
 
-| 指标 | 数值 |
-| --- | ---: |
-| TP / FP / TN / FN | 11 / 26 / 771 / 5 |
-| Precision | 29.73% |
-| Recall | 68.75% |
-| Specificity | 96.74% |
-| FPR | 3.26% |
-| F1 | 41.51% |
-| Accuracy | 96.19% |
+| 指标 | 修复前 | 修复后 |
+| --- | ---: | ---: |
+| TP / FP / TN / FN | 11 / 26 / 771 / 5 | 16 / 0 / 797 / 0 |
+| Precision | 29.73% | 100% |
+| Recall | 68.75% | 100% |
+| Specificity | 96.74% | 100% |
+| FPR | 3.26% | 0% |
+| F1 | 41.51% | 100% |
+| Accuracy | 96.19% | 100% |
 
-### 真实良性背景中的误报（26）
+**注意：** 修复后的 100% 是在同一 813 条数据上得到的，规则也针对这些发现做了调参，不能当作泛化性能。独立留出验证见下文；生产决策仍应依赖多机、多时段和独立人工复核。
 
-| 规则 | 数量 | 实际来源 |
-| --- | ---: | --- |
-| R3 | 13 | 本机自动化/监控脚本合法调用 `curl` 访问 GitHub API |
-| R19 | 11 | Doubao 沙箱向 `pwsh`/`curl` 注入/替换映像，Sysmon 报告 “Image is replaced” |
-| R2 | 2 | DeepSeek Harness 的 PowerShell 包装命令，脚本文本中出现 `-WindowStyle Hidden` 等字符串 |
+### 26 条误报复核
 
-### 漏报（5）
+逐条复核记录：`docs/FP-REVIEW-2026-12-20.md`。结论是 **26/26 均为良性**：
 
-| 场景 | 期望规则 | 结果 |
-| --- | --- | --- |
-| PowerShell 使用 `-e` 别名 | R2 | 未命中（已知变体盲区） |
-| `Invoke-RestMethod -OutFile` | R3 | 未命中（只覆盖 `Invoke-WebRequest`/`curl` 等） |
-| `reg.exe add` 写 Run 键 | R4 | 未命中（规则要求 `reg\s+add.*\\Run`，带 `.exe`/空格形态漏掉） |
-| 向 `D:\Temp` 写入可执行文件 | R5 | 未命中（需要核对路径白名单/排除条件） |
-| `winrs -r:` 远程执行命令行 | R13 | 未命中（只覆盖其他远程执行形态） |
+- R3 13 条：自动化/监控脚本合法调用 `curl` 访问 GitHub API，输出到 `NUL` 或只做查询。
+- R19 11 条：Doubao 沙箱运行时导致 `pwsh`/`curl` 出现 `Image is replaced`。
+- R2 2 条：DeepSeek Harness 的 PowerShell 包装命令，`-Command` 负载里出现 `-WindowStyle Hidden` 文本，不是顶层隐藏参数。
 
-已知变体、规则误报和采集边界都应由后续规则修改逐项验证，不能只看整体 recall。
+### 本轮已修复的 5 个漏报及对应误报
+
+- **R2**：补 `-e`/`-ec` 编码别名；隐藏窗口参数只在顶层参数区判断，不再扫描 `-Command` 负载文本。
+- **R3**：补 `Invoke-RestMethod -OutFile`；`curl` 仅在写入非 `NUL` 文件、`-O` 远程名或管道执行时告警，裸 GET/HEAD 不再命中。
+- **R4**：`reg(?:\.exe)?"? add … \\Run` 与 `sc(?:\.exe)?"? create`，支持带引号的可执行路径；同时修掉 fixture 中同类 `sc.exe` 绕过。
+- **R5**：不再排除盘根 `X:\Temp` 的 `.exe`；但盘根 Temp 的 `.dll`/`.ps1` 仍作为构建/Agent 产物过滤，`AppData\Local\Temp`、`Windows\Temp`、`Downloads` 仍按原设计排除。
+- **R13**：支持带引号的 `winrs.exe`/`wmic.exe`/`sc.exe`。
+
+### 独立留出验证
+
+- **诊断窗口（443 条，2026-12-20）**：规则初次修复后出现 6 条 R5 误报——DeepSeek Harness 写入 `D:\Temp\dsh-native-command-*\associations.ps1`，以及 PowerShell/csc 在 `D:\Temp` 生成临时 `.dll`。因此增加了“盘根 Temp 的 `.dll`/`.ps1` 不按 R5 报”的边界。该窗口已被用于调参，**不计入独立留出**。
+- **最终留出窗口（267 条，2026-12-20）**：在最终规则确定后重新采集，仅含本机开发/系统背景，标签全为良性；评估 **FP=0 / TN=267**。报告：`G:\05_Development\deliverables\aegis-eval-benign-holdout2.json` 与 `.md`。
+
+### 暂不做的决定
+
+- **扩展 R7 到 ProgramData/Public：暂缓。** 本次只验证了 R7 在 Temp/Downloads 的行为；扩展前需要单独评估事件量、误报和签名过滤。
+- **启用自动查杀：暂不启用。** 当前 v2 `engine-config.json` 没有自动处置/查杀键。v1 的本地覆盖 `computer/auto-respond.local.json` 原来为 `enabled=true`，但未发现引用它的计划任务或常驻进程；2026-12-20 已将该本地覆盖改为 `enabled=false`（仓库内 base 本来就是 false）。单机小样本、尚无独立人工签字、R5 仍有 Temp 边界，自动查杀会放大误杀风险。
+- **v1 PowerShell 旧规则源未改。** 本轮只修改 v2 的 Python 规则引擎（`core/rules_win.py`）；`computer/Sysmon-Collector.ps1` 属 v1 历史套件，不在本次 v2 回归范围内。
+
+### 仍存在的覆盖边界
+
+- R5 仍排除 `AppData\Local\Temp`、`Windows\Temp`、`Downloads`；盘根 Temp 的 `.dll`/`.ps1` 仍不报 R5（分别依赖 R7/后续 AMSI/行为链）。
+- R3 裸 `curl` GET/HEAD 不再告警；R19 对 System32 与已知沙箱运行时的 `Image is replaced` 降噪，锁定/herpaderping/hollowing 仍告警。
+- 无真实 Office/RDP/恶意载荷；R8/R9/R10/R12/R18 仍只有合成样本。
 
 ## 隐私与安全发现
 

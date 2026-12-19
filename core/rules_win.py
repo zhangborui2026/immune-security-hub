@@ -187,18 +187,33 @@ class RuleHit:
 # ======================================================================
 
 # PS 第 112 行 $script:R2Pattern
-R2_PATTERN = (r'(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression'
+# 2026-12-20: -e/-ec 是 PowerShell 对 -EncodedCommand 的公开别名；此前只覆盖 -enc。
+# 注意：隐藏窗口参数在 -Command 负载内只是脚本文本，不能按顶层参数命中。
+R2_PATTERN = (r'(?i)(-(?:e|ec|enc(?:odedcommand)?)\s|FromBase64String|IEX\s*\(|Invoke-Expression'
               r'|-w\s+hidden|-windowstyle\s+hidden|::Load\()')
 # PS 第 113 行 $script:R2StrongPattern（仅用于白名单优先级，回放口径不涉及）
-R2_STRONG_PATTERN = (r'(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression'
+R2_STRONG_PATTERN = (r'(?i)(-(?:e|ec|enc(?:odedcommand)?)\s|FromBase64String|IEX\s*\(|Invoke-Expression'
                      r'|::Load\()')
+# 只在顶层参数区检查 -w/-WindowStyle Hidden；-Command 之后的脚本负载不参与。
+R2_COMMAND_ARG_RE = re.compile(r'(?i)\s-command(?:\s|$)')
+R2_HIDDEN_FLAG_RE = re.compile(r'(?i)(?:^|\s)-(?:w|windowstyle)\s+hidden\b')
 
 # PS 第 261 行（R3 test）
+# 2026-12-20: curl 只有在落盘（非 NUL）/远程名/管道执行时才是强下载执行信号；
+# 单纯 GET/HEAD API 查询不再命中。Invoke-RestMethod -OutFile 与 PS 的
+# Invoke-WebRequest 语义相同，补入同一类。
 R3_RE = re.compile(r'(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache'
-                   r'|bitsadmin|Invoke-WebRequest.*-out|(curl|wget)(\.exe)?\b.*\shttps?://)')
+                   r'|bitsadmin|Invoke-WebRequest.*-out|Invoke-RestMethod.*-out)')
+R3_CURL_RE = re.compile(r'(?i)\bcurl(?:\.exe)?\b')
+R3_WGET_RE = re.compile(r'(?i)\bwget(?:\.exe)?\b')
+R3_CURL_OUTPUT_RE = re.compile(r'(?i)(?:^|\s)(?:-o|--output)(?:\s+|=)(?:"([^"]+)"|([^\s]+))')
+R3_CURL_REMOTE_NAME_RE = re.compile(r'(?:^|\s)-O(?:\s|$)|(?:^|\s)--remote-name(?:\s|$)')
+R3_CURL_PIPE_RE = re.compile(
+    r'(?i)\|\s*(?:iex|invoke-expression|powershell(?:\.exe)?|pwsh(?:\.exe)?|cmd(?:\.exe)?'
+    r'|sh|bash|wscript(?:\.exe)?|cscript(?:\.exe)?|mshta(?:\.exe)?)\b')
 # PS 第 272 行（R4 test）
 R4_RE = re.compile(r'(?i)(schtasks.*/create|Register-ScheduledTask|New-Service'
-                   r'|sc\s+create|reg\s+add.*\\Run)')
+                   r'|sc(?:\.exe)?"?\s+create|reg(?:\.exe)?"?\s+add.*\\Run)')
 
 # PS 第 206-213 行 $script:R5ExcludePatterns
 R5_EXCLUDE_PATTERNS: Tuple[re.Pattern[str], ...] = tuple(re.compile(p) for p in (
@@ -207,7 +222,6 @@ R5_EXCLUDE_PATTERNS: Tuple[re.Pattern[str], ...] = tuple(re.compile(p) for p in 
     r'(?i)\\AppData\\Local\\Packages\\',
     r'(?i)\\Windows\\Temp\\',
     r'(?i)\\Downloads\\',
-    r'(?i)^[A-Z]:\\Temp\\',
 ))
 # PS 第 285 行可执行扩展名集合（-notin，大小写不敏感）
 R5_EXECUTABLE_EXTENSIONS: frozenset = frozenset(
@@ -216,6 +230,11 @@ R5_EXECUTABLE_EXTENSIONS: frozenset = frozenset(
 R5_SELF_TEST_RE = re.compile(r'(?i)__PSScriptPolicyTest_')
 # PS 第 295 行最终敏感目录判定
 R5_TARGET_RE = re.compile(r'(?i)(\\Startup\\|\\Tasks\\|\\Temp\\|\\Downloads\\)')
+# 盘根 Temp 的 .dll/.ps1 常由编译器、Agent 运行时和构建脚本生成；若全部报警，
+# 会在开发机产生持续噪声。R5 对盘根 Temp 只保留可执行/脚本落盘，DLL/PS1
+# 的加载与执行分别交给 R7、R2/R3 及后续 AMSI/行为链。
+R5_DRIVE_ROOT_TEMP_RE = re.compile(r'(?i)^[a-z]:\\temp\\')
+R5_TEMP_ARTIFACT_EXTENSIONS = frozenset(('.dll', '.ps1'))
 
 # PS 第 307-308 行（R6）
 R6_IMAGE_EXCLUDE_RE = re.compile(r'(?i)(system|svchost|lsass|services\.exe)')
@@ -250,7 +269,7 @@ R12_RE = re.compile(r'(?i)(procdump.*lsass|comsvcs\.dll.*MiniDump|sekurlsa|mimik
                     r'|lsass\.dmp|MiniDumpWriteDump)')
 
 # PS 第 385 行（R13）
-R13_RE = re.compile(r'(?i)(psexec|wmic\s+/node:|winrs\s+-r:|sc\s+\\\\'
+R13_RE = re.compile(r'(?i)(psexec|wmic(?:\.exe)?"?\s+/node:|winrs(?:\.exe)?"?\s+-r:|sc(?:\.exe)?"?\s+\\\\'
                     r'|schtasks.*/s\s+|net\s+use\s+\\\\|Enter-PSSession.*-ComputerName)')
 
 # PS 第 396-399 行（R14：先放行 WPS Office 自身反注册，再匹配代理执行特征）
@@ -289,6 +308,10 @@ R18_GRANTED_ACCESS_RE = re.compile(
 
 # PS 第 470 行（R19）
 R19_RE = re.compile(r'(?i)(replaced|locked for access|herpaderping|hollowing)')
+# Sysmon 的 "Image is replaced" 会被沙箱运行时/受保护系统目录触发（真实背景误报）。
+# 只对 replaced 子类型做降噪；locked/herpaderping/hollowing 保持原覆盖。
+R19_REPLACED_IGNORE_RE = re.compile(
+    r'(?i)(^[a-z]:\\windows\\(?:system32|syswow64)\\|\\sandbox_runtime\\|\\WindowsSandbox\\)')
 
 
 # ======================================================================
@@ -325,8 +348,6 @@ def _build_r5_exclude_paths() -> Tuple[str, ...]:
     """PS 第 191-201 行 ``$script:R5ExcludePaths``：按加载时的环境变量求值。"""
     env = os.environ
     candidates = (
-        env.get('TEMP'),
-        env.get('TMP'),
         r'C:\Windows\Temp',
         os.path.join(env.get('LOCALAPPDATA', ''), 'Temp') if env.get('LOCALAPPDATA') else None,
         os.path.join(env.get('LOCALAPPDATA', ''), 'Microsoft', 'Windows',
@@ -359,13 +380,29 @@ def _cmd_scan(event: SysmonEvent) -> str:
     return _as_str(event.cmd_scan) or _as_str(event.command_line)
 
 
+def _r2_top_level_prefix(cmd: str) -> str:
+    """Return the argument prefix before a top-level PowerShell -Command payload."""
+    match = R2_COMMAND_ARG_RE.search(cmd)
+    return cmd[:match.start()] if match else cmd
+
+
 def test_r2_signature(event: SysmonEvent, strong_only: bool = False) -> bool:
-    """PS ``Test-R2Signature``（第 139-150 行）的等价实现。"""
+    """PS ``Test-R2Signature``（第 139-150 行）的等价实现。
+
+    Encoded/obfuscation indicators remain full-command checks (they are
+    meaningful even inside a script string). Hidden-window flags are only
+    trusted in the top-level argument area before ``-Command``; otherwise a
+    benign script that merely *contains* the text ``-WindowStyle Hidden`` is
+    indistinguishable from an actual hidden launch.
+    """
     cmd = _cmd_scan(event)
     if not cmd:
         return False
-    pattern = R2_STRONG_PATTERN if strong_only else R2_PATTERN
-    return re.search(pattern, cmd) is not None
+    if re.search(R2_STRONG_PATTERN, cmd) is not None:
+        return True
+    if strong_only:
+        return False
+    return R2_HIDDEN_FLAG_RE.search(_r2_top_level_prefix(cmd)) is not None
 
 
 # ======================================================================
@@ -392,12 +429,57 @@ def match_r2(event: SysmonEvent) -> bool:
     return test_r2_signature(event)
 
 
+def _r3_curl_writes_or_executes(cmd: str) -> bool:
+    """True only when curl writes a non-NUL target or its output is executed."""
+    if R3_CURL_PIPE_RE.search(cmd) is not None:
+        return True
+    if R3_CURL_REMOTE_NAME_RE.search(cmd) is not None:
+        return True
+    for match in R3_CURL_OUTPUT_RE.finditer(cmd):
+        destination = (match.group(1) or match.group(2) or '').strip().strip('"').lower()
+        if destination and destination not in ('nul', '/dev/null', '-'):
+            return True
+    return False
+
+
+def _r3_strong_indicator(cmd: str, lower: str) -> bool:
+    """Fast literal prefilter, then the original ordered regex where needed.
+
+    The 1 MB ReDoS probe previously spent ~100 ms scanning ``certutil.*-urlcache``
+    even when ``-urlcache`` was absent. Requiring both literals before running
+    the ordered regex keeps the same semantics with a large safety margin.
+    """
+    if any(token in lower for token in
+           ('downloadstring', 'downloadfile', 'net.webclient', 'bitsadmin')):
+        return True
+    if 'certutil' in lower and '-urlcache' in lower:
+        return re.search(r'(?i)certutil.*-urlcache', cmd) is not None
+    if 'invoke-webrequest' in lower and '-out' in lower:
+        return re.search(r'(?i)invoke-webrequest.*-out', cmd) is not None
+    if 'invoke-restmethod' in lower and '-out' in lower:
+        return re.search(r'(?i)invoke-restmethod.*-out', cmd) is not None
+    return False
+
+
 def match_r3(event: SysmonEvent) -> bool:
-    """R3 下载执行或外联工具（PS 第 257-263 行）。"""
+    """R3 下载执行或外联工具（PS 第 257-263 行）。
+
+    2026-12-20: a bare curl GET/HEAD was a high-volume false positive for
+    legitimate API automation. curl is now only a strong signal when it writes
+    a non-NUL file, asks for the remote filename, or pipes into an interpreter.
+    Wget still downloads by default. Invoke-RestMethod -OutFile is covered too.
+    """
     cmd = _cmd_scan(event)
     if not cmd:
         return False
-    return R3_RE.search(cmd) is not None
+    lower = cmd.lower()
+    if _r3_strong_indicator(cmd, lower):
+        return True
+    if 'curl' in lower and R3_CURL_RE.search(cmd) is not None \
+            and _r3_curl_writes_or_executes(cmd):
+        return True
+    return 'wget' in lower and R3_WGET_RE.search(cmd) is not None \
+        and re.search(r'(?i)\shttps?://', cmd) is not None
 
 
 def match_r4(event: SysmonEvent) -> bool:
@@ -427,6 +509,8 @@ def match_r5(event: SysmonEvent) -> bool:
     for pattern in R5_EXCLUDE_PATTERNS:
         if pattern.search(target):
             return False
+    if R5_DRIVE_ROOT_TEMP_RE.search(target) and ext in R5_TEMP_ARTIFACT_EXTENSIONS:
+        return False
     # Startup / Tasks / Roaming 属执行链关键位置，保持零容忍（第 294-295 行）
     return R5_TARGET_RE.search(target) is not None
 
@@ -571,7 +655,13 @@ def match_r19(event: SysmonEvent) -> bool:
     if not tamper_type:
         return False
     # Sysmon EventID 25 的 Type 字段：Image is replaced / Image is locked for access
-    return R19_RE.search(tamper_type) is not None
+    if R19_RE.search(tamper_type) is None:
+        return False
+    image = _as_str(event.image)
+    if 'replaced' in tamper_type.casefold() and image and \
+            R19_REPLACED_IGNORE_RE.search(image) is not None:
+        return False
+    return True
 
 
 #: 规则 id → 判定函数（顺序与 PS ``$script:Rules`` 一致）

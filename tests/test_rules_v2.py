@@ -4,8 +4,9 @@
 
 * 19 条规则**每条至少 1 条对照用例**证明能命中（样本直接取自
   ``tests/fixtures/sysmon-evasion-cases.xml`` 的对照事件）；
-* 已知绕过保持绕过（回归锁，防止“顺手修好”破坏基准）；
-* 全量 41 事件回放与 ``docs/v2/baseline/replay.json`` 逐条一致；
+* 剩余已知绕过保持绕过（2026-12-20 修复的 4 个 41 事件 fixture 绕过已移出回归锁）；
+* 全量 41 事件回放与当前固化基准
+  ``docs/v2/baseline/replay-rules-2026-12-20.json`` 逐条一致；
 * 唯一允许的行为偏离（P0-4：``CmdScan`` 取消 400 字符截断）。
 
 本文件使用 pytest 风格（普通函数 + assert），因此 ``unittest discover`` 不会
@@ -29,11 +30,11 @@ from core.rules_win import SysmonEvent
 from tools.replay import load_xml_events, replay_events, replay_xml
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'sysmon-evasion-cases.xml'
-BASELINE = ROOT / 'docs' / 'v2' / 'baseline' / 'replay.json'
+BASELINE = ROOT / 'docs' / 'v2' / 'baseline' / 'replay-rules-2026-12-20.json'
 
 #: 基线 by_rule（docs/v2/baseline/replay.json，只读基准）
 EXPECTED_BY_RULE: Dict[str, int] = {
-    'R1': 1, 'R2': 3, 'R3': 1, 'R4': 2, 'R5': 1, 'R6': 1, 'R7': 1,
+    'R1': 1, 'R2': 4, 'R3': 2, 'R4': 4, 'R5': 1, 'R6': 1, 'R7': 1,
     'R8': 1, 'R9': 1, 'R10': 1, 'R11': 1, 'R12': 1, 'R13': 1, 'R14': 1,
     'R15': 1, 'R16': 1, 'R17': 3, 'R18': 1, 'R19': 1,
 }
@@ -45,16 +46,14 @@ POSITIVE_CASE: Dict[str, int] = {
     'R14': 30, 'R15': 40, 'R16': 32, 'R17': 35, 'R18': 11, 'R19': 36,
 }
 
-#: 已知绕过 / 无命中样本（迁移后必须仍为 0 命中）
+#: 剩余已知绕过 / 无命中样本（迁移后必须仍为 0 命中）。
+#: 2026-12-20 已修复并移出：case2 -> R2(-e)、case6 -> R4(reg.exe)、
+#: case16 -> R3(Invoke-RestMethod)、case17 -> R4(sc.exe)。
 BYPASS_CASES: List[int] = [
-    1,   # case2  powershell -e（短写 -enc 未覆盖）
-    5,   # case6  reg.exe add（点号隔断 reg\s+add）
     7,   # case8  certutil -decode（无 -urlcache）
     8,   # case9  svchost64.exe（进程名黑名单命中）
     12,  # case13 ProgramData\evil.dll（不在敏感目录）
     14,  # case15 powershell -c whoami（无 /priv）
-    15,  # case16 Invoke-RestMethod（非 Invoke-WebRequest）
-    16,  # case17 sc.exe create（点号隔断 sc\s+create）
     19,  # case20 ProgramData\evil.dll（不在敏感目录）
     20,  # case21 reg add Defender 注册表（非命令行特征）
     23,  # case24 del Security.evtx（非 wevtutil）
@@ -94,7 +93,7 @@ def test_replay_by_rule_equals_baseline() -> None:
     result = replay_xml(str(FIXTURE))
     assert result['events'] == 41
     assert result['by_rule'] == EXPECTED_BY_RULE
-    assert sum(result['by_rule'].values()) == 24
+    assert sum(result['by_rule'].values()) == 28
 
 
 def test_replay_matches_equal_baseline() -> None:

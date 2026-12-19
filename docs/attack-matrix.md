@@ -6,6 +6,13 @@
 - 回放命令：`pwsh -NoProfile -File computer/Sysmon-Collector.ps1 -ReplayXml tests/fixtures/sysmon-evasion-cases.xml`
 
 > 说明：本矩阵与旧版"ATT&CK 命中矩阵"的差别在于多了两列——**已知规避**与**加固方向**。只写"我覆盖了 T1055"没有意义，要写"攻击者用哪种变体我抓不到、我打算怎么补"。
+>
+> **2026-12-20 v2 修复说明：** 本页仍是 v1 PowerShell 源码/历史审计矩阵。v2 Python 规则引擎已修复
+> R2 `-e`、R3 `Invoke-RestMethod -OutFile`、R4 `reg.exe`/`sc.exe`、R5 盘根 Temp `.exe`、
+> R13 带引号 `winrs.exe`，并调整了 R2 隐藏参数、R3 裸 curl、R19 系统目录/沙箱
+> `Image is replaced` 的误报边界。当前证据见
+> [`LOCAL-EVAL-DATASET.md`](LOCAL-EVAL-DATASET.md) 与
+> [`FP-REVIEW-2026-12-20.md`](FP-REVIEW-2026-12-20.md)；v1 PowerShell 规则源本轮未同步修改。
 
 ---
 

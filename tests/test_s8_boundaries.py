@@ -425,11 +425,9 @@ def test_path_helpers_edge_cases() -> None:
     assert rules_win._path_get_file_name('C:\\dir\\a.exe') == 'a.exe'
 
 
-def test_r5_context_exclusion_path_hits_first_branch() -> None:
-    """临时目录（TEMP 环境变量）内的可执行文件不视为敏感落盘。"""
-    import os
-    temp_dir = os.environ.get('TEMP') or r'C:\Windows\Temp'
-    target = os.path.join(temp_dir, 's8-temp-probe.exe')
+def test_r5_appdata_temp_context_exclusion() -> None:
+    r"""AppData\Local\Temp 仍按上下文白名单排除；盘根 Temp 的新边界见专项测试。"""
+    target = r'C:\Users\u\AppData\Local\Temp\s8-temp-probe.exe'
     assert rules_win.match_r5(_event(TargetFilename=target)) is False
 
 
