@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成 Aegis-Immune v2.0.2 正式项目介绍 PDF 与使用指南 PDF。"""
+"""生成 Aegis-Immune v2.0.3 正式项目介绍 PDF 与使用指南 PDF。"""
 import os
 import re
 import subprocess
@@ -10,7 +10,7 @@ from pathlib import Path
 import base64
 import markdown
 
-ROOT = Path(r'C:\Ops')
+ROOT = Path(os.environ.get('AEGIS_MATERIALS_ROOT', r'C:\Ops'))
 CHROME = Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
 OUT = ROOT / 'dist' / 'materials'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -73,7 +73,7 @@ def embed_local_images(html: str) -> str:
     return _re.sub(r'src="([^"]+)"', repl, html)
 
 
-def make_html(md_path, title, subtitle, version, out_html):
+def make_html(md_path, title, subtitle, version, out_html, doc_date='2026-12-19'):
     text = md_path.read_text(encoding='utf-8')
     # 去掉第一行 H1；封面已有标题
     text = re.sub(r'^#\s+.*\n', '', text, count=1)
@@ -92,7 +92,7 @@ def make_html(md_path, title, subtitle, version, out_html):
       <div>
         <h1>{title}</h1>
         <p class="sub">{subtitle}</p>
-        <p class="meta">版本 {version} · 2026-12-06<br>Windows 10/11 · Electron 桌面端 + 本地控制台<br>Aegis-Immune 项目文档</p>
+        <p class="meta">版本 {version} · {doc_date}<br>Windows 10/11 · Electron 桌面端 + 本地控制台<br>Aegis-Immune 项目文档</p>
       </div>
       <p class="small">本文件由项目文档自动生成；截图来自真实运行环境。</p>
     </section>
@@ -116,8 +116,8 @@ def chrome_pdf(html, pdf):
 
 def main():
     jobs = [
-        ('项目介绍-通用版.md', 'Aegis-Immune · 双沙箱免疫安全中枢', '项目介绍（正式版）', 'v2.0.2', 'Aegis-Immune-项目介绍.html', 'Aegis-Immune-项目介绍.pdf'),
-        ('使用指南.md', 'Aegis-Immune 使用指南', '安装、AI 权限、杀毒与报告', 'v2.0.2', 'Aegis-Immune-使用指南.html', 'Aegis-Immune-使用指南.pdf'),
+        ('项目介绍-通用版.md', 'Aegis-Immune · 双沙箱免疫安全中枢', '项目介绍（正式版）', 'v2.0.3', 'Aegis-Immune-项目介绍.html', 'Aegis-Immune-项目介绍.pdf'),
+        ('使用指南.md', 'Aegis-Immune 使用指南', '安装、AI 权限、杀毒与报告', 'v2.0.3', 'Aegis-Immune-使用指南.html', 'Aegis-Immune-使用指南.pdf'),
     ]
     for md, title, subtitle, version, html_name, pdf_name in jobs:
         html = OUT / html_name

@@ -9,14 +9,49 @@ const html = fs.readFileSync(path.join(desktop, 'renderer', 'index.html'), 'utf8
 const js = fs.readFileSync(path.join(desktop, 'renderer', 'app.js'), 'utf8');
 const preload = fs.readFileSync(path.join(desktop, 'src', 'preload.js'), 'utf8');
 
-test('AI 面板包含权限选择、API Key 与四种模式', () => {
+test('内置智能体面板包含权限选择、API Key 与两种开放模式', () => {
   for (const id of ['ai-permission', 'ai-key', 'ai-provider', 'ai-summary', 'btn-ai-analyze']) {
     assert.match(html, new RegExp('id="' + id + '"'), id);
   }
+  assert.match(html, /内置智能体/);
+  assert.doesNotMatch(html, /AI 分析/);
   assert.match(html, /仅可查看/);
   assert.match(html, /工作区内修改/);
-  assert.match(html, /完全权限/);
-  assert.match(html, /自动审查 EXP/);
+  assert.doesNotMatch(html, /完全权限/);
+  assert.doesNotMatch(html, /自动审查 EXP/);
+});
+
+test('威胁狩猎与资产加固渲染逻辑走本地接口且无自动处置', () => {
+  assert.match(js, /async function threatCluster\(demo\)/);
+  assert.match(js, /async function postureAudit\(demo\)/);
+  assert.match(js, /var payload = \{ demo: Boolean\(demo\) \};/);
+  assert.match(js, /payload\.events_path = eventsPath/);
+  assert.match(js, /payload\.refs_path = refsPath/);
+  assert.match(js, /payload\.date = date/);
+  assert.match(js, /payload\.sshd_text = sshd/);
+  assert.match(js, /payload\.authorized_keys_text = keys/);
+  assert.match(js, /payload\.listeners_text = listeners/);
+  assert.match(js, /apiPostJson\('\/api\/threat\/cluster', payload\)/);
+  assert.match(js, /apiPostJson\('\/api\/posture\/audit', payload\)/);
+  assert.match(js, /data\.report/);
+  assert.doesNotMatch(js, /\/api\/threat\/block/);
+  assert.doesNotMatch(js, /\/api\/threat\/ban/);
+  assert.doesNotMatch(js, /sendAbuse|auto_send\s*=\s*true/);
+  assert.match(html, /不联网、不封禁、不发信、不改系统/);
+  assert.match(html, /<footer>Aegis-Immune <span id="foot-version">v2\.0\.3<\/span>/);
+});
+
+test('威胁狩猎与资产加固面板存在，离线只读，无自动封禁/发信', () => {
+  for (const id of ['threat-events', 'threat-refs', 'threat-date', 'btn-threat-cluster',
+    'btn-threat-demo', 'posture-sshd', 'posture-keys', 'posture-listeners',
+    'btn-posture-audit', 'btn-posture-demo', 'threat-out', 'posture-out']) {
+    assert.match(html, new RegExp('id="' + id + '"'), id);
+  }
+  assert.match(html, /威胁狩猎与资产加固/);
+  assert.match(html, /不联网/);
+  assert.match(js, /\/api\/threat\/cluster/);
+  assert.match(js, /\/api\/posture\/audit/);
+  assert.doesNotMatch(js, /\/api\/threat\/block/);
 });
 
 test('杀毒面板默认查杀，另提供仅检测按钮', () => {

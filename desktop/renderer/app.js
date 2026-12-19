@@ -815,14 +815,14 @@
     try {
       var providers = await apiGetJson('/api/ai/providers');
       if (!providers || !providers.configured || !providers.configured[provider]) {
-        alert('这个 AI 还没有配置 API Key。请先在上方填写 Key 并点“保存 Key”，再分析。');
+        alert('内置智能体还没有配置 API Key。请先在上方填写 Key 并点“保存 Key”，再分析。');
         return;
       }
     } catch (err) {
-      alert('读取 AI 配置失败，请稍后重试。');
+      alert('读取智能体配置失败，请稍后重试。');
       return;
     }
-    setText('ai-out', '正在汇总整个系统并分析…');
+    setText('ai-out', '内置智能体正在汇总整个系统并分析…');
     try {
       var summary = await buildSystemSummary(extra);
       var data = await apiPostJson('/api/ai/analyze', {
@@ -831,7 +831,7 @@
       });
       setText('ai-out', (data && data.ok ? '✓ ' : '✗ ') + JSON.stringify(data, null, 2));
     } catch (err) {
-      setText('ai-out', 'AI 请求失败：' + describeError(err));
+      setText('ai-out', '智能体请求失败：' + describeError(err));
     }
   }
 
@@ -853,7 +853,10 @@
     try {
       var data = await apiGetJson('/api/ai/permission');
       var node = $id('ai-permission');
-      if (node && data && data.mode) node.value = data.mode;
+      if (node && data && data.mode) {
+        var matched = Array.prototype.some.call(node.options, function (o) { return o.value === data.mode; });
+        if (matched) node.value = data.mode;
+      }
       var note = $id('ai-permission-note');
       if (note && data && data.mode) {
         var found = (data.modes || []).filter(function (m) { return m.id === data.mode; })[0];
@@ -895,6 +898,54 @@
     } catch (err) {
       setText('ai-permission-note', '切换失败：' + describeError(err));
       await loadAiPermission();
+    }
+  }
+
+  async function threatCluster(demo) {
+    var eventsNode = $id('threat-events');
+    var refsNode = $id('threat-refs');
+    var dateNode = $id('threat-date');
+    var payload = { demo: Boolean(demo) };
+    if (!demo) {
+      var eventsPath = eventsNode ? String(eventsNode.value || '').trim() : '';
+      if (!eventsPath) { alert('请填写蜜罐事件 JSONL 文件路径，或点“示例数据”'); return; }
+      payload.events_path = eventsPath;
+      var refsPath = refsNode ? String(refsNode.value || '').trim() : '';
+      if (refsPath) payload.refs_path = refsPath;
+      var date = dateNode ? String(dateNode.value || '').trim() : '';
+      if (date) payload.date = date;
+    }
+    setText('threat-out', demo ? '正在用合成示例数据演示同源聚类…' : '正在只读分析本地蜜罐事件…');
+    try {
+      var data = await apiPostJson('/api/threat/cluster', payload);
+      var prefix = data && data.ok ? (data.demo ? '【示例数据】\n' : '') : '';
+      setText('threat-out', prefix + ((data && data.report) || JSON.stringify(data, null, 2)));
+    } catch (err) {
+      setText('threat-out', '同源聚类失败：' + describeError(err));
+    }
+  }
+
+  async function postureAudit(demo) {
+    var payload = { demo: Boolean(demo) };
+    if (!demo) {
+      var sshd = String(($id('posture-sshd') || {}).value || '');
+      var keys = String(($id('posture-keys') || {}).value || '');
+      var listeners = String(($id('posture-listeners') || {}).value || '');
+      if (!sshd.trim() && !keys.trim() && !listeners.trim()) {
+        alert('请粘贴 sshd -T / authorized_keys / ss -lntp 文本，或点“示例数据”');
+        return;
+      }
+      payload.sshd_text = sshd;
+      payload.authorized_keys_text = keys;
+      payload.listeners_text = listeners;
+    }
+    setText('posture-out', demo ? '正在用合成示例数据演示加固审计…' : '正在只读审计粘贴的文本…');
+    try {
+      var data = await apiPostJson('/api/posture/audit', payload);
+      var prefix = data && data.ok ? (data.demo ? '【示例数据】\n' : '') : '';
+      setText('posture-out', prefix + ((data && data.report) || JSON.stringify(data, null, 2)));
+    } catch (err) {
+      setText('posture-out', '加固审计失败：' + describeError(err));
     }
   }
 
@@ -961,6 +1012,10 @@
     bind('btn-civ-pacify', function () { pacifyCiv(); });
     bind('btn-ai-analyze', function () { aiAnalyze(); });
     bind('btn-ai-key', function () { saveAiKey(); });
+    bind('btn-threat-cluster', function () { threatCluster(false); });
+    bind('btn-threat-demo', function () { threatCluster(true); });
+    bind('btn-posture-audit', function () { postureAudit(false); });
+    bind('btn-posture-demo', function () { postureAudit(true); });
     bind('btn-av-kill', function () { avScan(true); });
     bind('btn-av-detect', function () { avScan(false); });
     bind('btn-report-daily', function () { exportReport('daily'); });

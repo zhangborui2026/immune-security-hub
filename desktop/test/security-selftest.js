@@ -296,7 +296,7 @@ async function run() {
     )
   );
   check('桌面端 AI/AV/报告面板完整', Boolean(newUi.permission && newUi.key && newUi.avKill && newUi.avDetect && newUi.reportDaily && newUi.reportMonthly), newUi);
-  check('AI 权限四种用户模式齐全', ['仅可查看', '工作区内修改', '完全权限', '自动审查 EXP'].every(function (x) { return newUi.options.indexOf(x) >= 0; }), newUi.options);
+  check('智能体权限仅开放两种模式（完全/自动审查暂下线）', ['仅可查看', '工作区内修改'].every(function (x) { return newUi.options.indexOf(x) >= 0; }) && ['完全权限', '自动审查 EXP'].every(function (x) { return newUi.options.indexOf(x) < 0; }), newUi.options);
 
   const permApi = JSON.parse(
     await js(
