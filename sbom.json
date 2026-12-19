@@ -2,8 +2,8 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.3",
-    "commit":  "96fdf86506722953db3a75d48eac559e402bc22c",
-    "generated_at":  "2026-12-20T00:37:18+08:00",
+    "commit":  "262d489cb96de24c1a063b0d95dca2899383bc32",
+    "generated_at":  "2026-12-20T01:23:32+08:00",
     "algorithm":  "SHA256",
     "file_count":  558,
     "excluded":  [
@@ -969,8 +969,8 @@
                   },
                   {
                       "path":  "docs/RELEASE-SIGNING.md",
-                      "size":  4088,
-                      "sha256":  "CD3CD3384C90F22735FFFF7736D228E60F88650A64C9AE144BA64A2DFB7E16CA"
+                      "size":  4047,
+                      "sha256":  "5FB7F6D84F55B7F0F9CA8517C7DF8DB807669E1F95CC575F87D0F014A2D9C019"
                   },
                   {
                       "path":  "docs/ROADMAP.md",
@@ -2604,8 +2604,8 @@
                   },
                   {
                       "path":  "tools/Sign-Artifact.ps1",
-                      "size":  4918,
-                      "sha256":  "676C0AC4D3D833F1E45A2966FA6C2AE60B8B7ED1ECACAF9FF1765052DFF6E12F"
+                      "size":  5084,
+                      "sha256":  "94E84A671278D917322DA8B7D884618A3BBB9618F300AAE6B08B29A5DAF33775"
                   },
                   {
                       "path":  "tools/Sync-AiCapAnchor.ps1",
