@@ -71,7 +71,17 @@ function Get-TrackedFiles([string]$root) {
 }
 
 function Get-FileSha([string]$path) {
-    return (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+    $bytes = [System.IO.File]::ReadAllBytes($path)
+    $isBinary = $false
+    foreach ($b in $bytes) { if ($b -eq 0) { $isBinary = $true; break } }
+    if (-not $isBinary) {
+        $text = [System.Text.Encoding]::UTF8.GetString($bytes)
+        $norm = $text -replace "`r`n", "`n"
+        $bytes = [System.Text.Encoding]::UTF8.GetBytes($norm)
+    }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $hash = $sha.ComputeHash($bytes)
+    return ($hash | ForEach-Object { $_.ToString('X2') }) -join ''
 }
 
 function Get-ProjectVersion([string]$root) {
