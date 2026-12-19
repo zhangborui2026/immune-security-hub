@@ -75,16 +75,17 @@ try {
 function Invoke-Git {
     param([string[]]$GitArgs, [switch]$UseProxy)
     $pa = if ($UseProxy) { $ProxyArg } else { @() }
-    & $Git @pa -C $Repo @GitArgs
-    return $LASTEXITCODE
+    $out = & $Git @pa -C $Repo @GitArgs 2>&1
+    $script:LastGitCode = $LASTEXITCODE
+    return $out
 }
 
 Write-Host "`n=== 镜像同步：$OriginName/$Branch  ->  $MirrorName/$Branch ==="
 
 # 1) 拉取主仓库远端 refs（Gitee 直连，不动工作区）
 Write-Host "`n[1/4] fetch $OriginName（$Branch + tags）..."
-$code = Invoke-Git -GitArgs @('fetch', $OriginName, '--tags')
-if ($code -ne 0) { throw "fetch $OriginName 失败（exit $code）" }
+$null = Invoke-Git -GitArgs @('fetch', $OriginName, '--tags')
+if ($script:LastGitCode -ne 0) { throw "fetch $OriginName 失败（exit $($script:LastGitCode)）" }
 
 # 2) 源 main sha
 $srcMain = (& $Git -C $Repo rev-parse "$OriginName/$Branch").Trim()
@@ -93,8 +94,8 @@ if (-not $srcMain) { throw "未取到 $OriginName/$Branch" }
 # 3) 镜像远端 main sha（GitHub 走代理）
 Write-Host "[2/4] 读取镜像 $MirrorName 远端 $Branch ..."
 $mirrorLs = Invoke-Git -UseProxy -GitArgs @('ls-remote', $MirrorName, "refs/heads/$Branch")
-if ($LASTEXITCODE -ne 0) { throw "ls-remote $MirrorName 失败：$mirrorLs" }
-$dstMain = ($mirrorLs | ForEach-Object { ($_ -split "`s+")[0] } | Where-Object { $_ } | Select-Object -First 1)
+if ($script:LastGitCode -ne 0) { throw "ls-remote $MirrorName 失败：$mirrorLs" }
+$dstMain = ($mirrorLs | ForEach-Object { ($_ -split '\s+')[0] } | Where-Object { $_ } | Select-Object -First 1)
 
 Write-Host "`n源   $OriginName/$Branch = $srcMain"
 if ($dstMain) { Write-Host "镜像 $MirrorName/$Branch = $dstMain" }
@@ -115,13 +116,13 @@ if (-not $Push) {
     return
 }
 
-$code = Invoke-Git -UseProxy -GitArgs @('push', $MirrorName, "$OriginName/$Branch`:$Branch")
-if ($code -ne 0) { throw "push main 失败（exit $code）" }
+$null = Invoke-Git -UseProxy -GitArgs @('push', $MirrorName, "$OriginName/$Branch`:$Branch")
+if ($script:LastGitCode -ne 0) { throw "push main 失败（exit $($script:LastGitCode)）" }
 
 if (-not $NoTags) {
     Write-Host "`n推送标签 ..."
-    $code = Invoke-Git -UseProxy -GitArgs @('push', $MirrorName, '--tags')
-    if ($code -ne 0) { throw "push tags 失败（exit $code）" }
+    $null = Invoke-Git -UseProxy -GitArgs @('push', $MirrorName, '--tags')
+    if ($script:LastGitCode -ne 0) { throw "push tags 失败（exit $($script:LastGitCode)）" }
 }
 
 Write-Host '`n推送完成。'
