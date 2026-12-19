@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-1367%20passed-brightgreen" alt="1367 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-1371%20passed-brightgreen" alt="1371 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -172,7 +172,7 @@ computer\Deep-Cleaner.ps1 -Execute
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 多个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **1367 Python 测试 + 69 API 安全 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **1371 Python 测试 + 69 API 安全 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ---
@@ -317,7 +317,7 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| Python 测试 | **1367 项通过**（1360 非管理员 + 7 管理员只读契约；2026-12-19 独立复跑） | `tests/`、`service/tests/`、`installer/tests/` |
+| Python 测试 | **1371 项通过**（1364 非管理员 + 7 管理员只读契约；2026-12-20 独立复跑） | `tests/`、`service/tests/`、`installer/tests/` |
 | 桌面端 / API 安全 | Node 单元与协议 **25/25**；API 安全与边界 **69/69** | `desktop/test/` |
 | CI | GitHub/Gitee 已纳入 Python、Ruff、mypy、桌面端与 API 安全测试 | `.github/workflows/ci.yml`、`.workflow/ci.yml` |
 | 发布签名 | 签名/验签门禁已落盘，**当前安装包仍未签名**（本机无证书，见下文） | [RELEASE-SIGNING](docs/RELEASE-SIGNING.md) |
@@ -387,7 +387,7 @@ node desktop\test\pentest-v203.js --root . --python python     # 69 项 API 安�
 | API 安全与边界 | 69 | ✅ |
 | Pester（v1 PowerShell 规则层） | 254 | 历史套件；v2 未重跑，不计入本次合计 |
 
-> 2026-12-19 独立复跑结果：Python **1367 passed**；`ruff` 与 `mypy`（产品范围）为 0；
+> 2026-12-20 独立复跑结果：Python **1371 passed**；`ruff` 与 `mypy`（产品范围）为 0；
 > 管理员只读契约测试要求 `AegisEngine`、`AegisConsole`、`Sysmon64` 均运行。
 > 本地旧 CI 脚本 `tools\Run-Local-CI.ps1` 仍是 v1 六步口径；v2 门槛以 GitHub/Gitee 流水线为准。
 
@@ -433,7 +433,7 @@ adapters/    平台适配器（windows / linux / macos / android / freebsd）
 computer/    Windows 组件（检测器 / 守护 / 自愈 / 加固 / 卸载 / 白名单）
 web/         本地控制台（console.py + Get-Status.ps1）
 tools/       构建与运维（CI / SBOM / 发布 / 演示 / 双跑对比 / 压测 / 平台验证）
-tests/       1367 项 Python 测试 + 真机/合成 fixture（Pester 为历史 v1 套件）
+tests/       1371 项 Python 测试 + 真机/合成 fixture（Pester 为历史 v1 套件）
 docs/        文档（使用 / 架构 / 平台 / 测试 / 发布记录）
 schemas/     JSON Schema（aegis-event/v1、aegis-alert/v1）
 assets/      Logo 与文档图片
