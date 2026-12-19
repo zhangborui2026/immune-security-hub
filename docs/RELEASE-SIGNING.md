@@ -1,9 +1,11 @@
 # 发布签名与验签门禁
 
-> 状态（2026-12-19）：本机 **没有代码签名证书**，`signtool.exe`/Windows SDK 也未安装；
-> 因此 `dist/Aegis-Immune-Setup-2.0.3.exe`、已安装的 `Aegis-Immune.exe` 与
-> `AegisEngine.exe` 仍是 `NotSigned`。本节给出“证书到位后必须执行”的流水线，
-> 不把未签名产物伪装成已签名产物。
+> 状态（2026-12-20）：本机 **没有代码签名证书**；已通过官方
+> `Microsoft.Windows.SDK.BuildTools` NuGet 包取得 `signtool.exe`
+> （`C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\x64\signtool.exe`），
+> 但完整 Windows SDK/WDK 仍未安装。因此 `dist/Aegis-Immune-Setup-2.0.3.exe`、
+> 已安装的 `Aegis-Immune.exe` 与 `AegisEngine.exe` 仍是 `NotSigned`。
+> 本节给出“证书到位后必须执行”的流水线，不把未签名产物伪装成已签名产物。
 
 ## 1. 需要什么
 
@@ -20,8 +22,9 @@
 ## 2. 正式构建（证书到位后）
 
 ```powershell
-# 0) 先安装 Windows SDK，确认 signtool 可见
+# 0) 确认 signtool 可见；若不在 PATH，可显式设置 AEGIS_SIGNTOOL_PATH
 Get-Command signtool.exe
+# $env:AEGIS_SIGNTOOL_PATH = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\x64\signtool.exe'
 
 # 1) EV 硬件令牌：把证书挂到当前用户/LocalMachine 证书库，并记录 thumbprint
 $env:AEGIS_SIGN_THUMBPRINT = '<thumbprint>'
@@ -58,7 +61,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\Test-ReleaseSignatures
 ## 3. 当前仍未关闭的原因
 
 - 没有可用证书；无法生成受信任签名。
-- 没有 `signtool.exe`；此前的安装包由未签名构建产出。
+- `signtool.exe` 已可用（BuildTools 10.0.28000.0）；此前的安装包仍由未签名构建产出。
+- 未购买证书、未完成 CA 实名/组织验证，也未安装完整 Windows SDK/WDK。
 - `electron-builder` 已配置 SHA256 与 RFC3161 时间戳服务器；但如果没有证书，产物仍会
   被 `--require-signing` 判为失败。
 - 内层 `AegisEngine.exe` 必须单独签；仅签 NSIS 安装器不算完成。

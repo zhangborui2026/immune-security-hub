@@ -35,19 +35,27 @@ if (-not $TimestampUrl) { $TimestampUrl = $env:AEGIS_SIGN_TIMESTAMP_URL }
 if (-not $TimestampUrl) { $TimestampUrl = 'http://timestamp.digicert.com' }
 
 $signtool = $null
-$cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue | Select-Object -First 1
-if ($cmd) { $signtool = $cmd.Source }
+if ($env:AEGIS_SIGNTOOL_PATH -and (Test-Path -LiteralPath $env:AEGIS_SIGNTOOL_PATH)) {
+    $signtool = $env:AEGIS_SIGNTOOL_PATH
+}
 if (-not $signtool) {
-    $kits = Join-Path $env:ProgramFiles 'Windows Kits\10\bin'
-    if (Test-Path -LiteralPath $kits) {
+    $cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cmd) { $signtool = $cmd.Source }
+}
+if (-not $signtool) {
+    $kitRoots = @((Join-Path $env:ProgramFiles 'Windows Kits\10\bin'))
+    $x86 = [Environment]::GetFolderPath('ProgramFilesX86')
+    if ($x86) { $kitRoots += (Join-Path $x86 'Windows Kits\10\bin') }
+    foreach ($kits in $kitRoots) {
+        if (-not (Test-Path -LiteralPath $kits)) { continue }
         $candidate = Get-ChildItem $kits -Recurse -Filter signtool.exe -File -ErrorAction SilentlyContinue |
             Where-Object { $_.FullName -match '\\x64\\' } |
             Sort-Object FullName -Descending | Select-Object -First 1
-        if ($candidate) { $signtool = $candidate.FullName }
+        if ($candidate) { $signtool = $candidate.FullName; break }
     }
 }
 if (-not $signtool) {
-    throw 'signtool.exe not found. Install the Windows SDK (Windows Kits 10) before signing.'
+    throw 'signtool.exe not found. Install the Windows SDK / Microsoft.Windows.SDK.BuildTools or set AEGIS_SIGNTOOL_PATH.'
 }
 
 $pfx = $env:AEGIS_SIGN_PFX
