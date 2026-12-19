@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.3",
-    "commit":  "f178607dc9a1078d173de351e235c5f754573445",
-    "generated_at":  "2026-12-20T00:15:24+08:00",
+    "commit":  "96fdf86506722953db3a75d48eac559e402bc22c",
+    "generated_at":  "2026-12-20T00:37:18+08:00",
     "algorithm":  "SHA256",
-    "file_count":  554,
+    "file_count":  558,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -140,7 +140,7 @@
                   {
                       "path":  "README.md",
                       "size":  29555,
-                      "sha256":  "F75E9CAD183604F47A7E7C68F8AA24CDA1383D4C686B9F06DA520CBC609DC280"
+                      "sha256":  "6B00923D501C020DB51AC47C7BBF7558B446723B2BE7F33F69B46F29C81E36DE"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -689,8 +689,8 @@
                   },
                   {
                       "path":  "core/rules_win.py",
-                      "size":  27672,
-                      "sha256":  "4B1FC4660F2CF3768688C336316DF22E41AF4E60F42983D0BCE6DA909856042B"
+                      "size":  32672,
+                      "sha256":  "492DA17AC5A7DB4B3A422F9DF1C77E4A81074BF3017367F83E939E4B61527E6D"
                   },
                   {
                       "path":  "core/store.py",
@@ -888,9 +888,14 @@
                       "sha256":  "5D2493494BB8C0D5D83CD293E59A20C95D31639D1A390228A2657A8ECB423E17"
                   },
                   {
+                      "path":  "docs/FP-REVIEW-2026-12-20.md",
+                      "size":  5272,
+                      "sha256":  "2227408E84066B1C3C4699F1520FC348270BEE39D64AE3F0EA1E757CCF319391"
+                  },
+                  {
                       "path":  "docs/LOCAL-EVAL-DATASET.md",
-                      "size":  5340,
-                      "sha256":  "700CD7C34E1EB70964E368CF1D11A199C6A7D7B03EE80E01D87A0E12055301ED"
+                      "size":  7717,
+                      "sha256":  "BD2B9C1014E3AC7DB54118295203FE4A5FEA5DF49EF82F0E5929B2158A44CFBB"
                   },
                   {
                       "path":  "docs/PE-Eradication-Guide.md",
@@ -974,13 +979,13 @@
                   },
                   {
                       "path":  "docs/Sysmon-事件驱动采集与规则.md",
-                      "size":  15259,
-                      "sha256":  "64BA6AB4B2498C23B3A5E300789D29AEDA7FE4559DA6E57884FE85AEE789D8F2"
+                      "size":  15654,
+                      "sha256":  "204C78B7C4BB1BDAC6FDA834DC62D9E623847D4F8EDD547EB4E5A5BE516BBAAD"
                   },
                   {
                       "path":  "docs/TESTING.md",
                       "size":  11497,
-                      "sha256":  "C44C2562BCFDD1B2A7F0C8F0A655029DFFFC17F656EF90CC716504A25A2B7F68"
+                      "sha256":  "C73D9B9B07BE743745510CAC66D79BEEA79BB161EE34535D98C8E7D57A930798"
                   },
                   {
                       "path":  "docs/Threat-Model-APT-红队推演.md",
@@ -994,8 +999,8 @@
                   },
                   {
                       "path":  "docs/attack-matrix.md",
-                      "size":  8012,
-                      "sha256":  "40FC4EE64331A1C9CBA5FDA77F944B9B0348CFE391E57B02E86A99E949DFC8F9"
+                      "size":  8547,
+                      "sha256":  "CF33751C69C8A8B6949280672E4B9BBC1EB2E09E9D8A16AA5B2464C4A45EDB50"
                   },
                   {
                       "path":  "docs/benchmark.md",
@@ -1423,6 +1428,11 @@
                       "sha256":  "4F7ED5488EC4ED289DBECD8CD6055C36615FB3B0CDD637429D9FD14141D73D94"
                   },
                   {
+                      "path":  "docs/v2/baseline/README.md",
+                      "size":  829,
+                      "sha256":  "65E342C688F8F73A8ECD51F222CDA304707EEEE668299EE674DE2625809AF624"
+                  },
+                  {
                       "path":  "docs/v2/baseline/pester.txt",
                       "size":  19099,
                       "sha256":  "BF6C7E5BA6243CA48C0F61865C441615EDA16D8D7FBA6A60FD9970B7862D596B"
@@ -1431,6 +1441,11 @@
                       "path":  "docs/v2/baseline/pytest.txt",
                       "size":  2498,
                       "sha256":  "3DA78A50BD2BEB0B3556CFF1FBE5EB887F1FB13357B50D384901E0546234593C"
+                  },
+                  {
+                      "path":  "docs/v2/baseline/replay-rules-2026-12-20.json",
+                      "size":  4619,
+                      "sha256":  "C4E5650B5726B2C69A2DE39C81A1EA788EABA7546F686D2379EB96C1FCD5A815"
                   },
                   {
                       "path":  "docs/v2/baseline/replay.json",
@@ -1449,8 +1464,8 @@
                   },
                   {
                       "path":  "docs/v2/findings.md",
-                      "size":  11211,
-                      "sha256":  "FD1BAA6C7FB75216EC4C25014E19375F6412F0350BBB3D145D3CF10DD2BE824F"
+                      "size":  11457,
+                      "sha256":  "5D07E9E5D89FF9D1B9F6737ADC5721B4E5B33D16326085080D6B573694AB214B"
                   },
                   {
                       "path":  "docs/v2/flaky-check.json",
@@ -1754,8 +1769,8 @@
                   },
                   {
                       "path":  "installer/acceptance.py",
-                      "size":  32546,
-                      "sha256":  "A53FDA203762FC0CAEFEB3D74C2F89FC052A12E49D20DB556828E8C978869CF3"
+                      "size":  32606,
+                      "sha256":  "9239C156B9EC24D6621589B6EE354580C1CA11AD87D6BE5511E5E4A12C5D6E14"
                   },
                   {
                       "path":  "installer/artifacts/.gitignore",
@@ -1825,7 +1840,7 @@
                   {
                       "path":  "installer/tests/test_installer_acceptance.py",
                       "size":  20456,
-                      "sha256":  "CB81B63B13421DC9826730A59819288B3C860236AD2C788E6FFEF559A88355A7"
+                      "sha256":  "6A41BE4331294032C7BFE02C70566FF23A60D422BD8ED9BDBE2AC4091CC6B2D7"
                   },
                   {
                       "path":  "installer/tests/test_installer_console.py",
@@ -2413,9 +2428,14 @@
                       "sha256":  "C0ADFB8091EF55740424E3DB8996794E519F4ABB37F0331CC44B644D83AF8038"
                   },
                   {
+                      "path":  "tests/test_rule_fixes.py",
+                      "size":  4263,
+                      "sha256":  "E5AED8F9FB52BA1BAC112138B1EA35D612C3BFE48373D31E0EF218C9B00F9623"
+                  },
+                  {
                       "path":  "tests/test_rules_v2.py",
-                      "size":  16061,
-                      "sha256":  "53E9EB7060F18AE16307993059A718A8CD6EDFA35F7C9B60D325B461B4CA09D0"
+                      "size":  16046,
+                      "sha256":  "74D5EBB15EF5E6675549426734A5BD737A7D261FDE32FCA70B95766B11801E38"
                   },
                   {
                       "path":  "tests/test_s13_policy_adapter.py",
@@ -2424,8 +2444,8 @@
                   },
                   {
                       "path":  "tests/test_s8_boundaries.py",
-                      "size":  20132,
-                      "sha256":  "60C018DF8AB1A843C08CAE541B018F18BCA752C61C02FEFA54F00FAF352E1F32"
+                      "size":  20068,
+                      "sha256":  "E670A2E8501E7674ED7176814F3E20FE1401444C3545C91C690E5E8D653F0C7D"
                   },
                   {
                       "path":  "tests/test_s8_collector_units.py",
@@ -2454,8 +2474,8 @@
                   },
                   {
                       "path":  "tests/test_s8_replay.py",
-                      "size":  1648,
-                      "sha256":  "7517E2ED2A3A40594C93959903922D3975217AB1EEEE2C12C9574A8C8950B7F0"
+                      "size":  1750,
+                      "sha256":  "F4D2D89FD0B5B6650312F0E27DBD9CB1378C57B6ED6A047510FFA2C60FB022ED"
                   },
                   {
                       "path":  "tests/test_s8_rule_matrix.py",
