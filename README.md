@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v2.0.2</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+<p align="center"><strong>当前 v2.0.3</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
 
 ## 实战数据（2026-11，真实日志）
 
@@ -75,14 +75,14 @@
 
 ## 3 步跑起来
 
-### v2.0.2（推荐：服务化安装包）
+### v2.0.3（推荐：服务化安装包）
 
 ```powershell
 # 1) 运行安装包（需管理员；默认装到 Program Files）
-.\Aegis-Immune-Setup-2.0.1.exe
+.\Aegis-Immune-Setup-2.0.3.exe
 
 # 2) 打开 Aegis-Immune 桌面端；控制台服务自动启动
-# 3) 设置 → AI Provider（可选），或在桌面端「AI 分析（全系统）」/「杀毒」两个独立面板使用
+# 3) 设置 → AI Provider（可选），或在桌面端「内置智能体」/「杀毒」两个独立面板使用
 ```
 
 服务：`AegisEngine` + `AegisConsole`（127.0.0.1:8808，LocalSystem）；安装包不含 Sysmon，沿用系统已有 Sysmon。
@@ -232,16 +232,24 @@ computer\Deep-Cleaner.ps1 -Execute
 <p align="center"><sub>设计理念：把「神经—内分泌—免疫」的全局协同映射为 WatchdogSvc · Guardian/FIM · 免疫耐受 JSON+Git</sub></p>
 
 
-## v2.0.2：AI 分析（全系统）+ 用户权限 + Defender 查杀
+## v2.0.3：内置智能体 + 威胁狩猎与资产加固（离线）
 
-> AI 分析与杀毒是两个独立功能。AI 只给建议，不直接执行；杀毒默认「扫描并查杀」，检出后由 Defender 实际清除/隔离，「仅检测」不删文件。
+- **内置智能体**：桌面端「AI 分析（全系统）」更名为「内置智能体」；智能体权限仅开放「仅可查看」「工作区内修改」（完全权限、自动审查 EXP 暂时下线，旧配置按默认只读处理）。
+- **威胁狩猎（同源聚类）**：读取本地 OpenCanary JSONL 与可选参照字典，按客户端指纹、端口集合、用户名/密码集合包含度与 Jaccard 聚类，输出同源簇、`/32` 封禁建议与 Abuse 邮件草稿；**只生成不执行、不联网**。
+- **资产加固审计**：离线解析 `sshd -T`、`authorized_keys`、`ss -lntp`，检查 SSH 弱配置、公钥卫生与 22/2222/3306 监听进程（区分真实 MySQL 与 OpenCanary 诱饵）。
+- **无需服务器**：两项能力全部打包进 Electron 桌面端与引擎，内置合成示例数据，没有服务器或蜜罐日志也能体验；与现有 CIV 诊断、完整性校验、杀毒、报告导出互不重复。
+- 文件格式与安全边界详见 [威胁狩猎与资产加固](docs/威胁狩猎与资产加固.md)。
 
-- **AI Provider**：DeepSeek 为主，兼容 OpenAI、Anthropic Claude、Google Gemini、阿里云百炼 Qwen、智谱 GLM；
+## v2.0.2：AI Provider + 用户权限 + Defender 查杀
+
+> 内置智能体与杀毒是两个独立功能。内置智能体只给建议，不直接执行；杀毒默认「扫描并查杀」，检出后由 Defender 实际清除/隔离，「仅检测」不删文件。
+
+- **模型 Provider**：DeepSeek 为主，兼容 OpenAI、Anthropic Claude、Google Gemini、阿里云百炼 Qwen、智谱 GLM；
   - API Key 用 Windows DPAPI 加密保存，不写仓库/日志；
   - 只发送脱敏事件摘要，不上传原始日志/文件；
   - 输出 `verdict / confidence / evidence / recommended_action`，**执行仍由策略引擎与管理员确认**。
 - **杀毒**：调用 Windows Defender `MpCmdRun.exe`；默认扫描并查杀，另有仅检测模式；
-- **用户权限**：仅可查看 / 工作区内修改 / 完全权限 / 自动审查 EXP，默认只读；
+- **智能体权限**：仅可查看 / 工作区内修改（完全权限、自动审查 EXP 暂时下线），默认只读；
 - **报告导出**：攻击日报/月报 PDF，日期/月份可选；
   - 「抚」：`-DisableRemediation` 只检测，保留证据，不删除；
   - 「剿」：管理员批准后才实际修正；路径使用参数数组、无 shell、无窗口；

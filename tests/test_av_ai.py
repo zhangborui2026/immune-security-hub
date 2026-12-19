@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from service import ai_providers, av_defender, response_policy  # noqa: E402
+from service import ai_permissions, ai_providers, av_defender, response_policy  # noqa: E402
 
 
 class TestDefenderScan(unittest.TestCase):
@@ -82,6 +82,44 @@ class TestAIProviders(unittest.TestCase):
         self.assertEqual(out['verdict'], 'malicious')
         self.assertTrue(out['requires_approval'])
         self.assertIn('仅提供建议', out['note'])
+
+
+class TestAIPermissions(unittest.TestCase):
+    def test_only_readonly_and_workspace_exposed(self):
+        snap = ai_permissions.snapshot()
+        self.assertEqual([m['id'] for m in snap['modes']], ['readonly', 'workspace'])
+        self.assertFalse(snap['can_destructive'])
+
+    def test_disabled_modes_rejected(self):
+        for mode in ('full', 'auto_review'):
+            with self.assertRaises(ValueError):
+                ai_permissions.set_mode(mode)
+        with self.assertRaises(ValueError):
+            ai_permissions.set_mode('unknown')
+
+    def test_legacy_disabled_mode_falls_back_to_readonly(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / 'ai-permission.json'
+            cfg.write_text(json.dumps({'mode': 'full'}), encoding='utf-8')
+            with mock.patch.object(ai_permissions, 'config_path', return_value=cfg):
+                self.assertEqual(ai_permissions.get_mode(), 'readonly')
+                self.assertFalse(ai_permissions.can('service', approved=True))
+                self.assertTrue(ai_permissions.can('status'))
+
+    def test_workspace_cannot_manage_service_or_kill(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = Path(tmp) / 'ai-permission.json'
+            cfg.write_text(json.dumps({'mode': 'workspace'}), encoding='utf-8')
+            with mock.patch.object(ai_permissions, 'config_path', return_value=cfg):
+                self.assertTrue(ai_permissions.can('whitelist'))
+                self.assertFalse(ai_permissions.can('service'))
+                self.assertFalse(ai_permissions.can('proc_kill', approved=True))
 
 
 if __name__ == '__main__':

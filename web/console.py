@@ -1028,7 +1028,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </div>
 <pre id="civ-out">（尚未诊断）</pre>
 
-<h2>AI 分析 · 杀毒（先抚后剿）</h2>
+<h2>内置智能体 · 杀毒（先抚后剿）</h2>
 <div class="row" style="margin-bottom:8px">
   <select id="ai-provider">
     <option value="deepseek">DeepSeek</option><option value="openai">OpenAI</option>
@@ -1036,7 +1036,7 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
     <option value="qwen">Qwen</option><option value="zhipu">GLM</option>
   </select>
   <input id="ai-summary" placeholder="粘贴脱敏事件摘要（不上传原始日志）" style="width:360px">
-  <button onclick="aiAnalyze()">AI 分析（仅建议）</button>
+  <button onclick="aiAnalyze()">内置智能体分析（仅建议）</button>
 </div>
 <pre id="ai-out">（未分析）</pre>
 <div class="row" style="margin-bottom:8px">
@@ -1282,6 +1282,92 @@ setTimeout(function(){ loadCiv(false); }, 2500);
 })();
 </script></body></html>
 """
+
+
+THREAT_EVENTS_MAX_BYTES = 32 * 1024 * 1024
+THREAT_REFS_MAX_BYTES = 4 * 1024 * 1024
+THREAT_TEXT_MAX_CHARS = 512 * 1024
+
+
+def _check_readable_file(path, max_bytes, label):
+    """只读校验用户指定的本地文件；不跟随网络路径、不写任何文件。"""
+    raw_path = str(path or '').strip()
+    if not raw_path:
+        raise ValueError('%s 路径为空' % label)
+    # 新接口只读取本机磁盘文件：拒绝 UNC（\\server\share）与设备路径（\\?\ / \\.\），
+    # 避免以 LocalSystem 服务身份对攻击者 SMB 发起认证或访问设备命名空间。
+    if os.name == 'nt' and raw_path[:1] in ('\\', '/'):
+        raise ValueError('%s 仅允许本机磁盘文件，不接受 UNC/设备路径：%s' % (label, raw_path))
+    p = os.path.abspath(os.path.expanduser(raw_path))
+    if not os.path.isfile(p):
+        raise ValueError('%s 不存在：%s' % (label, p))
+    size = os.path.getsize(p)
+    if size > max_bytes:
+        raise ValueError('%s 超过大小上限（%d MB）：%s' % (label, max_bytes // (1024 * 1024), p))
+    return p
+
+
+def threat_cluster_report(payload):
+    """蜜罐同源聚类（只读本地事件/参照字典，只输出簇与建议，不联网、不下发封禁、不发信）。"""
+    from core import threat_hunting
+    from service import threat_demo
+    demo = bool(payload.get('demo'))
+    if demo:
+        events = threat_demo.honeypot_events()
+        references = [threat_hunting.ReferenceDictionary.from_dict(item)
+                      for item in threat_demo.honeypot_references()]
+    else:
+        events_path = _check_readable_file(payload.get('events_path'), THREAT_EVENTS_MAX_BYTES, '蜜罐事件文件')
+        events = threat_hunting.load_honeypot_events(events_path)
+        refs_path = str(payload.get('refs_path') or '').strip()
+        if refs_path:
+            refs_path = _check_readable_file(refs_path, THREAT_REFS_MAX_BYTES, '参照字典')
+            references = threat_hunting.load_references(refs_path)
+        else:
+            references = []
+    if not events:
+        raise ValueError('未读取到蜜罐事件：文件为空或不是 OpenCanary JSONL')
+    date = str(payload.get('date') or '').strip() or None
+    result = threat_hunting.analyze_events(events, references, date=date)
+    report = threat_hunting.render_cluster_markdown(result) + '\n' + threat_hunting.render_actions_markdown(result)
+    return {'ok': True, 'demo': demo, 'event_count': len(events), 'result': result, 'report': report}
+
+
+def posture_audit_report(payload):
+    """SSH / authorized_keys / 监听面只读加固审计；接受粘贴文本或内置合成示例。"""
+    from core import asset_posture
+    from service import threat_demo
+    demo = bool(payload.get('demo'))
+    if demo:
+        texts = threat_demo.posture_texts()
+        sshd_text = texts['sshd']
+        keys_text = texts['authorized_keys']
+        listeners_text = texts['listeners']
+    else:
+        sshd_text = payload.get('sshd_text')
+        keys_text = payload.get('authorized_keys_text')
+        listeners_text = payload.get('listeners_text')
+        for label, value in (('sshd -T', sshd_text), ('authorized_keys', keys_text), ('ss -lntp', listeners_text)):
+            if value is not None and not isinstance(value, str):
+                raise ValueError('%s 必须是文本' % label)
+            if isinstance(value, str) and len(value) > THREAT_TEXT_MAX_CHARS:
+                raise ValueError('%s 文本超过大小上限（%d KB）' % (label, THREAT_TEXT_MAX_CHARS // 1024))
+        if not any(((sshd_text or '').strip(), (keys_text or '').strip(), (listeners_text or '').strip())):
+            raise ValueError('至少粘贴 sshd -T / authorized_keys / ss -lntp 之一')
+    result = asset_posture.run_posture_audit(
+        sshd_text=sshd_text if (sshd_text or '').strip() else None,
+        authorized_keys_text=keys_text if (keys_text or '').strip() else None,
+        listeners_text=listeners_text if (listeners_text or '').strip() else None,
+    )
+    lines = ['资产加固审计：%d 项发现，最高级别 %s' % (
+        result['summary']['total'], result['summary']['highest'].upper())]
+    for finding in result['findings']:
+        lines.append('[%s] %s — %s' % (
+            str(finding.get('severity', '')).upper(), finding.get('check', ''), finding.get('title', '')))
+        for key, label in (('evidence', '证据'), ('remediation', '修复')):
+            if finding.get(key):
+                lines.append('    %s：%s' % (label, finding[key]))
+    return {'ok': True, 'demo': demo, 'result': result, 'report': '\n'.join(lines)}
 
 
 def asset_path(name):
@@ -1537,6 +1623,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 return self._send(400, json.dumps(
                     {'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            if not isinstance(payload, dict):
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
             code, result = pacify_civ(self.client_address[0], payload)
             return self._send(code, json.dumps(result, ensure_ascii=False))
         if u.path in ('/api/ai/permission', '/api/ai/manage'):
@@ -1545,16 +1634,23 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
             except Exception as e:
                 return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            if not isinstance(payload, dict):
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
             try:
                 from service import ai_permissions
                 if u.path == '/api/ai/permission':
                     mode = str(payload.get('mode') or '')
-                    return self._send(200, json.dumps({'ok': True, **ai_permissions.set_mode(mode, actor=self.client_address[0])}, ensure_ascii=False))
+                    try:
+                        result = ai_permissions.set_mode(mode, actor=self.client_address[0])
+                    except ValueError as e:
+                        return self._send(400, json.dumps({'ok': False, 'error': str(e)}, ensure_ascii=False))
+                    return self._send(200, json.dumps({'ok': True, **result}, ensure_ascii=False))
                 action = str(payload.get('action') or '')
                 params = payload.get('params') or {}
                 approved = bool(payload.get('approved'))
                 if not action or not ai_permissions.can(action, approved=approved):
-                    return self._send(403, json.dumps({'ok': False, 'error': '当前 AI 权限不允许该动作', 'action': action}, ensure_ascii=False))
+                    return self._send(403, json.dumps({'ok': False, 'error': '当前智能体权限不允许该动作', 'action': action}, ensure_ascii=False))
                 if action == 'status':
                     result = get_status()
                 elif action == 'metrics':
@@ -1579,12 +1675,34 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, json.dumps({'ok': True, 'action': action, 'result': result}, ensure_ascii=False))
             except Exception as e:
                 return self._send(500, json.dumps({'ok': False, 'error': str(e)}, ensure_ascii=False))
+        if u.path in ('/api/threat/cluster', '/api/posture/audit'):
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
+            except Exception as e:
+                return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            if not isinstance(payload, dict):
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
+            try:
+                if u.path == '/api/threat/cluster':
+                    result = threat_cluster_report(payload)
+                else:
+                    result = posture_audit_report(payload)
+            except (ValueError, OSError) as e:
+                return self._send(400, json.dumps({'ok': False, 'error': str(e)}, ensure_ascii=False))
+            except Exception as e:
+                return self._send(500, json.dumps({'ok': False, 'error': str(e)}, ensure_ascii=False))
+            return self._send(200, json.dumps(result, ensure_ascii=False))
         if u.path == '/api/report/pdf':
             try:
                 n = int(self.headers.get('Content-Length') or 0)
                 payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
             except Exception as e:
                 return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            if not isinstance(payload, dict):
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
             kind = str(payload.get('kind') or 'daily')
             value = str(payload.get('value') or '')
             filename, data, error = export_attack_pdf(kind, value)
@@ -1597,6 +1715,9 @@ class Handler(BaseHTTPRequestHandler):
                 payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
             except Exception as e:
                 return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            if not isinstance(payload, dict):
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
             try:
                 if u.path == '/api/ai/key':
                     from service import ai_providers
@@ -1633,6 +1754,9 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
         except Exception as e:
             return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+        if not isinstance(payload, dict):
+            return self._send(400, json.dumps(
+                {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
         action = payload.get('action') or ''
         try:
             code, out = dispatch(action, payload)

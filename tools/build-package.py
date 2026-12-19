@@ -73,6 +73,8 @@ HIDDEN_IMPORTS = ('servicemanager', 'win32service', 'win32serviceutil', 'win32ap
                   # v2.0.1：控制台按需 import 的 AV/AI 模块（PyInstaller 静态分析看不到）
                   'service.ai_providers', 'service.ai_analyst',
                   'service.av_defender', 'service.response_policy',
+                  # v2.0.3：控制台按需 import 的离线威胁狩猎 / 资产加固审计模块
+                  'core.threat_hunting', 'core.asset_posture', 'service.threat_demo',
                   'win32crypt')
 #: conda 解释器的扩展模块依赖 ``Library\\bin`` 里的 DLL（PyInstaller 的默认搜索路径
 #: 不含该目录，会报 “Library not found”，运行时才炸）。这里显式带进 ``_internal``：

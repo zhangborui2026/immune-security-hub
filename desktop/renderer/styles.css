@@ -36,7 +36,8 @@ button.primary{background:var(--copper);border-color:var(--copper);color:#fff}
 button.danger{color:var(--bad);border-color:#E7BDB6}
 button.danger:hover{background:#F8E3E0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+textarea{resize:vertical}
 pre{background:var(--ink);color:#F3EDE4;border-radius:10px;padding:13px 15px;font-family:Consolas,monospace;font-size:12px;line-height:1.7;max-height:280px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:900px){.two{grid-template-columns:1fr}}
@@ -52,6 +53,8 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 .w240{width:240px}
 .w180{width:180px}
 .w150{width:150px}
+.w120{width:120px}
+.ta{width:240px;height:64px;font-family:Consolas,monospace;font-size:12px}
 .scroll-y{max-height:420px;overflow:auto}
 .ellipsis{max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ellipsis-sm{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

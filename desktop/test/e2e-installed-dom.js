@@ -252,7 +252,7 @@ async function run() {
       )
     );
     check('桌面端 AI/AV/报告面板完整', Object.keys(newUi).filter(function (k) { return k !== 'permissionOptions'; }).every(function (k) { return newUi[k]; }), newUi);
-    check('AI 权限提供四种用户可选模式', ['仅可查看', '工作区内修改', '完全权限', '自动审查 EXP'].every(function (x) { return newUi.permissionOptions.indexOf(x) >= 0; }), newUi.permissionOptions);
+    check('智能体权限仅开放两种模式（完全/自动审查暂下线）', ['仅可查看', '工作区内修改'].every(function (x) { return newUi.permissionOptions.indexOf(x) >= 0; }) && ['完全权限', '自动审查 EXP'].every(function (x) { return newUi.permissionOptions.indexOf(x) < 0; }), newUi.permissionOptions);
 
     const permission = JSON.parse(
       await evaluate(

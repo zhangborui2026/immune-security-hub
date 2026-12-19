@@ -15,7 +15,7 @@ test('GET 白名单包含新增的只读 AI/AV 接口', () => {
 });
 
 test('POST 白名单只放行预期的管理接口', () => {
-  for (const p of ['/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf']) {
+  for (const p of ['/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf', '/api/threat/cluster', '/api/posture/audit']) {
     assert.ok(API_WHITELIST.POST.has(p), p);
   }
   assert.equal(API_WHITELIST.POST.has('/api/av/eradicate'), false);

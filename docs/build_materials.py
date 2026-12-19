@@ -73,7 +73,7 @@ def embed_local_images(html: str) -> str:
     return _re.sub(r'src="([^"]+)"', repl, html)
 
 
-def make_html(md_path, title, subtitle, version, out_html):
+def make_html(md_path, title, subtitle, version, out_html, doc_date='2026-12-06'):
     text = md_path.read_text(encoding='utf-8')
     # 去掉第一行 H1；封面已有标题
     text = re.sub(r'^#\s+.*\n', '', text, count=1)
@@ -92,7 +92,7 @@ def make_html(md_path, title, subtitle, version, out_html):
       <div>
         <h1>{title}</h1>
         <p class="sub">{subtitle}</p>
-        <p class="meta">版本 {version} · 2026-12-06<br>Windows 10/11 · Electron 桌面端 + 本地控制台<br>Aegis-Immune 项目文档</p>
+        <p class="meta">版本 {version} · {doc_date}<br>Windows 10/11 · Electron 桌面端 + 本地控制台<br>Aegis-Immune 项目文档</p>
       </div>
       <p class="small">本文件由项目文档自动生成；截图来自真实运行环境。</p>
     </section>

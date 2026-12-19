@@ -38,7 +38,7 @@ const API_WHITELIST = Object.freeze({
     '/api/av/status',
   ]),
   HEAD: new Set(['/api/status', '/api/metrics', '/api/processes', '/api/alerts', '/api/tolerance', '/api/civ', '/api/logs', '/api/ai/permission', '/api/ai/providers', '/api/av/status']),
-  POST: new Set(['/api/action', '/api/civ/pacify', '/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf']),
+  POST: new Set(['/api/action', '/api/civ/pacify', '/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf', '/api/threat/cluster', '/api/posture/audit']),
 });
 
 const MAX_BODY_BYTES = 64 * 1024;

@@ -96,16 +96,14 @@
   </div>
 </div>
 
-<h2>AI 分析（全系统）</h2>
+<h2>内置智能体</h2>
 <div class="row mb">
-  <label for="ai-permission">AI 权限</label>
+  <label for="ai-permission">智能体权限</label>
   <select id="ai-permission">
     <option value="readonly">仅可查看</option>
     <option value="workspace">工作区内修改</option>
-    <option value="full">完全权限</option>
-    <option value="auto_review">自动审查 EXP</option>
   </select>
-  <span class="note" id="ai-permission-note">默认只读；由你随时切换</span>
+  <span class="note" id="ai-permission-note">默认只读；暂仅开放只读与工作区内修改</span>
 </div>
 <div class="row mb">
   <input id="ai-key" type="password" class="w240" placeholder="API Key（仅保存在本机）">
@@ -118,10 +116,30 @@
     <option value="qwen">Qwen</option><option value="zhipu">GLM</option>
   </select>
   <input id="ai-summary" class="w240" placeholder="补充说明（可空；空则分析整个系统）">
-  <button id="btn-ai-analyze" type="button">AI 分析整个系统（仅建议）</button>
+  <button id="btn-ai-analyze" type="button">内置智能体分析整个系统（仅建议）</button>
 </div>
-<div class="note mb">AI 会读取状态、告警、进程、CIV 与权限配置后给建议；不直接执行杀毒或系统变更。</div>
-<pre id="ai-out">（未分析）</pre>
+<div class="note mb">内置智能体会读取状态、告警、进程、CIV 与权限配置后给建议；不直接执行杀毒或系统变更。</div>
+<pre id="ai-out">（尚未分析）</pre>
+
+<h2>威胁狩猎与资产加固（离线，只读）</h2>
+<div class="note mb">全部在本机离线分析：不联网、不封禁、不发信、不改系统；只输出聚类/建议/草稿与审计发现。没有服务器时可点「示例数据」体验。</div>
+<div class="row mb">
+  <input id="threat-events" class="w240" placeholder="OpenCanary JSONL 路径">
+  <input id="threat-refs" class="w240" placeholder="参照字典 JSON（可空）">
+  <input id="threat-date" class="w120" placeholder="日期（可空）">
+  <button id="btn-threat-cluster" type="button">分析同源簇（仅建议）</button>
+  <button id="btn-threat-demo" type="button">示例数据</button>
+</div>
+<pre id="threat-out">（未分析；可填本地文件路径，或点「示例数据」查看效果）</pre>
+
+<div class="row mb mt12">
+  <textarea id="posture-sshd" class="ta" placeholder="粘贴 sshd -T 输出（可空）"></textarea>
+  <textarea id="posture-keys" class="ta" placeholder="粘贴 authorized_keys（可空）"></textarea>
+  <textarea id="posture-listeners" class="ta" placeholder="粘贴 ss -lntp 输出（可空）"></textarea>
+  <button id="btn-posture-audit" type="button">审计加固项（只读）</button>
+  <button id="btn-posture-demo" type="button">示例数据</button>
+</div>
+<pre id="posture-out">（未审计；粘贴文本，或点「示例数据」查看效果）</pre>
 
 <h2>杀毒（先抚后剿）</h2>
 <div class="row mb">
@@ -129,7 +147,7 @@
   <button id="btn-av-kill" class="primary" type="button">扫描并查杀</button>
   <button id="btn-av-detect" type="button">仅检测（不删）</button>
 </div>
-<div class="note mb">杀毒默认执行查杀：Defender 会清除/隔离检出的病毒木马；「仅检测」不删除。与 AI 分析是两个独立功能。</div>
+<div class="note mb">杀毒默认执行查杀：Defender 会清除/隔离检出的病毒木马；「仅检测」不删除。与内置智能体是两个独立功能。</div>
 <pre id="av-out">（未扫描；选择「扫描并查杀」会实际清除检出项）</pre>
 
 <h2>攻击报告导出</h2>
@@ -186,7 +204,7 @@
 </div>
 <pre id="log">（选择日志后读取）</pre>
 
-<footer>Aegis-Immune <span id="foot-version">v2.0.1</span> · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
+<footer>Aegis-Immune <span id="foot-version">v2.0.3</span> · 双沙箱免疫安全中枢 · 无外网依赖，可离线运行</footer>
 </div>
 
 <div class="overlay" id="service-overlay" hidden>

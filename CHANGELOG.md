@@ -2,6 +2,31 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v2.0.3] - 2026-12-19
+
+### 品牌 / 图标
+- 修复 Logo 中间缝隙被多边形填充的问题：左右两半保持留白，圆点继续留在顶部并保持放大效果；SVG / ICO / PNG 与托盘图标同步重生成。
+
+### 桌面端 / 内置智能体
+- 桌面端面板由「AI 分析（全系统）」更名为「内置智能体」，「AI 权限」同步更名为「智能体权限」；
+- 暂时下线「完全权限」与「自动审查 EXP」：界面不再提供，后端拒绝设置，旧配置中的这两个值按默认「仅可查看」处理；
+- 权限模式仅保留「仅可查看」「工作区内修改」。
+
+### 新增：威胁狩猎与资产加固（离线、只读，无需服务器）
+- 桌面端新增「威胁狩猎与资产加固」面板，全部在本机离线分析，不联网、不封禁、不发信、不改系统；
+- **蜜罐同源聚类**：读取本地 OpenCanary JSONL 与可选参照字典，按客户端指纹、端口集合、用户名/密码集合包含度与 Jaccard 聚类，输出同源簇、`/32` 封禁建议与 Abuse 邮件草稿（`auto_send=false`，只生成不执行）；
+- **资产加固审计**：离线解析粘贴的 `sshd -T`、`authorized_keys`、`ss -lntp` 文本，检查 SSH 弱配置、公钥卫生（重复/占位注释/已知恶意公钥哈希）与 22/2222/3306 监听进程（区分真实 MySQL 与 OpenCanary 诱饵）；
+- 新增内置合成示例数据（桌面端「示例数据」按钮），没有服务器或蜜罐日志的用户也能直接体验；
+- 核心 CLI 新增 `threat-cluster` 与 `posture-audit` 子命令；新增 [威胁狩猎与资产加固](docs/威胁狩猎与资产加固.md) 文档与合成事件测试；
+- 后端新增 `/api/threat/cluster`、`/api/posture/audit`，Electron 协议白名单同步放行；引擎打包包含 `core.threat_hunting`、`core.asset_posture` 与示例模块；
+- 与现有内置智能体、CIV 诊断、完整性校验、杀毒、报告导出互不重复，不新增服务器依赖。
+
+### 安全 / 渗透测试
+- 新增自包含渗透测试 `desktop/test/pentest-v203.js`（随机端口启动真实控制台，69 项）与 Electron 协议代理测试 `desktop/test/unit/protocol-pentest.test.js`；
+- 修复：`POST` 接口收到 JSON 数组/字符串/数字/null 时返回 500 并泄露内部异常文本，现统一返回 400；
+- 修复：`/api/threat/cluster` 的 `events_path` / `refs_path` 接受 UNC 与 `\\?\` / `\\.\` 设备路径，可能让 LocalSystem 服务访问 SMB/设备；现仅允许本机磁盘文件；
+- 新增 `docs/PENTEST-v2.0.3.md` 报告与 `desktop/test/artifacts/pentest-v203.json` 基线/复测结果。
+
 ## [v2.0.2] - 2026-12-06
 
 ### 桌面端 / AI 权限
