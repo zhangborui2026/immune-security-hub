@@ -1,0 +1,9 @@
+[Unit]
+Description=Generate honeypot attack source clusters
+After=honeypot-daily-stats.service
+
+[Service]
+Type=oneshot
+User=canary
+Group=canary
+ExecStart=/opt/opencanary/venv/bin/python /opt/opencanary/scripts/attack_cluster.py
