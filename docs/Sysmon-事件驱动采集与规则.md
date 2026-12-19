@@ -56,14 +56,16 @@ sysmon64.exe -accepteula -i <配置文件.xml>
 | 8 | CreateRemoteThread | 远程线程创建（注入） | R17 |
 | 10 | ProcessAccess | 进程内存访问（lsass 凭据） | R18 |
 | 25 | ProcessTampering | 进程映像篡改 | R19 |
-| 7 | ImageLoad | 模块加载（**默认不采集**，需 `-IncludeImageLoad`） | R7 |
+| 7 | ImageLoad | 模块加载（**v2 引擎默认采集**；v1 采集器需 `-IncludeImageLoad`） | R7 |
 
 > 为什么分两批拉取：`ProcessAccess(10)` 事件量远高于进程创建。若两类 ID 混在一次
 > `Get-WinEvent -MaxEvents N` 里，高频 ID 会把 1/3/11/13 挤出窗口——等于「补上 R17–R19，
 > 丢掉 R1–R16」。核心事件与注入类事件各自限额后，互不挤占。
 
-> R7 需要 ImageLoad(7)，而 ImageLoad 在普通主机上是事件量最大的一类（每次 DLL 加载一条），
-> 默认关闭。要启用 R7：`-Once -Minutes 20 -IncludeImageLoad`。
+> R7 需要 ImageLoad(7)，而 ImageLoad 在普通主机上是事件量最大的一类（每次 DLL 加载一条）。
+> 2026-12-19 起，v2 引擎默认 `include_image_load=true`，部署用 Sysmon 配置只收集
+> `\Temp\` / `\Downloads\` 下的模块加载；v1 采集器仍以 `-Once -Minutes 20 -IncludeImageLoad`
+> 显式开启。范围受限与事件量之间的取舍见 `docs/PRODUCTION-BLOCKERS-FIX-2026-12-19.md`。
 
 ## 检测规则（R1–R19）
 

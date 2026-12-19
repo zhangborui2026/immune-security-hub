@@ -68,3 +68,50 @@ jobs:
         shell: pwsh
         run: |
           ./tools/Check-Version.ps1
+
+  python-desktop:
+    name: Windows / Python + Desktop tests
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Python test dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest pywin32 ruff mypy
+
+      - name: Python regression (non-admin)
+        shell: pwsh
+        run: |
+          python -m pytest -q -m "not requires_admin" --strict-markers
+
+      - name: Product-scope lint and type checks
+        shell: pwsh
+        run: |
+          python -m ruff check core collector service web installer tests tools --output-format concise
+          python -m mypy core collector web
+
+      - name: Rule evaluation gate (synthetic smoke set)
+        shell: pwsh
+        run: |
+          python tools/eval_rules.py --dataset tests/fixtures/rule-eval-smoke.jsonl --out rule-eval-smoke.json --min-recall 0.99 --max-fpr 0.01
+
+      - name: Desktop unit and protocol tests
+        shell: pwsh
+        run: |
+          Push-Location desktop
+          node --test test/unit/protocol.test.js test/unit/renderer-static.test.js test/unit/protocol-pentest.test.js
+          Pop-Location
+
+      - name: API security and boundary tests
+        shell: pwsh
+        run: |
+          node desktop/test/pentest-v203.js --root . --python python

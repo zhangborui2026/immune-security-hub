@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from service import ai_permissions, ai_providers, av_defender, response_policy  # noqa: E402
+from service import ai_permissions, ai_providers, av_defender, response_policy
 
 
 class TestDefenderScan(unittest.TestCase):

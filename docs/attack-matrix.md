@@ -19,7 +19,7 @@
 | R4 | 1 | T1053.005 / T1547.001 | `schtasks /create`、`sc create`、`reg add …\Run` | `sc.exe create`、`reg.exe add`、`New-ItemProperty`、WMI `Win32_Service::Create` | 改用事件 13（注册表语义）+ 事件 1 的参数化解析（按 argv 而非整串匹配） |
 | R5 | 11 | T1547.001 / T1055 | 敏感目录 + 可执行扩展名 | 落 `C:\ProgramData`、`C:\Users\Public` | 扩 FileCreate 订阅路径；按"写入 → 后续被执行"关联 |
 | R6 | 3 | T1041 / T1571 | 9 个固定端口，且进程名不含 system/svchost/lsass/services | 进程改名 `svchost64.exe`；C2 走 443/8080/53 | 端口改白名单（只放行已知业务），进程名不参与判定；加入签名/路径校验 |
-| R7 | 7 | T1055 | `Temp`/`Downloads` 下 DLL 加载 | `C:\ProgramData` 加载；且该事件默认不采集（需 `-IncludeImageLoad`） | 采集面扩到所有用户可写目录；默认开启 ImageLoad 并做哈希/签名过滤 |
+| R7 | 7 | T1055 | `Temp`/`Downloads` 下 DLL 加载 | `C:\ProgramData` 加载；v1 采集器仍需 `-IncludeImageLoad`（v2 已默认开启） | 采集面扩到所有用户可写目录；按哈希/签名过滤；2026-12-19 已修复部署配置并活体验证 R7 |
 | R8 | 1 | T1562.001 | `Set-MpPreference -Disable`、`netsh advfirewall … off` 等 | 注册表写 `Windows Defender\DisableAntiSpyware`；`bcdedit /set` | 增加事件 13 对 Defender/防火墙注册表键的监控 |
 | R9 | 1 | T1070.001 | `wevtutil cl`、`Clear-EventLog` | 直接删 `Security.evtx`；`Remove-EventLog` | 订阅事件 23/26（文件删除）+ 通道状态巡检（`Verify-SysmonIntegrity.ps1` 已有雏形） |
 | R10 | 1 | T1490 | `vssadmin delete shadows` 等 | `wmic shadowcopy delete`；PowerShell `Win32_ShadowCopy.Delete()` | 增加 WMI 调用面；对卷影服务状态做资产巡检 |
@@ -42,7 +42,7 @@
 | 1 ProcessCreate | 全量 | R1–R4, R8–R15 | 量极大（163 MiB/h 的主因之一） |
 | 2 FileCreateTime | 否 | R15 期望它，但未订阅 | 时间戳伪装不可见 |
 | 3 NetworkConnect | 全量 | R6 | 缺目的端口白名单，误报与漏报并存 |
-| 7 ImageLoad | 否（默认） | R7 | 需 `-IncludeImageLoad` 才拉，R7 实际长期不可达 |
+| 7 ImageLoad | 是（v2，限定 Temp/Downloads） | R7 | v1 采集器仍默认不拉；2026-12-19 已在 v2 修复并活体验证 |
 | 8 CreateRemoteThread | 是（本次修复后） | R17 | — |
 | 10 ProcessAccess | 仅 lsass | R18 | 其他注入目标不可见；`is` 精确路径易被变体绕过 |
 | 11 FileCreate | 仅 4 个路径 | R5 | ProgramData/Public/Windows 落盘不可见 |

@@ -33,6 +33,7 @@ class TestValidation(unittest.TestCase):
         config = cfg_mod.default_config()
         self.assertEqual(config.version, cfg_mod.CONFIG_VERSION)
         self.assertFalse(config.sysmon_reapply, '默认不得自动重装 Sysmon 配置（红线）')
+        self.assertTrue(config.include_image_load, '默认开启 ImageLoad，确保 R7 可达')
         self.assertEqual(config.log_level, 'INFO')
 
     def test_unknown_key_rejected(self):

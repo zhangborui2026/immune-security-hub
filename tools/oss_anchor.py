@@ -36,14 +36,13 @@ def main() -> int:
         print(json.dumps({'ok': False, 'error': 'payload file argument required'}, ensure_ascii=False))
         return 1
     try:
-        with open(sys.argv[1], 'r', encoding='utf-8-sig') as f:
+        with open(sys.argv[1], encoding='utf-8-sig') as f:
             payload = json.load(f)
     except Exception as exc:
         print(json.dumps({'ok': False, 'error': 'bad payload: %s' % exc}, ensure_ascii=False))
         return 1
 
     seq = str(payload.get('seq', 'unknown'))
-    ts = str(payload.get('anchor_ts', ''))
     day = datetime.datetime.now(datetime.timezone.utc).strftime('%Y/%m/%d')
     key = 'aegis/anchor/%s/%s-%s.json' % (day, seq, datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
     days = int(env('AEGIS_OSS_RETAIN_DAYS', '90') or '90')

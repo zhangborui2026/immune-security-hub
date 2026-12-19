@@ -203,6 +203,24 @@ def verify_engine_bundle() -> None:
         '（libexpat/ffi/libcrypto + service/ + web/console.py + Get-Status.ps1）')
 
 
+def sign_engine_if_configured() -> None:
+    """Sign the inner engine exe before electron-builder packages it.
+
+    Only runs when a signing identity is supplied through the environment;
+    unsigned development builds keep working. Release builds must still pass
+    ``--require-signing``.
+    """
+    if not (os.environ.get('AEGIS_SIGN_PFX') or os.environ.get('AEGIS_SIGN_THUMBPRINT')):
+        return
+    script = REPO / 'tools' / 'Sign-Artifact.ps1'
+    if not script.is_file():
+        raise SystemExit('缺少签名脚本：%s' % script)
+    args = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+            '-File', str(script), '-Path', str(ENGINE_OUT / 'AegisEngine.exe')]
+    if run(args, cwd=REPO, timeout=300) != 0:
+        raise SystemExit('引擎签名失败')
+
+
 def build_engine() -> None:
     """PyInstaller --onedir 打包引擎。"""
     stage()
@@ -234,6 +252,7 @@ def build_engine() -> None:
     if not exe.is_file():
         raise SystemExit('PyInstaller 未产出 %s' % exe)
     verify_engine_bundle()
+    sign_engine_if_configured()
     log('engine：%s（%.1f MB）' % (ENGINE_OUT, dir_size(ENGINE_OUT) / 1e6))
 
 
@@ -270,6 +289,21 @@ def build_desktop() -> None:
     target = DIST / artifact.name
     shutil.copy2(artifact, target)
     log('installer：%s（%.1f MiB）' % (target, target.stat().st_size / 1048576))
+
+
+def verify_release_signatures() -> int:
+    """Release gate: installer + app exe + engine exe must be signed and timestamped."""
+    script = REPO / 'tools' / 'Test-ReleaseSignatures.ps1'
+    if not script.is_file():
+        log('缺少签名校验脚本：%s' % script)
+        return 1
+    args = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+            '-File', str(script)]
+    env = {
+        'AEGIS_SIGN_TIMESTAMP_URL': os.environ.get(
+            'AEGIS_SIGN_TIMESTAMP_URL', 'http://timestamp.digicert.com'),
+    }
+    return run(args, cwd=REPO, env=env, timeout=180)
 
 
 # --------------------------------------------------------------------------- 报告
@@ -415,11 +449,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument('--desktop', action='store_true', help='只打 Electron + NSIS 安装包')
     parser.add_argument('--sizes', action='store_true', help='报告体积构成')
     parser.add_argument('--check-release', action='store_true', help='检查发布包内容')
+    parser.add_argument('--require-signing', action='store_true',
+                        help='发布门禁：校验安装器、桌面端与引擎的 Authenticode 签名/时间戳')
     parser.add_argument('--selftest', action='store_true', help='干跑卸载编排（含 Sysmon 计划）')
     args = parser.parse_args(argv)
 
     selected = [args.stage, args.engine, args.desktop, args.sizes,
-                args.check_release, args.selftest]
+                args.check_release, args.require_signing, args.selftest]
     if not any(selected):
         build_engine()
         build_desktop()
@@ -438,6 +474,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             return 1
     if args.check_release:
         if check_release() != 0:
+            return 1
+    if args.require_signing:
+        if verify_release_signatures() != 0:
             return 1
     if args.sizes:
         print_sizes()

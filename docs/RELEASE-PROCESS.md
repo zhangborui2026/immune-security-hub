@@ -1,4 +1,10 @@
-﻿# 发布流程（Release Process）
+# 发布流程（Release Process）
+
+> **2026-12-19 更新：** 本页的 10 步清单仍以 v1 PowerShell 套件为主。v2 发布还必须满足：
+> `python -m pytest -m "not requires_admin"`、Ruff/mypy、Node/API 安全测试，以及
+> **`python tools\build-package.py --require-signing`** 通过（见 [RELEASE-SIGNING](RELEASE-SIGNING.md)）。
+> 未通过签名门禁的安装包不得进入 Release；签名在当前本机仍是外部阻塞项。当前状态见
+> [PRODUCTION-BLOCKERS-FIX-2026-12-19](PRODUCTION-BLOCKERS-FIX-2026-12-19.md)。
 
 > 目标：任何人按本文操作，都能产出**可验证、可追溯、可回滚**的发布物。
 

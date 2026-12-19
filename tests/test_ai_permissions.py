@@ -8,7 +8,6 @@ from unittest import mock
 
 from service import ai_permissions
 
-
 READONLY_ACTIONS = {'read', 'status', 'metrics', 'alerts', 'logs', 'civ', 'processes', 'report'}
 WORKSPACE_ACTIONS = READONLY_ACTIONS | {'scan', 'whitelist', 'config'}
 FORBIDDEN_ACTIONS = {'service', 'task', 'proc_kill', 'eradicate', 'unknown'}

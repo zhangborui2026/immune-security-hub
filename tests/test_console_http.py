@@ -6,6 +6,7 @@
 
 Windows 专属：console 依赖 PowerShell 脚本；非 Windows 跳过。
 """
+import http.client
 import json
 import os
 import socket
@@ -16,7 +17,6 @@ import time
 import unittest
 import urllib.error
 import urllib.request
-import http.client
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONSOLE = os.path.join(ROOT, 'web', 'console.py')

@@ -30,7 +30,7 @@ _DEFAULTS: Dict[str, Any] = {
     'poll_seconds': 2.0,
     'self_check_seconds': 60.0,
     'heartbeat_seconds': 10.0,
-    'include_image_load': False,
+    'include_image_load': True,
     'alert_file': 'logs/alerts.jsonl',
     'log_level': 'INFO',
     'config_rollback': True,
@@ -61,7 +61,7 @@ class EngineConfig:
     poll_seconds: float = 2.0
     self_check_seconds: float = 60.0
     heartbeat_seconds: float = 10.0
-    include_image_load: bool = False
+    include_image_load: bool = True
     alert_file: str = 'logs/alerts.jsonl'
     log_level: str = 'INFO'
     config_rollback: bool = True

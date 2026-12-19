@@ -19,7 +19,7 @@ def honeypot_events() -> List[Dict[str, Any]]:
     events: List[Dict[str, Any]] = []
     # 两个轮换 IP 使用几乎相同的字典（缺少最后 2 个用户名/口令），应被聚为同一簇。
     for ip in ('198.51.100.10', '198.51.100.11'):
-        for i, (user, pwd) in enumerate(zip(usernames[:-2], passwords[:-2])):
+        for i, (user, pwd) in enumerate(zip(usernames[:-2], passwords[:-2], strict=False)):
             events.append({
                 'src_host': ip,
                 'dst_port': 2222,

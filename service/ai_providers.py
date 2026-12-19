@@ -15,7 +15,7 @@ import os
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 PROVIDERS: Dict[str, Dict[str, Any]] = {
     'deepseek': {
@@ -56,7 +56,7 @@ def key_file() -> Path:
 
 def _protect(text: str) -> str:
     try:
-        import win32crypt
+        import win32crypt  # type: ignore[import-untyped]  # pywin32 无官方类型存根
         blob = win32crypt.CryptProtectData(text.encode('utf-8'), 'Aegis AI key', None, None, None, 0)
         return base64.b64encode(blob).decode('ascii')
     except Exception:
@@ -65,7 +65,7 @@ def _protect(text: str) -> str:
 
 def _unprotect(blob_b64: str) -> str:
     try:
-        import win32crypt
+        import win32crypt  # type: ignore[import-untyped]  # pywin32 无官方类型存根
         raw = base64.b64decode(blob_b64)
         _desc, data = win32crypt.CryptUnprotectData(raw, None, None, None, 0)
         return data.decode('utf-8')

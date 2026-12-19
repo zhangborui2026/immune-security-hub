@@ -49,6 +49,28 @@ stages:
             powershell -NoProfile -ExecutionPolicy Bypass -File tests/Run-Tests.ps1 -Detailed
 
   - stage:
+      name: python-desktop
+      displayName: Python 与桌面端测试
+      steps:
+        - step: python-tests
+          displayName: Python 回归（非管理员）
+          script: |
+            python -m pip install --quiet pytest pywin32 ruff mypy
+            python -m pytest -q -m "not requires_admin" --strict-markers
+            python -m ruff check core collector service web installer tests tools --output-format concise
+            python -m mypy core collector web
+            python tools/eval_rules.py --dataset tests/fixtures/rule-eval-smoke.jsonl --out rule-eval-smoke.json --min-recall 0.99 --max-fpr 0.01
+        - step: desktop-unit
+          displayName: 桌面端单元与协议测试
+          script: |
+            cd desktop
+            node --test test/unit/protocol.test.js test/unit/renderer-static.test.js test/unit/protocol-pentest.test.js
+        - step: api-pentest
+          displayName: API 安全与边界测试
+          script: |
+            node desktop/test/pentest-v203.js --root . --python python
+
+  - stage:
       name: integrity
       displayName: 完整性校验
       steps:

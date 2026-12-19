@@ -454,7 +454,7 @@ class TestThreatThresholdsDeep(unittest.TestCase):
         self.assertEqual(cluster['kind'], 'reference-match')
         self.assertEqual({item['ip'] for item in cluster['members']},
                          {'198.51.100.70', '198.51.100.71'})
-        self.assertEqual([item['ip'] for item in cluster['members']][0], '198.51.100.70')
+        self.assertEqual(next(item['ip'] for item in cluster['members']), '198.51.100.70')
 
     def test_component_matching_two_references_is_split_by_reference(self):
         a_users = ['a%03d' % i for i in range(60)]

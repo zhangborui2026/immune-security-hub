@@ -334,7 +334,7 @@ class TestAuthorizedKeysDeep(unittest.TestCase):
         result = ap.audit_authorized_keys(text)
         self.assertEqual(result['unique_keys'], 2)
         self.assertEqual(result['duplicate_count'], 2)
-        finding = [item for item in result['findings'] if item['check'] == 'duplicates'][0]
+        finding = next(item for item in result['findings'] if item['check'] == 'duplicates')
         self.assertEqual(finding['severity'], 'low')
         self.assertIn('2', finding['evidence'])
 

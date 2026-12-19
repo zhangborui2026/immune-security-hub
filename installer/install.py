@@ -93,7 +93,7 @@ def resolve_sysmon_xml(explicit: Optional[str] = None) -> str:
 
 
 def build_install_config(layout: Layout, *, sysmon_xml: Optional[str] = None,
-                         include_image_load: bool = False,
+                         include_image_load: bool = True,
                          logger: Any = None) -> EngineConfig:
     """生成（或保留）安装配置。
 
@@ -126,7 +126,7 @@ def build_install_config(layout: Layout, *, sysmon_xml: Optional[str] = None,
 
 
 def install(layout: Layout, *, python_exe: Optional[str] = None, start: bool = True,
-            sysmon_xml: Optional[str] = None, include_image_load: bool = False,
+            sysmon_xml: Optional[str] = None, include_image_load: bool = True,
             backend: Optional[Any] = None, force_host: bool = False,
             logger: Any = None) -> InstallResult:
     """执行安装（幂等）。

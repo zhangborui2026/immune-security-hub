@@ -13,8 +13,9 @@ for path in (ROOT, os.path.join(ROOT, 'web')):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-import console  # noqa: E402
-from service import threat_demo  # noqa: E402
+import console
+
+from service import threat_demo
 
 
 def _event(ip, user, pwd, ts='2026-12-13 10:00:00', port=2222, client='SSH-2.0-Go'):
@@ -90,7 +91,7 @@ class TestThreatClusterReport(_TempFiles):
         pwds = ['p%03d' % i for i in range(60)]
         events = []
         for ip in ('198.51.100.120', '198.51.100.121'):
-            events += [_event(ip, user, pwd) for user, pwd in zip(users, pwds)]
+            events += [_event(ip, user, pwd) for user, pwd in zip(users, pwds, strict=False)]
         events.append(_event('198.51.100.120', 'u000', 'p000', ts='2026-12-14 09:00:00'))
         events_path = self.write_jsonl('opencanary.log', events)
         refs_path = self.write_text('refs.json', json.dumps({

@@ -95,7 +95,12 @@ def build_parser() -> argparse.ArgumentParser:
     inst.add_argument('--no-start', action='store_true', help='只注册，不启动')
     inst.add_argument('--sysmon-xml', default=None,
                       help='Sysmon 配置路径（只读，用于记录基线摘要）')
-    inst.add_argument('--include-image-load', action='store_true', help='启用 ImageLoad(7) 采集')
+    inst.add_argument('--include-image-load', dest='include_image_load',
+                      action='store_true', default=True,
+                      help='启用 ImageLoad(7) 采集（默认开启；需 Sysmon 配置产出事件 7）')
+    inst.add_argument('--no-image-load', dest='include_image_load',
+                      action='store_false',
+                      help='关闭 ImageLoad(7) 采集（会令 R7 不可达，仅用于降载排障）')
     inst.add_argument('--force-host', action='store_true', help='强制重建宿主目录')
     inst.set_defaults(func=_cmd_install)
 

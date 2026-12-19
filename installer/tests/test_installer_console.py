@@ -19,11 +19,20 @@ if str(ROOT) not in sys.path:
 
 from installer import console as mod
 from service import CONSOLE_SERVICE_NAME
-from service.console_config import ConsoleConfigError, console_config_path
+from service.console_config import (
+    ConsoleConfigError,
+    console_config_path,
+    console_read_config_path,
+)
 from service.paths import Layout
 
-#: 合规 ACL：SYSTEM/Administrators FILE_ALL_ACCESS，Users FILE_GENERIC_READ。
+#: 合规的管理令牌 ACL：SYSTEM/Administrators 完全控制，Users 无任何 ACE。
 GOOD_ACL = [
+    {'type': 0, 'mask': 0x1F01FF, 'sid': mod.SID_LOCAL_SYSTEM},
+    {'type': 0, 'mask': 0x1F01FF, 'sid': mod.SID_ADMINISTRATORS},
+]
+#: 合规的只读令牌 ACL：SYSTEM/Administrators 完全控制，Users 只读。
+READ_ACL = [
     {'type': 0, 'mask': 0x1F01FF, 'sid': mod.SID_LOCAL_SYSTEM},
     {'type': 0, 'mask': 0x1F01FF, 'sid': mod.SID_ADMINISTRATORS},
     {'type': 0, 'mask': 0x120089, 'sid': mod.SID_USERS},
@@ -37,20 +46,31 @@ WRITE_ACL = [
 
 
 class FakeAclBackend:
-    """记录 apply 调用；describe 返回预设 ACE。"""
+    """记录 apply/apply_read 调用；describe 按令牌文件返回预设 ACE。"""
 
     def __init__(self, entries: Optional[List[Dict[str, Any]]] = None,
-                 fail: bool = False) -> None:
+                 read_entries: Optional[List[Dict[str, Any]]] = None,
+                 fail: bool = False, fail_read: bool = False) -> None:
         self.entries = list(GOOD_ACL if entries is None else entries)
+        self.read_entries = list(READ_ACL if read_entries is None else read_entries)
         self.fail = fail
+        self.fail_read = fail_read
         self.applied: List[str] = []
+        self.read_applied: List[str] = []
 
     def apply(self, path: Path) -> None:
         if self.fail:
-            raise mod.ConsoleSetupError('模拟 ACL 失败')
+            raise mod.ConsoleSetupError('模拟管理令牌 ACL 失败')
         self.applied.append(str(path))
 
+    def apply_read(self, path: Path) -> None:
+        if self.fail_read:
+            raise mod.ConsoleSetupError('模拟只读令牌 ACL 失败')
+        self.read_applied.append(str(path))
+
     def describe(self, path: Path) -> List[Dict[str, Any]]:
+        if str(path).replace('\\', '/').endswith('/console-read.json'):
+            return list(self.read_entries)
         return list(self.entries)
 
 
@@ -105,26 +125,36 @@ def _layout(tmp_path: Path, monkeypatch: Any) -> Layout:
 
 
 class TestAclPolicy:
-    def test_good_acl_passes(self):
+    def test_good_admin_acl_passes(self):
         assert mod._acl_matches_policy(GOOD_ACL) is True
 
-    def test_users_write_is_rejected(self):
+    def test_good_read_acl_passes(self):
+        assert mod._acl_matches_read_policy(READ_ACL) is True
+
+    def test_users_ace_on_admin_token_is_rejected(self):
+        assert mod._acl_matches_policy(READ_ACL) is False
         assert mod._acl_matches_policy(WRITE_ACL) is False
 
+    def test_users_write_on_read_token_is_rejected(self):
+        assert mod._acl_matches_read_policy(WRITE_ACL) is False
+
     def test_generic_all_also_counts_as_full_control(self):
-        entries = [
+        admin = [
             {'type': 0, 'mask': 0x10000000, 'sid': mod.SID_LOCAL_SYSTEM},
             {'type': 0, 'mask': 0x10000000, 'sid': mod.SID_ADMINISTRATORS},
-            {'type': 0, 'mask': 0x120089, 'sid': mod.SID_USERS},
         ]
-        assert mod._acl_matches_policy(entries) is True
+        assert mod._acl_matches_policy(admin) is True
+        read = [*admin, {'type': 0, 'mask': 0x120089, 'sid': mod.SID_USERS}]
+        assert mod._acl_matches_read_policy(read) is True
 
     def test_missing_ace_is_rejected(self):
         assert mod._acl_matches_policy([]) is False
-        assert mod._acl_matches_policy(GOOD_ACL[:2]) is False
+        assert mod._acl_matches_policy(GOOD_ACL[:1]) is False
+        assert mod._acl_matches_read_policy([]) is False
+        assert mod._acl_matches_read_policy(GOOD_ACL) is False
 
     def test_describe_acl_is_compact_text(self):
-        text = mod.describe_acl(GOOD_ACL)
+        text = mod.describe_acl(READ_ACL)
         assert mod.SID_USERS in text and mod.SID_LOCAL_SYSTEM in text
 
 
@@ -151,8 +181,9 @@ class TestTokenFile:
         assert payload['api'] == 'AegisConsole/2.0'
         assert payload['ops_root'] == str(tmp_path / 'ops')
         # 临时文件写入的 payload 含令牌（服务要读），但安装报告/日志用的 to_dict 不含。
-        # apply 至少调用两次：临时文件一次、替换后一次。
+        # 每个令牌文件各调用两次：临时文件一次、替换后一次。
         assert len(acl.applied) >= 2
+        assert len(acl.read_applied) >= 2
 
     def test_ensure_reuses_existing_token(self, tmp_path, monkeypatch):
         layout = _layout(tmp_path, monkeypatch)
@@ -184,8 +215,24 @@ class TestTokenFile:
         layout = _layout(tmp_path, monkeypatch)
         with pytest.raises(mod.ConsoleSetupError) as excinfo:
             mod.ensure_console_config(layout, install_root=tmp_path,
-                                      acl_backend=FakeAclBackend(entries=WRITE_ACL))
+                                      acl_backend=FakeAclBackend(entries=READ_ACL))
         assert 'ACL' in str(excinfo.value)
+
+    def test_non_compliant_read_acl_rejected(self, tmp_path, monkeypatch):
+        layout = _layout(tmp_path, monkeypatch)
+        with pytest.raises(mod.ConsoleSetupError) as excinfo:
+            mod.ensure_console_config(
+                layout, install_root=tmp_path,
+                acl_backend=FakeAclBackend(read_entries=WRITE_ACL))
+        assert 'ACL' in str(excinfo.value)
+
+    def test_read_acl_failure_leaves_no_read_token_file(self, tmp_path, monkeypatch):
+        layout = _layout(tmp_path, monkeypatch)
+        with pytest.raises(mod.ConsoleSetupError):
+            mod.ensure_console_config(
+                layout, install_root=tmp_path,
+                acl_backend=FakeAclBackend(fail_read=True))
+        assert not console_read_config_path(layout).exists()
 
     def test_corrupt_existing_file_is_replaced(self, tmp_path, monkeypatch):
         layout = _layout(tmp_path, monkeypatch)

@@ -12,7 +12,7 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-1025%20passed-brightgreen" alt="1025 tests"></a>
+  <a href="#"><img src="https://img.shields.io/badge/Tests-1367%20passed-brightgreen" alt="1367 tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
@@ -172,7 +172,7 @@ computer\Deep-Cleaner.ps1 -Execute
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 多个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **605 测试 · CI 6/6 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **1367 Python 测试 + 69 API 安全 · SBOM · 回执链** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ---
@@ -317,8 +317,11 @@ computer\Deep-Cleaner.ps1 -Execute
 
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| 自动化测试 | **1025 项全绿**（Pester 254 + Python 771） | `tests/`、[TESTING](docs/TESTING.md) |
-| 本地 CI | **6/6 通过**（语法 / 自测 / Pester / Python / SBOM / 版本一致性） | `tools\Run-Local-CI.ps1` |
+| Python 测试 | **1367 项通过**（1360 非管理员 + 7 管理员只读契约；2026-12-19 独立复跑） | `tests/`、`service/tests/`、`installer/tests/` |
+| 桌面端 / API 安全 | Node 单元与协议 **25/25**；API 安全与边界 **69/69** | `desktop/test/` |
+| CI | GitHub/Gitee 已纳入 Python、Ruff、mypy、桌面端与 API 安全测试 | `.github/workflows/ci.yml`、`.workflow/ci.yml` |
+| 发布签名 | 签名/验签门禁已落盘，**当前安装包仍未签名**（本机无证书，见下文） | [RELEASE-SIGNING](docs/RELEASE-SIGNING.md) |
+| 生产阻断项修复 | 测试/CI 与 Sysmon 可达性已关闭；内核/签名/24h-7d 验证仍未关闭 | [修复记录](docs/PRODUCTION-BLOCKERS-FIX-2026-12-19.md) |
 | Windows 双跑 | 3000 条真实 Sysmon 事件，PS 规则 vs Python core：**R1/R2/R3/R6/R16 差异 0** | [报告](docs/platforms/windows-dualrun.md) |
 | Windows E2E | 真实事件 → R3 → 干跑（PID 未杀）→ AI-CAP 回执 → 篡改检出 | [记录](docs/platforms/windows-e2e.md) |
 | Linux E2E | 真实 auditd 事件 → R3 → 干跑 → 回执链 → 篡改检出 | [记录](docs/platforms/linux-e2e.md) |
@@ -368,19 +371,25 @@ python C:\Ops\web\console.py --port 9000 --token <token>  # 自定义端口 + �
 
 ```powershell
 computer\Sysmon-Collector.ps1 -SelfTest               # 16 项内置自测（无需 Sysmon）
-tests\Run-Tests.ps1 -Detailed                         # Pester 254
-python -m unittest discover -s tests -p "test_*.py"   # Python 771
-tools\Run-Local-CI.ps1                                # 总闸 6 步
+tests\Run-Tests.ps1 -Detailed                         # Pester（v1 PowerShell 规则层）
+python -m pytest -q -m "not requires_admin" --strict-markers  # 1360 项（非管理员）
+python -m pytest -q -m "requires_admin" --strict-markers      # 7 项（只读，需服务/Sysmon）
+python -m ruff check core collector service web installer tests tools
+python -m mypy core collector web
+node desktop\test\pentest-v203.js --root . --python python     # 69 项 API 安全
 ```
 
 | 套件 | 用例数 | 状态 |
 | :--- | ---: | :--- |
-| 内置 `-SelfTest` | 16 | ✅ |
-| Pester（规则 / 单元 / 加固 / 完整性 / Deploy / 自身加固 / P0 硬化） | 254 | ✅ |
-| Python（core / CLI / console + HTTP / 各平台适配器） | 771 | ✅ |
-| **合计** | **1025** | ✅ CI 6/6 |
+| Python 非管理员（core / CLI / console + HTTP / 适配器 / 规则评估） | 1360 | ✅ |
+| Python 管理员只读契约（真实 Sysmon / 服务 / 注册表） | 7 | ✅（需运行中的服务与 Sysmon） |
+| 桌面端 Node 单元与协议 | 25 | ✅ |
+| API 安全与边界 | 69 | ✅ |
+| Pester（v1 PowerShell 规则层） | 254 | 历史套件；v2 未重跑，不计入本次合计 |
 
-> CI 报告：`docs/ci/ci-report-latest.md`（本地生成，不入库）。
+> 2026-12-19 独立复跑结果：Python **1367 passed**；`ruff` 与 `mypy`（产品范围）为 0；
+> 管理员只读契约测试要求 `AegisEngine`、`AegisConsole`、`Sysmon64` 均运行。
+> 本地旧 CI 脚本 `tools\Run-Local-CI.ps1` 仍是 v1 六步口径；v2 门槛以 GitHub/Gitee 流水线为准。
 
 ---
 
@@ -424,7 +433,7 @@ adapters/    平台适配器（windows / linux / macos / android / freebsd）
 computer/    Windows 组件（检测器 / 守护 / 自愈 / 加固 / 卸载 / 白名单）
 web/         本地控制台（console.py + Get-Status.ps1）
 tools/       构建与运维（CI / SBOM / 发布 / 演示 / 双跑对比 / 压测 / 平台验证）
-tests/       619 项测试 + 真机样本 fixture
+tests/       1367 项 Python 测试 + 真机/合成 fixture（Pester 为历史 v1 套件）
 docs/        文档（使用 / 架构 / 平台 / 测试 / 发布记录）
 schemas/     JSON Schema（aegis-event/v1、aegis-alert/v1）
 assets/      Logo 与文档图片

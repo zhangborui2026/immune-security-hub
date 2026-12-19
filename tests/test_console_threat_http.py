@@ -132,7 +132,7 @@ class TestThreatClusterEndpoint(ConsoleThreatHttpBase):
         refs_path = os.path.join(self.tmp, 'real-refs.json')
         with open(events_path, 'w', encoding='utf-8') as handle:
             for ip in ('198.51.100.150', '198.51.100.151'):
-                for user, pwd in zip(users, pwds):
+                for user, pwd in zip(users, pwds, strict=False):
                     handle.write(json.dumps({
                         'src_host': ip, 'dst_port': 2222, 'logtype': 4002,
                         'local_time_adjusted': '2026-12-13 10:00:00',
