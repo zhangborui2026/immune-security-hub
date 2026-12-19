@@ -1,11 +1,11 @@
 # 发布签名与验签门禁
 
 > 状态（2026-12-20）：本机 **没有代码签名证书**；已通过官方
-> `Microsoft.Windows.SDK.BuildTools` NuGet 包取得 `signtool.exe`
-> （`C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\x64\signtool.exe`），
-> 但完整 Windows SDK/WDK 仍未安装。因此 `dist/Aegis-Immune-Setup-2.0.3.exe`、
-> 已安装的 `Aegis-Immune.exe` 与 `AegisEngine.exe` 仍是 `NotSigned`。
-> 本节给出“证书到位后必须执行”的流水线，不把未签名产物伪装成已签名产物。
+> `Microsoft.Windows.SDK.BuildTools` NuGet 包取得 `signtool.exe`，并移到
+> `C:\Ops\tools\signtool.exe`（仓库 tools 目录，无新增文件夹）。完整 Windows SDK/WDK
+> 仍未安装。因此 `dist/Aegis-Immune-Setup-2.0.3.exe`、已安装的 `Aegis-Immune.exe`
+> 与 `AegisEngine.exe` 仍是 `NotSigned`。本节给出“证书到位后必须执行”的流水线，
+> 不把未签名产物伪装成已签名产物。
 
 ## 1. 需要什么
 
@@ -22,9 +22,9 @@
 ## 2. 正式构建（证书到位后）
 
 ```powershell
-# 0) 确认 signtool 可见；若不在 PATH，可显式设置 AEGIS_SIGNTOOL_PATH
+# 0) 确认 signtool 可见；Sign-Artifact.ps1 会优先使用同目录的 signtool.exe
 Get-Command signtool.exe
-# $env:AEGIS_SIGNTOOL_PATH = 'C:\Program Files (x86)\Windows Kits\10\bin\10.0.28000.0\x64\signtool.exe'
+# $env:AEGIS_SIGNTOOL_PATH = 'C:\Ops\tools\signtool.exe'
 
 # 1) EV 硬件令牌：把证书挂到当前用户/LocalMachine 证书库，并记录 thumbprint
 $env:AEGIS_SIGN_THUMBPRINT = '<thumbprint>'

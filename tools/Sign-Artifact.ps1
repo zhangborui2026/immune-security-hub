@@ -39,6 +39,10 @@ if ($env:AEGIS_SIGNTOOL_PATH -and (Test-Path -LiteralPath $env:AEGIS_SIGNTOOL_PA
     $signtool = $env:AEGIS_SIGNTOOL_PATH
 }
 if (-not $signtool) {
+    $localSigntool = Join-Path $PSScriptRoot 'signtool.exe'
+    if (Test-Path -LiteralPath $localSigntool) { $signtool = $localSigntool }
+}
+if (-not $signtool) {
     $cmd = Get-Command signtool.exe -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($cmd) { $signtool = $cmd.Source }
 }
