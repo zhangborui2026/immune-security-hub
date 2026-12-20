@@ -1,11 +1,11 @@
 {
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
-    "version":  "v2.0.3",
-    "commit":  "262d489cb96de24c1a063b0d95dca2899383bc32",
-    "generated_at":  "2026-12-20T01:23:32+08:00",
+    "version":  "v2.0.4",
+    "commit":  "b300ffaeeb60efd6caf36cfb5df8cdbc5db1b937",
+    "generated_at":  "2026-12-20T12:31:45+08:00",
     "algorithm":  "SHA256",
-    "file_count":  558,
+    "file_count":  559,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -89,8 +89,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size":  46380,
-                      "sha256":  "7683A11D7FED504386B55113FF038B6AD79EC69582894AACB5A356ADB229860E"
+                      "size":  47542,
+                      "sha256":  "78928A068BDE11C660249F7946237B3EAF9002A608E61A8F76F488FB419586C5"
                   },
                   {
                       "path":  "CODE_OF_CONDUCT.md",
@@ -140,7 +140,7 @@
                   {
                       "path":  "README.md",
                       "size":  29555,
-                      "sha256":  "6B00923D501C020DB51AC47C7BBF7558B446723B2BE7F33F69B46F29C81E36DE"
+                      "sha256":  "179F1A56521C1B7AF30AFF8AFEDEA7A986D19117788869FA681BF2C34B3F9BDF"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -709,18 +709,18 @@
                   },
                   {
                       "path":  "desktop/electron-builder.yml",
-                      "size":  3765,
-                      "sha256":  "95D2E760ADA2E4E32029DFF132A89E9ED6CF3E7E93FD910035BEDEDA07720A5C"
+                      "size":  3863,
+                      "sha256":  "03C706CB13DB4719D6830C96567DE2451F75CA005FE8E86FA7CD0D0C748A0388"
                   },
                   {
                       "path":  "desktop/package-lock.json",
                       "size":  127874,
-                      "sha256":  "C13AAA294DF72823AED4B64FD8E323F504A7464AA8D3F4A382EE487980151BDD"
+                      "sha256":  "67DBA38DE8CFE48F04982E7E069A95ECFCAFEFF845E8C4D34F83B0D21481134B"
                   },
                   {
                       "path":  "desktop/package.json",
                       "size":  795,
-                      "sha256":  "FE4EA8BE35737E8B9DCD45C63E6E40678208AC02D02053FC6CB016D3EDC06CEE"
+                      "sha256":  "EADBED640BC433D5377507BDFBDAF795B67CEBEE5149AA69CB90DA7758161E1A"
                   },
                   {
                       "path":  "desktop/renderer/app.js",
@@ -963,14 +963,19 @@
                       "sha256":  "570517CF14C98CC1CC4589F8AC281D528EA1DEB4A5471DC30FA2ED7B8B02864E"
                   },
                   {
+                      "path":  "docs/RELEASE-NOTES-v2.0.4.md",
+                      "size":  2558,
+                      "sha256":  "64DEA0184CE5F40D21F8330CDA08602099F563FCC922DA0670D202FA37EC7F90"
+                  },
+                  {
                       "path":  "docs/RELEASE-PROCESS.md",
                       "size":  5016,
                       "sha256":  "52BB997A091459C6354E0FC39F8602467540A2BAC25E9E8CD502AEC18FC507EA"
                   },
                   {
                       "path":  "docs/RELEASE-SIGNING.md",
-                      "size":  4047,
-                      "sha256":  "5FB7F6D84F55B7F0F9CA8517C7DF8DB807669E1F95CC575F87D0F014A2D9C019"
+                      "size":  4161,
+                      "sha256":  "9CA135F5AAEDAE16D9F4C7B58A614FDD0203BA64103CB6CC8FE1BED41EACABB4"
                   },
                   {
                       "path":  "docs/ROADMAP.md",
@@ -1639,8 +1644,8 @@
                   },
                   {
                       "path":  "docs/使用指南.md",
-                      "size":  8003,
-                      "sha256":  "C63C2ADE437290377FF4E14CD4F9A1143661E865550993B1D3F2CB2AF3ECB99D"
+                      "size":  8108,
+                      "sha256":  "416E5B17C02414C26EE992CE9EFDC8781505FAA1BE99B3C4777B9B2434970C63"
                   },
                   {
                       "path":  "docs/决策记录-不做鸿蒙.md",
