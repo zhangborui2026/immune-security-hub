@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v2.0.4] - 2026-12-20
+
+### 检测规则与真实遥测
+- 修复 5 个已确认漏报：R2 `-e` 编码别名、R3 `Invoke-RestMethod -OutFile`、R4 `reg.exe` 写 Run、R5 盘根 `X:\Temp` 可执行落盘、R13 带引号 `winrs.exe`；同时覆盖同类的 `sc.exe` R4 变体。
+- 收敛 3 类真实背景误报：R3 合法 API `curl` 查询、R19 沙箱/System32 `Image is replaced`、R2 `-Command` 负载内的 `-WindowStyle Hidden` 文本。
+- 新增真实本机遥测评估集（813 条）及最终留出验证（267 条），并固化 2026-12-20 回放基线（41 事件 / 28 命中）。
+- R7 仅保持 Temp/Downloads；自动查杀保持关闭。v2 Python 规则已更新，v1 PowerShell 旧规则源未同步。
+
+### 发布状态与验证
+- 本轮无受信任代码签名证书，2.0.4 构建保持未签名；`--require-signing` 不会通过。未使用自签名证书冒充生产签名。
+- 回归：1380 Python 通过；Node 单元 25/25；API 安全 69/69；构建内容检查与卸载 dry-run 通过。
+- 升级：2.0.3 -> 2.0.4 静默升级成功，服务 Running，配置哈希保持不变，原告警保留；升级后 R5 实机探针命中。
+
 ## [v2.0.3] - 2026-12-19
 
 ### 品牌 / 图标

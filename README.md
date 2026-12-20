@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v2.0.3</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+<p align="center"><strong>当前 v2.0.4</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
 
 ## 实战数据（2026-11，真实日志）
 
@@ -75,11 +75,11 @@
 
 ## 3 步跑起来
 
-### v2.0.3（推荐：服务化安装包）
+### v2.0.4（推荐：服务化安装包）
 
 ```powershell
 # 1) 运行安装包（需管理员；默认装到 Program Files）
-.\Aegis-Immune-Setup-2.0.3.exe
+.\Aegis-Immune-Setup-2.0.4.exe
 
 # 2) 打开 Aegis-Immune 桌面端；控制台服务自动启动
 # 3) 设置 → AI Provider（可选），或在桌面端「内置智能体」/「杀毒」两个独立面板使用

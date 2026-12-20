@@ -3,8 +3,8 @@
 > 状态（2026-12-20）：本机 **没有代码签名证书**；已通过官方
 > `Microsoft.Windows.SDK.BuildTools` NuGet 包取得 `signtool.exe`，并移到
 > `C:\Ops\tools\signtool.exe`（仓库 tools 目录，无新增文件夹）。完整 Windows SDK/WDK
-> 仍未安装。因此 `dist/Aegis-Immune-Setup-2.0.3.exe`、已安装的 `Aegis-Immune.exe`
-> 与 `AegisEngine.exe` 仍是 `NotSigned`。本节给出“证书到位后必须执行”的流水线，
+> 仍未安装。因此 `dist/Aegis-Immune-Setup-2.0.4.exe`、当前安装的 `Aegis-Immune.exe`
+> 与 `AegisEngine.exe` 仍是 `NotSigned`，发布门禁为 3/3 FAIL。本节给出“证书到位后必须执行”的流水线，
 > 不把未签名产物伪装成已签名产物。
 
 ## 1. 需要什么
@@ -61,8 +61,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\Test-ReleaseSignatures
 ## 3. 当前仍未关闭的原因
 
 - 没有可用证书；无法生成受信任签名。
-- `signtool.exe` 已可用（BuildTools 10.0.28000.0）；此前的安装包仍由未签名构建产出。
+- `signtool.exe` 已可用（`C:\Ops\tools\signtool.exe`）；2.0.4 构建仍为未签名。
 - 未购买证书、未完成 CA 实名/组织验证，也未安装完整 Windows SDK/WDK。
+- 当前 2.0.4 已通过回归和 2.0.3 -> 2.0.4 原地升级验证；签名门禁仍硬阻断。
 - `electron-builder` 已配置 SHA256 与 RFC3161 时间戳服务器；但如果没有证书，产物仍会
   被 `--require-signing` 判为失败。
 - 内层 `AegisEngine.exe` 必须单独签；仅签 NSIS 安装器不算完成。

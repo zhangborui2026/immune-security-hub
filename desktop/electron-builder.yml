@@ -58,9 +58,11 @@ win:
   # 正式发布需要签名：electron-builder 从 CSC_LINK/CSC_KEY_PASSWORD（或证书库）
   # 读取身份，并使用 RFC3161 时间戳。没有证书时产物仍会生成，但
   # tools/Test-ReleaseSignatures.ps1 会把发布门禁判为失败。
-  signingHashAlgorithms:
-    - sha256
-  rfc3161TimeStampServer: http://timestamp.digicert.com
+  # electron-builder 26 把这些选项放在 win.signtoolOptions 下。
+  signtoolOptions:
+    signingHashAlgorithms:
+      - sha256
+    rfc3161TimeStampServer: http://timestamp.digicert.com
   # 只保留中英两种 Chromium 语言包：locales 从 55 个（48.8 MiB）降到 2 个（约 1 MiB）。
   # 界面文案本身是应用内的中文静态页面，不依赖 Chromium 语言包。
   electronLanguages:
