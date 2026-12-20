@@ -35,7 +35,10 @@
 
 - [一句话](#一句话)
 - [它是什么，不是什么](#它是什么不是什么)
+- [v2.0.4 更新](#v204-更新2026-12-20)
 - [3 步跑起来](#3-步跑起来)
+- [下载与发布状态](#下载与发布状态2026-12-20)
+- [验证与升级](#验证与升级2026-12-20)
 - [常用操作](#常用操作)
 - [核心能力](#核心能力)
 - [和别的方案比](#和别的方案比)
@@ -73,9 +76,36 @@
 
 ---
 
+## v2.0.4 更新（2026-12-20）
+
+本版以真实本机遥测为准修规则、补回归，不改变默认只告警和人工确认边界：
+
+- 修复 **5 个已确认漏报**（R2 / R3 / R4 / R5 / R13），收敛 **3 类真实背景误报**（R3 / R19 / R2）；
+- 新增 **813 条真实本机评估集**与 **267 条最终留出验证**：同一调参集从 5 FN / 26 FP 修到 **0 / 0**，留出集 **FP=0 / TN=267**；
+- v2 Python 规则已更新；**v1 PowerShell 规则源未同步**；**R7 未扩展**；**自动查杀仍关闭**。
+
+**口径**：这是单机本机数据，不是第三方生产基准，不能把修复后的 100% 说成生产泛化准确率。数据与逐条复核见 [LOCAL-EVAL-DATASET](docs/LOCAL-EVAL-DATASET.md)、[FP-REVIEW-2026-12-20](docs/FP-REVIEW-2026-12-20.md)；变更见 [CHANGELOG](CHANGELOG.md) 与 [v2.0.4 发布说明](docs/RELEASE-NOTES-v2.0.4.md)。
+
+### 检测规则修复
+
+| 规则 | 类型 | 修复点 |
+| :--- | :--- | :--- |
+| R2 | 漏报修复 + 误报收敛 | 补 `powershell -e` / `-ec` 编码别名；`-WindowStyle Hidden` 只在顶层参数区判断，`-Command` 负载内文本不再误读 |
+| R3 | 漏报修复 + 误报收敛 | 补 `Invoke-RestMethod -OutFile`；合法 API `curl` 的 `NUL` 输出/HEAD 查询不再命中，只保留落盘或管道执行上下文 |
+| R4 | 漏报修复 | `reg.exe add …\Run` 纳入，并覆盖同类 `sc.exe create`；支持带引号可执行路径 |
+| R5 | 漏报修复 | 盘根 `X:\Temp` 的 `.exe` 可执行落盘不再排除；`AppData\Local\Temp`、`Windows\Temp`、`Downloads` 仍按原设计排除，盘根 Temp 的 `.dll`/`.ps1` 仍过滤 |
+| R13 | 漏报修复 | 带引号的 `winrs.exe` / `wmic.exe` 纳入 |
+| R19 | 误报收敛 | `System32` 与已知沙箱运行时的 `Image is replaced` 降噪；锁定 / herpaderping / hollowing 仍告警 |
+
+---
+
 ## 3 步跑起来
 
 ### v2.0.4（推荐：服务化安装包）
+
+**下载安装器（117.1 MiB，未签名）**：[Aegis-Immune-Setup-2.0.4.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.4/Aegis-Immune-Setup-2.0.4.exe)
+
+> Windows SmartScreen 可能提示未知发布者；当前构建未签名，仅供内部验证/受控试点。
 
 ```powershell
 # 1) 运行安装包（需管理员；默认装到 Program Files）
@@ -86,6 +116,8 @@
 ```
 
 服务：`AegisEngine` + `AegisConsole`（127.0.0.1:8808，LocalSystem）；安装包不含 Sysmon，沿用系统已有 Sysmon。
+
+> **签名提示**：当前 v2.0.4 安装器**未签名（NotSigned）**，没有受信任代码签名证书；仅供内部验证，不能宣称已签名或生产就绪。详见 [RELEASE-SIGNING](docs/RELEASE-SIGNING.md)。
 
 ### v1 源码方式（兼容旧流程）
 
@@ -108,6 +140,32 @@ python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:88
 | 重新部署 | 再跑 `Deploy-All.ps1`（幂等，覆盖注册） |
 
 **环境要求**：Windows 10/11 + PowerShell 5.1（主功能不需要 Python/Node；跨平台内核需 Python 3.10+）。
+
+---
+
+## 下载与发布状态（2026-12-20）
+
+- GitHub Release：[v2.0.4](https://github.com/zhangborui2026/immune-security-hub/releases/tag/v2.0.4)
+- Gitee Release：[v2.0.4](https://gitee.com/zhangborui_2026/immune-security-hub/releases/tag/v2.0.4)
+- 源码包：`Aegis-Immune-v2.0.4-Release.zip`，SHA-256 `A15D22B286A6DBAC5FD0811938E21C3EFE7B8703A2E2CC30CE8BCB123CA32FAB`
+- 安装器（GitHub Releases 托管）：[Aegis-Immune-Setup-2.0.4.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.4/Aegis-Immune-Setup-2.0.4.exe)（117.1 MiB），SHA-256 `F3DF88A45B29EA23BBC8A9975335D56AA1E718CBC6E3637AD7468476BF06F437`
+- **签名状态**：当前 v2.0.4 构建未签名（NotSigned），没有受信任代码签名证书；未购买证书，也未用自签名冒充受信任签名。签名门禁为 3/3 FAIL，`--require-signing` 仍失败。安装器仅供内部验证/受控试点，不能宣称已签名或生产就绪。详见 [RELEASE-SIGNING](docs/RELEASE-SIGNING.md)。
+
+---
+
+## 验证与升级（2026-12-20）
+
+| 项 | 结果 |
+| :--- | :--- |
+| Python 回归 | **1380 passed / 20 subtests** |
+| Node 单元 | **25 / 25** |
+| API 安全 | **69 / 69** |
+| 静态检查 | Ruff、mypy 通过 |
+| 原地升级 | 2.0.3 → 2.0.4 静默安装成功，退出码 0；`AegisEngine`、`AegisConsole`、`Sysmon64` 均为 Running |
+| 数据保留 | `engine-config.json` SHA-256 前后一致；原告警保留（未清空） |
+| 新规则实机 | 升级后向 `D:\Temp` 写入无害 `.exe` 探针，R5 命中（record_id **5484100**）；探针已删除 |
+
+这些是本机回归 / 原地升级验证，不是第三方认证或生产基准。
 
 ---
 
