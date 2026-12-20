@@ -1,0 +1,66 @@
+# Dependabot 版本更新配置（GitHub 托管）
+# 文档：https://docs.github.com/code-security/dependabot/dependabot-version-updates
+#
+# 覆盖生态：
+#   - npm            desktop/ 下的 Electron 控制台依赖（electron / electron-builder）
+#   - pip            server/scripts/ 下的服务端 Python 依赖
+#   - github-actions .github/workflows/ 下的 CI 与镜像工作流所用 action
+#
+# 不在 Dependabot 覆盖范围：
+#   - Pester / PSScriptAnalyzer：PowerShell Gallery 模块，Dependabot 不支持该生态；
+#   - ci.yml 内联 pip 安装的 pytest / pywin32 / ruff / mypy：无独立清单文件，无法跟踪。
+
+version: 2
+
+updates:
+
+  # --- GitHub Actions 自身版本 ---
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "zhangborui2026"
+    commit-message:
+      prefix: "ci(actions)"
+      include: "scope"
+    groups:
+      actions-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # --- 桌面控制台（Electron / npm）---
+  - package-ecosystem: "npm"
+    directory: "/desktop"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "zhangborui2026"
+    commit-message:
+      prefix: "chore(npm)"
+      include: "scope"
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+
+  # --- 服务端 Python 依赖（pip）---
+  - package-ecosystem: "pip"
+    directory: "/server/scripts"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Shanghai"
+    open-pull-requests-limit: 5
+    reviewers:
+      - "zhangborui2026"
+    commit-message:
+      prefix: "chore(pip)"
+      include: "scope"
