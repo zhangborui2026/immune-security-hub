@@ -45,11 +45,11 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | # | 判据 | 命令 | 期望 |
 | ---: | :--- | :--- | :--- |
 | 1 | 守护进程在线 | `Get-CimInstance Win32_Process -Filter "Name='powershell.exe'"` 命令行匹配 Guardian/PopupBlocker/Monitor/Watchdog | 至少 3 个不同组件 |
-| 2 | 计划任务已注册 | `Get-ScheduledTask -TaskName 'Aegis*'` | ≥ 4 个，State=Ready |
+| 2 | 计划任务已注册 | `Get-ScheduledTask \| Where-Object TaskName -match '^(Aegis\|Guardian\|PopupBlocker\|Monitor\|Watchdog\|Cleaner\|Honeypot)'` | ≥ 8 个，State=Ready |
 | 3 | Sysmon 服务运行 | `Get-Service Sysmon64` | Running |
 | 4 | 白名单已加载 | `computer\Sysmon-Collector.ps1 -SelfTest` | 16/16 PASS |
 | 5 | 检测可运行 | `computer\Sysmon-Collector.ps1 -Once -Minutes 5 -Quiet` | 输出「统计：采集 N 条 / …」且无异常 |
-| 6 | 测试全绿 | `tests\Run-Tests.ps1` | Passed: 118 / Failed: 0 |
+| 6 | 测试全绿 | `tests\Run-Tests.ps1` | Passed: 258 / Failed: 0 |
 | 7 | 供应链完整 | `tools\New-Sbom.ps1 -Mode Verify` | 0 篡改 / 0 缺失 |
 | 8 | 控制台可访问 | `C:\Ops\web\启动控制台.bat` → `http://127.0.0.1:8808` | 首页返回 200 |
 
@@ -70,7 +70,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | Sysmon | ✅ Running | 服务状态 |
 | 自测 | ✅ 16/16 | 命令输出摘要 |
 | 检测 | ✅ 采集 N 条 / 0 告警 | 统计行原文 |
-| Pester | ✅ 118/118 | 结果行 |
+| Pester | ✅ 258/258 | 结果行 |
 | SBOM | ✅ 一致 | 校验摘要 |
 
 未做/失败项及原因：<如实列出，不得省略>
@@ -184,7 +184,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | `adapters/android/` | ADB 旁路 → 标准事件（Tier 3，未在真机验证） |
 | `adapters/macos/` | OpenBSM → 标准事件（Tier 2 只读，未在真机验证） |
 | `adapters/linux/` | auditd → 标准事件（解析已离线验证，真实采集待 Ubuntu） |
-| `tests/` | 853 项自动化测试（249 Pester + 604 Python） |
+| `tests/` | 1638 项自动化测试（258 Pester + 1380 Python） |
 | `docs/` | 使用指南 / 设计蓝图 / PRR / 红队推演 / AI-CAP / 自动查杀-游击战模式 |
 | `C:\Logs\` | 运行日志与告警（jsonl） |
 
@@ -235,6 +235,6 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 
 ## 9. 一句话给智能体
 
-> 这个项目已经自证过：**619 项测试、CI 6/6、SBOM 全一致**。
+> 这个项目已经自证过：**1638 项测试、CI 6/6、SBOM 全一致**。
 > 你要做的不是"帮它变好"，而是**如实安装、如实验证、如实汇报**；
 > 遇到不确定的破坏性操作，停下来问人。

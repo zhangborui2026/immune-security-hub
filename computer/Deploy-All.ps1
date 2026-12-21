@@ -833,6 +833,51 @@ if (-not (Test-Path -LiteralPath $nssmExe)) {
     Write-Host '  [依赖] NSSM 已存在'
 }
 
+# ---------- 注册 WatchdogSvc 服务（服务级自愈；NSSM 优先，sc.exe 回退）----------
+$wdSvcScript = Join-Path $OpsDir 'WatchdogService.ps1'
+if (Test-Path -LiteralPath $wdSvcScript) {
+    if (Get-Service WatchdogSvc -ErrorAction SilentlyContinue) {
+        Write-Host '  [服务] WatchdogSvc 已存在'
+    } else {
+        $psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $registered = $false
+        if (Test-Path -LiteralPath $nssmExe) {
+            & $nssmExe install WatchdogSvc $psExe 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc AppParameters ('-NoProfile -ExecutionPolicy Bypass -File "' + $wdSvcScript + '"') 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc Start SERVICE_AUTO_START 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc AppStdout 'C:\Logs\WatchdogSvc.out.log' 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc AppStderr 'C:\Logs\WatchdogSvc.err.log' 2>&1 | Out-Null
+            $registered = [bool](Get-Service WatchdogSvc -ErrorAction SilentlyContinue)
+            if ($registered) { Write-Host '  [服务] WatchdogSvc 已通过 NSSM 注册' }
+        }
+        if (-not $registered) {
+            $binPath = '"{0}" -NoProfile -ExecutionPolicy Bypass -File "{1}"' -f $psExe, $wdSvcScript
+            $scArgs = @('create', 'WatchdogSvc', ('binPath= ' + $binPath), 'start= auto', 'DisplayName= Aegis Watchdog Service')
+            & sc.exe @scArgs 2>&1 | Out-Null
+            $registered = [bool](Get-Service WatchdogSvc -ErrorAction SilentlyContinue)
+            if ($registered) { Write-Host '  [服务] WatchdogSvc 已通过 sc.exe 注册（NSSM 回退）' }
+        }
+        if ($registered) {
+            & sc.exe description WatchdogSvc 'Aegis-Immune 服务级自愈：守护 Guardian/Monitor 进程' 2>&1 | Out-Null
+            Start-Service WatchdogSvc -ErrorAction SilentlyContinue
+            Write-Host '  [服务] WatchdogSvc 已启动'
+        } else {
+            Write-Host '  [警告] WatchdogSvc 注册失败（进程级 Watchdog 计划任务仍提供等效自愈）' -ForegroundColor Yellow
+        }
+    }
+} else {
+    Write-Host '  [服务] 未找到 WatchdogService.ps1，跳过服务注册' -ForegroundColor Yellow
+}
+
+# ---------- 维护 Defender 排除项（AMSI 会误判规则脚本为攻击载荷）----------
+$excl = Join-Path $OpsDir 'Maintain-DefenderExclusion.ps1'
+if (Test-Path -LiteralPath $excl) {
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $excl -Apply -ExcludePath 'C:\Ops' 2>&1 |
+        Select-Object -Last 5 | ForEach-Object { Write-Host ('    ' + $_) }
+} else {
+    Write-Host '  [警告] 未找到 Maintain-DefenderExclusion.ps1，AMSI 可能拦截检测脚本' -ForegroundColor Yellow
+}
+
 # ==================== 3. 注册 7 个计划任务 ====================
 Write-Host '[3/5] 注册 7 个计划任务...' -ForegroundColor Cyan
 schtasks /Create /TN "Guardian" /TR "wscript.exe C:\Ops\computer\Guardian.vbs" /SC ONSTART /RU SYSTEM /RL HIGHEST /F | Out-Null

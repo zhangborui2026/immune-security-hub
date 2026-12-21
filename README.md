@@ -443,7 +443,7 @@ node desktop\test\pentest-v203.js --root . --python python     # 69 项 API 安�
 | Python 管理员只读契约（真实 Sysmon / 服务 / 注册表） | 7 | ✅（需运行中的服务与 Sysmon） |
 | 桌面端 Node 单元与协议 | 25 | ✅ |
 | API 安全与边界 | 69 | ✅ |
-| Pester（v1 PowerShell 规则层） | 254 | 历史套件；v2 未重跑，不计入本次合计 |
+| Pester（v1 PowerShell 规则层） | 258 | 2026-12-21 实测 258/258 通过 |
 
 > 2026-12-20 独立复跑结果：Python **1380 passed**；`ruff` 与 `mypy`（产品范围）为 0；
 > 管理员只读契约测试要求 `AegisEngine`、`AegisConsole`、`Sysmon64` 均运行。

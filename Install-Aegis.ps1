@@ -62,6 +62,50 @@ function Test-Admin {
     return (New-Object Security.Principal.WindowsPrincipal([Security.Principal.WindowsIdentity]::GetCurrent())).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
 
+function Ensure-Sysmon {
+    <# 确保 Sysmon 服务运行：缺二进制则下载，缺服务则用仓库配置注册。 #>
+    param([string]$Root)
+    $svc = Get-Service Sysmon64 -ErrorAction SilentlyContinue
+    if ($svc -and $svc.Status -eq 'Running') { Ok 'Sysmon 已在运行'; return $true }
+
+    $cfg = Join-Path $Root 'tools\sysmon\aegis-sysmon.xml'
+    $binDir = Join-Path $Root 'tools\sysmon\bin'
+    $bin = Join-Path $binDir 'sysmon64.exe'
+    if (-not (Test-Path $cfg)) { Bad ('缺少 Sysmon 配置：' + $cfg); return $false }
+
+    if (-not (Test-Path $bin)) {
+        Warn '未找到 sysmon64.exe，正在从 Sysinternals 下载…'
+        New-Item -ItemType Directory -Path $binDir -Force | Out-Null
+        $zip = Join-Path $Root 'tools\sysmon\Sysmon.zip'
+        try {
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            Invoke-WebRequest -Uri 'https://download.sysinternals.com/files/Sysmon.zip' -OutFile $zip -UseBasicParsing -TimeoutSec 120 -ErrorAction Stop
+            Expand-Archive -Path $zip -DestinationPath $binDir -Force
+            Remove-Item $zip -Force -ErrorAction SilentlyContinue
+        } catch {
+            Bad ('Sysmon 下载失败（离线环境请手动放入 ' + $bin + '）：' + $_.Exception.Message)
+            return $false
+        }
+    }
+    if (-not (Test-Path $bin)) { Bad ('Sysmon 二进制仍缺失：' + $bin); return $false }
+
+    & $bin -accepteula -i $cfg 2>&1 | Out-Null
+    Start-Sleep -Seconds 2
+    $svc = Get-Service Sysmon64 -ErrorAction SilentlyContinue
+    if ($svc -and $svc.Status -eq 'Running') { Ok 'Sysmon 已安装并运行'; return $true }
+    Bad 'Sysmon 注册失败（可手动运行：sysmon64.exe -accepteula -i ' + $cfg + '）'
+    return $false
+}
+
+function Get-AegisTasks {
+    <# 统计本体系全部计划任务：根路径 + 精确名单，避免前缀误匹配系统任务（如 Monitoring）。 #>
+    $names = @(
+        'AegisBaselineDaily', 'AegisSysmonDetect', 'AegisSysmonIntegrity', 'AegisAutoRespond',
+        'Guardian', 'PopupBlocker', 'Cleaner', 'Monitor', 'Watchdog', 'HoneypotSync', 'HoneypotAudit'
+    )
+    return @(Get-ScheduledTask -TaskPath '\' -ErrorAction SilentlyContinue | Where-Object { $names -contains $_.TaskName })
+}
+
 # ---------------- 0. 环境检查 ----------------
 Write-Host ''
 Write-Host '  ╔══════════════════════════════════════════════════╗' -ForegroundColor DarkCyan
@@ -87,9 +131,25 @@ if ($free -lt 0.5) { Warn ('C 盘可用 ' + $free + ' GB，建议 ≥ 0.5 GB') }
 
 # ---------------- 1. 定位代码 ----------------
 Step '1/5 定位代码'
-$root = $InstallDir
+
+# -InstallDir 生效：体系内部按 C:\Ops 硬编码，用目录联接把自定义目录映射过去。
+if ($InstallDir -ne 'C:\Ops') {
+    if (Test-Path 'C:\Ops') {
+        Warn ('已存在 C:\Ops，忽略 -InstallDir "' + $InstallDir + '"，仍安装到 C:\Ops')
+        $InstallDir = 'C:\Ops'
+    } else {
+        New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
+        New-Item -ItemType Junction -Path 'C:\Ops' -Target $InstallDir -ErrorAction SilentlyContinue | Out-Null
+        if (-not (Test-Path 'C:\Ops')) { Bad ('目录联接创建失败：C:\Ops -> ' + $InstallDir); exit 1 }
+        Ok ('已建立目录联接 C:\Ops -> ' + $InstallDir)
+    }
+}
+$root = 'C:\Ops'
 $marker = Join-Path $root 'computer\Sysmon-Collector.ps1'
+
 if (-not (Test-Path $marker)) {
+    $srcRoot = Split-Path -Parent $PSCommandPath
+    $srcMarker = Join-Path $srcRoot 'computer\Sysmon-Collector.ps1'
     if ($RepoUrl) {
         $git = (Get-Command git -ErrorAction SilentlyContinue).Source
         if (-not $git -and (Test-Path 'C:\Tools\Git\cmd\git.exe')) { $git = 'C:\Tools\Git\cmd\git.exe' }
@@ -97,15 +157,22 @@ if (-not (Test-Path $marker)) {
         Warn ('代码不存在，正在克隆：' + $RepoUrl)
         New-Item -ItemType Directory -Path $root -Force | Out-Null
         & $git clone --depth 1 $RepoUrl $root 2>&1 | Select-Object -Last 3 | ForEach-Object { Write-Host ('    ' + $_) }
-        if (-not (Test-Path $marker)) { Bad '克隆失败或仓库结构不对'; exit 1 }
-        Ok '已克隆到 ' + $root
+    } elseif (Test-Path $srcMarker) {
+        Warn ('代码不在 ' + $root + '，正在从 ' + $srcRoot + ' 复制…')
+        New-Item -ItemType Directory -Path $root -Force | Out-Null
+        $rc = Start-Process -FilePath 'robocopy.exe' -ArgumentList @($srcRoot, $root, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/R:1', '/W:1') -Wait -PassThru -NoNewWindow
+        if ($rc.ExitCode -ge 8) { Bad ('代码复制失败（robocopy 退出码 ' + $rc.ExitCode + '）'); exit 1 }
     } else {
         Bad ('未找到 ' + $marker + '；请解压发布包到 C:\Ops，或加 -RepoUrl 自动克隆')
         exit 1
     }
-} else {
-    Ok ('代码已就位：' + $root)
 }
+if (-not (Test-Path $marker)) { Bad '代码定位失败：computer\Sysmon-Collector.ps1 仍不存在'; exit 1 }
+Ok ('代码已就位：' + $root)
+
+# 目录以最终 $root 为准，重算日志位置
+$logDir = Join-Path $root 'quarantine\install'
+$logFile = Join-Path $logDir ('install_' + $stamp + '.log')
 
 $collector = Join-Path $root 'computer\Sysmon-Collector.ps1'
 $deploy = Join-Path $root 'computer\Deploy-All.ps1'
@@ -115,8 +182,10 @@ $loadImmunity = Join-Path $root 'computer\Load-Immunity.ps1'
 # ---------------- 2. 组件部署 ----------------
 Step '2/5 组件部署'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
-$tasksBefore = @(Get-ScheduledTask -TaskName 'Aegis*' -ErrorAction SilentlyContinue)
-$isFresh = (-not (Test-Path $tolerance)) -or ($tasksBefore.Count -lt 2)
+$tasksBefore = Get-AegisTasks
+$hasCoreDaemons = @($tasksBefore | Where-Object { $_.TaskName -in @('Guardian', 'Monitor', 'Watchdog') }).Count -ge 2
+# 全新安装，或组件任务缺失（被清理/注册失败）时自动重新部署
+$isFresh = (-not (Test-Path $tolerance)) -or (-not $hasCoreDaemons)
 
 if ($isFresh -or $ForceDeploy) {
     Warn ($(if ($isFresh) { '检测到全新安装' } else { 'ForceDeploy：强制重新部署' }) + ' → 执行 Deploy-All.ps1')
@@ -137,9 +206,12 @@ if ($isFresh -or $ForceDeploy) {
     Ok '已有安装，跳过覆盖式部署（如需重装加 -ForceDeploy）'
 }
 
-# 补齐缺失的任务/服务
-$tasks = @(Get-ScheduledTask -TaskName 'Aegis*' -ErrorAction SilentlyContinue)
-if ($tasks.Count -lt 4) {
+# 补齐 Sysmon（Deploy-All 只部署用户态组件，不负责 Sysmon）
+$null = Ensure-Sysmon -Root $root
+
+# 补齐缺失的任务（口径覆盖 Aegis* 与 Deploy-All 注册的无前缀组件任务）
+$tasks = Get-AegisTasks
+if ($tasks.Count -lt 8) {
     foreach ($reg in 'Register-SysmonTasks.ps1', 'Register-IntegrityTask.ps1') {
         $p = Join-Path $root ('computer\' + $reg)
         if (Test-Path $p) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p 2>&1 | Select-Object -Last 3 | ForEach-Object { Write-Host ('    ' + $_) } }
@@ -147,7 +219,7 @@ if ($tasks.Count -lt 4) {
     Ok '已尝试补齐计划任务'
 }
 if (-not (Get-Service WatchdogSvc -ErrorAction SilentlyContinue)) {
-    Warn 'WatchdogSvc 未注册（服务级自愈不可用；可运行 computer\Deploy-All.ps1 修复）'
+    Warn 'WatchdogSvc 未注册（服务级自愈不可用）；进程级 Watchdog 计划任务提供等效自愈'
 } else { Ok 'WatchdogSvc 已注册' }
 
 # ---------------- 3. 验收 ----------------
@@ -161,8 +233,8 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction Silen
 }
 Add-Check '守护进程' ($running.Count -ge 3) ($running.Count.ToString() + ' / 4 在线')
 
-$tasks = @(Get-ScheduledTask -TaskName 'Aegis*' -ErrorAction SilentlyContinue)
-Add-Check '计划任务' ($tasks.Count -ge 4) ($tasks.Count.ToString() + ' 个：' + (($tasks | ForEach-Object { $_.TaskName }) -join ', '))
+$tasks = Get-AegisTasks
+Add-Check '计划任务' ($tasks.Count -ge 8) ($tasks.Count.ToString() + ' 个：' + (($tasks | ForEach-Object { $_.TaskName }) -join ', '))
 
 $sysmon = Get-Service Sysmon64 -ErrorAction SilentlyContinue
 Add-Check 'Sysmon 服务' ([bool]($sysmon -and $sysmon.Status -eq 'Running')) ($(if ($sysmon) { $sysmon.Status.ToString() } else { '未安装' }))

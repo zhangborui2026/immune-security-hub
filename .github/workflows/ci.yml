@@ -54,7 +54,7 @@ jobs:
         run: |
           ./computer/Sysmon-Collector.ps1 -SelfTest
 
-      - name: Pester 回归测试（29 项）
+      - name: Pester 回归测试（258 项）
         shell: pwsh
         run: |
           ./tests/Run-Tests.ps1 -Detailed
