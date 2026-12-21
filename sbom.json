@@ -2,10 +2,10 @@
     "schema":  "aegis-sbom/v1",
     "project":  "Aegis-Immune",
     "version":  "v2.0.4",
-    "commit":  "b846ad32e3dcbe7fbab84f0d0d17f1feeff1e8d9",
-    "generated_at":  "2026-12-21T18:37:01+08:00",
+    "commit":  "7cc4d20b41b6ffea9b95bdad8cb0d0ab1e5b1a5e",
+    "generated_at":  "2026-12-21T21:16:32+08:00",
     "algorithm":  "SHA256",
-    "file_count":  560,
+    "file_count":  561,
     "excluded":  [
                      "sbom.json 自身",
                      "docs/ci/* 本地 CI 报告（生成物）"
@@ -84,8 +84,8 @@
                   },
                   {
                       "path":  "AGENTS.md",
-                      "size":  13427,
-                      "sha256":  "054B0B2D62148B09A91166A98FF4380EB7E53A7098CE8DB1F33F5F22468CD81B"
+                      "size":  15877,
+                      "sha256":  "1397070DF27FA8675192DF94905CEE72610700A41B5A5119FA5584055DFC7E7D"
                   },
                   {
                       "path":  "Aegis-Immune-项目介绍.html",
@@ -114,8 +114,8 @@
                   },
                   {
                       "path":  "Install-Aegis.ps1",
-                      "size":  16709,
-                      "sha256":  "D1F6CE8E29D2478032CA5A013EAADA5C5B50998EB3D7EE4F0988F68F147F5239"
+                      "size":  21627,
+                      "sha256":  "16245F866DDA666F738E87B314BB57A280E8E263D4007B798D35437CA59CE06D"
                   },
                   {
                       "path":  "LICENSE",
@@ -144,8 +144,8 @@
                   },
                   {
                       "path":  "README.md",
-                      "size":  33735,
-                      "sha256":  "473BBE3EA150DB8961B233FDC3F33420D4AED43C1A8B35364C9A27B640C74523"
+                      "size":  33744,
+                      "sha256":  "0662F590367D62F30897C262E35C2DA82AF8D810927002B50B8C27D1CE6C6ADB"
                   },
                   {
                       "path":  "SECURITY.md",
@@ -509,8 +509,13 @@
                   },
                   {
                       "path":  "computer/Deploy-All.ps1",
-                      "size":  48760,
-                      "sha256":  "0ADA69A39E1B98267AB1A67938152EB77885781A56DB699D40045B1BCD3CED8D"
+                      "size":  49687,
+                      "sha256":  "2DF963025E0BD64BD939373A4B9494377B195C435A3D680DD1F72711E0B7F87F"
+                  },
+                  {
+                      "path":  "computer/Enable-NativeProtection.ps1",
+                      "size":  19541,
+                      "sha256":  "8185234B7CB834529D33E6FD06C258A6562CF39FAE695B22FDC68ED69813D414"
                   },
                   {
                       "path":  "computer/Fix-OpsAccess.ps1",
@@ -634,8 +639,8 @@
                   },
                   {
                       "path":  "computer/Watchdog.ps1",
-                      "size":  2774,
-                      "sha256":  "A6BF87C096BC4C171789BCD93D1327699836A12C90826674F894B32083A6087C"
+                      "size":  8510,
+                      "sha256":  "CA95405A5DE35ABE54BEB2080329F7DF067362D0A7DD6E43AC39DB1E6B49D954"
                   },
                   {
                       "path":  "computer/WatchdogService.ps1",

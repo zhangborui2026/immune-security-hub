@@ -122,7 +122,7 @@
 ### v1 源码方式（兼容旧流程）
 
 ```powershell
-# 1) 一键安装（环境检查 → 部署 → 8 项验收，约 2 分钟）
+# 1) 一键安装（环境检查 → 部署 → 原生防护编排 → 10 项验收）
 git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops
 powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1
 

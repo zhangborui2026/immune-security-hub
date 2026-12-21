@@ -37,7 +37,7 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1
 powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https://gitee.com/zhangborui_2026/immune-security-hub.git
 ```
 
-`Install-Aegis.ps1` 会顺序执行：**目录准备 → 检查权限 → 部署 9 个组件与计划任务 → 注册 WatchdogSvc 服务 → 跑内置自测 → 验收检查 → 打开控制台（可选）**。
+`Install-Aegis.ps1` 会顺序执行：**目录准备 → 检查权限 → 部署 9 个组件与计划任务 → 注册 WatchdogSvc 服务 → 编排 Windows 原生防护（Defender ASR） → 跑内置自测 → 验收检查 → 打开控制台（可选）**。
 它是**幂等**的：重复运行只会覆盖同名文件与任务，不会重复注册。
 
 **成功判据（全部满足才算装好）**：
@@ -52,6 +52,12 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | 6 | 测试全绿 | `tests\Run-Tests.ps1` | Passed: 258 / Failed: 0 |
 | 7 | 供应链完整 | `tools\New-Sbom.ps1 -Mode Verify` | 0 篡改 / 0 缺失 |
 | 8 | 控制台可访问 | `C:\Ops\web\启动控制台.bat` → `http://127.0.0.1:8808` | 首页返回 200 |
+| 9 | 原生防护已编排 | `computer\Enable-NativeProtection.ps1` | 安全档 9 条 ASR=拦截；PUA=Enabled；云保护=High；网络保护=Enabled |
+| 10 | 自保护巡检 | `computer\Watchdog.ps1` | 「自保护巡检：… 异常 0 项」 |
+
+> 原生防护是本项目从「只报警」走向「真能拦住」的关键：Defender ASR 拦 lsass 凭据窃取、
+> Office 宏子进程、混淆脚本等，受控文件夹访问挡勒索加密。默认安全档；想更严用
+> `computer\Enable-NativeProtection.ps1 -Strict -Apply`，后悔用 `-Revert -Apply`。
 
 ---
 
@@ -100,6 +106,9 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | 自动查杀决策（只读） | `computer\Auto-Respond.ps1 -DecideOnly -SimulateAlerts <file>` |
 | 查看待确认处置 | `computer\Confirm-Quarantine.ps1 -List` |
 | 读自动查杀日志 | `Get-Content C:\Logs\AutoRespond.jsonl -Tail 20` |
+| 原生防护现状 | `computer\Enable-NativeProtection.ps1`（默认预览，不改系统） |
+| 自保护巡检（只读） | `computer\Watchdog.ps1 -NoHeal` |
+| 读自保护事件 | `Get-Content C:\Logs\SelfProtect.jsonl -Tail 20` |
 
 ### 4.2 需要用户确认后执行（会改系统状态）
 
@@ -107,6 +116,10 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | :--- | :--- | :--- |
 | 加白名单 | `computer\Add-ImmuneTolerance.ps1 -Name <进程名> -Category devTools` | 先 `-Preview` 看影响 |
 | 撤销白名单 | `computer\Add-ImmuneTolerance.ps1 -Undo -Name <进程名>` | — |
+| 开启原生防护（安全档） | `computer\Enable-NativeProtection.ps1 -Apply` | 改 Defender ASR/PUA/云保护；首次会留回滚状态 |
+| 开启原生防护（严格档） | `computer\Enable-NativeProtection.ps1 -Strict -Apply` | 受控文件夹访问改为拦截，可能拦住不常见软件写文档目录 |
+| 回滚原生防护 | `computer\Enable-NativeProtection.ps1 -Revert -Apply` | 按首次 -Apply 前留档原样恢复 |
+| 自保护巡检（会自愈） | `computer\Watchdog.ps1` | 会重建缺失的计划任务、拉起掉线服务 |
 | 重启守护进程 | 控制台按钮 / `WatchdogSvc -Restart` | 会短暂中断监控 |
 | 金丝雀轮换 | `computer\Rotate-Canaries.ps1 -Root D:\ -Count 6` | 会在目标盘生成诱饵文件 |
 | 应急响应（演练） | `computer\Guerrilla-Response.ps1 -Phase Retreat -Target <进程> -WhatIf` | **先演练** |
@@ -143,6 +156,13 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 │  ├─ 任务被禁用 → Get-ScheduledTask Aegis* 看 State，Enable
 │  ├─ 脚本被杀 → 重跑 Install-Aegis.ps1（幂等）
 │  └─ WatchdogSvc 未运行 → Get-Service WatchdogSvc；sc start
+├─ SYSTEM 身份的计划任务（Guardian/Cleaner/Watchdog）创建后又消失
+│  ├─ 现象：装完验收 10 个任务，几分钟后只剩 Aegis*/Monitor/PopupBlocker
+│  ├─ 判据：`Get-ScheduledTask | ? {$_.Principal.LogonType -eq 'ServiceAccount'}` 里找不到它们
+│  ├─ 自查：`computer\Watchdog.ps1 -NoHeal` 输出「任务 x/8 在线」与 SelfProtect.jsonl 告警
+│  └─ 处置：先用 `Register-ScheduledTask -User $env:USERNAME -RunLevel Highest` 以当前用户（S4U）
+│           重建同样命令；仍是 SYSTEM 才失败的任务，说明本机有第三方清理工具在删 SYSTEM 任务，
+│           需人工确认后决定是否停用该工具（本项目不自动卸载他方软件）
 ├─ Sysmon 不运行
 │  ├─ 服务不存在 → Install-Aegis.ps1 会重装
 │  ├─ 配置非法 → Sysmon64.exe -c tools\sysmon\aegis-sysmon.xml 看报错
@@ -165,6 +185,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 | :--- | :--- |
 | `Install-Aegis.ps1` | 一键安装（本说明书的入口） |
 | `computer/Deploy-All.ps1` | 底层部署（9 组件 + 计划任务） |
+| `computer/Enable-NativeProtection.ps1` | 原生防护编排（Defender ASR/CFA/云保护/PUA/网络保护；默认预览，-Apply 生效，-Revert 回滚） |
+| `computer/Watchdog.ps1` | 自保护巡检（进程/计划任务/服务/Sysmon 掉线自愈，异常写 SelfProtect.jsonl） |
 | `computer/Sysmon-Collector.ps1` | 检测引擎（19 规则 / 23 ATT&CK） |
 | `computer/Load-Immunity.ps1` | 白名单加载库（可 dot-source） |
 | `computer/Add-ImmuneTolerance.ps1` | 白名单生命周期（预览/加白/撤销） |

@@ -8,7 +8,7 @@
       1) 定位或获取代码（--RepoUrl 时自动 clone）
       2) 若为全新机器：调用 Deploy-All.ps1 落地组件（会先备份白名单与加载库，跑完恢复）
       3) 若为已有安装：跳过覆盖式部署，只补齐缺失的计划任务与服务
-      4) 验收 8 项（守护进程/任务/Sysmon/自测/检测/测试/SBOM/控制台端口）
+      4) 验收 10 项（守护进程/任务/Sysmon/自测/检测/测试/自保护巡检/原生防护/SBOM/控制台端口）
       5) 打印验收报告；-OpenConsole 时打开控制台
     幂等：可重复运行；不会覆盖已有白名单数据。
 
@@ -24,12 +24,19 @@
 .PARAMETER SkipTests
     跳过耗时项（Pester / 检测），仅做快速验收。
 
+.PARAMETER SkipNativeProtection
+    跳过 Windows 原生防护编排（Defender ASR / 受控文件夹访问 / 云保护 / PUA / 网络保护）。
+
+.PARAMETER StrictNativeProtection
+    原生防护用严格档：追加高误报 ASR 规则，受控文件夹访问从"审计"改为真正拦截。
+
 .PARAMETER OpenConsole
     验收通过后自动打开 Web 控制台。
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1
     powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -OpenConsole
+    powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -StrictNativeProtection
 #>
 [CmdletBinding()]
 param(
@@ -37,6 +44,8 @@ param(
     [string]$InstallDir = 'C:\Ops',
     [switch]$ForceDeploy,
     [switch]$SkipTests,
+    [switch]$SkipNativeProtection,
+    [switch]$StrictNativeProtection,
     [switch]$OpenConsole
 )
 
@@ -121,7 +130,13 @@ Ok ('Windows 版本 ' + [Environment]::OSVersion.Version)
 if (-not (Test-Admin)) {
     Warn '非管理员，正在请求提权…'
     $exe = (Get-Process -Id $PID).Path
-    Start-Process -FilePath $exe -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "{0}" -InstallDir "{1}"' -f $PSCommandPath, $InstallDir) -Verb RunAs
+    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'), '-InstallDir', ('"' + $InstallDir + '"'))
+    if ($ForceDeploy) { $argList += '-ForceDeploy' }
+    if ($SkipTests) { $argList += '-SkipTests' }
+    if ($SkipNativeProtection) { $argList += '-SkipNativeProtection' }
+    if ($StrictNativeProtection) { $argList += '-StrictNativeProtection' }
+    if ($OpenConsole) { $argList += '-OpenConsole' }
+    Start-Process -FilePath $exe -ArgumentList $argList -Verb RunAs
     exit 0
 }
 Ok '管理员权限'
@@ -206,6 +221,19 @@ if ($isFresh -or $ForceDeploy) {
     Ok '已有安装，跳过覆盖式部署（如需重装加 -ForceDeploy）'
 }
 
+# 以仓库为准回填 computer\ 组件：Deploy-All 用的是内嵌副本，可能落后于仓库版本
+$canonSrc = Split-Path -Parent $PSCommandPath
+if ($canonSrc -and (Test-Path -LiteralPath (Join-Path $canonSrc 'computer')) -and
+    ([System.IO.Path]::GetFullPath($canonSrc).TrimEnd('\') -ne [System.IO.Path]::GetFullPath($root).TrimEnd('\'))) {
+    $rc = Start-Process -FilePath 'robocopy.exe' -ArgumentList @(
+        (Join-Path $canonSrc 'computer'), (Join-Path $root 'computer'),
+        '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/R:1', '/W:1',
+        '/XF', 'immune-tolerance.json', 'auto-respond.local.json'
+    ) -Wait -PassThru -NoNewWindow
+    if ($rc.ExitCode -ge 8) { Warn ('组件回填异常（robocopy ' + $rc.ExitCode + '），继续使用现有版本') }
+    else { Ok '组件已按仓库版本回填（computer\）' }
+}
+
 # 补齐 Sysmon（Deploy-All 只部署用户态组件，不负责 Sysmon）
 $null = Ensure-Sysmon -Root $root
 
@@ -221,6 +249,23 @@ if ($tasks.Count -lt 8) {
 if (-not (Get-Service WatchdogSvc -ErrorAction SilentlyContinue)) {
     Warn 'WatchdogSvc 未注册（服务级自愈不可用）；进程级 Watchdog 计划任务提供等效自愈'
 } else { Ok 'WatchdogSvc 已注册' }
+
+# ---------------- 2.5 原生防护编排 ----------------
+$nativeScript = Join-Path $root 'computer\Enable-NativeProtection.ps1'
+$nativeSummary = $null
+if ($SkipNativeProtection) {
+    Warn '已跳过原生防护编排（-SkipNativeProtection）'
+} elseif (-not (Test-Path -LiteralPath $nativeScript)) {
+    Warn ('未找到 ' + $nativeScript + '，跳过原生防护')
+} else {
+    $natArgs = @('-Apply', '-Json')
+    if ($StrictNativeProtection) { $natArgs += '-Strict' }
+    $natOut = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $nativeScript @natArgs 2>&1) | Out-String
+    $jsonLine = ($natOut -split "`n" | Where-Object { $_ -match '^NATIVE-JSON:' } | Select-Object -Last 1)
+    if ($jsonLine) { try { $nativeSummary = ($jsonLine -replace '^NATIVE-JSON:\s*', '') | ConvertFrom-Json } catch { } }
+    foreach ($l in @($natOut -split "`n" | Where-Object { $_ -match '❌' } | Select-Object -First 3)) { Warn $l.Trim() }
+    if ($nativeSummary -and -not $nativeSummary.skipped) { Ok '原生防护已编排（可用 -StrictNativeProtection 更严格）' }
+}
 
 # ---------------- 3. 验收 ----------------
 Step '3/5 验收'
@@ -255,6 +300,33 @@ if (-not $SkipTests) {
 } else {
     $report.Add([pscustomobject]@{ 检查项 = '检测 / Pester'; 结果 = 'SKIP'; 证据 = '-SkipTests' })
     Warn '已跳过检测与 Pester（-SkipTests）'
+}
+
+# 自保护巡检：先跑一次自愈，等 8 秒后复核（守护进程拉起需要一点时间）
+$wd = Join-Path $root 'computer\Watchdog.ps1'
+if (Test-Path -LiteralPath $wd) {
+    $null = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $wd 2>&1)
+    Start-Sleep -Seconds 8
+    $wdOut = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $wd 2>&1) | Out-String
+    $wdLine = ($wdOut -split "`n" | Where-Object { $_ -match '自保护巡检' } | Select-Object -Last 1)
+    Add-Check '自保护巡检' ([bool]($wdLine -and $wdLine.Trim() -match '异常 0 项')) ($(if ($wdLine) { $wdLine.Trim() } else { '无汇总输出' }))
+} else {
+    $report.Add([pscustomobject]@{ 检查项 = '自保护巡检'; 结果 = 'SKIP'; 证据 = '缺少 Watchdog.ps1' })
+    Warn '缺少 computer\Watchdog.ps1，跳过自保护巡检'
+}
+
+# 原生防护：脚本已执行则按 ASR 生效条数判定，否则记 SKIP（不阻断安装）
+if ($nativeSummary) {
+    if ($nativeSummary.skipped) {
+        $report.Add([pscustomobject]@{ 检查项 = '原生防护'; 结果 = 'SKIP'; 证据 = [string]$nativeSummary.reason })
+        Warn ('原生防护跳过：' + $nativeSummary.reason)
+    } else {
+        $natEv = 'ASR ' + $nativeSummary.asr_active + '/' + $nativeSummary.asr_target + ' 拦截；PUA=' + $nativeSummary.pua + '；云保护=' + $nativeSummary.cloud + '；受控文件夹=' + $nativeSummary.cfa + '；网络保护=' + $nativeSummary.network
+        Add-Check '原生防护' ([bool]$nativeSummary.ok -and ([int]$nativeSummary.asr_active -ge [int]$nativeSummary.asr_target)) $natEv
+    }
+} else {
+    $report.Add([pscustomobject]@{ 检查项 = '原生防护'; 结果 = 'SKIP'; 证据 = $(if ($SkipNativeProtection) { '-SkipNativeProtection' } else { '未执行' }) })
+    Warn '原生防护未执行（用户态检测能力不受影响）'
 }
 
 $sbom = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tools\New-Sbom.ps1') -Mode Verify 2>&1) | Out-String
@@ -310,6 +382,8 @@ if ($failed.Count -eq 0) {
     Write-Host '    · 打开控制台：C:\Ops\web\启动控制台.bat' -ForegroundColor White
     Write-Host '    · 看使用指南：C:\Ops\dist\materials\Aegis-Immune-使用指南.pdf' -ForegroundColor White
     Write-Host '    · 给 AI 的说明：C:\Ops\AGENTS.md' -ForegroundColor White
+    Write-Host '    · 更严原生防护：C:\Ops\computer\Enable-NativeProtection.ps1 -Strict -Apply' -ForegroundColor White
+    Write-Host '    · 回滚原生防护：C:\Ops\computer\Enable-NativeProtection.ps1 -Revert -Apply' -ForegroundColor White
     exit 0
 } else {
     Bad ('有 ' + $failed.Count + ' 项未通过，请按 AGENTS.md 第 5 节「故障树」排查')
