@@ -28,7 +28,7 @@ jobs:
 
     steps:
       - name: Checkout 镜像仓库（获取 workflow 上下文）
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 克隆 Gitee 主仓库（裸仓库，仅 main）
         run: |
