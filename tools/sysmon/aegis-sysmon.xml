@@ -1,0 +1,37 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+  <CheckRevocation>false</CheckRevocation>
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude" />
+    <NetworkConnect onmatch="exclude" />
+    <FileCreate onmatch="include">
+      <TargetFilename condition="contains">\Temp\</TargetFilename>
+      <TargetFilename condition="contains">\Downloads\</TargetFilename>
+      <TargetFilename condition="contains">\Startup\</TargetFilename>
+      <TargetFilename condition="contains">\Tasks\</TargetFilename>
+    </FileCreate>
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\CurrentVersion\Run</TargetObject>
+      <TargetObject condition="contains">Image File Execution Options</TargetObject>
+      <TargetObject condition="contains">\Winlogon\</TargetObject>
+    </RegistryEvent>
+    <ProcessAccess onmatch="include">
+      <TargetImage condition="is">C:\Windows\system32\lsass.exe</TargetImage>
+    </ProcessAccess>
+    <!-- ImageLoad is intentionally narrow: only locations that make R7
+         reachable, not every DLL load on the host. -->
+    <ImageLoad onmatch="include">
+      <ImageLoaded condition="contains">\Temp\</ImageLoaded>
+      <ImageLoaded condition="contains">\Downloads\</ImageLoaded>
+    </ImageLoad>
+    <!-- Empty include sets produce no events. These broad source/image
+         filters keep EID 8/25 reachable; the user-mode rules do the
+         high-value-vs-noise decision. -->
+    <CreateRemoteThread onmatch="include">
+      <SourceImage condition="contains">:\</SourceImage>
+    </CreateRemoteThread>
+    <ProcessTampering onmatch="include">
+      <Image condition="contains">:\</Image>
+    </ProcessTampering>
+  </EventFiltering>
+</Sysmon>

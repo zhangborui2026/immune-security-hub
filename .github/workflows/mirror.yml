@@ -33,10 +33,27 @@ jobs:
       - name: 克隆 Gitee 主仓库（裸仓库，仅 main）
         run: |
           set -euo pipefail
-          rm -rf gitee.git
-          git clone --bare --single-branch --branch "$MIRROR_BRANCH" "$GITEE_REPO" gitee.git
+          # runner 到 Gitee 偶发瞬时失败（exit 128），重试 3 次并退避，
+          # 避免一次网络抖动就把整个工作流判红、反复发失败邮件。
+          for attempt in 1 2 3; do
+            rm -rf gitee.git
+            if git clone --bare --single-branch --branch "$MIRROR_BRANCH" "$GITEE_REPO" gitee.git; then
+              echo "克隆成功（第 $attempt 次尝试）"
+              break
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "::error::克隆 Gitee 连续 3 次失败，放弃本次镜像"
+              exit 1
+            fi
+            echo "::warning::克隆 Gitee 第 $attempt 次失败，$((attempt * 15)) 秒后重试"
+            sleep $((attempt * 15))
+          done
           cd gitee.git
-          git fetch --tags origin
+          for attempt in 1 2 3; do
+            if git fetch --tags origin; then break; fi
+            if [ "$attempt" = "3" ]; then echo "::error::拉取标签连续 3 次失败"; exit 1; fi
+            sleep $((attempt * 10))
+          done
 
       - name: 比对差异并推送 main 与标签
         env:

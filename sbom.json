@@ -2,10 +2,10 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "924a154ded5c2ae1f287198125a248eddea86c90",
-  "generated_at": "2026-12-20T15:23:48+08:00",
+  "commit": "b846ad32e3dcbe7fbab84f0d0d17f1feeff1e8d9",
+  "generated_at": "2026-12-26T00:05:19+08:00",
   "algorithm": "SHA256",
-  "file_count": 560,
+  "file_count": 561,
   "excluded": [
     "sbom.json 自身",
     "docs/ci/* 本地 CI 报告（生成物）"
@@ -64,18 +64,18 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size": 3597,
-      "sha256": "C25B3B5CFCA5D62C943F74EF6A926F4503B20CB23F6CFBA9322667D9F9D80D34"
+      "size": 4291,
+      "sha256": "4399B5209C299B7EEFFCAAB90E96AD4C726CB49D8BD36F0B73714C4285424820"
     },
     {
       "path": ".github/workflows/mirror.yml",
-      "size": 2198,
-      "sha256": "013173ADDB94FECBC7EA5BEF78C020E5820FCA9B6A1190CD2353F9680ECF4C0E"
+      "size": 3042,
+      "sha256": "493D09F8B2A7D1C1B0870C0A752CD25EBB0A98A25CB4E50FF68F550098594B34"
     },
     {
       "path": ".gitignore",
-      "size": 3486,
-      "sha256": "AB5722880B7DC1E71C8C6FFBE84182992B20640B9BC7F176974554DC8CB65EBC"
+      "size": 3642,
+      "sha256": "DD839002FF8282593B2CF3984C61183B7ABDF64A59C652000492D7F9E917B2C6"
     },
     {
       "path": ".workflow/ci.yml",
@@ -2249,8 +2249,8 @@
     },
     {
       "path": "tests/Run-Tests.ps1",
-      "size": 2064,
-      "sha256": "89874563EC4BAB2848557E5F527E311181F60CF5335D1D8469C12CDECC4B951C"
+      "size": 2899,
+      "sha256": "F92E1BD03ED8E8AE341C268281E8ACDA1634FBE82BC43FDD792CB4B2B4796C73"
     },
     {
       "path": "tests/SelfHardening.Tests.ps1",
@@ -2781,6 +2781,11 @@
       "path": "tools/soak_linux.sh",
       "size": 29698,
       "sha256": "4D3E51BFEC46B1E9757647C8116B57DFC707BA04F88B06D746E223F05C70E031"
+    },
+    {
+      "path": "tools/sysmon/aegis-sysmon.xml",
+      "size": 1724,
+      "sha256": "AF0CDDF3EA8E6F7BC7AB6991333367ED4D160E9FE81E8CEE35FBC31153924AEF"
     },
     {
       "path": "tools/verify-elevated.ps1",

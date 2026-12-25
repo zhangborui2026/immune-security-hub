@@ -40,6 +40,9 @@ tools/*
 !tools/VM-Validation/*.ps1
 !tools/linux/
 !tools/linux/*.sh
+# Sysmon 采集配置是产品资产（安装器要用，tests/test_sysmon_config.py 契约测试依赖），必须入库
+!tools/sysmon/
+!tools/sysmon/*.xml
 
 # 作品介绍（本地交付物，不入库）
 # 作品介绍：成品不入库，但保留 HTML/MD 源（可重建 PDF）

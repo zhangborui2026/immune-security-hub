@@ -54,7 +54,19 @@ jobs:
         run: |
           ./computer/Sysmon-Collector.ps1 -SelfTest
 
-      - name: Pester 回归测试（29 项）
+      - name: 安装 Pester 3.4.0（本套件为旧断言语法，Pester 5 不兼容）
+        shell: pwsh
+        run: |
+          # runner 镜像自带 Pester 5.x，与本套件（Should Be 旧语法）不兼容，
+          # 会整片误报失败。这里显式装 3.4.0，与开发机保持一致。
+          $need = [version]'3.4.0'
+          $have = Get-Module -ListAvailable Pester | Where-Object { $_.Version -eq $need }
+          if (-not $have) {
+            Install-Module Pester -RequiredVersion 3.4.0 -Force -Scope CurrentUser -SkipPublisherCheck -AllowClobber -ErrorAction Stop
+          }
+          Get-Module -ListAvailable Pester | Select-Object Version, Path | Format-Table -AutoSize
+
+      - name: Pester 回归测试
         shell: pwsh
         run: |
           ./tests/Run-Tests.ps1 -Detailed
