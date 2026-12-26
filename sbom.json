@@ -2,10 +2,10 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "6cc4ceab47527eff198b20a360a1295d813712af",
-  "generated_at": "2026-12-26T13:25:07+08:00",
+  "commit": "16de02330667279866447a03764100e2751dbc0a",
+  "generated_at": "2026-12-26T18:54:50+08:00",
   "algorithm": "SHA256",
-  "file_count": 561,
+  "file_count": 565,
   "excluded": [
     "sbom.json 自身",
     "docs/ci/* 本地 CI 报告（生成物）"
@@ -114,8 +114,8 @@
     },
     {
       "path": "Install-Aegis.ps1",
-      "size": 12484,
-      "sha256": "898395FE9C2C9C4F7538FF7EBD49005A2965DB2709D20628F41E1FAB68E6A398"
+      "size": 22067,
+      "sha256": "8EC7A79DD783CAF0F5A65B58E1E5F7DEE5BFEA615C0F05459E8C1F32C4A3A9D2"
     },
     {
       "path": "LICENSE",
@@ -509,8 +509,13 @@
     },
     {
       "path": "computer/Deploy-All.ps1",
-      "size": 45825,
-      "sha256": "2995CA6DD3C36D2AC69E73804338CB2483E73BB9A0CA1E947B9D3F48965ED86B"
+      "size": 48738,
+      "sha256": "2DF963025E0BD64BD939373A4B9494377B195C435A3D680DD1F72711E0B7F87F"
+    },
+    {
+      "path": "computer/Enable-NativeProtection.ps1",
+      "size": 21851,
+      "sha256": "A6A53620D2E6A7DB5C1BD1FFAD15A7F80DA742A1D50FF5A67F74234DFE60EB09"
     },
     {
       "path": "computer/Fix-OpsAccess.ps1",
@@ -594,8 +599,8 @@
     },
     {
       "path": "computer/Sysmon-Collector.ps1",
-      "size": 47249,
-      "sha256": "7DC2E5C04E19001D6D57CE36A1010ACEEB3F83B05E89EC55F2E77D5C15EB2B3E"
+      "size": 46573,
+      "sha256": "CAFEE6545FFE8350E2219A6BFC0E22B50C5A7643B93E5D8D0E9FC2CA01356B03"
     },
     {
       "path": "computer/Test-AegisBaseline.ps1",
@@ -634,8 +639,8 @@
     },
     {
       "path": "computer/Watchdog.ps1",
-      "size": 2774,
-      "sha256": "A6BF87C096BC4C171789BCD93D1327699836A12C90826674F894B32083A6087C"
+      "size": 9453,
+      "sha256": "2EF3B723A6D690174FDE716A54DB5F40CF76C5289B9589818C924D25E0FFEE42"
     },
     {
       "path": "computer/WatchdogService.ps1",
@@ -2223,6 +2228,11 @@
       "sha256": "80B87E0B6E6AE0AEB8E490E7FF83634290AD919AFAF28011569D52355074B612"
     },
     {
+      "path": "tests/Deploy-Hardening.Tests.ps1",
+      "size": 1943,
+      "sha256": "98204A56F02884DC28A37DB79317C273E3D43A7040AA8AEEFD2AC07B93F0EEA7"
+    },
+    {
       "path": "tests/Hardening.Tests.ps1",
       "size": 5536,
       "sha256": "D6098A365C57DF8AB3F638083B75C54986195E9405EA0912B279E2BFE80FEB11"
@@ -2233,9 +2243,19 @@
       "sha256": "F84250B6AE9A032AD87EBC57CC362CF57844FEC682920326E9A609DA62AFA125"
     },
     {
+      "path": "tests/Install-Aegis.Tests.ps1",
+      "size": 3405,
+      "sha256": "81CB406A755BB4084EF2BB0E01798684A1300C4481A229B3517B55DB5A2E2CC6"
+    },
+    {
       "path": "tests/Integrity.Tests.ps1",
       "size": 5080,
       "sha256": "4A5DB176A38E0AC8A0ABE5692647409F73DC7D675A82D5A33E76351D9AB74F8D"
+    },
+    {
+      "path": "tests/NativeProtection.Tests.ps1",
+      "size": 2346,
+      "sha256": "8059A9F9A079B38FECE45A8AA13B014FC6E26CCE450DF92183034E6F38A712D0"
     },
     {
       "path": "tests/Production.Tests.ps1",
