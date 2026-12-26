@@ -138,7 +138,7 @@
 ### v1 源码方式（兼容旧流程）
 
 ```powershell
-# 1) 一键安装（环境检查 → 部署 → 8 项验收，约 2 分钟）
+# 1) 一键安装（环境检查 → 部署 → 10 项验收；默认不改 Defender），约 2 分钟
 git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops
 powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1
 
@@ -156,6 +156,11 @@ python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:88
 | 重新部署 | 再跑 `Deploy-All.ps1`（幂等，覆盖注册） |
 
 **环境要求**：Windows 10/11 + PowerShell 5.1（主功能不需要 Python/Node；跨平台内核需 Python 3.10+）。
+
+> **原生防护是可选项**：`Enable-NativeProtection.ps1` 默认只预览，只有显式 `-Apply` 才改
+> Defender ASR/CFA/云保护/PUA/网络保护；安装器需显式传 `-EnableNativeProtection`。
+> 云端样本上报还需 `-AllowSampleSubmission`，默认不改 `SubmitSamplesConsent`。
+> v2.0.5 不包含内核驱动，不承诺防 `taskkill`；内核级自保护属于需要受信任驱动签名的后续方案。
 
 ---
 
@@ -229,6 +234,8 @@ computer\Deep-Cleaner.ps1 -Execute
 | **行为检测** | Sysmon 事件驱动 19 条规则（R1–R19，23 项 ATT&CK）：进程派生、编码命令、下载执行、持久化、敏感落盘、非常规端口、注入、lsass 访问、进程篡改… |
 | **降噪** | 统一白名单 + 上下文白名单（开发目录/工具链）；先降噪再判断，不靠"先杀后问" |
 | **自愈** | Windows 服务级自愈；Linux systemd 自愈（真机验证 inactive→active） |
+| **自保护巡检** | 计划任务缺失/被禁用、守护进程或服务掉线时尝试恢复；审计写入 `C:\Logs\SelfProtect.jsonl` |
+| **原生防护（可选）** | Defender ASR/受控文件夹访问/云保护/PUA/网络保护；默认预览，显式 `-Apply` 生效，可 `-Revert` 回滚；内核驱动不在 v2.0.5 内 |
 | **蓝队加固** | SRP 拒绝安装、第三方组件软禁、启动项审计、FIM |
 | **可回滚** | 白名单变更走 Git；动作先出计划、按确认执行；隔离文件可搬回；卸载可预览 |
 | **跨平台** | 1 个内核（`core/`）+ N 个适配器；统一 `aegis-event/v1` / `aegis-alert/v1` |
@@ -559,7 +566,7 @@ server/      主机侧部署脚本（可选）
 | 姓名 / ID | 贡献 |
 | :--- | :--- |
 | **邓何子彦（子渊）** | PR #1：CIV（计算机免疫缺陷病毒）诊断与根除模块（`core/civ.py`、`adapters/windows/civ.py`、`Invoke-CIVResponse.ps1`、文档与 79 项测试）；"先抚后剿"设计的主要贡献者。另提出“截图质疑”，推动项目用可复核的真实运行截图和证据链说明能力；并要求讲清“能防住的拦截率是多少”“稳定性是多少”，以及面对 AI 自动化攻击能不能拦住。 |
-| **雪豹（陈卓）** | 一句"单元测试呢"让测试从 62 项涨到 300+，并抓出 R16 IFEO 正则盲区；"白皮书"命名纠正与 Star 支持。提交 PR !6（Windows 原生防护编排、Watchdog 自保护巡检、组件降级修复；当前存在冲突、未合并），并建议以严格的行业标准检查项目、评估技术创新度和生产环境可用性。 |
+| **雪豹（陈卓）** | 一句"单元测试呢"让测试从 62 项涨到 300+，并抓出 R16 IFEO 正则盲区；"白皮书"命名纠正与 Star 支持。提交 PR !6（Windows 原生防护编排、Watchdog 自保护巡检、组件降级修复；已关闭未合并，其有价值部分由 PR !7 安全重写吸收），并建议以严格的行业标准检查项目、评估技术创新度和生产环境可用性。 |
 | **蒋平**（1993·吉大机械，TrueFellow/IAAP） | 安全理念与工程规范的启发。 |
 | 第三方复现反馈者 | 指出白名单 fail-open，当天修复并补 7 项回归测试。 |
 
