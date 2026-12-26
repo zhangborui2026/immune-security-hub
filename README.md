@@ -8,6 +8,8 @@
 
 <p align="center"><strong>分层 · 特异 · 自愈 · 有记忆 · 可审计</strong></p>
 
+> **内核级防 taskkill 的后续分支**：本分支维护需要 **EV 证书 + Microsoft 驱动签名**的后继方案，入口见 [KERNEL-SELF-PROTECT.md](KERNEL-SELF-PROTECT.md)。驱动源码尚未编译/签名/加载，**不在 v2.0.5 主线**。
+
 <p align="center">
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>

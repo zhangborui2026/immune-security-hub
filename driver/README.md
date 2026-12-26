@@ -1,5 +1,9 @@
 # Aegis-Immune 内核驱动（阶段三 M2 工程骨架）
 
+> 防 `taskkill` 的独立驱动源码与当前分支总览见
+> [KERNEL-SELF-PROTECT.md](../KERNEL-SELF-PROTECT.md) 和
+> [driver/selfprotect/README.md](selfprotect/README.md)；本文件保留的是更早的 minifilter 设计骨架。
+>
 > **状态：未编译、未签名、未安装。**
 > 本机没有 Visual Studio / WDK / 代码签名证书（`build.ps1 -Mode Check` 会如实报告缺失项）。
 > 因此这里交付的是**可审查、可编译的设计骨架**，而不是"声称能跑"的驱动。

@@ -3,6 +3,8 @@
 > **读者是谁**：AI 编程智能体（DeepSeek Harness / WorkBuddy / Trae / Claude Code / Cursor 等）。
 > **目标**：让一个不熟悉本项目的智能体，在没有人工逐步指点的情况下，把 Aegis-Immune 装好、验证通过、并能安全地日常操作。
 > **人类读者**请读 [`Aegis-Immune-使用指南.pdf`](dist/materials/Aegis-Immune-使用指南.pdf) 或 [`docs/使用指南.md`](docs/使用指南.md)。
+>
+> **本分支是内核自保护后续分支**：入口见 [`KERNEL-SELF-PROTECT.md`](KERNEL-SELF-PROTECT.md)。这里的驱动尚未编译/签名/加载，需要 EV 证书与 Microsoft 驱动签名；不要把它当作 v2.0.5 已具备的防 `taskkill` 能力，也不要在未签名时安装。
 
 ---
 
@@ -163,6 +165,8 @@ powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1 -RepoUrl https
 
 | 路径 | 内容 |
 | :--- | :--- |
+| `KERNEL-SELF-PROTECT.md` | 内核级防 taskkill 分支入口；EV 证书 + Microsoft 签名的前置条件与建设顺序 |
+| `driver/selfprotect/` | `AegisSelfProtect.sys` 源码、构建/安装脚本（未编译/未签名） |
 | `Install-Aegis.ps1` | 一键安装（本说明书的入口） |
 | `computer/Deploy-All.ps1` | 底层部署（9 组件 + 计划任务） |
 | `computer/Sysmon-Collector.ps1` | 检测引擎（19 规则 / 23 ATT&CK） |
