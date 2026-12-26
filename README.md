@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v2.0.5（安装包尚未发布；最新安装包 v2.0.4）</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+<p align="center"><strong>当前 v2.0.5</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
 
 > **数据口径**：测试数量会随提交变化，本 README **不固化滚动测试总数**。当前结果以目标提交的 CI 日志和下方“测试”命令的实际输出为准。带日期/报告的评测、压测和发布记录属于历史口径，不代表当前分支。
 
@@ -38,10 +38,10 @@
 - [一句话](#一句话)
 - [响应模型](#响应模型)
 - [它是什么，不是什么](#它是什么不是什么)
-- [v2.0.5 更新](#v205-更新2026-12-26安装包未发布)
+- [v2.0.5 更新](#v205-更新2026-12-26)
 - [v2.0.4 更新](#v204-更新2026-12-20)
 - [3 步跑起来](#3-步跑起来)
-- [下载与发布状态](#下载与发布状态2026-12-20)
+- [下载与发布状态](#下载与发布状态2026-12-26)
 - [v2.0.4 发布时验证](#v204-发布时验证历史记录2026-12-20)
 - [常用操作](#常用操作)
 - [核心能力](#核心能力)
@@ -95,13 +95,13 @@
 
 ---
 
-## v2.0.5 更新（2026-12-26，安装包未发布）
+## v2.0.5 更新（2026-12-26）
 
 - **检测后的用户态处置**：`AegisEngine` 把 high/medium 告警自动送入 AI 分析；AI 不可用时高等级规则与 R7 规则降级；恶意候选进入 Web/桌面“待确认处置”，用户确认后才终止进程树/隔离文件，审计写 `response-audit.jsonl`。未确认不执行；这不是执行前阻断。
 - **自保护与安装**：独立 `AegisWatchdog` 服务、SCM 恢复、重启熔断与安装失败回滚；不包含内核自保护，不承诺防 `taskkill`。
 - **PR #6 功能并入**：原生防护编排、自保护巡检、AMSI 安全的 v1 规则字符串和可选 `.ps1` 扩展开关已合并。合并后的 v1 `Sysmon-Collector.ps1 -SelfTest` 在本机 **16 通过 / 0 失败**；AMSI 修复前该脚本会被拒绝解析。原生防护默认仍为预览式/显式启用，样本上报仍需显式开关，避免安装时静默改 Defender。**v1 `Invoke-CIVResponse.ps1` 在本机仍被 AMSI 拦截，`CIV.Tests.ps1` 因此失败；不要自行加全机 `.ps1` 排除。**
 - **R7**：白加黑 DLL 加载检测（Sysmon EID 7 Signed/SignatureStatus）。
-- **发布状态**：尚未生成 v2.0.5 安装器，也尚未做干净机复测；不能据此宣称已发布或生产就绪。详细清单见 [v2.0.5 发布说明](docs/RELEASE-NOTES-v2.0.5.md) 与 [干净机复测清单](docs/v2/CLEAN-MACHINE-RETEST-v2.0.5.md)。
+- **发布状态**：已生成 **未签名** v2.0.5 安装器并发布到 GitHub Release；Gitee Release 只放源码包。干净机安装/升级/卸载复测尚未执行，CIV 脚本的 AMSI 拦截也未修复；不能据此宣称生产就绪。详细清单见 [v2.0.5 发布说明](docs/RELEASE-NOTES-v2.0.5.md) 与 [干净机复测清单](docs/v2/CLEAN-MACHINE-RETEST-v2.0.5.md)。
 
 ## v2.0.4 更新（2026-12-20）
 
@@ -128,15 +128,15 @@
 
 ## 3 步跑起来
 
-### v2.0.4（推荐：服务化安装包）
+### v2.0.5（推荐：服务化安装包）
 
-**下载安装器（117.1 MiB，未签名）**：[Aegis-Immune-Setup-2.0.4.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.4/Aegis-Immune-Setup-2.0.4.exe)
+**下载安装器（120.56 MiB，未签名）**：[Aegis-Immune-Setup-2.0.5.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.5/Aegis-Immune-Setup-2.0.5.exe)
 
 > Windows SmartScreen 可能提示未知发布者；当前构建未签名，仅供内部验证/受控试点。
 
 ```powershell
 # 1) 运行安装包（需管理员；默认装到 Program Files）
-.\Aegis-Immune-Setup-2.0.4.exe
+.\Aegis-Immune-Setup-2.0.5.exe
 
 # 2) 打开 Aegis-Immune 桌面端；控制台服务自动启动
 # 3) 设置 → AI Provider（可选），或在桌面端「内置智能体」/「杀毒」两个独立面板使用
@@ -144,7 +144,7 @@
 
 服务：`AegisEngine` + `AegisConsole`（127.0.0.1:8808，LocalSystem）；安装包不含 Sysmon，沿用系统已有 Sysmon。
 
-> **签名提示**：当前 v2.0.4 安装器**未签名（NotSigned）**，没有受信任代码签名证书；仅供内部验证，不能宣称已签名或生产就绪。详见 [RELEASE-SIGNING](docs/RELEASE-SIGNING.md)。
+> **签名提示**：当前 v2.0.5 安装器**未签名（NotSigned）**，没有受信任代码签名证书；仅供内部验证，不能宣称已签名或生产就绪。详见 [RELEASE-SIGNING](docs/RELEASE-SIGNING.md)。
 
 ### v1 源码方式（兼容旧流程）
 
@@ -175,15 +175,14 @@ python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:88
 
 ---
 
-## 下载与发布状态（2026-12-20）
+## 下载与发布状态（2026-12-26）
 
-> v2.0.5 的版本号与代码已进入主分支，但 **v2.0.5 安装包尚未生成**；以下仍然是 v2.0.4 发布物。
-
-- GitHub Release：[v2.0.4](https://github.com/zhangborui2026/immune-security-hub/releases/tag/v2.0.4)
-- Gitee Release：[v2.0.4](https://gitee.com/zhangborui_2026/immune-security-hub/releases/tag/v2.0.4)
-- 源码包：`Aegis-Immune-v2.0.4-Release.zip`，SHA-256 `A15D22B286A6DBAC5FD0811938E21C3EFE7B8703A2E2CC30CE8BCB123CA32FAB`
-- 安装器（GitHub Releases 托管）：[Aegis-Immune-Setup-2.0.4.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.4/Aegis-Immune-Setup-2.0.4.exe)（117.1 MiB），SHA-256 `F3DF88A45B29EA23BBC8A9975335D56AA1E718CBC6E3637AD7468476BF06F437`
-- **签名状态**：当前 v2.0.4 构建未签名（NotSigned），没有受信任代码签名证书；未购买证书，也未用自签名冒充受信任签名。签名门禁为 3/3 FAIL，`--require-signing` 仍失败。安装器仅供内部验证/受控试点，不能宣称已签名或生产就绪。详见 [RELEASE-SIGNING](docs/RELEASE-SIGNING.md)。
+- GitHub Release：[v2.0.5](https://github.com/zhangborui2026/immune-security-hub/releases/tag/v2.0.5)
+- Gitee Release（仅源码包）：[v2.0.5](https://gitee.com/zhangborui_2026/immune-security-hub/releases/tag/v2.0.5)
+- 安装器（GitHub Releases 托管）：[Aegis-Immune-Setup-2.0.5.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.5/Aegis-Immune-Setup-2.0.5.exe)（120.56 MiB），SHA-256 `AEA36D48044221A953BAE2E1C029D17C4DF9977EB5E6C5465887B247833726FD`
+- 源码包：`Aegis-Immune-v2.0.5-Release.zip`，见上述 GitHub / Gitee Release 附件
+- **签名状态**：当前 v2.0.5 构建未签名（NotSigned），没有受信任代码签名证书；未购买证书，也未用自签名冒充受信任签名。`--require-signing` 仍会失败。安装器仅供内部验证/受控试点，不能宣称已签名或生产就绪。详见 [RELEASE-SIGNING](docs/RELEASE-SIGNING.md)。
+- **未完成**：干净机安装/升级/卸载复测；v1 `Invoke-CIVResponse.ps1` 仍被 AMSI 拦截。GitHub 镜像的默认分支、main、tag 与定时同步见仓库 Actions；本仓库 README 是主仓库链接入口。
 
 ---
 

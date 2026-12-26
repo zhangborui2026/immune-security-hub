@@ -22,8 +22,9 @@
 - PR #6 的原生防护编排（Defender ASR/CFA/云保护/PUA/网络保护）与自保护巡检已并入；Defender 改动仍按 PR #7 的显式开关执行，样本上报仍需 `-AllowSampleSubmission`，安装不会静默改 Defender。
 - PR #7 的安全安装修复（Sysmon 验签、任务精确计数、安装目录联接）保留。
 
-### 尚未验证
-- 未生成 v2.0.5 安装器，未完成干净机安装/卸载/升级复测；不能据此宣称已发布或生产就绪。
+### 发布与尚未验证
+- 已生成未签名 v2.0.5 安装器（GitHub Release；SHA-256 `AEA36D48044221A953BAE2E1C029D17C4DF9977EB5E6C5465887B247833726FD`），Gitee Release 仅提供源码包。
+- 未完成干净机安装/卸载/升级复测；CIV PowerShell 脚本仍被 AMSI 拦截，不能据此宣称生产就绪。
 - 不包含内核自保护；内核级防 `taskkill` 属于需要 EV 证书与 Microsoft 驱动签名的后续方案。
 
 ## [v2.0.4] - 2026-12-20

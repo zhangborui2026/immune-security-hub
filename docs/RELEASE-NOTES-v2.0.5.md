@@ -1,9 +1,11 @@
-# Aegis-Immune v2.0.5 发布说明（代码整合）
+# Aegis-Immune v2.0.5 发布说明
 
 - 日期：2026-12-26
-- 状态：**main 代码整合完成；安装器尚未生成；干净机复测尚未执行**
-- 下载：v2.0.5 安装包尚不存在；v2.0.4 仍是最新已发布安装包
-- 签名：v2.0.5 候选仍没有受信任代码签名证书
+- 状态：**main/tag 已发行源码；GitHub Release 提供未签名安装器；Gitee Release 只提供源码包；干净机复测尚未执行**
+- 下载：
+  - 安装器（GitHub）：[Aegis-Immune-Setup-2.0.5.exe](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.5/Aegis-Immune-Setup-2.0.5.exe)（120.56 MiB）
+  - 源码包：[GitHub](https://github.com/zhangborui2026/immune-security-hub/releases/download/v2.0.5/Aegis-Immune-v2.0.5-Release.zip) · [Gitee](https://gitee.com/zhangborui_2026/immune-security-hub/releases/download/v2.0.5/Aegis-Immune-v2.0.5-Release.zip)
+- 签名：v2.0.5 构建没有受信任代码签名证书（NotSigned）
 
 ## 主要变化
 
@@ -34,7 +36,8 @@
 ## 未完成与限制
 
 - 没有内核自保护驱动；v2.0.5 不包含 `AegisSelfProtect`。内核级防 `taskkill` 需要 **EV 代码签名证书 + Microsoft 内核驱动签名/证明**，保留在 `future/kernel-selfprotect-v3` 分支继续整理。
-- 未生成 v2.0.5 安装器；未完成干净机安装、升级、卸载复测。复测步骤见 [CLEAN-MACHINE-RETEST-v2.0.5](v2/CLEAN-MACHINE-RETEST-v2.0.5.md)。
+- 已生成 v2.0.5 未签名安装器（126,417,926 字节；SHA-256 `AEA36D48044221A953BAE2E1C029D17C4DF9977EB5E6C5465887B247833726FD`）；clean-machine 安装、升级、卸载复测仍未执行。复测步骤见 [CLEAN-MACHINE-RETEST-v2.0.5](v2/CLEAN-MACHINE-RETEST-v2.0.5.md)。
+- 构建前测试：Python 1412 通过 / 3 个环境相关失败（旧 `C:\Ops` 回退哈希、缺少 `AegisWatchdog` 服务）；Node 25/25；Pester 248 通过 / 1 失败（CIV AMSI）。
 - **v1 CIV 脚本仍被 AMSI 拦截**：`Invoke-CIVResponse.ps1` 在本机被 Defender 识别为 `Trojan:Win32/MpTamperSrvDisableAV.L`，`tests/CIV.Tests.ps1` 无法加载；本次 PR #6 修复的是 `Sysmon-Collector.ps1`（SelfTest 16/16）。不要在没有用户明确同意时添加全机 `.ps1` 扩展名排除。
 - PR #7 已撤回，不再作为合并入口；PR #6、PR #7 的代码内容通过本地集成合并进入 main。
 - 不再在 README 固化滚动测试总数；所需测试以目标提交的 CI 或实际命令输出为准。
