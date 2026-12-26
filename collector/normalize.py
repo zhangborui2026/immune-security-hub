@@ -231,4 +231,7 @@ def normalize_event_data(
         destination_port=_text(data, 'DestinationPort'),
         query_name=_text(data, 'QueryName'),
         hashes=_text(data, 'Hashes'),
+        signed=_text(data, 'Signed'),
+        signature=_text(data, 'Signature'),
+        signature_status=_text(data, 'SignatureStatus'),
     )

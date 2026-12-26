@@ -4,7 +4,7 @@
 覆盖四类断言：
 
 1. **字段契约**：字段名、顺序、类型与 ``computer/Sysmon-Collector.ps1`` 的
-   ``ConvertFrom-SysmonEventData`` 完全一致（23 个字段，时间格式
+   ``ConvertFrom-SysmonEventData`` 完全一致（26 个字段，时间格式
    ``yyyy-MM-ddTHH:mm:ss``）。
 2. **规范化语义**：命令行 600 字符截断 + ``CmdScan`` 保留全文、``Type``→``TamperType``、
    缺失字段为 ``''``。
@@ -64,7 +64,7 @@ EXPECTED_PS_FIELD_ORDER = (
     'ParentCommandLine', 'User', 'IntegrityLevel', 'ProcessId', 'ParentProcessId',
     'TargetFilename', 'TargetObject', 'SourceImage', 'TargetImage', 'GrantedAccess',
     'CallTrace', 'TamperType', 'ImageLoaded', 'DestinationIp', 'DestinationPort',
-    'QueryName', 'Hashes',
+    'QueryName', 'Hashes', 'Signed', 'Signature', 'SignatureStatus',
 )
 
 #: PS 侧对回放 fixture 的实测规范化输出（黄金样本，取自
@@ -110,7 +110,7 @@ PS_GOLDEN_SAMPLES = {
 _EMPTY_IN_GOLDEN = (
     'ParentCommandLine', 'User', 'IntegrityLevel', 'ProcessId', 'ParentProcessId',
     'TargetFilename', 'TargetObject', 'CallTrace', 'DestinationIp', 'DestinationPort',
-    'QueryName', 'Hashes',
+    'QueryName', 'Hashes', 'Signed', 'Signature', 'SignatureStatus',
 )
 
 
@@ -159,7 +159,7 @@ class TestFieldContract(unittest.TestCase):
 
     def test_ps_field_order_matches_source_of_truth(self) -> None:
         self.assertEqual(PS_FIELD_ORDER, EXPECTED_PS_FIELD_ORDER)
-        self.assertEqual(len(PS_FIELD_ORDER), 23)
+        self.assertEqual(len(PS_FIELD_ORDER), 26)
         self.assertEqual(NormalizedEvent.PS_FIELDS, EXPECTED_PS_FIELD_ORDER)
 
     def test_field_types(self) -> None:
@@ -221,6 +221,9 @@ class TestNormalizeSemantics(unittest.TestCase):
             'DestinationPort': '4444',
             'QueryName': 'evil.example',
             'Hashes': 'SHA256=ABC',
+            'Signed': 'false',
+            'Signature': '-',
+            'SignatureStatus': 'Unavailable',
         }
         event = normalize_event_data(data, datetime(2026, 1, 1), 10)
         self.assertEqual(event.tamper_type, 'Image is replaced')
@@ -228,6 +231,8 @@ class TestNormalizeSemantics(unittest.TestCase):
             self.assertEqual(event.get(ps_name), data[raw_name])
         self.assertEqual(event.get('ProcessId'), '1234')
         self.assertEqual(event.get('GrantedAccess'), '0x1410')
+        self.assertEqual(event.get('Signed'), 'false')
+        self.assertEqual(event.get('SignatureStatus'), 'Unavailable')
 
     def test_commandline_truncation_boundary(self) -> None:
         exact = 'a' * COMMANDLINE_STORE_LIMIT

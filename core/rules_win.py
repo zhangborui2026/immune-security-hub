@@ -73,6 +73,9 @@ class SysmonEvent:
     destination_port: str = ''
     query_name: str = ''
     hashes: str = ''
+    signed: str = ''
+    signature: str = ''
+    signature_status: str = ''
 
 
 #: PS 字段名 → Python 属性名（仅用于 normalize，保持一眼可核对）
@@ -97,6 +100,9 @@ _FIELD_MAP: Dict[str, str] = {
     'DestinationPort': 'destination_port',
     'QueryName': 'query_name',
     'Hashes': 'hashes',
+    'Signed': 'signed',
+    'Signature': 'signature',
+    'SignatureStatus': 'signature_status',
 }
 
 
@@ -155,7 +161,7 @@ RULE_META: Dict[str, RuleMeta] = {
     'R4': RuleMeta('R4', '持久化注册行为', 'medium', 'T1053.005 / T1547.001'),
     'R5': RuleMeta('R5', '敏感目录落盘', 'medium', 'T1547.001 / T1055'),
     'R6': RuleMeta('R6', '非常规端口外联', 'medium', 'T1041 / T1571'),
-    'R7': RuleMeta('R7', '从临时或下载目录加载模块', 'medium', 'T1055'),
+    'R7': RuleMeta('R7', '可疑模块加载（临时/用户目录/白加黑）', 'medium', 'T1055 / T1574.002'),
     'R8': RuleMeta('R8', '防御能力削弱', 'high', 'T1562.001'),
     'R9': RuleMeta('R9', '日志与痕迹清除', 'high', 'T1070.001'),
     'R10': RuleMeta('R10', '破坏系统恢复能力', 'high', 'T1490'),
@@ -242,6 +248,10 @@ R6_PORTS = frozenset((22, 23, 445, 3389, 4444, 5555, 6379, 9200, 11211))
 
 # PS 第 319 行（R7）
 R7_RE = re.compile(r'(?i)(\\Temp\\|\\Downloads\\|\\AppData\\Local\\Temp\\).*\.dll$')
+# 白加黑：未签名/签名无效的 DLL 从用户可写目录加载
+R7_USER_WRITABLE_RE = re.compile(
+    r'(?i)(\\AppData\\|\\ProgramData\\|\\Users\\Public\\|\\Temp\\|\\Downloads\\)')
+R7_DLL_RE = re.compile(r'(?i)\.dll$')
 
 # PS 第 330 行（R8）
 R8_RE = re.compile(
@@ -532,11 +542,23 @@ def match_r6(event: SysmonEvent) -> bool:
 
 
 def match_r7(event: SysmonEvent) -> bool:
-    """R7 从临时或下载目录加载模块（PS 第 313-321 行）。"""
+    """R7 可疑模块加载（临时/下载目录或白加黑，PS 第 313-321 行）。"""
     image_loaded = _as_str(event.image_loaded)
     if not image_loaded:
         return False
-    return R7_RE.search(image_loaded) is not None
+    if R7_RE.search(image_loaded) is not None:
+        return True
+    if R7_DLL_RE.search(image_loaded) is None:
+        return False
+    signed = _as_str(event.signed).strip().lower()
+    status = _as_str(event.signature_status).strip().lower()
+    if not signed and not status:
+        return False
+    # Sysmon 的 Signed/SignatureStatus 是“被加载 DLL”的签名信息。
+    # 只有明确为已签名且签名有效时才放行新分支；字段缺失保持旧范围。
+    if signed == 'true' and status in ('valid', 'trusted'):
+        return False
+    return R7_USER_WRITABLE_RE.search(image_loaded) is not None
 
 
 def match_r8(event: SysmonEvent) -> bool:

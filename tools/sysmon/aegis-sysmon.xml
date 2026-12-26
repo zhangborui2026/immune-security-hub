@@ -18,11 +18,14 @@
     <ProcessAccess onmatch="include">
       <TargetImage condition="is">C:\Windows\system32\lsass.exe</TargetImage>
     </ProcessAccess>
-    <!-- ImageLoad is intentionally narrow: only locations that make R7
-         reachable, not every DLL load on the host. -->
+    <!-- ImageLoad stays scoped for event volume. R7 needs Temp/Downloads plus
+         user-writable locations for unsigned DLL side-loading (白加黑). -->
     <ImageLoad onmatch="include">
       <ImageLoaded condition="contains">\Temp\</ImageLoaded>
       <ImageLoaded condition="contains">\Downloads\</ImageLoaded>
+      <ImageLoaded condition="contains">\AppData\</ImageLoaded>
+      <ImageLoaded condition="contains">\ProgramData\</ImageLoaded>
+      <ImageLoaded condition="contains">\Users\Public\</ImageLoaded>
     </ImageLoad>
     <!-- Empty include sets produce no events. These broad source/image
          filters keep EID 8/25 reachable; the user-mode rules do the

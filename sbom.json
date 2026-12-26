@@ -2,8 +2,8 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "7df8e1042cecf68422daf2074b92ad1be4981b2e",
-  "generated_at": "2026-12-26T20:06:12+08:00",
+  "commit": "4f8f088d361078b6ab88a9bbaa1e42cb40fde8f8",
+  "generated_at": "2026-12-26T20:20:43+08:00",
   "algorithm": "SHA256",
   "file_count": 572,
   "excluded": [
@@ -454,13 +454,13 @@
     },
     {
       "path": "collector/models.py",
-      "size": 5909,
-      "sha256": "B87BCF9133F14B76BE52D6E00294E0506C3CE890098BB344F7E1E74942CD1296"
+      "size": 5973,
+      "sha256": "BBA196ADC09BD281DC36881E88E3C6DE8E04A202EF76557D75594F5798E13D9A"
     },
     {
       "path": "collector/normalize.py",
-      "size": 9400,
-      "sha256": "7C22F9DCC70E97C888664002682C2DCCB17E1F5BFEED3138DABA575DA8A6156F"
+      "size": 9305,
+      "sha256": "DFDFF7F4D862D850956E33F366BBBFF79FCFDB28D176487DF2D3C2A38F6AD1D4"
     },
     {
       "path": "collector/sysmon.py",
@@ -599,8 +599,8 @@
     },
     {
       "path": "computer/Sysmon-Collector.ps1",
-      "size": 46573,
-      "sha256": "CAFEE6545FFE8350E2219A6BFC0E22B50C5A7643B93E5D8D0E9FC2CA01356B03"
+      "size": 47447,
+      "sha256": "C7AD503244E8A2AE49899763E26661BA50B6AA865A48828A6DCE84936271B2ED"
     },
     {
       "path": "computer/Test-AegisBaseline.ps1",
@@ -699,8 +699,8 @@
     },
     {
       "path": "core/rules_win.py",
-      "size": 32672,
-      "sha256": "492DA17AC5A7DB4B3A422F9DF1C77E4A81074BF3017367F83E939E4B61527E6D"
+      "size": 32913,
+      "sha256": "1FBAC612B69931D9336F779E4C2E628BF2CD9DAD47A601C66C98C46BE429DAF6"
     },
     {
       "path": "core/store.py",
@@ -994,8 +994,8 @@
     },
     {
       "path": "docs/Sysmon-事件驱动采集与规则.md",
-      "size": 15654,
-      "sha256": "204C78B7C4BB1BDAC6FDA834DC62D9E623847D4F8EDD547EB4E5A5BE516BBAAD"
+      "size": 15817,
+      "sha256": "32A69FC3BD5BFE0C8EC0147C5F8A5BCC27B586C2B62247E5CB50DC5A20CA38B1"
     },
     {
       "path": "docs/TESTING.md",
@@ -1014,8 +1014,8 @@
     },
     {
       "path": "docs/attack-matrix.md",
-      "size": 8547,
-      "sha256": "CF33751C69C8A8B6949280672E4B9BBC1EB2E09E9D8A16AA5B2464C4A45EDB50"
+      "size": 8790,
+      "sha256": "7EBFF0D3440EB891D2BB4DAB6D5E560A237D8C30A04290FEF876289805952DAD"
     },
     {
       "path": "docs/benchmark.md",
@@ -2139,8 +2139,8 @@
     },
     {
       "path": "service/engine.py",
-      "size": 30157,
-      "sha256": "6DDE8CCEBE5F02A58FE0CA1C2FBB3D3DCCB76D0FA54DC1D9258E64BA5D67365F"
+      "size": 29613,
+      "sha256": "0D045FAA8394651063F3C844BE7C7E46482CFC852D9FDD728DCB494DB3FB720E"
     },
     {
       "path": "service/host.py",
@@ -2304,8 +2304,8 @@
     },
     {
       "path": "tests/Sysmon-Collector.Tests.ps1",
-      "size": 23142,
-      "sha256": "99782B42F56839D9F073E172A9936B62F620725E62CFC0774F009E643EDB5C81"
+      "size": 23411,
+      "sha256": "323B59B12AC5EE776E76635B3C996D0E98B12CBBDED7DAB02D4CC10DF5D13302"
     },
     {
       "path": "tests/Unit.Tests.ps1",
@@ -2419,8 +2419,8 @@
     },
     {
       "path": "tests/test_collector_contract.py",
-      "size": 21067,
-      "sha256": "F1E15C42DB9F5FA6A9205E8B21A8E4153B78BC28DC4F5DD629FF65DE385398F8"
+      "size": 20924,
+      "sha256": "7754CA8408CF62ACC5C0DFC83B210C8570FFFD449023B71CD9E2D83D5EB7826E"
     },
     {
       "path": "tests/test_console.py",
@@ -2489,8 +2489,8 @@
     },
     {
       "path": "tests/test_rules_v2.py",
-      "size": 16046,
-      "sha256": "74D5EBB15EF5E6675549426734A5BD737A7D261FDE32FCA70B95766B11801E38"
+      "size": 16720,
+      "sha256": "506FF1E7B430FC76C18F7A6D365C4FD0FFEDED57E186D29B90F2A3F11A8A2791"
     },
     {
       "path": "tests/test_s13_policy_adapter.py",
@@ -2549,8 +2549,8 @@
     },
     {
       "path": "tests/test_sysmon_config.py",
-      "size": 2363,
-      "sha256": "57652B25EB2FF5FCB5DE1A3786E51630F5D3EC5AD44095E97A6878FFAA0EFD56"
+      "size": 2645,
+      "sha256": "06052541AFD35379D32E643BB5A5E9CD12BF9EA6A2D4493194938F8DB2C68544"
     },
     {
       "path": "tests/test_threat_hunting.py",
@@ -2754,8 +2754,8 @@
     },
     {
       "path": "tools/capture_sysmon_dataset.py",
-      "size": 12380,
-      "sha256": "BFDF4289F0D0C407E19471FDB3394F0DC0862B4DB7DB5ADB9BD383A33BE12885"
+      "size": 12501,
+      "sha256": "1D1A0D9FF988E9CB59C56E829D23922E810E0E8866BF3D04F10E59F8D06B267B"
     },
     {
       "path": "tools/clean-360.ps1",
@@ -2839,8 +2839,8 @@
     },
     {
       "path": "tools/sysmon/aegis-sysmon.xml",
-      "size": 1724,
-      "sha256": "AF0CDDF3EA8E6F7BC7AB6991333367ED4D160E9FE81E8CEE35FBC31153924AEF"
+      "size": 1956,
+      "sha256": "DDA165EFE1450F8A6752A675FE2730EE9A122BFD2AEE5C2875BF17BF9AB4C465"
     },
     {
       "path": "tools/verify-elevated.ps1",

@@ -30,7 +30,7 @@
     注入类事件量远高于进程创建，独立限额是为了避免它们挤占核心事件配额（否则 R1–R16 反而漏检）。
 
 .PARAMETER IncludeImageLoad
-    额外采集 Sysmon ImageLoad（事件 ID 7）。R7「从临时或下载目录加载模块」依赖该事件，
+    额外采集 Sysmon ImageLoad（事件 ID 7）。R7「可疑模块加载（临时/用户目录/白加黑）」依赖该事件，
     但 ImageLoad 事件量极大，默认关闭；需要 R7 生效时必须显式开启。
 
 .PARAMETER OutFile
@@ -310,13 +310,21 @@ $script:Rules = @(
         detail = { param($e) "非系统进程连接 $($e.DestinationIp):$($e.DestinationPort)" }
     },
     @{
-        id = 'R7'; level = 'medium'; technique = 'T1055'
-        name = '从临时或下载目录加载模块'
+        id = 'R7'; level = 'medium'; technique = 'T1055 / T1574.002'
+        name = '可疑模块加载（临时/用户目录/白加黑）'
         test = {
             param($e)
             $img = [string]$e.ImageLoaded
             if (-not $img) { return $false }
-            return [bool]($img -match '(?i)(\\Temp\\|\\Downloads\\|\\AppData\\Local\\Temp\\).*\.dll$')
+            if ($img -match '(?i)(\\Temp\\|\\Downloads\\|\\AppData\\Local\\Temp\\).*\.dll$') { return $true }
+            if ($img -notmatch '(?i)\.dll$') { return $false }
+            # 白加黑：Sysmon 的 Signed/SignatureStatus 描述被加载 DLL 本身。
+            # 缺失这两个字段时保持旧范围，避免把缺少采集字段误报成未签名。
+            $signed = ([string]$e.Signed).Trim().ToLowerInvariant()
+            $status = ([string]$e.SignatureStatus).Trim().ToLowerInvariant()
+            if (-not $signed -and -not $status) { return $false }
+            if ($signed -eq 'true' -and ($status -eq 'valid' -or $status -eq 'trusted')) { return $false }
+            return [bool]($img -match '(?i)(\\AppData\\|\\ProgramData\\|\\Users\\Public\\|\\Temp\\|\\Downloads\\)')
         }
         detail = { param($e) "DLL 从非常规路径加载：$($e.ImageLoaded)" }
     },
@@ -577,6 +585,9 @@ function ConvertFrom-SysmonEventData {
         DestinationPort = $h['DestinationPort']
         QueryName       = $h['QueryName']
         Hashes          = $h['Hashes']
+        Signed          = $h['Signed']
+        Signature       = $h['Signature']
+        SignatureStatus = $h['SignatureStatus']
     }
 }
 

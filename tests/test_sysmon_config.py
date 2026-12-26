@@ -49,6 +49,14 @@ def test_image_load_covers_r7_temp_and_download_paths():
     assert any('\\Downloads\\' in value for value in values), values
 
 
+def test_image_load_covers_white_black_user_writable_paths():
+    node = _event_filtering().find('ImageLoad')
+    assert node is not None
+    values = [child.text or '' for child in node]
+    for marker in ('\\AppData\\', '\\ProgramData\\', '\\Users\\Public\\'):
+        assert any(marker in value for value in values), (marker, values)
+
+
 def test_create_remote_thread_and_tampering_have_broad_filters():
     filtering = _event_filtering()
     create_remote = filtering.find('CreateRemoteThread')

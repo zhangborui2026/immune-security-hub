@@ -231,6 +231,9 @@ def to_rules_event(event: NormalizedEvent) -> SysmonEvent:
         destination_port=event.destination_port,
         query_name=event.query_name,
         hashes=event.hashes,
+        signed=event.signed,
+        signature=event.signature,
+        signature_status=event.signature_status,
     )
 
 

@@ -7,7 +7,7 @@ PS 侧返回 ``[pscustomobject]``，属性类型如下：
 
   · ``TimeCreated``  —— ``[datetime]``（本地时区）
   · ``EventId``      —— ``[int]``
-  · 其余 21 个字段   —— ``[string]``（Sysmon ``EventData`` 的原始文本，不转数字）
+  · 其余 24 个字段   —— ``[string]``（Sysmon ``EventData`` 的原始文本，不转数字）
 
 关于“缺字段”：PS 里 ``$h['X']`` 缺失时是 ``$null``，而所有下游消费者都用
 ``[string]`` 取值（``Invoke-RuleEngine`` / ``Write-Alert``），落到 JSON 时等价于
@@ -58,6 +58,9 @@ PS_FIELD_ORDER: Tuple[str, ...] = (
     'DestinationPort',
     'QueryName',
     'Hashes',
+    'Signed',
+    'Signature',
+    'SignatureStatus',
 )
 
 #: 契约字段名 → ``NormalizedEvent`` 属性名（同名字段省略）。
@@ -85,6 +88,9 @@ _PS_TO_ATTR: Dict[str, str] = {
     'DestinationPort': 'destination_port',
     'QueryName': 'query_name',
     'Hashes': 'hashes',
+    'Signed': 'signed',
+    'Signature': 'signature',
+    'SignatureStatus': 'signature_status',
 }
 
 
@@ -124,6 +130,9 @@ class NormalizedEvent:
     destination_port: str = ''
     query_name: str = ''
     hashes: str = ''
+    signed: str = ''
+    signature: str = ''
+    signature_status: str = ''
 
     #: 契约字段名（类属性，便于 S2 与其测试引用）。
     PS_FIELDS: ClassVar[Tuple[str, ...]] = PS_FIELD_ORDER
