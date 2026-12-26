@@ -2,8 +2,8 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "c656637e6fc570bd02475b0884b8b90dd90d7853",
-  "generated_at": "2026-12-26T21:34:34+08:00",
+  "commit": "2dfa6e913311794f13b42fbe61590ab7d3ff6cb2",
+  "generated_at": "2026-12-26T21:50:39+08:00",
   "algorithm": "SHA256",
   "file_count": 572,
   "excluded": [
@@ -144,8 +144,8 @@
     },
     {
       "path": "README.md",
-      "size": 37377,
-      "sha256": "F9BB5C6161D3B0D8754190AA4C5516BE9EB8830B0130CCB1F3D1D7DD3B796B80"
+      "size": 38741,
+      "sha256": "A17A03A39C3E92E9AD65719E9D8AF96F0603A127C01B50A209C2CF8519A7B56F"
     },
     {
       "path": "SECURITY.md",
@@ -999,8 +999,8 @@
     },
     {
       "path": "docs/TESTING.md",
-      "size": 11497,
-      "sha256": "C73D9B9B07BE743745510CAC66D79BEEA79BB161EE34535D98C8E7D57A930798"
+      "size": 11478,
+      "sha256": "AB30A8162C9721E99B853B1FAAA5D603B5E96DFF7529B479455CEBAE870938A6"
     },
     {
       "path": "docs/Threat-Model-APT-红队推演.md",
