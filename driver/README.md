@@ -1,4 +1,4 @@
-﻿# Aegis-Immune 内核驱动（阶段三 M2 工程骨架）
+# Aegis-Immune 内核驱动（阶段三 M2 工程骨架）
 
 > **状态：未编译、未签名、未安装。**
 > 本机没有 Visual Studio / WDK / 代码签名证书（`build.ps1 -Mode Check` 会如实报告缺失项）。
@@ -102,3 +102,21 @@ EV 证书 + Microsoft Partner Center attestation signing。这是阶段三的**�
 - 策略格式复用 `Sysmon-Collector.ps1` 的规则语义（R1–R19 → 路径/进程/网络策略）
 - 事件格式复用 `C:\Logs\Sysmon-Alerts.jsonl` 的 JSON 结构
 - 白名单复用 `immune-tolerance.json`（用户态编译为策略下发，驱动侧不再维护名单）
+
+## 8. 方案二：用户态 taskkill 防护驱动
+
+`selfprotect/` 是独立的 WDM 自保护驱动，不使用上面的文件系统微过滤逻辑：
+
+- 通过 `ObRegisterCallbacks(PsProcessType)` 在进程句柄 CREATE/DUPLICATE 前移除
+  `PROCESS_TERMINATE`，阻止用户态 `taskkill` / `TerminateProcess` 终止 Aegis 镜像；
+- 用 `sc.exe` 注册为独立驱动服务 `AegisSelfProtect`，安装脚本会校验 Authenticode，
+  拒绝未签名/签名无效的 `.sys`，启动失败会删除服务回滚；
+- 保护 `AegisEngine.exe`、`AegisWatchdog.exe`、`Aegis-Immune.exe`，按映像名匹配。
+
+> 状态：**未编译、未签名、未加载**。当前无 WDK 与受信任内核证书；并且本机没有
+> 购买签名。不要用测试签名在真实主机上冒充正式防护。详见
+> [`selfprotect/README.md`](selfprotect/README.md) 及
+> [微软 ObCallback 官方示例](https://github.com/microsoft/Windows-driver-samples/tree/main/general/obcallback)。
+
+本驱动尚未接入 v2.0.5 默认安装器；没有 Microsoft attestation 签名的 `.sys` 不随
+Release 分发。

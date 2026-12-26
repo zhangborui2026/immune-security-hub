@@ -99,6 +99,9 @@ INSTALL-REPORT.md
 # 给用户的打包产物（不入库）
 dist/
 
+# 自保护驱动构建产物（需签名后另行分发，不入库）
+driver/selfprotect/out/
+
 # 视频风格参考（NOBOOK 范例，不入库）
 docs/video-refs/
 
