@@ -2,10 +2,10 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "cc171da234d3f994d77b35ee4e00d44bc7edf626",
-  "generated_at": "2026-12-26T21:31:44+08:00",
+  "commit": "c656637e6fc570bd02475b0884b8b90dd90d7853",
+  "generated_at": "2026-12-26T21:34:34+08:00",
   "algorithm": "SHA256",
-  "file_count": 570,
+  "file_count": 572,
   "excluded": [
     "sbom.json 自身",
     "docs/ci/* 本地 CI 报告（生成物）"
@@ -1408,6 +1408,11 @@
       "sha256": "019A09D1B7919193248E4F7BFA5478FEE79C19C2AC2D307C87DAEE15EF959A1C"
     },
     {
+      "path": "docs/v2/CLEAN-MACHINE-RETEST-v2.0.5.md",
+      "size": 4570,
+      "sha256": "AE4A09C25CA92C9FF6ABE132FE4CD008986655DBFB23C59261669416B42CEE4E"
+    },
+    {
       "path": "docs/v2/DEVELOPER-HANDOVER-v2.0.2.md",
       "size": 24397,
       "sha256": "623A7D0825968857CC7CB9FF1F4BECAB802268F7F1457F50DCC9C7C5094CB517"
@@ -2471,6 +2476,11 @@
       "path": "tests/test_linux_retention.py",
       "size": 13903,
       "sha256": "C0ADFB8091EF55740424E3DB8996794E519F4ABB37F0331CC44B644D83AF8038"
+    },
+    {
+      "path": "tests/test_response_ai_provider.py",
+      "size": 4820,
+      "sha256": "758185A20AA6C97FB91A9B10006CA93BA9EFBD6093CA82C6D1744E21EC11ABAF"
     },
     {
       "path": "tests/test_response_center.py",
