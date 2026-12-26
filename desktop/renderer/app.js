@@ -109,6 +109,7 @@
     opsFound: true,
     lastStatus: null,
     civ: null,
+    pendingSignature: '',
     history: { cpu: [], mem: [] },
   };
 
@@ -481,6 +482,89 @@
       renderAlerts(data);
     } catch (err) {
       setText('alert-note', '读取失败：' + describeError(err));
+    }
+  }
+
+  // ---------------- 待确认处置（检测 → 智能体分析 → 用户确认） ----------------
+  function notifyPending(items) {
+    if (typeof Notification === 'undefined') return;
+    var signature = items.map(function (item) { return asText(item.id); }).join('|');
+    if (signature === state.pendingSignature) return;
+    state.pendingSignature = signature;
+    if (!items.length) return;
+    try {
+      var notification = new Notification('Aegis-Immune 待确认处置', {
+        body: '有 ' + items.length + ' 条检测告警等待你确认；确认前不会执行任何动作。'
+      });
+      notification.onclick = function () { window.focus(); };
+    } catch (err) { /* 没有通知权限时依赖页面内待确认面板 */ }
+  }
+
+  function renderResponses(data) {
+    var tbody = $id('t-responses');
+    if (!tbody) return;
+    clearNode(tbody);
+    var items = data && Array.isArray(data.items) ? data.items : [];
+    var error = data && data.error ? asText(data.error) : '';
+    notifyPending(items);
+    setText('response-note', error || (items.length ? ('待确认 ' + items.length + ' 项，确认前不会执行任何动作') : '无待确认项'));
+    if (!items.length) {
+      var empty = makeRow([makeCell(error || '暂无待确认项', 'note')]);
+      empty.firstChild.colSpan = 6;
+      tbody.appendChild(empty);
+      return;
+    }
+    items.forEach(function (item) {
+      var alert = item.alert || {};
+      var analysis = item.analysis || {};
+      var target = asText(item.target_path) || (asText(item.target_image) + (item.target_pid ? ' (PID ' + asText(item.target_pid) + ')' : ''));
+      var verdict = asText(analysis.verdict) + (item.analysis_source === 'rule_fallback' ? '（规则降级）' : '');
+      var actionText = (item.actions || []).map(function (action) {
+        return action === 'kill' ? '终止进程' : (action === 'quarantine' ? '隔离文件' : asText(action));
+      }).join(' + ');
+      var buttonGroup = makeElement('span', 'row');
+      buttonGroup.appendChild(makeButton('确认执行', 'danger', function () { responseApprove(item.id); }));
+      buttonGroup.appendChild(makeButton('拒绝', '', function () { responseDeny(item.id); }));
+      var time = asText(item.created_at).replace('T', ' ');
+      tbody.appendChild(makeRow([
+        makeCell(time, 'mono'),
+        makeCell(asText(alert.rule) + ' / ' + asText(alert.level)),
+        makeCell(target, 'mono'),
+        makeCell(verdict),
+        makeCell(actionText),
+        makeCell(buttonGroup),
+      ]));
+    });
+  }
+
+  async function loadResponses() {
+    try {
+      var data = await apiGetJson('/api/response/pending');
+      renderResponses(data);
+    } catch (err) {
+      setText('response-note', '待确认处置读取失败：' + describeError(err));
+    }
+  }
+
+  async function responseApprove(id) {
+    if (!confirm('确认对这条告警执行处置？\n这一步会实际终止进程或隔离文件，且可能无法撤销。')) return;
+    try {
+      var data = await apiPostJson('/api/response/approve', { id: id, confirm: true });
+      if (!data || !data.ok) alert('执行失败：' + asText((data && data.error) || '未知错误'));
+      loadResponses();
+      loadAlerts();
+    } catch (err) {
+      alert('执行失败：' + describeError(err));
+    }
+  }
+
+  async function responseDeny(id) {
+    try {
+      var data = await apiPostJson('/api/response/deny', { id: id });
+      if (!data || !data.ok) alert('拒绝操作失败：' + asText((data && data.error) || '未知错误'));
+      loadResponses();
+    } catch (err) {
+      alert('拒绝操作失败：' + describeError(err));
     }
   }
 
@@ -1008,6 +1092,7 @@
     bind('btn-guerrilla-retreat', function () { guerrilla('Retreat'); });
     bind('btn-sysmon-once', function () { sysmonOnce(); });
     bind('btn-alerts-refresh', function () { loadAlerts(); });
+    bind('btn-responses-refresh', function () { loadResponses(); });
     bind('btn-civ-refresh', function () { loadCiv(true); });
     bind('btn-civ-pacify', function () { pacifyCiv(); });
     bind('btn-ai-analyze', function () { aiAnalyze(); });
@@ -1121,7 +1206,9 @@
 
     refresh();
     loadProcs();
+    loadResponses();
     setInterval(quick, 3000);
+    setInterval(loadResponses, 5000);
     setInterval(refresh, 15000);
     setTimeout(function () { loadCiv(false); }, 2500);
     setTimeout(function () { loadAiPermission(); }, 800);

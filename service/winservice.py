@@ -48,6 +48,7 @@ from service.config import ConfigError, EngineConfig, check_and_rollback, load_c
 from service.engine import Engine  # noqa: E402
 from service.logging_util import build_logger  # noqa: E402
 from service.paths import Layout, resolve_layout  # noqa: E402
+from service.response_center import ResponseCenter  # noqa: E402
 from service.selfheal import ServiceHealer  # noqa: E402
 from service.version import version_string  # noqa: E402
 
@@ -118,7 +119,8 @@ class AegisEngineService(win32serviceutil.ServiceFramework):
         self._logger = logger
         logger.info('服务启动：service=%s session0-host=%s dll_dirs=%s',
                     ENGINE_SERVICE_NAME, host_summary(), _REGISTERED_DLL_DIRS)
-        engine = Engine(layout, config, logger=logger, healer=ServiceHealer(logger=logger))
+        engine = Engine(layout, config, logger=logger, healer=ServiceHealer(logger=logger),
+                        response_center=ResponseCenter(layout, logger=logger))
         self._engine = engine
         stats = engine.run(stop_event=self._stop_event)
         logger.info('服务停止：events=%d alerts=%s', stats.events,
@@ -132,7 +134,8 @@ def run_console() -> int:
     logger.info('前台模式启动：repo=%s home=%s alerts=%s',
                 layout.repo_root, layout.home, layout.alert_path(config.alert_file))
     stop_event = threading.Event()
-    engine = Engine(layout, config, logger=logger, healer=ServiceHealer(logger=logger))
+    engine = Engine(layout, config, logger=logger, healer=ServiceHealer(logger=logger),
+                    response_center=ResponseCenter(layout, logger=logger))
     try:
         engine.run(stop_event=stop_event)
     except KeyboardInterrupt:

@@ -66,3 +66,20 @@ def test_nsis_hooks_stop_and_remove_watchdog():
 def test_recovery_delays_are_second_level():
     from installer import services
     assert services.RECOVERY_DELAYS_MS == (1000, 2000, 5000)
+
+
+def test_v205_user_mode_response_loop_is_wired_end_to_end():
+    engine = _text('service/engine.py')
+    assert '_response.consider(alert, **response_context)' in engine
+    service = _text('service/winservice.py')
+    assert 'response_center=ResponseCenter' in service
+    web = _text('web/console.py')
+    assert '/api/response/pending' in web
+    assert '/api/response/approve' in web
+    assert 'confirm=true' in web
+    desktop = _text('desktop/src/protocol.js')
+    assert '/api/response/pending' in desktop
+    assert '/api/response/approve' in desktop
+    build = _text('tools/build-package.py')
+    assert "'service.response_center'" in build
+    assert "'service.response_actions'" in build

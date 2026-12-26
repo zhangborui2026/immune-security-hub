@@ -107,8 +107,10 @@ Windows 原生防护是可选项：只有显式传入 `-EnableNativeProtection`�
 | 回执链校验（跨实现） | `python -m core.cli verify-receipts --file docs\AI-CAP-receipts.jsonl` |
 | 本地 CI | `tools\Run-Local-CI.ps1` |
 | 自动查杀决策（只读） | `computer\Auto-Respond.ps1 -DecideOnly -SimulateAlerts <file>` |
-| 查看待确认处置 | `computer\Confirm-Quarantine.ps1 -List` |
+| 查看 v1 自动查杀待确认 | `computer\Confirm-Quarantine.ps1 -List` |
 | 读自动查杀日志 | `Get-Content C:\Logs\AutoRespond.jsonl -Tail 20` |
+| 查看待确认处置 | Web/桌面「待确认处置」面板（`GET /api/response/pending`） |
+| 读处置审计 | `Get-Content C:\ProgramData\Aegis-Immune\logs\response-audit.jsonl -Tail 20` |
 | 原生防护现状（只预览） | `computer\Enable-NativeProtection.ps1` |
 | 自保护巡检（只读） | `computer\Watchdog.ps1 -NoHeal` |
 | 读自保护事件 | `Get-Content C:\Logs\SelfProtect.jsonl -Tail 20` |
@@ -128,6 +130,8 @@ Windows 原生防护是可选项：只有显式传入 `-EnableNativeProtection`�
 | 应急响应（演练） | `computer\Guerrilla-Response.ps1 -Phase Retreat -Target <进程> -WhatIf` | **先演练** |
 | 自动查杀：冻结现场 | `computer\Auto-Respond.ps1 -Apply -ContainOnly` | 会挂起进程树；需用户同意 |
 | 自动查杀：执行查杀 | `computer\Confirm-Quarantine.ps1 -Approve <id>` | 隔离文件+杀进程；必须用户确认 |
+| 确认 v2 待处置项 | Web/桌面「待确认处置」→「确认执行」 | 会实际终止进程树/隔离文件；必须用户明确同意，禁止代点 |
+| 拒绝 v2 待处置项 | Web/桌面「待确认处置」→「拒绝」 | 不执行任何动作 |
 | 开启自动查杀 | 写 `computer\auto-respond.local.json`（enabled=true）+ 注册计划任务 | 先向用户说明流程与风险 |
 
 ### 4.3 禁止由智能体自行执行（必须人类明确同意）
@@ -141,6 +145,7 @@ Windows 原生防护是可选项：只有显式传入 `-EnableNativeProtection`�
 | 修改 `SYSTEM`/`SECURITY` 注册表、`bcdedit`、`netsh` 全局策略 | 可能影响启动与联网 |
 | 卸载/停用 Sysmon | 会让检测失明 |
 | `Auto-Respond.ps1 -Apply -AutoKill` | 跳过人工确认直接杀，违反"先询问"设计 |
+| 点击/代替用户确认 v2 待确认处置 | 会真实终止进程或隔离文件；必须用户本人确认 |
 | 对系统关键进程（lsass/csrss/winlogon/services/svchost）执行任何处置 | 会造成系统不稳定 |
 
 > 判定原则：**只读随意；改系统先预览；不可逆必须先问人。**

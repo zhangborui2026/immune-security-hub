@@ -8,14 +8,14 @@ const { API_WHITELIST } = require(path.join(root, 'src', 'protocol.js'));
 const security = require(path.join(root, 'src', 'security.js'));
 
 test('GET 白名单包含新增的只读 AI/AV 接口', () => {
-  for (const p of ['/api/ai/permission', '/api/ai/providers', '/api/av/status']) {
+  for (const p of ['/api/ai/permission', '/api/ai/providers', '/api/av/status', '/api/response/pending']) {
     assert.ok(API_WHITELIST.GET.has(p), p);
     assert.ok(API_WHITELIST.HEAD.has(p), p);
   }
 });
 
 test('POST 白名单只放行预期的管理接口', () => {
-  for (const p of ['/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf', '/api/threat/cluster', '/api/posture/audit']) {
+  for (const p of ['/api/ai/permission', '/api/ai/key', '/api/ai/analyze', '/api/ai/manage', '/api/av/scan', '/api/report/pdf', '/api/threat/cluster', '/api/posture/audit', '/api/response/approve', '/api/response/deny']) {
     assert.ok(API_WHITELIST.POST.has(p), p);
   }
   assert.equal(API_WHITELIST.POST.has('/api/av/eradicate'), false);

@@ -231,6 +231,23 @@ def read_alerts(limit=50):
     return {'items': items, 'hint': ''}
 
 
+def response_center():
+    """返回 v2 处置队列的只读/确认入口（与 AegisEngine 共用同一运行目录）。"""
+    from service.paths import resolve_layout
+    from service.response_center import ResponseCenter
+    return ResponseCenter(resolve_layout())
+
+
+def read_pending_responses():
+    """读取 v2 引擎生成、等待用户确认的处置项。"""
+    try:
+        center = response_center()
+        items = center.pending()
+        return {'items': items, 'count': len(items), 'error': ''}
+    except Exception as e:
+        return {'items': [], 'count': 0, 'error': str(e)}
+
+
 def read_tolerance():
     p = computer('immune-tolerance.json')
     if not os.path.isfile(p):
@@ -1009,6 +1026,13 @@ footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--line);color:v
 </div>
 <table><thead><tr><th style="width:130px">时间</th><th style="width:70px">等级</th><th style="width:200px">规则</th><th style="width:130px">ATT&amp;CK</th><th>详情</th></tr></thead><tbody id="t-alerts"></tbody></table>
 
+<h2>待确认处置（检测 → 智能体分析 → 用户确认）</h2>
+<div class="row" style="margin-bottom:8px">
+  <button onclick="loadPendingResponses()">刷新</button>
+  <span class="note" id="response-note">-</span>
+</div>
+<table><thead><tr><th style="width:140px">时间</th><th style="width:120px">规则 / 等级</th><th>目标</th><th style="width:120px">分析</th><th style="width:140px">将执行</th><th style="width:170px">确认</th></tr></thead><tbody id="t-responses"><tr><td colspan="6" class="note">暂无待确认项。只有 AegisEngine 生成的处置候选会出现在这里。</td></tr></tbody></table>
+
 <h2>CIV 免疫诊断（只读）</h2>
 <div class="row" style="margin-bottom:8px">
   <button onclick="loadCiv(true)">重新诊断</button>
@@ -1149,6 +1173,7 @@ async function refresh(){
 
     quick();
     loadAlerts();
+    loadPendingResponses();
   }catch(e){ $('#banner').style.display='block'; $('#banner').textContent='请求失败：'+e; }
 }
 
@@ -1216,6 +1241,47 @@ async function loadAlerts(){
   }catch(e){ $('#alert-note').textContent = '读取失败: '+e; }
 }
 function sysmonOnce(){ post('sysmon_once', {minutes:30}); setTimeout(loadAlerts, 4000); }
+
+async function loadPendingResponses(){
+  try{
+    const r = await fetch('/api/response/pending');
+    const d = await r.json();
+    const items = d.items || [];
+    $('#response-note').textContent = d.error ? ('读取失败：' + d.error) : (items.length ? ('待确认 ' + items.length + ' 项，确认前不会执行任何动作') : '无待确认项');
+    if(!items.length){
+      $('#t-responses').innerHTML = '<tr><td colspan="6" class="note">暂无待确认项。</td></tr>';
+      return;
+    }
+    $('#t-responses').innerHTML = items.map(function(x){
+      const time = String(x.created_at || '').replace('T', ' ');
+      const target = String(x.target_path || '') || (String(x.target_image || '') + (x.target_pid ? ' (PID ' + x.target_pid + ')' : ''));
+      const why = (x.analysis || {}).rationale || '';
+      const verdict = ((x.analysis || {}).verdict || '') + ((x.analysis_source === 'rule_fallback') ? '（规则降级）' : '');
+      const actions = (x.actions || []).map(function(a){ return a === 'kill' ? '终止进程' : (a === 'quarantine' ? '隔离文件' : a); }).join(' + ');
+      const id = String(x.id || '');
+      return '<tr><td class="mono">' + esc(time) + '</td><td>' + esc((x.alert || {}).rule || '') + ' / ' + esc((x.alert || {}).level || '') + '</td><td class="mono" title="' + esc(why) + '">' + esc(target) + '</td><td>' + esc(verdict) + '</td><td>' + esc(actions) + '</td><td><button class="danger" onclick="responseApprove(\'' + id + '\')">确认执行</button> <button onclick="responseDeny(\'' + id + '\')">拒绝</button></td></tr>';
+    }).join('');
+  }catch(e){ $('#response-note').textContent = '待确认处置读取失败: ' + e; }
+}
+async function responseApprove(id){
+  if(!confirm('确认对这条告警执行处置？' + '\n' + '这一步会实际终止进程或隔离文件，且可能无法撤销。')) return;
+  try{
+    const r = await fetch('/api/response/approve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,confirm:true})});
+    const d = await r.json();
+    if(!d.ok) alert('执行失败：' + (d.error || '未知错误'));
+    await loadPendingResponses();
+    await loadAlerts();
+  }catch(e){ alert('执行失败：' + e); }
+}
+async function responseDeny(id){
+  try{
+    const r = await fetch('/api/response/deny',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id})});
+    const d = await r.json();
+    if(!d.ok) alert('拒绝操作失败：' + (d.error || '未知错误'));
+    await loadPendingResponses();
+  }catch(e){ alert('拒绝操作失败：' + e); }
+}
+setInterval(loadPendingResponses, 5000);
 
 async function loadLog(){
   const n=$('#log-name').value, kw=$('#log-kw').value.trim();
@@ -1583,6 +1649,8 @@ class Handler(BaseHTTPRequestHandler):
             lines = max(1, min(lines, 5000))
             kw = (qs.get('kw') or [''])[0]
             return self._send(200, read_log(name, lines, kw), 'text/plain; charset=utf-8')
+        if path == '/api/response/pending':
+            return self._send(200, json.dumps(read_pending_responses(), ensure_ascii=False))
         if path == '/api/ai/permission':
             try:
                 from service import ai_permissions
@@ -1628,6 +1696,31 @@ class Handler(BaseHTTPRequestHandler):
                     {'ok': False, 'error': 'bad json: body must be a JSON object'}, ensure_ascii=False))
             code, result = pacify_civ(self.client_address[0], payload)
             return self._send(code, json.dumps(result, ensure_ascii=False))
+        if u.path in ('/api/response/approve', '/api/response/deny'):
+            try:
+                n = int(self.headers.get('Content-Length') or 0)
+                payload = json.loads(self.rfile.read(n).decode('utf-8') or '{}')
+            except Exception as e:
+                return self._send(400, json.dumps({'ok': False, 'error': 'bad json: %s' % e}, ensure_ascii=False))
+            if not isinstance(payload, dict):
+                return self._send(400, json.dumps({'ok': False, 'error': 'body must be a JSON object'}, ensure_ascii=False))
+            item_id = str(payload.get('id') or '').strip()
+            if not item_id:
+                return self._send(400, json.dumps({'ok': False, 'error': 'id required'}, ensure_ascii=False))
+            if u.path.endswith('/approve') and payload.get('confirm') is not True:
+                return self._send(400, json.dumps(
+                    {'ok': False, 'error': '确认处置需要 confirm=true'}, ensure_ascii=False))
+            try:
+                center = response_center()
+                if u.path.endswith('/approve'):
+                    result = center.approve(item_id)
+                else:
+                    result = center.deny(item_id)
+            except Exception as e:
+                from service.response_center import ResponseCenterError
+                status = 404 if isinstance(e, ResponseCenterError) else 500
+                return self._send(status, json.dumps({'ok': False, 'error': str(e)}, ensure_ascii=False))
+            return self._send(200, json.dumps(result, ensure_ascii=False))
         if u.path in ('/api/ai/permission', '/api/ai/manage'):
             try:
                 n = int(self.headers.get('Content-Length') or 0)

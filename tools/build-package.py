@@ -73,6 +73,8 @@ HIDDEN_IMPORTS = ('servicemanager', 'win32service', 'win32serviceutil', 'win32ap
                   # v2.0.1：控制台按需 import 的 AV/AI 模块（PyInstaller 静态分析看不到）
                   'service.ai_providers', 'service.ai_analyst',
                   'service.av_defender', 'service.response_policy',
+                  # v2.0.5：AegisConsole 按需加载待确认处置队列与执行器
+                  'service.paths', 'service.response_center', 'service.response_actions',
                   # v2.0.3：控制台按需 import 的离线威胁狩猎 / 资产加固审计模块
                   'core.threat_hunting', 'core.asset_posture', 'service.threat_demo',
                   'win32crypt',
