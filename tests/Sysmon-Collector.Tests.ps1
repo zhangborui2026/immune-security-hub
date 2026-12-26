@@ -36,7 +36,9 @@ function New-Ev {
         [string]$Loaded = '',
         [string]$Port = '',
         [string]$Ip = '',
-        [string]$TargetObject = ''
+        [string]$TargetObject = '',
+        [string]$Signed = '',
+        [string]$SignatureStatus = ''
     )
     return [pscustomobject]@{
         TimeCreated     = Get-Date
@@ -48,6 +50,8 @@ function New-Ev {
         DestinationPort = $Port
         DestinationIp   = $Ip
         TargetObject    = $TargetObject
+        Signed          = $Signed
+        SignatureStatus = $SignatureStatus
         ProcessId       = '1000'
         ParentProcessId = '900'
     }
@@ -105,6 +109,18 @@ Describe 'Sysmon 规则引擎：命中检测' {
     It 'R7：从临时目录加载 DLL 应命中' {
         $ev = New-Ev -Loaded 'C:\Users\u\AppData\Local\Temp\h.dll'
         ((Get-RuleIds $ev $noImmune) -contains 'R7') | Should Be $true
+    }
+
+    It 'R7：白加黑可疑 DLL 从 ProgramData 加载应命中' {
+        $ev = New-Ev -Image 'C:\Users\Public\a.exe' -Loaded 'C:\ProgramData\evil.dll' `
+            -Signed 'false' -SignatureStatus 'Unavailable'
+        ((Get-RuleIds $ev $noImmune) -contains 'R7') | Should Be $true
+    }
+
+    It 'R7：签名有效且状态 Valid 的 DLL 不应命中白加黑分支' {
+        $ev = New-Ev -Image 'C:\Users\Public\a.exe' -Loaded 'C:\ProgramData\good.dll' `
+            -Signed 'true' -SignatureStatus 'Valid'
+        ((Get-RuleIds $ev $noImmune) -notcontains 'R7') | Should Be $true
     }
 
     It 'R8：关闭防火墙应命中' {

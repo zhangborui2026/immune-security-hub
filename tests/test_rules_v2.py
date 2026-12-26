@@ -147,6 +147,29 @@ def test_r7_positive() -> None:
     assert 'R7' in _rules_for(_fixture_events()[POSITIVE_CASE['R7']])
 
 
+def test_r7_white_black_unsigned_dll_in_user_writable_dir() -> None:
+    """白加黑：Sysmon 报告被加载 DLL 未签名/签名无效，且位于用户可写目录。"""
+    event = _event(Image=r'C:\Users\Public\a.exe',
+                   ImageLoaded=r'C:\ProgramData\evil.dll',
+                   Signed='false', SignatureStatus='Unavailable')
+    assert 'R7' in _rules_for(event)
+
+
+def test_r7_ignores_validly_signed_dll_in_user_writable_dir() -> None:
+    """只有明确 Signed=true 且 SignatureStatus=Valid 时才放行新分支。"""
+    event = _event(Image=r'C:\Users\Public\a.exe',
+                   ImageLoaded=r'C:\ProgramData\signed-good.dll',
+                   Signed='true', SignatureStatus='Valid')
+    assert 'R7' not in _rules_for(event)
+
+
+def test_r7_without_signature_fields_keeps_old_scope() -> None:
+    """防止缺少新字段时把普通 ProgramData DLL 加载误报为白加黑。"""
+    event = _event(Image=r'C:\Users\Public\a.exe',
+                   ImageLoaded=r'C:\ProgramData\old.dll')
+    assert 'R7' not in _rules_for(event)
+
+
 def test_r8_positive() -> None:
     """case22：Set-MpPreference -DisableRealtimeMonitoring。"""
     assert 'R8' in _rules_for(_fixture_events()[POSITIVE_CASE['R8']])

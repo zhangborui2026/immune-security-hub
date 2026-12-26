@@ -12,11 +12,13 @@
   <a href="https://microsoft.com/powershell"><img src="https://img.shields.io/badge/PowerShell-5.1-5391FE?logo=powershell&logoColor=white" alt="PowerShell 5.1"></a>
   <a href="https://www.microsoft.com/windows"><img src="https://img.shields.io/badge/Platform-Windows%2010%2F11-0078D6?logo=windows&logoColor=white" alt="Windows 10/11"></a>
   <a href="#"><img src="https://img.shields.io/badge/Architecture-Dual--Sandbox-8A2BE2" alt="Dual-Sandbox"></a>
-  <a href="#"><img src="https://img.shields.io/badge/Tests-1380%20passed-brightgreen" alt="1380 tests"></a>
+  <a href="https://github.com/zhangborui2026/immune-security-hub/actions"><img src="https://img.shields.io/badge/tests-CI%20results-informational" alt="Test results in CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前 v2.0.4</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+<p align="center"><strong>当前发布 v2.0.4（v2.0.5 开发分支）</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+
+> **数据口径**：测试数量会随提交变化，本 README **不固化滚动测试总数**。当前结果以目标提交的 CI 日志和下方“测试”命令的实际输出为准。带日期/报告的评测、压测和发布记录属于历史口径，不代表当前分支。
 
 ## 实战数据（2026-11，真实日志）
 
@@ -39,7 +41,7 @@
 - [v2.0.4 更新](#v204-更新2026-12-20)
 - [3 步跑起来](#3-步跑起来)
 - [下载与发布状态](#下载与发布状态2026-12-20)
-- [验证与升级](#验证与升级2026-12-20)
+- [v2.0.4 发布时验证](#v204-发布时验证历史记录2026-12-20)
 - [常用操作](#常用操作)
 - [核心能力](#核心能力)
 - [和别的方案比](#和别的方案比)
@@ -77,7 +79,7 @@
 - 确认之后的执行**不再二次干跑**，避免"已经确认了还在演练"的拖沓；
 - 标记为"规则级只告警"的规则（如自动查杀里的中/低危规则）仍是例外，按规则本身执行。
 
-> **当前实现状态（如实说明）**：`computer/auto-respond.json` 与 `computer/auto-respond.local.json` 当前都是 `enabled=false`；`computer/Auto-Respond.ps1` 默认 dry-run，需要 `-Apply` 才动作。上面写的是产品目标响应模型，仓库默认配置尚未开启自动处置。
+> **当前实现状态（v2.0.5 开发分支）**：`AegisEngine` 已把 high/medium 检测告警自动送入智能体分析，恶意候选进入“待确认处置”，用户确认后才终止进程/隔离文件；AI 不可用时高等级规则与 R7 按规则降级。v1 的 `computer/auto-respond.json` 仍是 `enabled=false`、`Auto-Respond.ps1` 默认 dry-run。两套链路适用范围不同，不能合并描述成“已自动查杀”。
 
 
 ## 它是什么，不是什么
@@ -138,7 +140,7 @@
 ### v1 源码方式（兼容旧流程）
 
 ```powershell
-# 1) 一键安装（环境检查 → 部署 → 8 项验收，约 2 分钟）
+# 1) 一键安装（环境检查 → 部署 → 10 项验收；默认不改 Defender），约 2 分钟
 git clone https://gitee.com/zhangborui_2026/immune-security-hub.git C:\Ops
 powershell -ExecutionPolicy Bypass -File C:\Ops\Install-Aegis.ps1
 
@@ -157,6 +159,11 @@ python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:88
 
 **环境要求**：Windows 10/11 + PowerShell 5.1（主功能不需要 Python/Node；跨平台内核需 Python 3.10+）。
 
+> **原生防护是可选项**：`Enable-NativeProtection.ps1` 默认只预览，只有显式 `-Apply` 才改
+> Defender ASR/CFA/云保护/PUA/网络保护；安装器需显式传 `-EnableNativeProtection`。
+> 云端样本上报还需 `-AllowSampleSubmission`，默认不改 `SubmitSamplesConsent`。
+> v2.0.5 不包含内核驱动，不承诺防 `taskkill`；内核级自保护属于需要受信任驱动签名的后续方案。
+
 ---
 
 ## 下载与发布状态（2026-12-20）
@@ -169,19 +176,19 @@ python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:88
 
 ---
 
-## 验证与升级（2026-12-20）
+## v2.0.4 发布时验证（历史记录，2026-12-20）
 
-| 项 | 结果 |
+> 以下只保留**带日期的 v2.0.4 发版记录**；不把历史数字当成当前分支的测试总数。
+> 具体测试数量看该 tag 对应的 CI 运行结果和 [v2.0.4 发布说明](docs/RELEASE-NOTES-v2.0.4.md)。
+
+| 项 | 记录 |
 | :--- | :--- |
-| Python 回归 | **1380 passed / 20 subtests** |
-| Node 单元 | **25 / 25** |
-| API 安全 | **69 / 69** |
-| 静态检查 | Ruff、mypy 通过 |
+| 回归与静态检查 | 以 v2.0.4 对应 CI / 发布说明为准；本 README 不再重复抄写测试计数 |
 | 原地升级 | 2.0.3 → 2.0.4 静默安装成功，退出码 0；`AegisEngine`、`AegisConsole`、`Sysmon64` 均为 Running |
 | 数据保留 | `engine-config.json` SHA-256 前后一致；原告警保留（未清空） |
-| 新规则实机 | 升级后向 `D:\Temp` 写入无害 `.exe` 探针，R5 命中（record_id **5484100**）；探针已删除 |
+| 新规则实机 | 升级后向 `D:\Temp` 写入无害 `.exe` 探针，R5 命中；探针已删除 |
 
-这些是本机回归 / 原地升级验证，不是第三方认证或生产基准。
+这些是 v2.0.4 发布时的本机回归记录，不是第三方认证或生产基准。
 
 ---
 
@@ -229,12 +236,15 @@ computer\Deep-Cleaner.ps1 -Execute
 | **行为检测** | Sysmon 事件驱动 19 条规则（R1–R19，23 项 ATT&CK）：进程派生、编码命令、下载执行、持久化、敏感落盘、非常规端口、注入、lsass 访问、进程篡改… |
 | **降噪** | 统一白名单 + 上下文白名单（开发目录/工具链）；先降噪再判断，不靠"先杀后问" |
 | **自愈** | Windows 服务级自愈；Linux systemd 自愈（真机验证 inactive→active） |
+| **自保护巡检** | 计划任务缺失/被禁用、守护进程或服务掉线时尝试恢复；审计写入 `C:\Logs\SelfProtect.jsonl` |
+| **原生防护（可选）** | Defender ASR/受控文件夹访问/云保护/PUA/网络保护；默认预览，显式 `-Apply` 生效，可 `-Revert` 回滚；内核驱动不在 v2.0.5 内 |
 | **蓝队加固** | SRP 拒绝安装、第三方组件软禁、启动项审计、FIM |
 | **可回滚** | 白名单变更走 Git；动作先出计划、按确认执行；隔离文件可搬回；卸载可预览 |
 | **跨平台** | 1 个内核（`core/`）+ N 个适配器；统一 `aegis-event/v1` / `aegis-alert/v1` |
 | **控制台** | 本地 Web：状态/告警/白名单/日志/一键体检 |
 | **AI 协作** | AI-CAP 回执哈希链：每次动作可审计、可追溯 |
 | **自动查杀（可选）** | 目标流程：检测 → 智能体自动分析 → 结论确定后通知 → 用户确认 → 直接查杀/隔离（隔离+SHA256+终结，确认后不再二次干跑）；R16/R19 确认后可查杀，R2/R3 先冻结待人工判断；系统进程/白名单/`C:\Windows` 不碰。**当前实现**：仓库 `enabled=false`、`Auto-Respond.ps1` 默认 dry-run（`-Apply` 才动作） |
+| **检测后处置（v2.0.5）** | `AegisEngine` 检测告警自动送智能体分析；AI 不可用时高等级规则与 R7 按规则降级。危险候选进入 Web/桌面「待确认处置」，**用户确认前绝不终止/隔离**；确认后执行终止进程树/隔离文件，拒绝即归档。审计写 `%ProgramData%\Aegis-Immune\logs\response-audit.jsonl`。这是用户态、确认后的处置，不是执行前阻断 |
 
 ---
 
@@ -246,7 +256,7 @@ computer\Deep-Cleaner.ps1 -Execute
 | 白名单模型 | 厂商控制台 | 不透明 | 散落在各脚本 | **单一 JSON + 生命周期工具** |
 | 部署 | Agent 下发 | 安装器 + 多个内核驱动 | 拷脚本 | **一条命令，9 个文件** |
 | 依赖 | 重型 Agent | 600MB+ 残留、多驱动 | PowerShell | **PowerShell 5.1 + 标准库** |
-| 可核验证据 | 厂商报告 | 无 | 无 | **1380 Python 测试 + 69 API 安全 · SBOM · 回执链** |
+| 可核验证据 | 厂商报告 | 无 | 无 | **CI 结果 · SBOM · 回执链 · 可复现测试命令** |
 | 边界说明 | 少见 | 无 | 无 | **PRR + 红队推演写在仓库里** |
 
 ---
@@ -312,7 +322,7 @@ computer\Deep-Cleaner.ps1 -Execute
 - **威胁狩猎（同源聚类）**：读取本地 OpenCanary JSONL 与可选参照字典，按客户端指纹、端口集合、用户名/密码集合包含度与 Jaccard 聚类，输出同源簇、`/32` 封禁建议与 Abuse 邮件草稿；**只生成不执行、不联网**。
 - **资产加固审计**：离线解析 `sshd -T`、`authorized_keys`、`ss -lntp`，检查 SSH 弱配置、公钥卫生与 22/2222/3306 监听进程（区分真实 MySQL 与 OpenCanary 诱饵）。
 - **无需服务器**：两项能力全部打包进 Electron 桌面端与引擎，内置合成示例数据，没有服务器或蜜罐日志也能体验；与现有 CIV 诊断、完整性校验、杀毒、报告导出互不重复。
-- **安全**：自包含渗透测试 69 项；威胁分析接口拒绝 UNC/设备路径；所有 POST 接口对非对象 JSON 统一返回 400。
+- **安全**：自包含渗透测试（`desktop/test/pentest-v203.js`）；威胁分析接口拒绝 UNC/设备路径；所有 POST 接口对非对象 JSON 统一返回 400。
 - 文件格式与安全边界详见 [威胁狩猎与资产加固](docs/威胁狩猎与资产加固.md)。
 
 ## v2.0.2：AI Provider + 用户权限 + Defender 查杀
@@ -389,10 +399,12 @@ computer\Deep-Cleaner.ps1 -Execute
 
 ## 可核验证据
 
+> 本节保留的是**带日期、带报告链接**的证据；当前提交的测试数量不在此固化，见 CI 或“测试”章节的命令输出。历史报告里的数量只属于该报告覆盖的版本/时间。
+
 | 验证 | 结果 | 位置 |
 | :--- | :--- | :--- |
-| Python 测试 | **1380 项通过**（1373 非管理员 + 7 管理员只读契约；2026-12-20 独立复跑） | `tests/`、`service/tests/`、`installer/tests/` |
-| 桌面端 / API 安全 | Node 单元与协议 **25/25**；API 安全与边界 **69/69** | `desktop/test/` |
+| Python 测试 | 以目标提交 CI 与 `pytest` 实际输出为准；本表不抄写滚动计数 | `tests/`、`service/tests/`、`installer/tests/` |
+| 桌面端 / API 安全 | 以 `desktop/test/` 的实际命令输出为准 | `desktop/test/` |
 | CI | GitHub/Gitee 已纳入 Python、Ruff、mypy、桌面端与 API 安全测试 | `.github/workflows/ci.yml`、`.workflow/ci.yml` |
 | 发布签名 | 签名/验签门禁已落盘，**当前安装包仍未签名**（本机无证书，见下文） | [RELEASE-SIGNING](docs/RELEASE-SIGNING.md) |
 | 生产阻断项修复 | 测试/CI 与 Sysmon 可达性已关闭；内核/签名/24h-7d 验证仍未关闭 | [修复记录](docs/PRODUCTION-BLOCKERS-FIX-2026-12-19.md) |
@@ -446,23 +458,24 @@ python C:\Ops\web\console.py --port 9000 --token <token>  # 自定义端口 + �
 ```powershell
 computer\Sysmon-Collector.ps1 -SelfTest               # 16 项内置自测（无需 Sysmon）
 tests\Run-Tests.ps1 -Detailed                         # Pester（v1 PowerShell 规则层）
-python -m pytest -q -m "not requires_admin" --strict-markers  # 1360 项（非管理员）
-python -m pytest -q -m "requires_admin" --strict-markers      # 7 项（只读，需服务/Sysmon）
+python -m pytest -q -m "not requires_admin" --strict-markers  # 非管理员
+python -m pytest -q -m "requires_admin" --strict-markers      # 只读，需服务/Sysmon
 python -m ruff check core collector service web installer tests tools
 python -m mypy core collector web
-node desktop\test\pentest-v203.js --root . --python python     # 69 项 API 安全
+node --test desktop\test\unit\protocol.test.js desktop\test\unit\renderer-static.test.js desktop\test\unit\protocol-pentest.test.js
+node desktop\test\pentest-v203.js --root . --python python     # API 安全
 ```
 
-| 套件 | 用例数 | 状态 |
-| :--- | ---: | :--- |
-| Python 非管理员（core / CLI / console + HTTP / 适配器 / 规则评估） | 1360 | ✅ |
-| Python 管理员只读契约（真实 Sysmon / 服务 / 注册表） | 7 | ✅（需运行中的服务与 Sysmon） |
-| 桌面端 Node 单元与协议 | 25 | ✅ |
-| API 安全与边界 | 69 | ✅ |
-| Pester（v1 PowerShell 规则层） | 254 | 历史套件；v2 未重跑，不计入本次合计 |
+| 套件 | 运行方式 | 说明 |
+| :--- | :--- | :--- |
+| Python 非管理员（core / CLI / console + HTTP / 适配器 / 规则评估） | `pytest -m "not requires_admin"` | 结果以当前命令输出/CI 为准 |
+| Python 管理员只读契约（真实 Sysmon / 服务 / 注册表） | `pytest -m "requires_admin"` | 需运行中的服务与 Sysmon |
+| 桌面端 Node 单元与协议 | `node --test ...` | 结果以当前命令输出为准 |
+| API 安全与边界 | `node desktop\test\pentest-v203.js ...` | 结果以当前命令输出为准 |
+| Pester（v1 PowerShell 规则层） | `tests\Run-Tests.ps1 -Detailed` | 历史 v1 套件；本机 AMSI 可能拦截，不能据此声称全过 |
 
-> 2026-12-20 独立复跑结果：Python **1380 passed**；`ruff` 与 `mypy`（产品范围）为 0；
-> 管理员只读契约测试要求 `AegisEngine`、`AegisConsole`、`Sysmon64` 均运行。
+> 测试数量会随提交变化，README 不固化它们；请以目标提交的 CI 日志和上述命令的实际输出为准。
+> 历史版本（如 v2.0.4）的固定测试数见对应 tag 的发布说明，不代表当前分支。
 > 本地旧 CI 脚本 `tools\Run-Local-CI.ps1` 仍是 v1 六步口径；v2 门槛以 GitHub/Gitee 流水线为准。
 
 ---
@@ -507,7 +520,7 @@ adapters/    平台适配器（windows / linux / macos / android / freebsd）
 computer/    Windows 组件（检测器 / 守护 / 自愈 / 加固 / 卸载 / 白名单）
 web/         本地控制台（console.py + Get-Status.ps1）
 tools/       构建与运维（CI / SBOM / 发布 / 演示 / 双跑对比 / 压测 / 平台验证）
-tests/       1380 项 Python 测试 + 真机/合成 fixture（Pester 为历史 v1 套件）
+tests/       Python 测试 + 真机/合成 fixture（Pester 为历史 v1 套件；计数以 CI 为准）
 docs/        文档（使用 / 架构 / 平台 / 测试 / 发布记录）
 schemas/     JSON Schema（aegis-event/v1、aegis-alert/v1）
 assets/      Logo 与文档图片
@@ -559,7 +572,7 @@ server/      主机侧部署脚本（可选）
 | 姓名 / ID | 贡献 |
 | :--- | :--- |
 | **邓何子彦（子渊）** | PR #1：CIV（计算机免疫缺陷病毒）诊断与根除模块（`core/civ.py`、`adapters/windows/civ.py`、`Invoke-CIVResponse.ps1`、文档与 79 项测试）；"先抚后剿"设计的主要贡献者。另提出“截图质疑”，推动项目用可复核的真实运行截图和证据链说明能力；并要求讲清“能防住的拦截率是多少”“稳定性是多少”，以及面对 AI 自动化攻击能不能拦住。 |
-| **雪豹（陈卓）** | 一句"单元测试呢"让测试从 62 项涨到 300+，并抓出 R16 IFEO 正则盲区；"白皮书"命名纠正与 Star 支持。提交 PR !6（Windows 原生防护编排、Watchdog 自保护巡检、组件降级修复；当前存在冲突、未合并），并建议以严格的行业标准检查项目、评估技术创新度和生产环境可用性。 |
+| **雪豹（陈卓）** | 一句"单元测试呢"让测试从 62 项涨到 300+，并抓出 R16 IFEO 正则盲区；"白皮书"命名纠正与 Star 支持。提交 PR !6（Windows 原生防护编排、Watchdog 自保护巡检、组件降级修复；已关闭未合并，其有价值部分由 PR !7 安全重写吸收），并建议以严格的行业标准检查项目、评估技术创新度和生产环境可用性。 |
 | **蒋平**（1993·吉大机械，TrueFellow/IAAP） | 安全理念与工程规范的启发。 |
 | 第三方复现反馈者 | 指出白名单 fail-open，当天修复并补 7 项回归测试。 |
 

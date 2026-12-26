@@ -223,7 +223,7 @@ def install(layout: Layout, *, python_exe: Optional[str] = None, start: bool = T
         add('service-register', False, '注册服务失败：%s' % exc)
         return result
     result.service_actions = [action.to_dict() for action in actions]
-    add('service-register', True, '已注册/更新 %s 与 %s（AUTO_START/LocalSystem，恢复动作 5/10/30s）' % (
+    add('service-register', True, '已注册/更新 %s 与 %s（AUTO_START/LocalSystem，恢复动作 1/2/5s）' % (
         ENGINE_SERVICE_NAME, WATCHDOG_SERVICE_NAME))
 
     # 6) 启动（先引擎后看门狗）

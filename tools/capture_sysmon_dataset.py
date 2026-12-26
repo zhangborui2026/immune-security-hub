@@ -119,6 +119,9 @@ def _field_map(event: Any) -> Dict[str, str]:
         'DestinationPort': event.destination_port,
         'QueryName': event.query_name,
         'Hashes': event.hashes,
+        'Signed': event.signed,
+        'Signature': event.signature,
+        'SignatureStatus': event.signature_status,
     }
 
 

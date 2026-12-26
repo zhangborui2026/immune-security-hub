@@ -85,7 +85,7 @@ sysmon64.exe -accepteula -i <配置文件.xml>
 | **R4** | 持久化注册行为 | `schtasks /create`、`Register-ScheduledTask`、`sc create`、`reg add ...\Run` | medium | T1053.005 / T1547.001 | 1 |
 | **R5** | 敏感目录落盘 | 可执行文件写入 `\Startup\`、`\Tasks\`、`\Temp\`、`\Downloads\`、`AppData\Roaming\` | medium | T1547.001 / T1055 | 11 |
 | **R6** | 非常规端口外联 | 非系统进程连接 22/23/445/3389/4444/5555/6379/9200/11211 | medium | T1041 / T1571 | 3 |
-| **R7** | 从临时目录加载模块 | DLL 从 Temp / Downloads 加载（需 `-IncludeImageLoad`） | medium | T1055 | 7 |
+| **R7** | 可疑模块加载（临时/用户目录/白加黑） | DLL 从 Temp / Downloads / AppData / ProgramData / Users\Public 加载；其中用户可写目录分支要求 `Signed=false` 或 `SignatureStatus` 非 Valid（需 `-IncludeImageLoad`） | medium | T1055 / T1574.002 | 7 |
 | **R8** | 防御能力削弱 | 关实时防护 / 加排除路径 / 关防火墙 / 停安全服务 / 放宽执行策略 | high | T1562.001 | 1 |
 | **R9** | 日志与痕迹清除 | `wevtutil cl`、`Clear-EventLog`、`fsutil usn deletejournal` | high | T1070.001 | 1 |
 | **R10** | 破坏系统恢复能力 | `vssadmin delete shadows`、`wbadmin delete`、`bcdedit recoveryenabled no` | high | T1490 | 1 |

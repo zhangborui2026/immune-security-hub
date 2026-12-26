@@ -73,9 +73,13 @@ HIDDEN_IMPORTS = ('servicemanager', 'win32service', 'win32serviceutil', 'win32ap
                   # v2.0.1：控制台按需 import 的 AV/AI 模块（PyInstaller 静态分析看不到）
                   'service.ai_providers', 'service.ai_analyst',
                   'service.av_defender', 'service.response_policy',
+                  # v2.0.5：AegisConsole 按需加载待确认处置队列与执行器
+                  'service.paths', 'service.response_center', 'service.response_actions',
                   # v2.0.3：控制台按需 import 的离线威胁狩猎 / 资产加固审计模块
                   'core.threat_hunting', 'core.asset_posture', 'service.threat_demo',
-                  'win32crypt')
+                  'win32crypt',
+                  # v2.0.5：AegisWatchdog.exe 复用同一运行时，需要独立看门狗入口
+                  'service.watchdog_service', 'service.watchdog')
 #: conda 解释器的扩展模块依赖 ``Library\\bin`` 里的 DLL（PyInstaller 的默认搜索路径
 #: 不含该目录，会报 “Library not found”，运行时才炸）。这里显式带进 ``_internal``：
 #: ``pyexpat``→``libexpat``（Sysmon 事件是 XML）、``_hashlib``→``libcrypto``、
@@ -197,6 +201,8 @@ def verify_engine_bundle() -> None:
         missing.append('web/Get-Status.ps1（/api/status 依赖）')
     if not (internal / 'PRODUCT-VERSION.txt').is_file():
         missing.append('PRODUCT-VERSION.txt')
+    if not (ENGINE_OUT / 'AegisWatchdog.exe').is_file():
+        missing.append('AegisWatchdog.exe（独立看门狗宿主）')
     if missing:
         raise SystemExit('引擎产物缺少必需文件：%s' % ', '.join(missing))
     log('engine：关键 DLL、repo-root 不变量与控制台资源已核对'
@@ -215,10 +221,11 @@ def sign_engine_if_configured() -> None:
     script = REPO / 'tools' / 'Sign-Artifact.ps1'
     if not script.is_file():
         raise SystemExit('缺少签名脚本：%s' % script)
-    args = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
-            '-File', str(script), '-Path', str(ENGINE_OUT / 'AegisEngine.exe')]
-    if run(args, cwd=REPO, timeout=300) != 0:
-        raise SystemExit('引擎签名失败')
+    for name in ('AegisEngine.exe', 'AegisWatchdog.exe'):
+        args = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+                '-File', str(script), '-Path', str(ENGINE_OUT / name)]
+        if run(args, cwd=REPO, timeout=300) != 0:
+            raise SystemExit('引擎签名失败：%s' % name)
 
 
 def build_engine() -> None:
@@ -251,6 +258,9 @@ def build_engine() -> None:
     exe = ENGINE_OUT / 'AegisEngine.exe'
     if not exe.is_file():
         raise SystemExit('PyInstaller 未产出 %s' % exe)
+    # 独立看门狗进程需要与引擎不同的映像名（避免 taskkill /IM AegisEngine.exe
+    # 连看门狗一起杀）；同一份 onedir 运行时只多一个命名副本。
+    shutil.copy2(exe, ENGINE_OUT / 'AegisWatchdog.exe')
     verify_engine_bundle()
     sign_engine_if_configured()
     log('engine：%s（%.1f MB）' % (ENGINE_OUT, dir_size(ENGINE_OUT) / 1e6))

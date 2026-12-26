@@ -16,14 +16,22 @@
 from __future__ import annotations
 
 import os
+import time
+from collections import deque
 from dataclasses import dataclass
-from typing import Any, Callable, Dict, Optional
+from typing import Any, Callable, Deque, Dict, Optional
 
 from . import ENGINE_SERVICE_NAME
 from .alerts import AlertSink, AlertSinkError, make_selfheal_alert, now_text, process_session_id
 from .config import ConfigDrift, EngineConfig, check_and_rollback
 from .paths import Layout
 from .selfheal import HealResult, ServiceHealer
+
+#: 用户态恢复的限速与熔断参数。看门狗只在自身运行期间计数，进程重启后重新开始；
+#: 这是为了打断“服务起不来 → 无限拉起 → 日志/CPU 刷屏”的循环，不承诺抵御管理员。
+WATCHDOG_RESTART_LIMIT = 3
+WATCHDOG_RESTART_WINDOW_SECONDS = 600.0
+WATCHDOG_RESTART_COOLDOWN_SECONDS = 300.0
 
 
 @dataclass(frozen=True)
@@ -37,6 +45,8 @@ class WatchdogTick:
     action: str = ''
     drift_restored: bool = False
     error: str = ''
+    circuit_open: bool = False
+    restart_attempts: int = 0
 
     def to_dict(self) -> Dict[str, Any]:
         """转成可 JSON 化的字典。"""
@@ -44,7 +54,8 @@ class WatchdogTick:
             'at': self.at, 'disabled': self.disabled,
             'engine_state': self.engine_state, 'healed': self.healed,
             'action': self.action, 'drift_restored': self.drift_restored,
-            'error': self.error,
+            'error': self.error, 'circuit_open': self.circuit_open,
+            'restart_attempts': self.restart_attempts,
         }
 
 
@@ -55,17 +66,35 @@ class WatchdogLoop:
                  healer: Optional[ServiceHealer] = None,
                  logger: Any = None,
                  sink: Optional[AlertSink] = None,
-                 sleep: Optional[Callable[[float], None]] = None) -> None:
+                 sleep: Optional[Callable[[float], None]] = None,
+                 clock: Optional[Callable[[], float]] = None,
+                 restart_limit: int = WATCHDOG_RESTART_LIMIT,
+                 restart_window_seconds: float = WATCHDOG_RESTART_WINDOW_SECONDS,
+                 restart_cooldown_seconds: float = WATCHDOG_RESTART_COOLDOWN_SECONDS) -> None:
         self.layout = layout
         self.config = config
         self.healer = healer or ServiceHealer(logger=logger)
         self.logger = logger
         self.sink = sink or AlertSink(layout.alert_path(config.alert_file))
         self._session_id = process_session_id()
+        if restart_limit < 1:
+            raise ValueError('restart_limit must be >= 1')
+        if restart_window_seconds <= 0 or restart_cooldown_seconds <= 0:
+            raise ValueError('restart window/cooldown must be > 0')
+        self._clock = clock or time.monotonic
+        self._restart_limit = int(restart_limit)
+        self._restart_window_seconds = float(restart_window_seconds)
+        self._restart_cooldown_seconds = float(restart_cooldown_seconds)
+        self._restart_attempts: Deque[float] = deque()
+        self._circuit_open_until = 0.0
         if sleep is None:
-            import time
             sleep = time.sleep
         self._sleep = sleep
+
+    def _prune_restart_attempts(self, now: float) -> None:
+        while (self._restart_attempts and
+               now - self._restart_attempts[0] >= self._restart_window_seconds):
+            self._restart_attempts.popleft()
 
     # ------------------------------------------------------------ 单轮
     def tick(self) -> WatchdogTick:
@@ -76,17 +105,46 @@ class WatchdogLoop:
             return WatchdogTick(at=at, disabled=True, engine_state='skipped')
 
         state = self.healer.query_state(ENGINE_SERVICE_NAME)
+
+        now = self._clock()
+        if self._circuit_open_until and now >= self._circuit_open_until:
+            self._circuit_open_until = 0.0
+            self._restart_attempts.clear()
+            self._emit(action='restart-circuit-closed',
+                       detail='服务 %s 的重启熔断冷却 %.0f 秒结束，恢复自动拉起' % (
+                           ENGINE_SERVICE_NAME, self._restart_cooldown_seconds),
+                       level='warning')
+        elif not self._circuit_open_until:
+            self._prune_restart_attempts(now)
+
+        circuit_open = self._circuit_open_until > now
         heal: Optional[HealResult] = None
         error = ''
         if state != 'running':
-            heal = self.healer.ensure_running(ENGINE_SERVICE_NAME)
-            if heal.executed:
-                self._emit(action='service-restart',
-                           detail='服务 %s 从 %s 拉起为 %s（%s）' % (
-                               ENGINE_SERVICE_NAME, heal.before, heal.after, heal.note or 'ok'),
-                           level='warning' if heal.ok else 'error')
-            if heal.error:
-                error = heal.error
+            if circuit_open:
+                self._log('warning', '服务 %s 仍在重启熔断中（剩余 %.0f 秒），本轮不拉起',
+                          ENGINE_SERVICE_NAME, self._circuit_open_until - now)
+            else:
+                heal = self.healer.ensure_running(ENGINE_SERVICE_NAME)
+                if heal.executed:
+                    self._emit(action='service-restart',
+                               detail='服务 %s 从 %s 拉起为 %s（%s）' % (
+                                   ENGINE_SERVICE_NAME, heal.before, heal.after, heal.note or 'ok'),
+                               level='warning' if heal.ok else 'error')
+                self._restart_attempts.append(now)
+                if len(self._restart_attempts) >= self._restart_limit:
+                    attempts = len(self._restart_attempts)
+                    self._circuit_open_until = now + self._restart_cooldown_seconds
+                    self._restart_attempts.clear()
+                    circuit_open = True
+                    self._emit(
+                        action='restart-circuit-open',
+                        detail='服务 %s 在 %.0f 秒内自动拉起/恢复尝试达到 %d 次，熔断 %.0f 秒；请人工检查' % (
+                            ENGINE_SERVICE_NAME, self._restart_window_seconds,
+                            attempts, self._restart_cooldown_seconds),
+                        level='error')
+                if heal.error:
+                    error = heal.error
 
         drift: Optional[ConfigDrift] = None
         if self.config.config_rollback:
@@ -107,6 +165,8 @@ class WatchdogLoop:
             action='service-restart' if heal and heal.executed else '',
             drift_restored=bool(drift and drift.restored),
             error=error,
+            circuit_open=circuit_open,
+            restart_attempts=len(self._restart_attempts),
         )
 
     # ------------------------------------------------------------ 循环

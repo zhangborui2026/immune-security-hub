@@ -19,16 +19,10 @@ import pytest
 
 pytestmark = pytest.mark.requires_admin
 
-#: L2 契约目标：Sysmon64（检测链硬依赖）+ 交付产品实际安装的两个 Aegis 服务。
-#:
-#: 历史说明（2026-11-28 收口修正）：本清单原为
-#: ``('Sysmon64', 'AegisEngine', 'AegisWatchdog')``，其中 ``AegisWatchdog`` 是 S3
-#: **开发期**的看门狗服务（宿主指向 worktree），**不在安装包里**（S6 明确「AegisWatchdog 不入包」），
-#: 任务书也只要求 ``AegisEngine``。清理阶段删除该开发期服务后，这两条用例因 ``sc query`` 返回 1060
-#: 而失败 —— 是**测试期望过时**，不是产品回归。
-#: 现按交付面纠正为 ``AegisEngine`` + ``AegisConsole``（后者是 S11 引入、安装包实际注册的控制台服务），
-#: 覆盖面不减：仍然是「检测链 + 引擎 + 界面数据通路」三条真实服务。
-REQUIRED_SERVICES = ('Sysmon64', 'AegisEngine', 'AegisConsole')
+#: L2 契约目标：Sysmon64（检测链硬依赖）+ v2.0.5 安装包实际注册的三个 Aegis 服务。
+#: v2.0.5 起独立看门狗 AegisWatchdog 随安装包注册，不再只是 S3 开发期服务。
+#: AegisWatchdog 与 AegisEngine 使用不同映像名，避免 taskkill /IM AegisEngine 连带杀掉。
+REQUIRED_SERVICES = ('Sysmon64', 'AegisEngine', 'AegisConsole', 'AegisWatchdog')
 
 
 def test_process_token_is_elevated() -> None:

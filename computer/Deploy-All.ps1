@@ -45,6 +45,19 @@ function Write-File([string]$Path, [string]$Content, $Encoding) {
     Write-Host ('    已写入 {0}  ({1} B)' -f $Path, (Get-Item -LiteralPath $Path).Length)
 }
 
+function Resolve-ComponentContent {
+    <# 内嵌副本只作"全新机器兜底"：同目录已有同名组件时以文件为准，避免把仓库新版降级成旧内嵌版。 #>
+    param([string]$Name, [string]$Embedded)
+    $p = Join-Path $PSScriptRoot $Name
+    if (Test-Path -LiteralPath $p) {
+        try {
+            $t = Get-Content -LiteralPath $p -Raw -Encoding UTF8
+            if ($t -and $t.Trim().Length -gt 0) { return $t }
+        } catch { }
+    }
+    return $Embedded
+}
+
 # ---------- Guardian.ps1 ----------
 $Guardian = @'
 <#
@@ -199,7 +212,7 @@ while ($true) {
     Start-Sleep -Seconds $ScanIntervalSeconds
 }
 '@
-Write-File (Join-Path $OpsDir 'Guardian.ps1') $Guardian $bom
+Write-File (Join-Path $OpsDir 'Guardian.ps1') (Resolve-ComponentContent 'Guardian.ps1' $Guardian) $bom
 
 # ---------- PopupBlocker.ps1（C# 用 @"..."@，避免与 Deploy 脚本的 @'...'@ 嵌套冲突） ----------
 $PopupBlocker = @'
@@ -341,7 +354,7 @@ while ($true) {
     Start-Sleep -Seconds $ScanIntervalSeconds
 }
 '@
-Write-File (Join-Path $OpsDir 'PopupBlocker.ps1') $PopupBlocker $bom
+Write-File (Join-Path $OpsDir 'PopupBlocker.ps1') (Resolve-ComponentContent 'PopupBlocker.ps1' $PopupBlocker) $bom
 
 # ---------- Monitor.ps1 ----------
 $Monitor = @'
@@ -457,7 +470,7 @@ while ($true) {
     Start-Sleep -Seconds $SampleIntervalSeconds
 }
 '@
-Write-File (Join-Path $OpsDir 'Monitor.ps1') $Monitor $bom
+Write-File (Join-Path $OpsDir 'Monitor.ps1') (Resolve-ComponentContent 'Monitor.ps1' $Monitor) $bom
 
 # ---------- Cleaner.ps1 ----------
 $Cleaner = @'
@@ -486,7 +499,7 @@ foreach ($t in $targets | Where-Object { $_ -and (Test-Path -LiteralPath $_) }) 
 
 Clear-RecycleBin -Force -ErrorAction SilentlyContinue
 '@
-Write-File (Join-Path $OpsDir 'Cleaner.ps1') $Cleaner $bom
+Write-File (Join-Path $OpsDir 'Cleaner.ps1') (Resolve-ComponentContent 'Cleaner.ps1' $Cleaner) $bom
 
 # ---------- Guardian.vbs ----------
 $GuardianVbs = @'
@@ -548,7 +561,9 @@ foreach ($t in $targets) {
 if ($restarted -eq 0) { Write-WLog '巡检完成：Guardian / Monitor 均在线。' }
 exit 0
 '@
-Write-File (Join-Path $OpsDir 'Watchdog.ps1') $Watchdog $bom
+# 如果同目录存在仓库权威版 Watchdog.ps1（含自保护巡检），以它为准，
+# 避免嵌入版把"任务/服务掉线自愈"能力覆盖回旧版
+Write-File (Join-Path $OpsDir 'Watchdog.ps1') (Resolve-ComponentContent 'Watchdog.ps1' $Watchdog) $bom
 
 # ---------- immune-tolerance.json（免疫耐受清单）----------
 $ImmuneToleranceJson = @'
@@ -809,7 +824,7 @@ function Test-ForbiddenTarget {
     return $false
 }
 '@
-Write-File (Join-Path $OpsDir 'Load-Immunity.ps1') $LoadImmunity $bom
+Write-File (Join-Path $OpsDir 'Load-Immunity.ps1') (Resolve-ComponentContent 'Load-Immunity.ps1' $LoadImmunity) $bom
 # ---------- 确保 NSSM 服务包装器就绪（服务级 Watchdog 依赖）----------
 $toolsDir = 'C:\Ops\tools'
 $nssmExe = Join-Path $toolsDir 'nssm.exe'
@@ -831,6 +846,51 @@ if (-not (Test-Path -LiteralPath $nssmExe)) {
     }
 } else {
     Write-Host '  [依赖] NSSM 已存在'
+}
+
+# ---------- 注册 WatchdogSvc 服务（服务级自愈；NSSM 优先，sc.exe 回退）----------
+$wdSvcScript = Join-Path $OpsDir 'WatchdogService.ps1'
+if (Test-Path -LiteralPath $wdSvcScript) {
+    if (Get-Service WatchdogSvc -ErrorAction SilentlyContinue) {
+        Write-Host '  [服务] WatchdogSvc 已存在'
+    } else {
+        $psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+        $registered = $false
+        if (Test-Path -LiteralPath $nssmExe) {
+            & $nssmExe install WatchdogSvc $psExe 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc AppParameters ('-NoProfile -ExecutionPolicy Bypass -File "' + $wdSvcScript + '"') 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc Start SERVICE_AUTO_START 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc AppStdout 'C:\Logs\WatchdogSvc.out.log' 2>&1 | Out-Null
+            & $nssmExe set WatchdogSvc AppStderr 'C:\Logs\WatchdogSvc.err.log' 2>&1 | Out-Null
+            $registered = [bool](Get-Service WatchdogSvc -ErrorAction SilentlyContinue)
+            if ($registered) { Write-Host '  [服务] WatchdogSvc 已通过 NSSM 注册' }
+        }
+        if (-not $registered) {
+            $binPath = '"{0}" -NoProfile -ExecutionPolicy Bypass -File "{1}"' -f $psExe, $wdSvcScript
+            $scArgs = @('create', 'WatchdogSvc', ('binPath= ' + $binPath), 'start= auto', 'DisplayName= Aegis Watchdog Service')
+            & sc.exe @scArgs 2>&1 | Out-Null
+            $registered = [bool](Get-Service WatchdogSvc -ErrorAction SilentlyContinue)
+            if ($registered) { Write-Host '  [服务] WatchdogSvc 已通过 sc.exe 注册（NSSM 回退）' }
+        }
+        if ($registered) {
+            & sc.exe description WatchdogSvc 'Aegis-Immune 服务级自愈：守护 Guardian/Monitor 进程' 2>&1 | Out-Null
+            Start-Service WatchdogSvc -ErrorAction SilentlyContinue
+            Write-Host '  [服务] WatchdogSvc 已启动'
+        } else {
+            Write-Host '  [警告] WatchdogSvc 注册失败（进程级 Watchdog 计划任务仍提供等效自愈）' -ForegroundColor Yellow
+        }
+    }
+} else {
+    Write-Host '  [服务] 未找到 WatchdogService.ps1，跳过服务注册' -ForegroundColor Yellow
+}
+
+# ---------- 维护 Defender 排除项（AMSI 会误判规则脚本为攻击载荷）----------
+$excl = Join-Path $OpsDir 'Maintain-DefenderExclusion.ps1'
+if (Test-Path -LiteralPath $excl) {
+    & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $excl -Apply -ExcludePath 'C:\Ops' 2>&1 |
+        Select-Object -Last 5 | ForEach-Object { Write-Host ('    ' + $_) }
+} else {
+    Write-Host '  [警告] 未找到 Maintain-DefenderExclusion.ps1，AMSI 可能拦截检测脚本' -ForegroundColor Yellow
 }
 
 # ==================== 3. 注册 7 个计划任务 ====================

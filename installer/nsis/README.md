@@ -18,6 +18,7 @@ C:\Program Files\Aegis-Immune\
 │   ├── app.asar                  ← 前端页面 + 主进程（源码不可见）
 │   └── engine\
 │       ├── AegisEngine.exe       ← PyInstaller --onedir 产物（零参数、自带运行时）
+│       ├── AegisWatchdog.exe     ← AegisEngine.exe 的独立映像副本（按名称分流到看门狗服务）
 │       └── _internal\            ← 内嵌 Python 3.13 + 依赖 DLL（用户无需装 Python）
 ├── locales\                      ← 只保留 zh-CN / en-US
 ├── *.dll                         ← Chromium 相关
@@ -37,10 +38,10 @@ C:\Program Files\Aegis-Immune\
 
 | 项 | 值 |
 | :--- | :--- |
-| 服务名 | `AegisEngine`（`Aegis-Immune Engine`） |
-| `BINARY_PATH_NAME` | `"C:\Program Files\Aegis-Immune\resources\engine\AegisEngine.exe"` —— **零参数、只有安装目录** |
+| 服务名 | `AegisEngine`（`Aegis-Immune Engine`）+ `AegisWatchdog`（独立映像名，引擎掉线拉起/告警） |
+| `BINARY_PATH_NAME` | `"C:\Program Files\Aegis-Immune\resources\engine\AegisEngine.exe"` / `...\AegisWatchdog.exe` —— **零参数、只有安装目录** |
 | 账户 / 启动 | `LocalSystem` / `AUTO_START`（Session 0，不依赖用户登录） |
-| 失败恢复 | restart 5s / 10s / 30s，reset 86400s |
+| 失败恢复 | restart **1s / 2s / 5s**，reset 86400s |
 | 自启动方式 | 仅 SCM；**不写注册表 Run、不建自启动计划任务** |
 
 S3 的开发期布局是「解释器副本 + `service\winservice.py` 入口脚本」，`BINARY_PATH_NAME`
@@ -55,14 +56,15 @@ S3 的开发期布局是「解释器副本 + `service\winservice.py` 入口脚�
 ## 安装 / 卸载流程
 
 ```
-安装：customInit   （若本目录已有引擎：sc stop + 等进程退出，释放文件锁）
+安装：customInit   （若本目录已有引擎：先停 AegisWatchdog，再停 AegisEngine/AegisConsole 并等进程退出）
       ↓ 解包文件、建快捷方式（electron-builder）
       customInstall: AegisEngine.exe --install-service
         → 运行时自检 7/7 → 只读检查 Sysmon → 写配置/基线 → 写看门狗禁用标记
         → 注册 AegisEngine（AUTO_START/LocalSystem，零参数）→ 恢复动作 → 启动
         → 校验 BINARY_PATH_NAME → 移除看门狗禁用标记
-卸载：customUnInstall: AegisEngine.exe --uninstall-service
-        → 写看门狗禁用标记 → 停服务 → 删服务（含 HKLM\SOFTWARE\Python\PythonService 键）
+        → 注册/启动 AegisWatchdog（独立映像名，恢复动作 1/2/5s）→ 校验 BINARY_PATH_NAME
+        → --install-console（生成令牌、注册并启动 AegisConsole）
+卸载：customUnInstall → customInit 停看门狗 → 停/删 AegisWatchdog、AegisConsole、AegisEngine
         → Sysmon：只算计划、**不执行** → 清 AegisV2* 计划任务 → 保留数据目录
       ↓ RMDir $INSTDIR（文件已释放）
 ```
@@ -74,8 +76,8 @@ S3 的开发期布局是「解释器副本 + `service\winservice.py` 入口脚�
    NSIS 钩子**永不传**这两个参数。可用 `--uninstall-service --remove-sysmon --dry-run`
    核对计划命令（只打印，不执行）。
 2. 不写注册表 `Run` 自启动项、不建自启动计划任务（任务卡红线 2）。
-3. 卸载只动 `AegisEngine` 与 `AegisV2*` 命名空间；`%ProgramData%\Aegis-Immune` 默认
-   保留（配置/告警/日志是证据），要删加 `--purge-data`。
+3. 卸载停/删 `AegisEngine`、`AegisConsole`、`AegisWatchdog` 与 `AegisV2*` 命名空间；
+   `%ProgramData%\Aegis-Immune` 默认保留（配置/告警/日志是证据），要删加 `--purge-data`。
 
 ## 已知未完成项（S6 未覆盖）
 
@@ -85,5 +87,6 @@ S3 的开发期布局是「解释器副本 + `service\winservice.py` 入口脚�
 - **看板数据面未接通**：`Aegis-Immune.exe` 只渲染本地面板，数据来自
   `http://127.0.0.1:8808`；该 HTTP API（任务书 §3.2 的「AegisEngine 内置 HTTP 服务端」）
   属 S3/S4 未实现范围，S6 不打包 `web/console.py`，因此装完看板显示「控制台不可用」。
-- **AegisWatchdog 不入包**：本机 S3 开发期的 `AegisWatchdog` 服务不被 S6 触碰
-  （任务卡只要求 `AegisEngine`），卸载器也不删它；干净机器不会有这个服务。
+- **自保护仍是用户态恢复，不是防 taskkill**：`AegisWatchdog` 已随包安装并配置
+  1/2/5 秒 SCM 恢复；循环 taskkill 仍可能反复打断服务。内核 `ObRegisterCallbacks`
+  自保护需要 WDK 与受信任驱动签名，当前环境不具备，不能宣称“防住 taskkill”。

@@ -117,7 +117,8 @@ class TestSpecs(unittest.TestCase):
             self.assertEqual(engine.exe_path(layout).name, 'AegisEngine.exe')
             self.assertEqual(watchdog.exe_path(layout).name, 'AegisWatchdog.exe')
 
-    def test_recovery_delays_within_30_seconds(self):
+    def test_recovery_delays_are_second_level(self):
+        self.assertEqual(services.RECOVERY_DELAYS_MS, (1000, 2000, 5000))
         self.assertTrue(all(delay <= 30000 for delay in services.RECOVERY_DELAYS_MS))
         self.assertEqual(len(services.RECOVERY_DELAYS_MS), 3)
 

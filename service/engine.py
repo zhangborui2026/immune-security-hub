@@ -231,6 +231,9 @@ def to_rules_event(event: NormalizedEvent) -> SysmonEvent:
         destination_port=event.destination_port,
         query_name=event.query_name,
         hashes=event.hashes,
+        signed=event.signed,
+        signature=event.signature,
+        signature_status=event.signature_status,
     )
 
 
@@ -262,6 +265,8 @@ class Engine:
     :param tolerance_refresh_seconds: 白名单刷新周期（秒，默认 60，对齐 PS 轮询 2s×30）
     :param tolerance_enabled: ``False`` 等价 v1 回放时传 ``$null`` 免疫：不加载、不压制
     :param rate_limiter: 速率限制器（单测可注入固定窗口/阈值的实例）
+    :param response_center: 可选用户态处置编排器（告警分析/待确认队列）；``None``
+        时不产生外部处置候选，方便单测与只检测运行。
     """
 
     def __init__(self, layout: Layout, config: EngineConfig, *,
@@ -275,7 +280,8 @@ class Engine:
                  tolerance_path: Optional[str] = None,
                  tolerance_refresh_seconds: float = TOLERANCE_REFRESH_SECONDS,
                  tolerance_enabled: bool = True,
-                 rate_limiter: Optional[RateLimiter] = None) -> None:
+                 rate_limiter: Optional[RateLimiter] = None,
+                 response_center: Optional[Any] = None) -> None:
         self.layout = layout
         self.config = config
         self.logger = logger
@@ -306,6 +312,7 @@ class Engine:
         self._tolerance: Optional[Tolerance] = None
         self._tolerance_loaded = False
         self._rate_limiter = rate_limiter or RateLimiter()
+        self._response = response_center
 
     # ------------------------------------------------------------ 主循环
     def run(self, stop_event: Optional[threading.Event] = None,
@@ -327,6 +334,11 @@ class Engine:
         next_heartbeat = self._clock() + self.config.heartbeat_seconds
         next_check = self._clock() + self.config.self_check_seconds
         next_tolerance = self._clock() + self._tolerance_refresh_seconds
+        if self._response is not None:
+            try:
+                self._response.start()
+            except Exception as exc:
+                self._log('error', '处置分析线程启动失败：%r', exc)
         try:
             while not stop.is_set():
                 if max_events and stats.events >= max_events:
@@ -352,6 +364,11 @@ class Engine:
                     self._write_heartbeat(stats, 'running')
                     next_heartbeat = self._clock() + self.config.heartbeat_seconds
         finally:
+            if self._response is not None:
+                try:
+                    self._response.stop()
+                except Exception as exc:
+                    self._log('error', '处置分析线程停止失败：%r', exc)
             self._stop_producer()
             self._write_heartbeat(stats, 'stopped')
             self._log('info',
@@ -455,10 +472,20 @@ class Engine:
                 command_line=collected.event.command_line,
                 user=collected.event.user,
             )
-            self._emit(alert, stats, parent=event.parent_image, target=target)
+            response_context = {
+                'process_id': event.process_id,
+                'target_path': target,
+                'target_image': event.image,
+                'image_loaded': event.image_loaded,
+                'target_object': event.target_object,
+                'record_id': collected.record_id,
+                'event_id': event.event_id,
+            }
+            self._emit(alert, stats, parent=event.parent_image, target=target,
+                       response_context=response_context)
 
     def _emit(self, alert: Alert, stats: EngineStats, *, parent: str = '',
-              target: str = '') -> None:
+              target: str = '', response_context: Optional[Dict[str, Any]] = None) -> None:
         """写一条告警；写盘**之前**先过速率限制。
 
         对应 PS ``Write-Alert``（第 633-641 行）：一进门先 ``Test-RateLimited``——
@@ -482,6 +509,14 @@ class Engine:
         self._counters.add(alert)
         if alert.kind == KIND_SELFHEAL:
             self._log('warning', '自愈告警：%s — %s', alert.action, alert.detail)
+            return
+        if (self._response is not None and alert.kind == KIND_DETECTION
+                and not decision.limited and decision.summary is None
+                and response_context is not None):
+            try:
+                self._response.consider(alert, **response_context)
+            except Exception as exc:
+                self._log('error', '告警送入处置分析失败：%r', exc)
 
     # ------------------------------------------------------------ 免疫耐受
     def _ensure_tolerance(self) -> None:
