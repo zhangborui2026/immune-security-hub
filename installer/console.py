@@ -34,7 +34,7 @@ PyInstaller 产物，避免第二份 30MB 运行时），靠隐藏子命令区�
 
     "C:\\Program Files\\Aegis-Immune\\resources\\engine\\AegisEngine.exe" --console-service
 
-SCM 参数：``AUTO_START`` / ``LocalSystem`` / 失败恢复 5/10/30 秒（复用
+SCM 参数：``AUTO_START`` / ``LocalSystem`` / 失败恢复 1/2/5 秒（复用
 ``installer.services.Pywin32Backend.set_recovery`` 的语义，**不用计划任务**）。
 """
 from __future__ import annotations
@@ -529,7 +529,7 @@ def install_console(layout: Layout, *, exe: Path, version: str = '',
 
     try:
         impl.set_recovery(CONSOLE_SERVICE_NAME)
-        result.step('service-recovery', True, '失败恢复动作 5/10/30 秒，reset=86400 秒')
+        result.step('service-recovery', True, '失败恢复动作 1/2/5 秒，reset=86400 秒')
     except ServiceError as exc:
         result.step('service-recovery', False, '设置恢复动作失败：%s' % exc)
         result.ok = False

@@ -380,6 +380,7 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
 
     layout = _layout(home)
     exe = Path(sys.executable).resolve()
+    watchdog_exe = exe.with_name('AegisWatchdog.exe')
     result: Dict[str, Any] = {
         'action': 'install-service', 'ok': False, 'dry_run': dry_run,
         'product': PRODUCT_NAME, 'version': product_version(),
@@ -398,14 +399,19 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
     if exe.name != ENGINE_EXE_NAME:
         step('exe-name', False, '宿主文件名必须是 %s，实际 %s' % (ENGINE_EXE_NAME, exe.name))
         return result
+    if not watchdog_exe.is_file():
+        step('watchdog-exe', False, '缺少看门狗宿主：%s（安装包不完整）' % watchdog_exe)
+        return result
 
-    engine_spec, _watchdog_spec = specs(layout)
+    engine_spec, watchdog_spec = specs(layout)
 
     if dry_run:
         step('plan', True, '干跑：不写文件、不动 SCM')
         step('plan-exe', True, str(exe))
         step('plan-service', True, '%s（%s / AUTO_START / LocalSystem，BINARY_PATH_NAME="%s"）'
              % (engine_spec.name, engine_spec.display_name, exe))
+        step('plan-watchdog', True, '%s（%s / AUTO_START / LocalSystem，BINARY_PATH_NAME="%s"）'
+             % (watchdog_spec.name, watchdog_spec.display_name, watchdog_exe))
         step('plan-config', True, '%s + %s' % (layout.config_path, layout.baseline_path))
         step('plan-sysmon', True, '安装不修改 Sysmon；仅只读记录其服务状态与配置摘要')
         result['ok'] = True
@@ -455,6 +461,16 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
         return result
 
     # 4) 停掉旧进程（若服务存在），保证随后启动的一定是新二进制
+    wd_existed = _service_exists(watchdog_spec.name)
+    if wd_existed:
+        try:
+            backend.stop(watchdog_spec.name)
+            step('watchdog-stop-old', True, '旧看门狗服务已停止（state=%s）'
+                 % backend.query_state(watchdog_spec.name))
+        except Exception as exc:
+            step('watchdog-stop-old', False, '停止旧看门狗服务失败：%r' % (exc,))
+            return result
+
     existed = _service_exists(engine_spec.name)
     if existed:
         try:
@@ -473,7 +489,7 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
         step('service-register', True, '%s 已%s（%s）' % (
             engine_spec.name, action, '存在旧服务' if existed else '新注册'))
         backend.set_recovery(engine_spec.name)
-        step('service-recovery', True, '失败恢复动作 5/10/30 秒，reset=86400 秒')
+        step('service-recovery', True, '失败恢复动作 1/2/5 秒，reset=86400 秒')
     except Exception as exc:
         step('service-register', False, '注册服务失败：%r' % (exc,))
         return result
@@ -501,6 +517,46 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
         step('watchdog-enable', True, '已移除看门狗禁用标记（自愈恢复）')
     except OSError as exc:
         step('watchdog-enable', False, '移除看门狗禁用标记失败：%s' % exc)
+
+    # 8) 注册/启动独立看门狗服务（v2.0.5：与引擎分映像名，避免被 taskkill /IM AegisEngine 连带杀掉）
+    if not watchdog_exe.is_file():
+        step('watchdog-exe', False, '缺少看门狗宿主：%s（安装包不完整）' % watchdog_exe)
+        result['ok'] = not [s for s in result['steps'] if not s['ok']]
+        _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
+        return result
+    try:
+        action = _install_or_update_service(
+            watchdog_spec.name, watchdog_spec.display_name, watchdog_spec.description,
+            watchdog_spec.class_string, watchdog_exe)
+        step('watchdog-register', True, '%s 已%s' % (
+            watchdog_spec.name, action))
+        backend.set_recovery(watchdog_spec.name)
+        step('watchdog-recovery', True, '失败恢复动作 1/2/5 秒，reset=86400 秒')
+    except Exception as exc:
+        step('watchdog-register', False, '注册看门狗服务失败：%r' % (exc,))
+        result['ok'] = not [s for s in result['steps'] if not s['ok']]
+        _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
+        return result
+
+    if start:
+        try:
+            backend.start(watchdog_spec.name)
+        except Exception as exc:
+            step('watchdog-start', False, '看门狗启动失败：%r' % (exc,))
+            result['ok'] = not [s for s in result['steps'] if not s['ok']]
+            _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
+            return result
+        state = backend.query_state(watchdog_spec.name)
+        step('watchdog-start', state == 'running', '启动后状态 %s' % state)
+        if state != 'running':
+            result['ok'] = not [s for s in result['steps'] if not s['ok']]
+            _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
+            return result
+
+    result['watchdog_binary_path_name'] = _binary_path_name(watchdog_spec.name)
+    step('watchdog-verify', bool(result['watchdog_binary_path_name']) and
+         'Ops-wt' not in result['watchdog_binary_path_name'],
+         'BINARY_PATH_NAME=%s' % result['watchdog_binary_path_name'])
 
     result['ok'] = not [s for s in result['steps'] if not s['ok']]
     _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
@@ -684,7 +740,7 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
                                 'executed': executed})
         return ok
 
-    engine_spec, _watchdog_spec = specs(layout)
+    engine_spec, watchdog_spec = specs(layout)
     backend = Pywin32Backend()
 
     # 0) 前置安全闸：显式要求卸载 Sysmon 却缺确认令牌 → **整条卸载直接拒绝**。
@@ -725,11 +781,14 @@ def uninstall_service(*, home: Optional[str] = None, dry_run: bool = False,
             logger.info('控制台服务卸载：ok=%s state=%s',
                         console_result.ok, console_result.service_state)
 
-    # 2) 停服务 → 删服务
-    for name in (engine_spec.name,):
+    # 2) 停服务 → 删服务（先删独立看门狗，再删引擎）
+    for name in (watchdog_spec.name, engine_spec.name):
         if dry_run:
             step('service-stop:%s' % name, True, '干跑：sc stop %s' % name, False)
             step('service-delete:%s' % name, True, '干跑：sc delete %s' % name, False)
+            continue
+        if not _service_exists(name):
+            step('service-delete:%s' % name, True, '服务不存在，跳过', executed=False)
             continue
         try:
             backend.delete(name)
@@ -843,6 +902,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     # 服务分流：无参数由 SCM 拉起；--console/--foreground 前台排障。
     if not args or args[0] in ('--console', '--foreground'):
+        if Path(sys.executable).name.lower() == 'aegiswatchdog.exe':
+            from service import watchdog_service
+            return int(watchdog_service.main(args))
         from service import winservice
         return int(winservice.main(args))
 

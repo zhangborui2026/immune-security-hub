@@ -2,10 +2,10 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "16de02330667279866447a03764100e2751dbc0a",
-  "generated_at": "2026-12-26T18:54:50+08:00",
+  "commit": "e9f448d7e3a8eb3f4c60b7dbcff8cbcc15f651c2",
+  "generated_at": "2026-12-26T19:32:50+08:00",
   "algorithm": "SHA256",
-  "file_count": 565,
+  "file_count": 566,
   "excluded": [
     "sbom.json 自身",
     "docs/ci/* 本地 CI 报告（生成物）"
@@ -1804,28 +1804,28 @@
     },
     {
       "path": "installer/console.py",
-      "size": 26186,
-      "sha256": "4924753682C6C88BB78962049F16B08843883846DF230A5EDD4969DAF859D307"
+      "size": 25596,
+      "sha256": "FABAF465D72CE6960997B94EB5F51950A00C616FA89575D0BDBDC65076E4083B"
     },
     {
       "path": "installer/install.py",
-      "size": 12785,
-      "sha256": "996E1E5DD38F0A79BB9341632B3438818131AD20CB9B4883B8B567DEDAFA91E1"
+      "size": 12495,
+      "sha256": "3347385DF7C5CF762024ED65589FF6102AE4ADB88994A9E53923C2C4FE2A3841"
     },
     {
       "path": "installer/nsis/README.md",
-      "size": 5009,
-      "sha256": "65939F1F30A9FBA8D72546FB57D14FE299EB15E21E440A98809063AB46CC2905"
+      "size": 5527,
+      "sha256": "FC3185BEF9B0D13BFCA73AC67AF221F1984E6FD744A53AC4D08F6570AF7E566A"
     },
     {
       "path": "installer/nsis/engine_entry.py",
-      "size": 42232,
-      "sha256": "CCBD0B9077D4F789F43DEF752EB49F3B13DB7F16E36A2407D367B24A4A44C0D4"
+      "size": 44731,
+      "sha256": "F0C3BC66FBB7673CB149EE6A2214E9743D6A6D4513A384C5B9D65DCB9EE35154"
     },
     {
       "path": "installer/nsis/installer.nsh",
-      "size": 10436,
-      "sha256": "4849E8E3B4FF2E6954B4B5325BBD0AEC5ACFC7C8E643D830ABC8613B39E3B6F5"
+      "size": 11623,
+      "sha256": "14214E79EC94A12B29600FECAAA0E2CFC9767E1AA773AB8FDDA56E880B6C9868"
     },
     {
       "path": "installer/probe_session0.py",
@@ -1839,8 +1839,8 @@
     },
     {
       "path": "installer/services.py",
-      "size": 15954,
-      "sha256": "7F8D7CDDA8AF6274412D3238C53254F01FF215FEFBFAA67C3B5A6D7CECCE4CEC"
+      "size": 15589,
+      "sha256": "1F4466517092680E68CF933BED936CBE7571CEB2D39675EDC22ACCAFA3E8E7E9"
     },
     {
       "path": "installer/tasks.py",
@@ -1864,8 +1864,8 @@
     },
     {
       "path": "installer/tests/test_installer_core.py",
-      "size": 9209,
-      "sha256": "4459BAF43F3926F3925032084922EF72082F3F37170C502DCE987FFC373ABEE8"
+      "size": 9086,
+      "sha256": "18996D63329EEEE30DD91C9DA2D8699B5E94215DBE07096C1F2D2F93AEE24255"
     },
     {
       "path": "installer/tests/test_installer_tasks_schtasks.py",
@@ -2489,8 +2489,8 @@
     },
     {
       "path": "tests/test_s8_l2_admin.py",
-      "size": 4222,
-      "sha256": "794E18CBAE7B4BE9C8B4DA0C7876A2828B130C36F352D7109A0325405977FD7B"
+      "size": 3642,
+      "sha256": "754BF0C0761BF579B6E898A649AA6A4E3D0439F6B49F31793B3C3864F74401B3"
     },
     {
       "path": "tests/test_s8_p0.py",
@@ -2526,6 +2526,11 @@
       "path": "tests/test_threat_hunting.py",
       "size": 31946,
       "sha256": "380FF9C27580B1E6626C76C80937DFA84E38C9BCD4675FF60A5861D1F4C181F4"
+    },
+    {
+      "path": "tests/test_v205_selfprotect_packaging.py",
+      "size": 2030,
+      "sha256": "2DF8AE6B9FA0F154F15C7F51E1BC9AA97BC08B6C9F599CFF2FD22490422B9BB9"
     },
     {
       "path": "tests/test_version_alignment.py",
@@ -2709,8 +2714,8 @@
     },
     {
       "path": "tools/build-package.py",
-      "size": 22845,
-      "sha256": "1161EA40FC29886D5BCFC159B8174738E8998A68DBDE77FBB8B3AA5AFEA43E0E"
+      "size": 22966,
+      "sha256": "64245C1EB09A94D9418A5D68BE2265610A7C74A0DC38273513A63C5C3590C21F"
     },
     {
       "path": "tools/build-report.py",
