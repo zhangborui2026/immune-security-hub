@@ -1,11 +1,11 @@
 {
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
-  "version": "v2.0.4",
-  "commit": "924019686fc3970e20326079ea5cb1768a794a7e",
-  "generated_at": "2026-12-26T22:17:47+08:00",
+  "version": "v2.0.5",
+  "commit": "1e02ff3916e1ba929bff51edf958a56666d3637c",
+  "generated_at": "2026-12-26T22:28:03+08:00",
   "algorithm": "SHA256",
-  "file_count": 572,
+  "file_count": 573,
   "excluded": [
     "sbom.json 自身",
     "docs/ci/* 本地 CI 报告（生成物）"
@@ -94,8 +94,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size": 47542,
-      "sha256": "78928A068BDE11C660249F7946237B3EAF9002A608E61A8F76F488FB419586C5"
+      "size": 49736,
+      "sha256": "707DC25744EF4B0F401BD1FB09DEFD2789AB888662E156C10403814D9575BB31"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -144,8 +144,8 @@
     },
     {
       "path": "README.md",
-      "size": 38741,
-      "sha256": "A17A03A39C3E92E9AD65719E9D8AF96F0603A127C01B50A209C2CF8519A7B56F"
+      "size": 40499,
+      "sha256": "1C0DD019B03E91335ED8E817132FB5B478260E75043E22E7B8DBE3DD80F7D280"
     },
     {
       "path": "SECURITY.md",
@@ -599,8 +599,8 @@
     },
     {
       "path": "computer/Sysmon-Collector.ps1",
-      "size": 48042,
-      "sha256": "E380960FBE4A25923462B450B406CD12AFA27BD69AA90AB9ACC9AB255805BB47"
+      "size": 48045,
+      "sha256": "DA670298164794099FD282BCE57DDA8A1CE6F984868FE3A73FC8748A6D3F6DAA"
     },
     {
       "path": "computer/Test-AegisBaseline.ps1",
@@ -725,12 +725,12 @@
     {
       "path": "desktop/package-lock.json",
       "size": 127874,
-      "sha256": "67DBA38DE8CFE48F04982E7E069A95ECFCAFEFF845E8C4D34F83B0D21481134B"
+      "sha256": "B40687CC797A17602B9DA79FE0B7716531FF1A7CC50ADBD19CC379097F7D3622"
     },
     {
       "path": "desktop/package.json",
       "size": 795,
-      "sha256": "EADBED640BC433D5377507BDFBDAF795B67CEBEE5149AA69CB90DA7758161E1A"
+      "sha256": "974BDDC15A2B3AEEA4B2ADD898A7EA7B272CA0467309199DA2319905BA0D2ECC"
     },
     {
       "path": "desktop/renderer/app.js",
@@ -976,6 +976,11 @@
       "path": "docs/RELEASE-NOTES-v2.0.4.md",
       "size": 2558,
       "sha256": "64DEA0184CE5F40D21F8330CDA08602099F563FCC922DA0670D202FA37EC7F90"
+    },
+    {
+      "path": "docs/RELEASE-NOTES-v2.0.5.md",
+      "size": 3389,
+      "sha256": "DDEB5E23D0C7C88478722498CA0CD4B1C689FDD14452BAF8DBD105A97ECF3CE8"
     },
     {
       "path": "docs/RELEASE-PROCESS.md",
@@ -1409,8 +1414,8 @@
     },
     {
       "path": "docs/v2/CLEAN-MACHINE-RETEST-v2.0.5.md",
-      "size": 4570,
-      "sha256": "AE4A09C25CA92C9FF6ABE132FE4CD008986655DBFB23C59261669416B42CEE4E"
+      "size": 4835,
+      "sha256": "CCF4F9EAFBDA895567C21E5431AD4B11A6AA7A5B4FDF982565BC743D56298E78"
     },
     {
       "path": "docs/v2/DEVELOPER-HANDOVER-v2.0.2.md",
@@ -2244,8 +2249,8 @@
     },
     {
       "path": "tests/Deploy-Hardening.Tests.ps1",
-      "size": 1943,
-      "sha256": "98204A56F02884DC28A37DB79317C273E3D43A7040AA8AEEFD2AC07B93F0EEA7"
+      "size": 2041,
+      "sha256": "10EC8A2EA0132B0E13B58EC5054B679D9F97AB5EF10EA9961BBFDD22815F45F4"
     },
     {
       "path": "tests/Hardening.Tests.ps1",
@@ -2704,8 +2709,8 @@
     },
     {
       "path": "tools/Test-ReleaseSignatures.ps1",
-      "size": 4179,
-      "sha256": "3AB49DD9A1FD686823D13BEB2080DAFF596B20DB3479810EDAB3920521382C4F"
+      "size": 4182,
+      "sha256": "A146AFF8F3CFC9E4A03AE102B71EB1B9399E069EC8259B54019A2B5D1AC72C95"
     },
     {
       "path": "tools/Update-ThreatIntel.ps1",

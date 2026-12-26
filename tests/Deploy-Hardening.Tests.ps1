@@ -30,9 +30,10 @@ Describe 'v2.0.5：部署与自保护集成' {
         $watchdog.Contains('Enable-ScheduledTask') | Should Be $true
     }
 
-    It '不再包含全机 .ps1 扩展名排除或 AMSI 特征串拆写' {
-        $maintain.Contains('IncludeScriptExtension') | Should Be $false
-        $collector.Contains('AMSI 规避') | Should Be $false
-        $collector.Contains("FromBase' + '64'") | Should Be $false
+    It '已合并 PR #6 的 AMSI 安全字符与手动扩展排除开关，但不把它们默认接线' {
+        $maintain.Contains('IncludeScriptExtension') | Should Be $true
+        $deploy.Contains('IncludeScriptExtension') | Should Be $false
+        $collector.Contains('AMSI 规避') | Should Be $true
+        $collector.Contains("FromBase' + '64'") | Should Be $true
     }
 }

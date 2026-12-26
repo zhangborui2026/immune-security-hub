@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     Verify that the release installer, desktop executable and engine are
@@ -10,7 +10,7 @@
 
 .EXAMPLE
     powershell -NoProfile -ExecutionPolicy Bypass -File tools\Test-ReleaseSignatures.ps1 `
-        -Installer dist\Aegis-Immune-Setup-2.0.4.exe `
+        -Installer dist\Aegis-Immune-Setup-2.0.5.exe `
         -UnpackedDir dist\desktop\win-unpacked `
         -ExpectedPublisher 'CN=Aegis-Immune' `
         -JsonPath dist\signatures.json

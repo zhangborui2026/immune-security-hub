@@ -16,7 +16,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="Apache-2.0"></a>
 </p>
 
-<p align="center"><strong>当前发布 v2.0.4（v2.0.5 开发分支）</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
+<p align="center"><strong>当前 v2.0.5（安装包尚未发布；最新安装包 v2.0.4）</strong> · Apache-2.0 · Windows 10/11 已验证 · Linux 已验证 · macOS / Android / FreeBSD 分级适配</p>
 
 > **数据口径**：测试数量会随提交变化，本 README **不固化滚动测试总数**。当前结果以目标提交的 CI 日志和下方“测试”命令的实际输出为准。带日期/报告的评测、压测和发布记录属于历史口径，不代表当前分支。
 
@@ -38,6 +38,7 @@
 - [一句话](#一句话)
 - [响应模型](#响应模型)
 - [它是什么，不是什么](#它是什么不是什么)
+- [v2.0.5 更新](#v205-更新2026-12-26安装包未发布)
 - [v2.0.4 更新](#v204-更新2026-12-20)
 - [3 步跑起来](#3-步跑起来)
 - [下载与发布状态](#下载与发布状态2026-12-20)
@@ -79,7 +80,7 @@
 - 确认之后的执行**不再二次干跑**，避免"已经确认了还在演练"的拖沓；
 - 标记为"规则级只告警"的规则（如自动查杀里的中/低危规则）仍是例外，按规则本身执行。
 
-> **当前实现状态（v2.0.5 开发分支）**：`AegisEngine` 已把 high/medium 检测告警自动送入智能体分析，恶意候选进入“待确认处置”，用户确认后才终止进程/隔离文件；AI 不可用时高等级规则与 R7 按规则降级。v1 的 `computer/auto-respond.json` 仍是 `enabled=false`、`Auto-Respond.ps1` 默认 dry-run。两套链路适用范围不同，不能合并描述成“已自动查杀”。
+> **当前实现状态（v2.0.5）**：`AegisEngine` 已把 high/medium 检测告警自动送入智能体分析，恶意候选进入“待确认处置”，用户确认后才终止进程/隔离文件；AI 不可用时高等级规则与 R7 按规则降级。v1 的 `computer/auto-respond.json` 仍是 `enabled=false`、`Auto-Respond.ps1` 默认 dry-run。两套链路适用范围不同，不能合并描述成“已自动查杀”。
 
 
 ## 它是什么，不是什么
@@ -93,6 +94,14 @@
 | **不是** | 无确认的自动处置工具：目标流程是**检测 → 智能体自动分析 → 结论确定后通知 → 用户确认 → 直接查杀/隔离**；未确认不执行破坏性动作 |
 
 ---
+
+## v2.0.5 更新（2026-12-26，安装包未发布）
+
+- **检测后的用户态处置**：`AegisEngine` 把 high/medium 告警自动送入 AI 分析；AI 不可用时高等级规则与 R7 规则降级；恶意候选进入 Web/桌面“待确认处置”，用户确认后才终止进程树/隔离文件，审计写 `response-audit.jsonl`。未确认不执行；这不是执行前阻断。
+- **自保护与安装**：独立 `AegisWatchdog` 服务、SCM 恢复、重启熔断与安装失败回滚；不包含内核自保护，不承诺防 `taskkill`。
+- **PR #6 功能并入**：原生防护编排、自保护巡检、AMSI 安全的 v1 规则字符串和可选 `.ps1` 扩展开关已合并。合并后的 v1 `Sysmon-Collector.ps1 -SelfTest` 在本机 **16 通过 / 0 失败**；AMSI 修复前该脚本会被拒绝解析。原生防护默认仍为预览式/显式启用，样本上报仍需显式开关，避免安装时静默改 Defender。**v1 `Invoke-CIVResponse.ps1` 在本机仍被 AMSI 拦截，`CIV.Tests.ps1` 因此失败；不要自行加全机 `.ps1` 排除。**
+- **R7**：白加黑 DLL 加载检测（Sysmon EID 7 Signed/SignatureStatus）。
+- **发布状态**：尚未生成 v2.0.5 安装器，也尚未做干净机复测；不能据此宣称已发布或生产就绪。详细清单见 [v2.0.5 发布说明](docs/RELEASE-NOTES-v2.0.5.md) 与 [干净机复测清单](docs/v2/CLEAN-MACHINE-RETEST-v2.0.5.md)。
 
 ## v2.0.4 更新（2026-12-20）
 
@@ -167,6 +176,8 @@ python C:\Ops\web\console.py --no-open     # 浏览器打开 http://127.0.0.1:88
 ---
 
 ## 下载与发布状态（2026-12-20）
+
+> v2.0.5 的版本号与代码已进入主分支，但 **v2.0.5 安装包尚未生成**；以下仍然是 v2.0.4 发布物。
 
 - GitHub Release：[v2.0.4](https://github.com/zhangborui2026/immune-security-hub/releases/tag/v2.0.4)
 - Gitee Release：[v2.0.4](https://gitee.com/zhangborui_2026/immune-security-hub/releases/tag/v2.0.4)
@@ -508,6 +519,7 @@ node desktop\test\pentest-v203.js --root . --python python     # API 安全
 | 安全边界 / AI 协作 | [AI 协作安全边界](docs/AI-协作安全边界.md) · [AI-CAP](docs/AI-CAP-v1.0.md) |
 | 详细能力与工程故事 | [项目详解](docs/项目详解.md) |
 | 路线图 | [ROADMAP](docs/ROADMAP.md) |
+| v2.0.5 整合与干净机复测 | [发布说明](docs/RELEASE-NOTES-v2.0.5.md) · [复测清单](docs/v2/CLEAN-MACHINE-RETEST-v2.0.5.md) |
 | AI Agent 操作手册 | [AGENTS.md](AGENTS.md) |
 
 ---

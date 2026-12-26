@@ -2,6 +2,30 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v2.0.5] - 2026-12-26
+
+### 外部威胁的用户态处置闭环
+- `AegisEngine` 的 high/medium 检测告警自动送智能体分析；AI 未配置或调用失败时，高等级规则与 R7 按规则降级，不静默丢弃。
+- 恶意候选只生成“待确认处置”，Web/桌面端显示并由桌面端通知；用户确认前绝不终止进程或隔离文件。
+- 用户确认后执行进程树终止和文件隔离（执行前复核 PID 镜像，隔离前校验 SHA256）；审计写入 `response-audit.jsonl`。审批需要 Token、同源 Origin、JSON 与 `confirm=true`。
+- 这是检测后的用户态处置，不是执行前阻断，也不是防 `taskkill`。
+
+### 自保护、安装与打包
+- 独立 `AegisWatchdog` 服务；SCM 恢复间隔 1/2/5 秒；看门狗 10 分钟内 3 次重启进入 5 分钟熔断，并写审计事件。
+- 安装器在新建看门狗服务但注册/启动/验证失败时回滚；不删除已有的看门狗服务。
+- 打包清单包含处置队列、执行器及相关依赖；桌面与 Web API 均接入待确认入口。
+
+### 检测与 PR #6 整合
+- 并入 PR #6 的 AMSI 安全规则字符串（R2/R3/R18 检测语义不变），修复 v1 PowerShell 采集器在当前主机被 AMSI 拒绝的问题；合并树 `Sysmon-Collector.ps1 -SelfTest` 在本机实测 **16 通过 / 0 失败**。
+- 保留 PR #6 的可选 `Maintain-DefenderExclusion.ps1 -IncludeScriptExtension` 开关（默认不启用，必须显式操作）。
+- R7 扩展为“临时/用户目录 + 白加黑 DLL 加载”，读取 Sysmon EID 7 的 Signed/SignatureStatus。
+- PR #6 的原生防护编排（Defender ASR/CFA/云保护/PUA/网络保护）与自保护巡检已并入；Defender 改动仍按 PR #7 的显式开关执行，样本上报仍需 `-AllowSampleSubmission`，安装不会静默改 Defender。
+- PR #7 的安全安装修复（Sysmon 验签、任务精确计数、安装目录联接）保留。
+
+### 尚未验证
+- 未生成 v2.0.5 安装器，未完成干净机安装/卸载/升级复测；不能据此宣称已发布或生产就绪。
+- 不包含内核自保护；内核级防 `taskkill` 属于需要 EV 证书与 Microsoft 驱动签名的后续方案。
+
 ## [v2.0.4] - 2026-12-20
 
 ### 检测规则与真实遥测
