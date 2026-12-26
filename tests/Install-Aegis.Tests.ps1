@@ -29,6 +29,10 @@ Describe 'Install-Aegis：源码部署静态契约' {
         $text.Contains('$root = ''C:\Ops''') | Should Be $true
     }
 
+    It '验收至少要求 8 个 Aegis 组件任务' {
+        $text.Contains('Add-Check ''计划任务'' ($tasks.Count -ge 8)') | Should Be $true
+    }
+
     It 'Sysmon 缺失时下载并校验 Authenticode 签名后才执行安装' {
         $text.Contains('download.sysinternals.com/files/Sysmon.zip') | Should Be $true
         $text.Contains('Get-AuthenticodeSignature -LiteralPath $bin') | Should Be $true
@@ -43,13 +47,21 @@ Describe 'Install-Aegis：源码部署静态契约' {
         $text.Contains('Sysmon 未就绪，已停止部署') | Should Be $true
     }
 
-    It '本修复不接入 PR !6 的 AMSI 规避、全机 .ps1 排除或默认原生防护' {
-        $text.Contains('Enable-NativeProtection') | Should Be $false
+    It '原生防护默认关闭，只能由显式开关开启，且不接入全机 .ps1 排除' {
+        $text.Contains('[switch]$EnableNativeProtection') | Should Be $true
+        $text.Contains('$nativeRequested = [bool]($EnableNativeProtection -or $StrictNativeProtection)') | Should Be $true
+        $text.Contains('[switch]$EnableNativeProtection = $true') | Should Be $false
         $text.Contains('IncludeScriptExtension') | Should Be $false
-        $text.Contains('SubmitSamplesConsent') | Should Be $false
+        $text.Contains('Set-MpPreference -SubmitSamplesConsent') | Should Be $false
     }
 
-    It '版本横幅与当前版本 v2.0.4 一致' {
-        $text.Contains('Aegis-Immune 一键安装 v2.0.4') | Should Be $true
+    It '验收包含自保护巡检和原生防护项，且默认不把原生防护判为通过' {
+        $text.Contains("Add-Check '自保护巡检'") | Should Be $true
+        $text.Contains("Add-Check '原生防护'") | Should Be $true
+        $text.Contains('未指定 -EnableNativeProtection') | Should Be $true
+    }
+
+    It '版本横幅与当前版本 v2.0.5 一致' {
+        $text.Contains('Aegis-Immune 一键安装 v2.0.5') | Should Be $true
     }
 }

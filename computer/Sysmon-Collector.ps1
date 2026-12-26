@@ -711,7 +711,9 @@ function Invoke-Once {
 
     if (-not (Get-WinEvent -ListLog $script:Channel -ErrorAction SilentlyContinue)) {
         Write-Warning "Sysmon 未安装或通道不存在：$($script:Channel)"
-        Write-Warning "安装步骤：winget install Microsoft.Sysmon  然后  sysmon64.exe -accepteula -i 部署配置"
+        Write-Warning "安装步骤：运行根目录 Install-Aegis.ps1（自动下载 Sysmon、校验签名并注册），或手动执行："
+        Write-Warning "  1) 下载 https://download.sysinternals.com/files/Sysmon.zip 并解压"
+        Write-Warning "  2) sysmon64.exe -accepteula -i tools\sysmon\aegis-sysmon.xml"
         return
     }
 

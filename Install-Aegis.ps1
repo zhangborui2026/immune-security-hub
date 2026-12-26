@@ -9,7 +9,7 @@
       1.5) 确保 Sysmon 依赖就绪（缺少时从 Microsoft Sysinternals 下载，校验签名后安装）
       2) 若为全新机器：调用 Deploy-All.ps1 落地组件（会先备份白名单与加载库，跑完恢复）
       3) 若为已有安装：跳过覆盖式部署，只补齐缺失的计划任务与服务
-      4) 验收 8 项（守护进程/任务/Sysmon/自测/检测/测试/SBOM/控制台端口）
+      4) 验收 10 项（守护进程/任务/Sysmon/自测/检测/测试/自保护/原生防护/SBOM/控制台端口）
       5) 打印验收报告；-OpenConsole 时打开控制台
     幂等：可重复运行；不会覆盖已有白名单数据。
 
@@ -26,6 +26,17 @@
 .PARAMETER SkipTests
     跳过耗时项（Pester / 检测），仅做快速验收。
 
+.PARAMETER EnableNativeProtection
+    显式开启 Windows Defender 原生防护编排（ASR/受控文件夹/云保护/PUA/网络保护）。
+    未指定时只安装用户态检测与响应组件，不改 Defender 策略。
+
+.PARAMETER StrictNativeProtection
+    使用严格档原生防护（含高误报 ASR 规则，CFA 改为拦截）。隐含 EnableNativeProtection。
+
+.PARAMETER AllowSampleSubmission
+    仅在开启原生防护时有效：显式允许把 SubmitSamplesConsent 设为 SendSafeSamples。
+    未指定时保留当前云端样本上报设置不变。
+
 .PARAMETER OpenConsole
     验收通过后自动打开 Web 控制台。
 
@@ -39,6 +50,9 @@ param(
     [string]$InstallDir = 'C:\Ops',
     [switch]$ForceDeploy,
     [switch]$SkipTests,
+    [switch]$EnableNativeProtection,
+    [switch]$StrictNativeProtection,
+    [switch]$AllowSampleSubmission,
     [switch]$OpenConsole
 )
 
@@ -135,7 +149,7 @@ function Ensure-Sysmon {
 # ---------------- 0. 环境检查 ----------------
 Write-Host ''
 Write-Host '  ╔══════════════════════════════════════════════════╗' -ForegroundColor DarkCyan
-Write-Host '  ║   Aegis-Immune 一键安装 v2.0.4                    ║' -ForegroundColor DarkCyan
+Write-Host '  ║   Aegis-Immune 一键安装 v2.0.5                    ║' -ForegroundColor DarkCyan
 Write-Host '  ║   分层 · 特异 · 自愈 · 有记忆 · 可审计            ║' -ForegroundColor DarkCyan
 Write-Host '  ╚══════════════════════════════════════════════════╝' -ForegroundColor DarkCyan
 
@@ -147,7 +161,14 @@ Ok ('Windows 版本 ' + [Environment]::OSVersion.Version)
 if (-not (Test-Admin)) {
     Warn '非管理员，正在请求提权…'
     $exe = (Get-Process -Id $PID).Path
-    Start-Process -FilePath $exe -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -File "{0}" -InstallDir "{1}"' -f $PSCommandPath, $InstallDir) -Verb RunAs
+    $argList = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'), '-InstallDir', ('"' + $InstallDir + '"'))
+    if ($ForceDeploy) { $argList += '-ForceDeploy' }
+    if ($SkipTests) { $argList += '-SkipTests' }
+    if ($EnableNativeProtection) { $argList += '-EnableNativeProtection' }
+    if ($StrictNativeProtection) { $argList += '-StrictNativeProtection' }
+    if ($AllowSampleSubmission) { $argList += '-AllowSampleSubmission' }
+    if ($OpenConsole) { $argList += '-OpenConsole' }
+    Start-Process -FilePath $exe -ArgumentList $argList -Verb RunAs
     exit 0
 }
 Ok '管理员权限'
@@ -229,7 +250,7 @@ if (-not (Ensure-Sysmon -Root $root)) {
 Step '2/5 组件部署'
 New-Item -ItemType Directory -Path $logDir -Force | Out-Null
 $tasksBefore = Get-AegisTasks
-$isFresh = (-not (Test-Path $tolerance)) -or ($tasksBefore.Count -lt 2)
+$isFresh = (-not (Test-Path $tolerance)) -or ($tasksBefore.Count -lt 8)
 
 if ($isFresh -or $ForceDeploy) {
     Warn ($(if ($isFresh) { '检测到全新安装' } else { 'ForceDeploy：强制重新部署' }) + ' → 执行 Deploy-All.ps1')
@@ -252,7 +273,7 @@ if ($isFresh -or $ForceDeploy) {
 
 # 补齐缺失的任务/服务
 $tasks = Get-AegisTasks
-if ($tasks.Count -lt 4) {
+if ($tasks.Count -lt 8) {
     foreach ($reg in 'Register-SysmonTasks.ps1', 'Register-IntegrityTask.ps1') {
         $p = Join-Path $root ('computer\' + $reg)
         if (Test-Path $p) { & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $p 2>&1 | Select-Object -Last 3 | ForEach-Object { Write-Host ('    ' + $_) } }
@@ -262,6 +283,27 @@ if ($tasks.Count -lt 4) {
 if (-not (Get-Service WatchdogSvc -ErrorAction SilentlyContinue)) {
     Warn 'WatchdogSvc 未注册（服务级自愈不可用；可运行 computer\Deploy-All.ps1 修复）'
 } else { Ok 'WatchdogSvc 已注册' }
+
+# ---------------- 2.5 原生防护（显式 opt-in）----------------
+$nativeScript = Join-Path $root 'computer\Enable-NativeProtection.ps1'
+$nativeRequested = [bool]($EnableNativeProtection -or $StrictNativeProtection)
+$nativeSummary = $null
+if ($nativeRequested) {
+    if (-not (Test-Path -LiteralPath $nativeScript)) {
+        Warn ('未找到 ' + $nativeScript + '，原生防护无法执行')
+    } else {
+        $natArgs = @('-Apply', '-Json')
+        if ($StrictNativeProtection) { $natArgs += '-Strict' }
+        if ($AllowSampleSubmission) { $natArgs += '-AllowSampleSubmission' }
+        $natOut = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $nativeScript @natArgs 2>&1) | Out-String
+        $jsonLine = ($natOut -split "`n" | Where-Object { $_ -match '^NATIVE-JSON:' } | Select-Object -Last 1)
+        if ($jsonLine) { try { $nativeSummary = ($jsonLine -replace '^NATIVE-JSON:\s*', '') | ConvertFrom-Json } catch { } }
+        foreach ($l in @($natOut -split "`n" | Where-Object { $_ -match '❌' } | Select-Object -First 3)) { Warn $l.Trim() }
+        if ($nativeSummary -and -not $nativeSummary.skipped) { Ok '原生防护已按显式开关编排' }
+    }
+} else {
+    Warn '未指定 -EnableNativeProtection；不修改 Defender 原生防护策略'
+}
 
 # ---------------- 3. 验收 ----------------
 Step '3/5 验收'
@@ -275,7 +317,7 @@ Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction Silen
 Add-Check '守护进程' ($running.Count -ge 3) ($running.Count.ToString() + ' / 4 在线')
 
 $tasks = Get-AegisTasks
-Add-Check '计划任务' ($tasks.Count -ge 4) ($tasks.Count.ToString() + ' 个：' + (($tasks | ForEach-Object { $_.TaskName }) -join ', '))
+Add-Check '计划任务' ($tasks.Count -ge 8) ($tasks.Count.ToString() + ' 个：' + (($tasks | ForEach-Object { $_.TaskName }) -join ', '))
 
 $sysmon = Get-Service Sysmon64 -ErrorAction SilentlyContinue
 Add-Check 'Sysmon 服务' ([bool]($sysmon -and $sysmon.Status -eq 'Running')) ($(if ($sysmon) { $sysmon.Status.ToString() } else { '未安装' }))
@@ -296,6 +338,34 @@ if (-not $SkipTests) {
 } else {
     $report.Add([pscustomobject]@{ 检查项 = '检测 / Pester'; 结果 = 'SKIP'; 证据 = '-SkipTests' })
     Warn '已跳过检测与 Pester（-SkipTests）'
+}
+
+# 自保护巡检：先跑一次自愈，等 8 秒后复核（守护进程拉起需要一点时间）
+$wd = Join-Path $root 'computer\Watchdog.ps1'
+if (Test-Path -LiteralPath $wd) {
+    $null = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $wd 2>&1)
+    Start-Sleep -Seconds 8
+    $wdOut = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File $wd 2>&1) | Out-String
+    $wdLine = ($wdOut -split "`n" | Where-Object { $_ -match '自保护巡检' } | Select-Object -Last 1)
+    Add-Check '自保护巡检' ([bool]($wdLine -and $wdLine.Trim() -match '异常 0 项')) ($(if ($wdLine) { $wdLine.Trim() } else { '无汇总输出' }))
+} else {
+    $report.Add([pscustomobject]@{ 检查项 = '自保护巡检'; 结果 = 'SKIP'; 证据 = '缺少 Watchdog.ps1' })
+    Warn '缺少 computer\Watchdog.ps1，跳过自保护巡检'
+}
+
+# 原生防护：用户显式开启才检查；默认 SKIP
+if (-not $nativeRequested) {
+    $report.Add([pscustomobject]@{ 检查项 = '原生防护'; 结果 = 'SKIP'; 证据 = '未指定 -EnableNativeProtection' })
+} elseif ($nativeSummary) {
+    if ($nativeSummary.skipped) {
+        $report.Add([pscustomobject]@{ 检查项 = '原生防护'; 结果 = 'SKIP'; 证据 = [string]$nativeSummary.reason })
+        Warn ('原生防护跳过：' + $nativeSummary.reason)
+    } else {
+        $natEv = 'ASR ' + $nativeSummary.asr_active + '/' + $nativeSummary.asr_target + ' 拦截；PUA=' + $nativeSummary.pua + '；云保护=' + $nativeSummary.cloud + '；受控文件夹=' + $nativeSummary.cfa + '；网络保护=' + $nativeSummary.network + '；样本上报=' + $nativeSummary.submit
+        Add-Check '原生防护' ([bool]$nativeSummary.ok -and ([int]$nativeSummary.asr_active -ge [int]$nativeSummary.asr_target)) $natEv
+    }
+} else {
+    Add-Check '原生防护' $false '已请求开启但未拿到 NATIVE-JSON 结果'
 }
 
 $sbom = (& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root 'tools\New-Sbom.ps1') -Mode Verify 2>&1) | Out-String
