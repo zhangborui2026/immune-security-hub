@@ -2,10 +2,10 @@
   "schema": "aegis-sbom/v1",
   "project": "Aegis-Immune",
   "version": "v2.0.4",
-  "commit": "4f8f088d361078b6ab88a9bbaa1e42cb40fde8f8",
-  "generated_at": "2026-12-26T20:20:43+08:00",
+  "commit": "4d66830ba1af7d90d15ce21f6e22bb8987eae3d9",
+  "generated_at": "2026-12-26T20:37:02+08:00",
   "algorithm": "SHA256",
-  "file_count": 572,
+  "file_count": 566,
   "excluded": [
     "sbom.json 自身",
     "docs/ci/* 本地 CI 报告（生成物）"
@@ -74,8 +74,8 @@
     },
     {
       "path": ".gitignore",
-      "size": 3739,
-      "sha256": "D3A6489727AF6CF1221EA1DAC0AD94189B3152B6C9AF3B3CA0965A3F63E19F28"
+      "size": 3642,
+      "sha256": "DD839002FF8282593B2CF3984C61183B7ABDF64A59C652000492D7F9E917B2C6"
     },
     {
       "path": ".workflow/ci.yml",
@@ -1744,38 +1744,13 @@
     },
     {
       "path": "driver/README.md",
-      "size": 6898,
-      "sha256": "920516EFAC28F63949FDCA2DC1C6616A0C806D532B72639D948FF33FC0772203"
+      "size": 5799,
+      "sha256": "8137969839E012E4E96541C9EFD6A86E52948E7496BB85451ACEEE4E8ABE044A"
     },
     {
       "path": "driver/build.ps1",
       "size": 5881,
       "sha256": "7CA6FBFFFE5A54233429E4AFB7864E5F2DEF175FD56C136FF70C7CAEF8544818"
-    },
-    {
-      "path": "driver/selfprotect/AegisSelfProtect.c",
-      "size": 6974,
-      "sha256": "20CF5248989D0EED2C6868E9A1080F41B33C72FEC8BACDA8386C64C4BD59958C"
-    },
-    {
-      "path": "driver/selfprotect/AegisSelfProtect.vcxproj",
-      "size": 3631,
-      "sha256": "07BAA3E3A1D5F97A12223E952A534A84D65A6617FDCEE87EDFA6773BAD3B2098"
-    },
-    {
-      "path": "driver/selfprotect/Manage-SelfProtectDriver.ps1",
-      "size": 6643,
-      "sha256": "F9078DB77937553F02B0DD485E10D740CD655BB92588F2A7A581D287BCD5CED8"
-    },
-    {
-      "path": "driver/selfprotect/README.md",
-      "size": 5263,
-      "sha256": "B1A1937BA6EEBD537A2829A2528D2B8F8FDD029168070776DD591F4EE524E459"
-    },
-    {
-      "path": "driver/selfprotect/build.ps1",
-      "size": 6220,
-      "sha256": "D09FCECD31BCE28CC2C17D2BB765E797227999D9784DD8ED1D8097A81072AFDF"
     },
     {
       "path": "driver/src/AegisComm.h",
@@ -1844,8 +1819,8 @@
     },
     {
       "path": "installer/nsis/engine_entry.py",
-      "size": 44731,
-      "sha256": "F0C3BC66FBB7673CB149EE6A2214E9743D6A6D4513A384C5B9D65DCB9EE35154"
+      "size": 45659,
+      "sha256": "6A813659675545B4FCFB9333374DFFB2146C443C4CED128A3FF0A0A0FC38A860"
     },
     {
       "path": "installer/nsis/installer.nsh",
@@ -2204,8 +2179,8 @@
     },
     {
       "path": "service/tests/test_service_selfheal.py",
-      "size": 13290,
-      "sha256": "8C1878B47E1C3213E051E1EB81D1484B79515FFA0256FCB32B85E0880AE5E0A8"
+      "size": 15126,
+      "sha256": "50F15F621F118E4ED3E20F321F4283086F8F101CFB4385AD24BA42292514FC0F"
     },
     {
       "path": "service/threat_demo.py",
@@ -2219,8 +2194,8 @@
     },
     {
       "path": "service/watchdog.py",
-      "size": 6658,
-      "sha256": "CDDADC140CEF5EFDD7964E1D1FCFD5278E429D8F5330F0DF14DF8F11D414C6AC"
+      "size": 9862,
+      "sha256": "1D8C01F6865D68751F088AEDC2B633943E4AF32CF6BC83E16050ACCFDBA9B152"
     },
     {
       "path": "service/watchdog_service.py",
@@ -2543,11 +2518,6 @@
       "sha256": "EE40D2F6F46F363FE3FED5B0828BE00ADAFF149E9E6CDB22368CBE90608BF8EC"
     },
     {
-      "path": "tests/test_selfprotect_driver.py",
-      "size": 2750,
-      "sha256": "90ABE0A0DE811C9B1476478CFD34326B7DFFAA79E42357347800CD043BDC44FD"
-    },
-    {
       "path": "tests/test_sysmon_config.py",
       "size": 2645,
       "sha256": "06052541AFD35379D32E643BB5A5E9CD12BF9EA6A2D4493194938F8DB2C68544"
@@ -2559,8 +2529,8 @@
     },
     {
       "path": "tests/test_v205_selfprotect_packaging.py",
-      "size": 2030,
-      "sha256": "2DF8AE6B9FA0F154F15C7F51E1BC9AA97BC08B6C9F599CFF2FD22490422B9BB9"
+      "size": 2723,
+      "sha256": "A7B9794E3AAF74E484CC62543029AEC0FA002C00580215B5245D3FF3526B0905"
     },
     {
       "path": "tests/test_version_alignment.py",

@@ -519,6 +519,22 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
         step('watchdog-enable', False, '移除看门狗禁用标记失败：%s' % exc)
 
     # 8) 注册/启动独立看门狗服务（v2.0.5：与引擎分映像名，避免被 taskkill /IM AegisEngine 连带杀掉）
+    watchdog_registered = False
+
+    def rollback_new_watchdog() -> None:
+        """只回滚本次新建的看门狗；升级前已存在的服务不由安装器擅自删除。"""
+        nonlocal watchdog_registered
+        if wd_existed:
+            return
+        if not watchdog_registered and not _service_exists(watchdog_spec.name):
+            return
+        try:
+            backend.delete(watchdog_spec.name)
+            step('watchdog-rollback', True, '已回滚本次新建的看门狗服务')
+        except Exception as exc:
+            step('watchdog-rollback', False, '回滚看门狗服务失败：%r' % (exc,))
+        watchdog_registered = False
+
     if not watchdog_exe.is_file():
         step('watchdog-exe', False, '缺少看门狗宿主：%s（安装包不完整）' % watchdog_exe)
         result['ok'] = not [s for s in result['steps'] if not s['ok']]
@@ -528,12 +544,14 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
         action = _install_or_update_service(
             watchdog_spec.name, watchdog_spec.display_name, watchdog_spec.description,
             watchdog_spec.class_string, watchdog_exe)
+        watchdog_registered = True
         step('watchdog-register', True, '%s 已%s' % (
             watchdog_spec.name, action))
         backend.set_recovery(watchdog_spec.name)
         step('watchdog-recovery', True, '失败恢复动作 1/2/5 秒，reset=86400 秒')
     except Exception as exc:
         step('watchdog-register', False, '注册看门狗服务失败：%r' % (exc,))
+        rollback_new_watchdog()
         result['ok'] = not [s for s in result['steps'] if not s['ok']]
         _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
         return result
@@ -543,20 +561,25 @@ def install_service(*, home: Optional[str] = None, dry_run: bool = False,
             backend.start(watchdog_spec.name)
         except Exception as exc:
             step('watchdog-start', False, '看门狗启动失败：%r' % (exc,))
+            rollback_new_watchdog()
             result['ok'] = not [s for s in result['steps'] if not s['ok']]
             _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
             return result
         state = backend.query_state(watchdog_spec.name)
         step('watchdog-start', state == 'running', '启动后状态 %s' % state)
         if state != 'running':
+            rollback_new_watchdog()
             result['ok'] = not [s for s in result['steps'] if not s['ok']]
             _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)
             return result
 
     result['watchdog_binary_path_name'] = _binary_path_name(watchdog_spec.name)
-    step('watchdog-verify', bool(result['watchdog_binary_path_name']) and
-         'Ops-wt' not in result['watchdog_binary_path_name'],
+    watchdog_verified = (bool(result['watchdog_binary_path_name']) and
+                         'Ops-wt' not in result['watchdog_binary_path_name'])
+    step('watchdog-verify', watchdog_verified,
          'BINARY_PATH_NAME=%s' % result['watchdog_binary_path_name'])
+    if not watchdog_verified:
+        rollback_new_watchdog()
 
     result['ok'] = not [s for s in result['steps'] if not s['ok']]
     _write_json_report(layout.logs_dir / 'engine-setup-install.json', result)

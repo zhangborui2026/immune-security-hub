@@ -38,6 +38,23 @@ def test_nsis_service_install_registers_watchdog():
     assert 'for name in (watchdog_spec.name, engine_spec.name)' in text
 
 
+def test_nsis_new_watchdog_is_rolled_back_on_install_failure():
+    text = _text('installer/nsis/engine_entry.py')
+    assert 'rollback_new_watchdog' in text
+    assert 'watchdog-rollback' in text
+    assert 'if wd_existed:' in text
+    assert '本次新建的看门狗' in text
+
+
+def test_v205_does_not_ship_kernel_selfprotect_driver():
+    """v2.0.5 is user-mode only; kernel self-protection lives on a future branch."""
+    assert not (ROOT / 'driver' / 'selfprotect').exists()
+    installer_text = _text('installer/nsis/engine_entry.py')
+    assert 'AegisSelfProtect' not in installer_text
+    build_text = _text('tools/build-package.py')
+    assert 'AegisSelfProtect' not in build_text
+
+
 def test_nsis_hooks_stop_and_remove_watchdog():
     text = _text('installer/nsis/installer.nsh')
     assert '!define AEGIS_WATCHDOG_SERVICE_NAME "AegisWatchdog"' in text

@@ -300,6 +300,54 @@ class TestWatchdog(unittest.TestCase):
                             sleep=lambda s: None)
         self.assertEqual(loop.run(max_ticks=3), 3)
 
+    def test_repeated_restarts_open_circuit_and_resume_after_cooldown(self):
+        healer = _FakeHealer(state='stopped')
+        now = [100.0]
+        loop = WatchdogLoop(self.layout, self.config, healer=healer, logger=self.logger,
+                            sleep=lambda s: None, clock=lambda: now[0],
+                            restart_limit=3, restart_window_seconds=60,
+                            restart_cooldown_seconds=120)
+        tick = None
+        for _ in range(3):
+            tick = loop.tick()
+            self.assertTrue(tick.healed)
+            healer.state = 'stopped'
+        self.assertIsNotNone(tick)
+        self.assertTrue(tick.circuit_open)
+        self.assertEqual(healer.ensured, ['AegisEngine'] * 3)
+
+        skipped = loop.tick()
+        self.assertFalse(skipped.healed)
+        self.assertEqual(healer.ensured, ['AegisEngine'] * 3)
+
+        now[0] += 121
+        resumed = loop.tick()
+        self.assertTrue(resumed.healed)
+        self.assertEqual(healer.ensured, ['AegisEngine'] * 4)
+        self.assertFalse(resumed.circuit_open)
+
+        records = AlertSink(self.layout.alert_path(self.config.alert_file)).read_all()
+        actions = [record['action'] for record in records]
+        self.assertEqual(actions.count('service-restart'), 4)
+        self.assertEqual(actions.count('restart-circuit-open'), 1)
+        self.assertEqual(actions.count('restart-circuit-closed'), 1)
+
+    def test_restart_attempts_outside_window_do_not_open_circuit(self):
+        healer = _FakeHealer(state='stopped')
+        now = [0.0]
+        loop = WatchdogLoop(self.layout, self.config, healer=healer, logger=self.logger,
+                            sleep=lambda s: None, clock=lambda: now[0],
+                            restart_limit=2, restart_window_seconds=60,
+                            restart_cooldown_seconds=300)
+        first = loop.tick()
+        self.assertTrue(first.healed)
+        healer.state = 'stopped'
+        now[0] = 61.0
+        second = loop.tick()
+        self.assertTrue(second.healed)
+        self.assertFalse(second.circuit_open)
+        self.assertEqual(healer.ensured, ['AegisEngine'] * 2)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
