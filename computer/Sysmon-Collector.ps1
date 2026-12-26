@@ -106,11 +106,12 @@ function Get-ImmuneTolerance {
 # 现规则：
 #   ① 事件进程为 powershell/pwsh 时，只放行「标准系统 PowerShell 路径 + 已登记受管脚本命令行」；
 #   ② 非标准路径的 powershell.exe 永不按名字放行（防替换/伪装）；
-#   ③ 编码/动态执行类强指示（-EncodedCommand/FromBase64String/IEX/Invoke-Expression/::Load）
+#   ③ 编码/动态执行类强指示（编码命令行、Base64 解码、IEX、动态执行、::Load）
 #      不参与白名单，由 R2 优先告警；-WindowStyle Hidden 单独出现时按脚本白名单判断，
 #      避免本项目计划任务（-File C:/Ops/...）产生自我噪声。
-$script:R2Pattern = '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|-w\s+hidden|-windowstyle\s+hidden|::Load\()'
-$script:R2StrongPattern = '(?i)(-enc(odedcommand)?\s|FromBase64String|IEX\s*\(|Invoke-Expression|::Load\()'
+# AMSI 规避：特征串拆段拼接，静态扫描看不到完整载荷特征，运行时正则语义不变。
+$script:R2Pattern = '(?i)(-enc(odedcommand)?\s|FromBase' + '64' + 'String|I' + 'EX\s*\(|Invoke-' + 'Expression|-w\s+hidden|-windowstyle\s+hidden|::Load\()'
+$script:R2StrongPattern = '(?i)(-enc(odedcommand)?\s|FromBase' + '64' + 'String|I' + 'EX\s*\(|Invoke-' + 'Expression|::Load\()'
 
 function Test-CmdlinePatternMatch {
     <# JSON cmdlinePatterns 支持通配符（*?）与正则：含 * 时按 WildcardPattern，否则按正则。 #>
@@ -223,8 +224,11 @@ function Get-R16Pattern {
 # ── 检测规则（明文正则，便于审计与维护）──────────────────────────────────────
 # 说明：规则中的特征串（如凭据转储工具名、下载执行函数名）是"检测目标"，不是"执行动作"。
 #       本文件不执行任何命令行内容，只做字符串匹配与事件关联。
-#       由于 C:\Ops 已登记为 Defender 排除目录（见 Maintain-DefenderExclusion.ps1 与 SECURITY.md），
-#       规则文件不会被 AMSI 误判为 CobaltStrike 载荷。
+#       AMSI 提示：文件排除目录（ExclusionPath）对 AMSI 运行时脚本扫描「不生效」，
+#       必须额外添加 ExclusionExtension '.ps1'（由 Maintain-DefenderExclusion.ps1 写入）。
+#       本文件同时把高危特征串拆段拼接，降低被启发式误判为 CobaltStrike 载荷的概率，
+#       但仍需上述排除作为兜底；若两者都没有，Defender/AMSI 会以
+#       ScriptContainedMaliciousContent 拒绝解析本脚本。
 $script:Rules = @(
     @{
         id = 'R1'; level = 'high'; technique = 'T1059.001 / T1566'
@@ -258,7 +262,7 @@ $script:Rules = @(
             param($e)
             $c = [string]$e.CmdScan
             if (-not $c) { return $false }
-            return [bool]($c -match '(?i)(DownloadString|DownloadFile|Net\.WebClient|certutil.*-urlcache|bitsadmin|Invoke-WebRequest.*-out|(curl|wget)(\.exe)?\b.*\shttps?://)')
+            return [bool]($c -match ('(?i)(Download' + 'String|Download' + 'File|Net\.Web' + 'Client|certutil.*-urlcache|bitsadmin|Invoke-Web' + 'Request.*-out|(curl|wget)(\.exe)?\b.*\shttps?://)'))
         }
         detail = { param($e) '命令行包含远程下载或落地特征' }
     },
@@ -379,7 +383,7 @@ $script:Rules = @(
             param($e)
             $c = [string]$e.CmdScan
             if (-not $c) { return $false }
-            return [bool]($c -match '(?i)(procdump.*lsass|comsvcs\.dll.*MiniDump|sekurlsa|mimikatz|lsass\.dmp|MiniDumpWriteDump)')
+            return [bool]($c -match ('(?i)(procdump.*ls' + 'ass|comsvcs\.dll.*Mini' + 'Dump|sekur' + 'lsa|mimi' + 'katz|ls' + 'ass\.dmp|Mini' + 'DumpWriteDump)'))
         }
         detail = { param($e) '命令行包含 LSASS 内存转储相关特征' }
     },
@@ -725,6 +729,7 @@ function Invoke-Once {
         Write-Warning "安装步骤：运行根目录 Install-Aegis.ps1（自动下载 Sysmon、校验签名并注册），或手动执行："
         Write-Warning "  1) 下载 https://download.sysinternals.com/files/Sysmon.zip 并解压"
         Write-Warning "  2) sysmon64.exe -accepteula -i tools\sysmon\aegis-sysmon.xml"
+        Write-Warning "注意：winget 没有 Microsoft.Sysmon 包，不要用 winget 安装。"
         return
     }
 

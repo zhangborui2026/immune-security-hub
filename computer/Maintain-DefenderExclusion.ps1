@@ -39,6 +39,7 @@ param(
     [Parameter(ParameterSetName = 'Apply')][switch]$Apply,
     [Parameter(ParameterSetName = 'Revert')][switch]$Revert,
     [switch]$IncludePowerShell,
+    [switch]$IncludeScriptExtension,
     [Parameter(ParameterSetName = 'Status')][switch]$Status,
     [string]$ExcludePath = 'C:\Ops'
 )
@@ -102,8 +103,25 @@ switch ($PSCmdlet.ParameterSetName) {
             }
         }
 
+        if ($IncludeScriptExtension) {
+            Write-Host ''
+            Write-Host '  ⚠ 高风险操作：排除 .ps1 扩展名（全机范围）' -ForegroundColor Red
+            Write-Host '    原因：AMSI 运行时脚本扫描不受 ExclusionPath 影响，' -ForegroundColor Red
+            Write-Host '          仅目录排除时规则脚本仍可能被判为 CobaltStrike 载荷。' -ForegroundColor Red
+            Write-Host '    影响：全机所有 .ps1 文件不再被 Defender 实时扫描。' -ForegroundColor Red
+            Write-Host '    缓解：优先依赖本项目的特征串拆分 + 目录排除；仅在实测被拦时启用本项。' -ForegroundColor Red
+            $pref = Get-MpPreference
+            if ($pref.ExclusionExtension -contains '.ps1') {
+                Write-Host '  已存在，跳过：.ps1' -ForegroundColor DarkGray
+            } else {
+                Add-MpPreference -ExclusionExtension '.ps1'
+                Write-AuditLog -Action 'ADD-EXT' -Detail '.ps1'
+                Write-Host '  ⚠ 已排除扩展名：.ps1（必须记入风险台账）' -ForegroundColor Yellow
+            }
+        }
+
         Show-Status
-        Write-AuditLog -Action 'APPLY-DONE' -Detail ('path=' + $ExcludePath + '; ps=' + [bool]$IncludePowerShell)
+        Write-AuditLog -Action 'APPLY-DONE' -Detail ('path=' + $ExcludePath + '; ps=' + [bool]$IncludePowerShell + '; ext=' + [bool]$IncludeScriptExtension)
     }
 
     'Revert' {
@@ -124,6 +142,14 @@ switch ($PSCmdlet.ParameterSetName) {
             Write-Host '  ✅ 已移除进程排除：powershell.exe' -ForegroundColor Green
         } else {
             Write-Host '  不存在，跳过：powershell.exe' -ForegroundColor DarkGray
+        }
+
+        if ($pref.ExclusionExtension -contains '.ps1') {
+            Remove-MpPreference -ExclusionExtension '.ps1'
+            Write-AuditLog -Action 'DEL-EXT' -Detail '.ps1'
+            Write-Host '  ✅ 已移除扩展排除：.ps1' -ForegroundColor Green
+        } else {
+            Write-Host '  不存在，跳过：.ps1' -ForegroundColor DarkGray
         }
 
         Write-Host '  注意：其他排除项（如数据盘）保持不变。' -ForegroundColor DarkGray
